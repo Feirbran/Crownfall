@@ -8002,6 +8002,8 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
           <button class="btn" id="btn-log-filter-effects" onclick="filterLogsView('effects')" style="padding:4px 10px; font-size:0.72rem; background:#161a29;">🟢 Effetti Attivati (<span id="log-count-effects">0</span>)</button>
           <button class="btn" id="btn-log-filter-combat" onclick="filterLogsView('combat')" style="padding:4px 10px; font-size:0.72rem; background:#161a29;">⚔️ Combattimenti (<span id="log-count-combat">0</span>)</button>
           <button class="btn" id="btn-log-filter-spells" onclick="filterLogsView('spells')" style="padding:4px 10px; font-size:0.72rem; background:#161a29;">🔮 Sortilegi & Riti (<span id="log-count-spells">0</span>)</button>
+          <button class="btn" id="btn-log-filter-moves" onclick="filterLogsView('moves')" style="padding:4px 10px; font-size:0.72rem; background:#161a29;">🚶 Movimenti (<span id="log-count-moves">0</span>)</button>
+          <button class="btn" id="btn-log-filter-summons" onclick="filterLogsView('summons')" style="padding:4px 10px; font-size:0.72rem; background:#161a29;">🔷 Evocazioni (<span id="log-count-summons">0</span>)</button>
           <button class="btn" id="btn-log-filter-bugs" onclick="filterLogsView('bugs')" style="padding:4px 10px; font-size:0.72rem; background:#161a29; color:#ff7675;">⚠️ Bug / Avvisi (<span id="log-count-bugs">0</span>)</button>
         </div>
         <div style="min-width:200px; flex:1; max-width:320px;">
@@ -12049,37 +12051,115 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       if (modal) modal.classList.add('active');
     }
 
+    function classifyLogLine(line) {
+      if (!line) return 'sys';
+      const t = line.toLowerCase();
+
+      // 1. Bug, Anomalie & Avvisi
+      if (t.includes('[bug') || t.includes('[errore') || t.includes('[avviso') || t.includes('fallito') || t.includes('inefficace') || t.includes('anomalia') || t.includes('eccezione')) {
+        return 'bug';
+      }
+
+      // 2. Combattimenti (Attacchi, Contrattacchi, Danni Inflitti, Flanking, Sfondamento, Assorbimento)
+      if (t.includes('[attacco') || t.includes('[contrattacco') || t.includes('danni inflitti') || t.includes('danni contrattacco') || 
+          t.includes('sferra attacco') || t.includes('colpo a distanza') || t.includes('[combattimento') || t.includes('[sfondamento') || 
+          t.includes('flanking') || t.includes('aggiramento') || t.includes('calcolo danno') || t.includes('contrattacco!') || t.includes('danni da urto') || 
+          t.includes('danni diretti') || t.includes('[scudo totale]') || t.includes('[perforazione armatura]') || t.includes('armatura/scudo assorbe') || 
+          t.includes('danno assorbito') || t.includes('[bolla sfasante]')) {
+        return 'combat';
+      }
+
+      // 3. Sortilegi & Riti
+      if (t.includes('[sortilegio') || t.includes('[rito') || t.includes('sortilegio:') || t.includes('rito d\'armi') || 
+          t.includes('rito supremo') || t.includes('scatena il rito') || t.includes('attiva il rito') || t.includes('= [lanciato]') || 
+          t.includes('ia lancia ') || t.includes('attiva altare:')) {
+        return 'spell';
+      }
+
+      // 4. Effetti, Abilità Passive, Cure, Pescate, Triggers
+      if (t.includes('[effetto') || t.includes('attivato') || t.includes('attivata') || t.includes('on-death') || t.includes('passiva') ||
+          t.includes('[pescata]') || t.includes('pesca ') || t.includes('carte pescate') || t.includes('pescata ignorata') ||
+          t.includes('erige ') || t.includes('apre una voragine') || t.includes('rigenera') || t.includes('ripristina') || 
+          t.includes('curato') || t.includes('curando') || t.includes('guarisce') || t.includes('rinvigorisce') || 
+          t.includes('restituisce l\'azione') || t.includes('sacrifica') || t.includes('demolisce') || t.includes('prosciugati') || 
+          t.includes('prosciuga') || t.includes('polverizza') || t.includes('trasforma') || t.includes('pietrifica') || 
+          t.includes('fonde') || t.includes('conferisce') || t.includes('annulla le abilità') || t.includes('immobilizzano') || 
+          t.includes('acceca') || t.includes('infetta') || t.includes('respinto di') || t.includes('trascinato') || 
+          t.includes('trascina') || t.includes('attira il nemico') || t.includes('deflagra') || t.includes('detona') || 
+          t.includes('esplode') || t.includes('elemosina:') || t.includes('prende vita') || t.includes('infonde l\'altare') || 
+          t.includes('azzera la riserva') || t.includes('irradia calore') || t.includes('assorbe l\'essenza') || t.includes('genera +1') ||
+          t.includes('subisce') || t.includes('danno vitale') || t.includes('danno affaticamento') || t.includes('ferisce') ||
+          t.includes('colpisce') || t.includes('punisce') || t.includes('devasta') || t.includes('investe') || t.includes('incassa +2 mana') ||
+          t.includes('bloccati per 1 round') || t.includes('attivo:') || t.includes('attiva (') || t.includes('fucina da campo') ||
+          t.includes('barricata improvvisata') || t.includes('ottiene +') || t.includes('riceve +') || t.includes('ottiene armatura') ||
+          t.includes('lasciando un blocco') || t.includes('gittata ridotta')) {
+        return 'effect';
+      }
+
+      // 5. Evocazioni & Schieramento
+      if (t.includes('[evocazione') || t.includes('[summon') || t.includes('schiera') || t.includes('evoca') || t.includes('piazza comandante')) {
+        return 'summon';
+      }
+
+      // 6. Movimenti
+      if (t.includes('[movimento') || t.includes('avanza di') || t.includes('si sposta')) {
+        return 'move';
+      }
+
+      // 7. Morti & Cadute
+      if (t.includes('[morte') || t.includes('eliminato') || t.includes('abbattuto') || t.includes('cade in battaglia') || t.includes('distrutto!') || t.includes('caduta di')) {
+        return 'death';
+      }
+
+      // 8. Turni & Fasi di Gioco
+      if (t.includes('[turno') || t.includes('[round') || t.includes('inizio turno') || t.includes('fine turno') || t.includes('tuo turno') || 
+          t.includes('turno ia') || t.includes('turno avversario') || t.includes('fase') || t.includes('>>>') || t.includes('---') ||
+          t.includes('battaglia conclusa') || t.includes('nuova battaglia') || t.includes('resa:')) {
+        return 'round';
+      }
+
+      return 'sys';
+    }
+
     function updateLogCounts() {
       const allCount = currentLoadedMatchLogsArray.length;
       let effectsCount = 0;
       let combatCount = 0;
       let spellsCount = 0;
+      let movesCount = 0;
+      let summonsCount = 0;
       let bugsCount = 0;
 
       currentLoadedMatchLogsArray.forEach(l => {
-        const text = l.toLowerCase();
-        if (text.includes('[effetto') || text.includes('attivato') || text.includes('on-death') || text.includes('passiva')) effectsCount++;
-        if (text.includes('[combattimento') || text.includes('[danno') || text.includes('attacca') || text.includes('contrattacca') || text.includes('flanking')) combatCount++;
-        if (text.includes('[sortilegio') || text.includes('[rito') || text.includes('lancia') || text.includes('spendendo')) spellsCount++;
-        if (text.includes('[bug') || text.includes('[errore') || text.includes('[avviso') || text.includes('fallito') || text.includes('inefficace')) bugsCount++;
+        const cat = classifyLogLine(l);
+        if (cat === 'combat') combatCount++;
+        else if (cat === 'effect') effectsCount++;
+        else if (cat === 'spell') spellsCount++;
+        else if (cat === 'move') movesCount++;
+        else if (cat === 'summon') summonsCount++;
+        else if (cat === 'bug') bugsCount++;
       });
 
       const elAll = document.getElementById('log-count-all');
       const elEff = document.getElementById('log-count-effects');
       const elCom = document.getElementById('log-count-combat');
       const elSpl = document.getElementById('log-count-spells');
+      const elMov = document.getElementById('log-count-moves');
+      const elSum = document.getElementById('log-count-summons');
       const elBug = document.getElementById('log-count-bugs');
 
       if (elAll) elAll.textContent = allCount;
       if (elEff) elEff.textContent = effectsCount;
       if (elCom) elCom.textContent = combatCount;
       if (elSpl) elSpl.textContent = spellsCount;
+      if (elMov) elMov.textContent = movesCount;
+      if (elSum) elSum.textContent = summonsCount;
       if (elBug) elBug.textContent = bugsCount;
     }
 
     function filterLogsView(mode) {
       currentLogFilterMode = mode;
-      const filters = ['all', 'effects', 'combat', 'spells', 'bugs'];
+      const filters = ['all', 'effects', 'combat', 'spells', 'moves', 'summons', 'bugs'];
       filters.forEach(f => {
         const btn = document.getElementById(`btn-log-filter-${f}`);
         if (btn) {
@@ -12118,18 +12198,13 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         const text = l.toLowerCase();
         if (searchTerm && !text.includes(searchTerm)) return false;
 
-        if (currentLogFilterMode === 'effects') {
-          return text.includes('[effetto') || text.includes('attivato') || text.includes('on-death') || text.includes('passiva');
-        }
-        if (currentLogFilterMode === 'combat') {
-          return text.includes('[combattimento') || text.includes('[danno') || text.includes('attacca') || text.includes('contrattacca') || text.includes('flanking');
-        }
-        if (currentLogFilterMode === 'spells') {
-          return text.includes('[sortilegio') || text.includes('[rito') || text.includes('lancia') || text.includes('spendendo');
-        }
-        if (currentLogFilterMode === 'bugs') {
-          return text.includes('[bug') || text.includes('[errore') || text.includes('[avviso') || text.includes('fallito') || text.includes('inefficace');
-        }
+        const cat = classifyLogLine(l);
+        if (currentLogFilterMode === 'effects') return cat === 'effect';
+        if (currentLogFilterMode === 'combat') return cat === 'combat';
+        if (currentLogFilterMode === 'spells') return cat === 'spell';
+        if (currentLogFilterMode === 'moves') return cat === 'move';
+        if (currentLogFilterMode === 'summons') return cat === 'summon';
+        if (currentLogFilterMode === 'bugs') return cat === 'bug';
         return true;
       });
 
@@ -12142,55 +12217,71 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         return;
       }
 
-      filtered.forEach((line, idx) => {
+      filtered.forEach((line) => {
         const row = document.createElement('div');
-        row.style.padding = '4px 6px';
+        row.style.padding = '4px 8px';
         row.style.borderBottom = '1px solid rgba(255,255,255,0.04)';
         row.style.display = 'flex';
         row.style.alignItems = 'flex-start';
         row.style.gap = '8px';
         row.style.wordBreak = 'break-word';
+        row.style.borderRadius = '3px';
+        row.style.marginBottom = '2px';
 
-        const lineLower = line.toLowerCase();
+        const cat = classifyLogLine(line);
         let badgeColor = '#9bb1cf';
         let badgeBg = 'rgba(255,255,255,0.06)';
         let badgeText = 'SYS';
 
-        if (lineLower.includes('[effetto') || lineLower.includes('on-death') || lineLower.includes('passiva')) {
+        if (cat === 'combat') {
+          badgeColor = 'var(--gold-primary)';
+          badgeBg = 'rgba(229, 185, 88, 0.2)';
+          badgeText = 'COMBAT';
+          row.style.background = 'rgba(229, 185, 88, 0.05)';
+          row.style.borderLeft = '3px solid #e5b958';
+        } else if (cat === 'effect') {
           badgeColor = '#2ecc71';
           badgeBg = 'rgba(46, 204, 113, 0.2)';
           badgeText = 'EFFETTO';
           row.style.background = 'rgba(46, 204, 113, 0.05)';
-        } else if (lineLower.includes('[combattimento') || lineLower.includes('calcolo danno') || lineLower.includes('flanking')) {
-          badgeColor = 'var(--gold-primary)';
-          badgeBg = 'rgba(229, 185, 88, 0.2)';
-          badgeText = 'COMBAT';
-        } else if (lineLower.includes('[sortilegio') || lineLower.includes('lancia')) {
-          badgeColor = '#9b59b6';
-          badgeBg = 'rgba(155, 89, 182, 0.2)';
-          badgeText = 'SPELL';
-        } else if (lineLower.includes('[rito')) {
-          badgeColor = '#e056fd';
-          badgeBg = 'rgba(224, 86, 253, 0.2)';
-          badgeText = 'RITO';
-        } else if (lineLower.includes('[evocazione') || lineLower.includes('evoca') || lineLower.includes('schiera')) {
+          row.style.borderLeft = '3px solid #2ecc71';
+        } else if (cat === 'spell') {
+          const isRite = line.toLowerCase().includes('rito');
+          badgeColor = isRite ? '#e056fd' : '#9b59b6';
+          badgeBg = isRite ? 'rgba(224, 86, 253, 0.2)' : 'rgba(155, 89, 182, 0.2)';
+          badgeText = isRite ? 'RITO' : 'SPELL';
+          row.style.background = isRite ? 'rgba(224, 86, 253, 0.04)' : 'rgba(155, 89, 182, 0.04)';
+          row.style.borderLeft = isRite ? '3px solid #e056fd' : '3px solid #9b59b6';
+        } else if (cat === 'summon') {
           badgeColor = '#00d2d3';
           badgeBg = 'rgba(0, 210, 211, 0.2)';
           badgeText = 'SUMMON';
-        } else if (lineLower.includes('[morte') || lineLower.includes('eliminato') || lineLower.includes('abbattuto')) {
+          row.style.borderLeft = '3px solid #00d2d3';
+        } else if (cat === 'move') {
+          badgeColor = '#00cec9';
+          badgeBg = 'rgba(0, 206, 201, 0.16)';
+          badgeText = 'MOVE';
+          row.style.borderLeft = '3px solid rgba(0, 206, 201, 0.45)';
+        } else if (cat === 'death') {
           badgeColor = '#ff4757';
           badgeBg = 'rgba(255, 71, 87, 0.2)';
           badgeText = 'DEATH';
-        } else if (lineLower.includes('[bug') || lineLower.includes('[errore') || lineLower.includes('fallito') || lineLower.includes('inefficace')) {
+          row.style.background = 'rgba(255, 71, 87, 0.05)';
+          row.style.borderLeft = '3px solid #ff4757';
+        } else if (cat === 'round') {
+          badgeColor = '#f1c40f';
+          badgeBg = 'rgba(241, 196, 15, 0.18)';
+          badgeText = 'ROUND';
+          row.style.background = 'rgba(241, 196, 15, 0.03)';
+          row.style.borderLeft = '3px solid #f1c40f';
+        } else if (cat === 'bug') {
           badgeColor = '#ff6b6b';
           badgeBg = 'rgba(255, 107, 107, 0.25)';
           badgeText = 'AVVISO';
           row.style.background = 'rgba(231, 76, 60, 0.12)';
           row.style.borderLeft = '3px solid #ff4757';
-        } else if (lineLower.includes('[turno') || lineLower.includes('inizio turno') || lineLower.includes('fine turno')) {
-          badgeColor = '#f1c40f';
-          badgeBg = 'rgba(241, 196, 15, 0.15)';
-          badgeText = 'ROUND';
+        } else {
+          row.style.borderLeft = '3px solid rgba(116, 185, 255, 0.25)';
         }
 
         row.innerHTML = `
