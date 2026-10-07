@@ -69,10 +69,11 @@ const results = vm.runInContext(`
     // 1. Regular user test:
     currentUser = { id: 'usr_normal', email: 'player@example.com', username: 'NormalPlayer' };
     localStorage.removeItem('crownfall_admin_auth');
+    localStorage.removeItem('crownfall_admin_roles_map');
     const isNormalAdmin = isCurrentAccountAdmin();
 
-    // 2. Admin user test by email / username:
-    currentUser = { id: 'usr_admin', email: 'admin@veridia.com', username: 'SuperAdmin' };
+    // 2. Admin user test by email / username (Super Admin):
+    currentUser = { id: 'usr_admin', email: 'federiconavarra93@gmail.com', username: 'Feirbran' };
     const isAdminByRole = isCurrentAccountAdmin();
 
     // 3. Admin user test by passcode:
@@ -113,6 +114,23 @@ const results = vm.runInContext(`
     onAdminSelectUser('usr_opponent');
     const inspected = adminUsersMap.get('usr_opponent');
 
+    // 5. Test Granting and Revoking Admin Role to other users:
+    const initialOpponentAdmin = inspected.isAdmin; // should be false
+    toggleUserAdminRole('usr_opponent');
+    const opponentAfterPromote = adminUsersMap.get('usr_opponent').isAdmin; // should be true
+
+    // Check that opponent is now recognized as admin
+    const opponentAsCurrent = { id: 'usr_opponent', email: 'opp@example.com', username: 'Opponent' };
+    const oldUser = currentUser;
+    currentUser = opponentAsCurrent;
+    localStorage.removeItem('crownfall_admin_auth');
+    const isOpponentRecognizedAdmin = isCurrentAccountAdmin(); // should be true
+    currentUser = oldUser;
+
+    // Now revoke
+    toggleUserAdminRole('usr_opponent');
+    const opponentAfterRevoke = adminUsersMap.get('usr_opponent').isAdmin; // should be false
+
     return {
       isNormalAdmin,
       isAdminByRole,
@@ -121,19 +139,27 @@ const results = vm.runInContext(`
       hasCurrent,
       hasOpponent,
       inspectedMatches: inspected?.matchesPlayed,
-      inspectedWon: inspected?.matchesWon
+      inspectedWon: inspected?.matchesWon,
+      initialOpponentAdmin,
+      opponentAfterPromote,
+      isOpponentRecognizedAdmin,
+      opponentAfterRevoke
     };
   })()
 `, context);
 
 console.log('isNormalAdmin:', results.isNormalAdmin, '(expected false)');
-console.log('isAdminByRole:', results.isAdminByRole, '(expected true)');
+console.log('isAdminByRole (Feirbran / federiconavarra93@gmail.com):', results.isAdminByRole, '(expected true)');
 console.log('isAdminByPasscode:', results.isAdminByPasscode, '(expected true)');
 console.log('loadedUsersCount:', results.loadedUsersCount, '(expected >= 2)');
 console.log('hasCurrent:', results.hasCurrent, '(expected true)');
 console.log('hasOpponent:', results.hasOpponent, '(expected true)');
 console.log('inspectedMatches:', results.inspectedMatches, '(expected 5)');
 console.log('inspectedWon:', results.inspectedWon, '(expected 2)');
+console.log('initialOpponentAdmin:', results.initialOpponentAdmin, '(expected false)');
+console.log('opponentAfterPromote:', results.opponentAfterPromote, '(expected true)');
+console.log('isOpponentRecognizedAdmin:', results.isOpponentRecognizedAdmin, '(expected true)');
+console.log('opponentAfterRevoke:', results.opponentAfterRevoke, '(expected false)');
 
 if (
   results.isNormalAdmin === false &&
@@ -143,9 +169,13 @@ if (
   results.hasCurrent === true &&
   results.hasOpponent === true &&
   results.inspectedMatches === 5 &&
-  results.inspectedWon === 2
+  results.inspectedWon === 2 &&
+  results.initialOpponentAdmin === false &&
+  results.opponentAfterPromote === true &&
+  results.isOpponentRecognizedAdmin === true &&
+  results.opponentAfterRevoke === false
 ) {
-  console.log('🎉 ALL ADMIN SYSTEM ACCESS & INSPECTION CHECKS PASSED 100%!');
+  console.log('🎉 ALL ADMIN SYSTEM ACCESS, PROMOTION & INSPECTION CHECKS PASSED 100%!');
 } else {
   console.error('❌ ADMIN SYSTEM TEST FAILED!');
   process.exit(1);
