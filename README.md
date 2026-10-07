@@ -137,6 +137,14 @@ For developers, contributors, and tabletop designers interested in the engine co
 
 ```
 Crownfall/
+├── docs/                      # Documentazione tecnica, architettura, flussi e test
+│   ├── README.md              # Indice generale e guida alla documentazione
+│   ├── 01_architettura_e_infrastruttura_attuale.md
+│   ├── 02_flussi_e_workflow.md
+│   ├── 03_dettagli_implementativi_sensibili.md
+│   ├── 04_aree_sensibili_e_base_per_i_test.md
+│   ├── 05_scelte_tecniche_framework_e_game_engine.md
+│   └── 06_scelte_architetturali_e_infrastrutturali.md
 ├── index.html                 # Complete single-page application (UI, tactical engine, audio synthesizer)
 ├── crownfall.html             # Verified identical mirror file (100% byte-parity)
 ├── cards_alpha.js             # Set α database (290 unique cards & commanders)
@@ -148,6 +156,8 @@ Crownfall/
 │   └── test_ai_match.js          # Headless combat and AI turn simulator
 └── README.md                  # Project documentation & tabletop design overview
 ```
+
+> 📖 Per un'analisi tecnica approfondita, guida ai workflow, matrice del rischio e percorsi di migrazione a game engine/framework, consulta la cartella [**docs/**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/README.md).
 
 ---
 
