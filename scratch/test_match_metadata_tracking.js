@@ -40,8 +40,12 @@ const domMock = {
   addEventListener: () => {},
   navigator: { clipboard: { writeText: () => Promise.resolve() } },
   localStorage: {
-    getItem: () => null,
-    setItem: () => {}
+    _data: {},
+    getItem(k) { return this._data[k] || null; },
+    setItem(k, v) { this._data[k] = String(v); },
+    removeItem(k) { delete this._data[k]; },
+    key(i) { return Object.keys(this._data)[i] || null; },
+    get length() { return Object.keys(this._data).length; }
   },
   setTimeout: (fn) => fn(),
   console: console
@@ -183,6 +187,7 @@ if (
   m.logs.length > 0
 ) {
   console.log('🎉 ALL METADATA & STATS TRACKING CHECKS PASSED 100%!');
+  process.exit(0);
 } else {
   console.error('❌ VALIDATION FAILED!');
   process.exit(1);
