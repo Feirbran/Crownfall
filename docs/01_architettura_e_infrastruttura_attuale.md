@@ -48,15 +48,48 @@ let userState = {
   decks: {
     'Mazzo Base': { commanderId: 'valeria', cards: [...] }
   },
-  activeDeckName: 'Mazzo Base'
+  activeDeckName: 'Mazzo Base',
+  matchesPlayed: 0,                              // Totale partite giocate
+  matchesWon: 0,                                 // Totale vittorie
+  matchesLost: 0,                                // Totale sconfitte
+  matchHistory: [                                // Cronologia completa metadati e log per partita
+    {
+      id: "cf_match_123...",
+      timestamp: "2026-10-07T15:45:00Z",
+      formattedDate: "07/10/2026, 15:45",
+      mode: "ai" | "p2p",
+      isWinner: true | false,
+      endReason: "commander_slain" | "surrendered" | "opponent_surrendered",
+      playerRole: "p1" | "p2",
+      playerCommander: "valeria",
+      playerCommanderName: "Valeria del Bastione",
+      opponentCommander: "malakor",
+      opponentCommanderName: "Malakor del Rogo",
+      opponentName: "IA Avversaria" | "Username",
+      turnCount: 4,
+      actionsPerTurn: [2, 3, 2, 1],              // Azioni eseguite per ciascun turno (array)
+      cardsPlayed: {
+        totalCount: 3,
+        list: [{ id, name, type, cost, turn }, ...],
+        summary: { "Fante Corazzato": 2, "Marcia Forzata": 1 }
+      },
+      logs: ["...", "..."]                       // Transcript completo di tutti i log della partita
+    }
+  ]
 };
 ```
 
 #### Persistenza a Doppio Livello:
-1. **Locale (`localStorage`)**: Chiave `crownfall_user_profile`. Garantisce l'accesso immediato anche in modalità offline o come Ospite (Guest Mode).
-2. **Cloud Sync (Supabase)**: Quando l'utente effettua il login (`supabase.auth`), il client sincronizza `userState` con le tabelle PostgreSQL remote:
-   - `user_profiles` (oro, comandanti sbloccati, preferenze).
-   - `user_decks` (dizionari dei mazzi personalizzati con verifica integrità a 40 carte).
+1. **Locale (`localStorage`)**: Chiave `crownfall_active_save` / `crownfall_user_profile`. Salva istantaneamente l'intero stato inclusa la cronologia e le statistiche per utenti Offline e Guest.
+2. **Cloud Sync (Supabase)**: Quando l'utente effettua il login (`supabase.auth`), il client sincronizza `userState` con PostgreSQL, archiviando `_matchStats` (partite, vittorie, sconfitte e cronologia) all'interno del payload profilo/collezione JSONB.
+
+#### 2.1.1. Controllo Accessi Admin & Ispezione Multi-Account (Solo Admin)
+La visualizzazione della cronologia completa, delle azioni per turno e dei log integrali di gioco è protetta e **riservata esclusivamente agli account con ruolo Amministratore**:
+- **Verifica Ruolo (`isCurrentAccountAdmin`)**: L'accesso è consentito solo se l'utente possiede il flag `is_admin` nel profilo, email/username admin autorizzati, o se ha superato l'autenticazione tramite chiave di sicurezza admin (`crownfall2026`).
+- **Pannello Ispettore Multi-Utente (`#modal-match-history`)**:
+  - Gli amministratori dispongono di un selettore account per visualizzare e filtrare i dati di qualsiasi giocatore registrato sul Cloud Supabase o salvato in locale.
+  - Permette di esaminare per ciascun utente: vittorie/sconfitte, turni, azioni per turno (`actionsPerTurn`), carte giocate e l'intero transcript cronologico dei log.
+  - Funzione di **Export JSON (`exportSelectedUserJson`)** per esportare i metadati e i log in formato file JSON.
 
 ---
 

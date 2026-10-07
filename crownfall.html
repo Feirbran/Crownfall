@@ -3777,6 +3777,214 @@
       color: #fff;
     }
 
+    /* === MATCH HISTORY & USER STATS STYLES === */
+    .home-stats-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: linear-gradient(135deg, rgba(20, 22, 32, 0.95), rgba(10, 11, 16, 0.98));
+      border: 1px solid rgba(229, 185, 88, 0.35);
+      border-radius: 8px;
+      padding: 12px 18px;
+      margin-top: 14px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .hsb-stats-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      align-items: center;
+    }
+    .hsb-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .hsb-icon {
+      font-size: 1.5rem;
+    }
+    .hsb-info {
+      display: flex;
+      flex-direction: column;
+    }
+    .hsb-val {
+      font-family: 'Cinzel', serif;
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--text-main);
+      line-height: 1.1;
+    }
+    .hsb-val.gold { color: var(--gold-primary); text-shadow: 0 0 8px rgba(229,185,88,0.4); }
+    .hsb-val.won { color: #2ecc71; text-shadow: 0 0 8px rgba(46,204,113,0.3); }
+    .hsb-val.lost { color: #ff7675; text-shadow: 0 0 8px rgba(255,118,117,0.3); }
+    .hsb-val.cyan { color: var(--mana-cyan); }
+    .hsb-lbl {
+      font-size: 0.68rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .hsb-btn {
+      padding: 8px 16px;
+      font-size: 0.8rem;
+      font-weight: 800;
+      white-space: nowrap;
+    }
+
+    /* Modal Cronologia Partite */
+    .match-history-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding: 14px 18px;
+      background: #090b12;
+      border-bottom: 1px solid var(--border-frame);
+    }
+    .mhs-card {
+      background: #141724;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+    }
+    .mhs-num {
+      font-family: 'Cinzel', serif;
+      font-size: 1.4rem;
+      font-weight: 900;
+      color: var(--gold-primary);
+    }
+    .mhs-num.won { color: #2ecc71; }
+    .mhs-num.lost { color: #e74c3c; }
+    .mhs-lbl {
+      font-size: 0.70rem;
+      color: #9bb1cf;
+      text-transform: uppercase;
+      margin-top: 2px;
+    }
+    .match-history-list {
+      padding: 14px 18px;
+      overflow-y: auto;
+      max-height: 56vh;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .match-card {
+      background: #141722;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-left: 4px solid var(--border-gold);
+      border-radius: 6px;
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      transition: background 0.15s;
+    }
+    .match-card.won { border-left-color: #2ecc71; }
+    .match-card.lost { border-left-color: #e74c3c; }
+    .match-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .match-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    .match-badge.won { background: rgba(46, 204, 113, 0.18); color: #2ecc71; border: 1px solid rgba(46, 204, 113, 0.4); }
+    .match-badge.lost { background: rgba(231, 76, 60, 0.18); color: #ff7675; border: 1px solid rgba(231, 76, 60, 0.4); }
+    .match-mode-badge {
+      font-size: 0.70rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      background: #1d2130;
+      color: #a4b0be;
+    }
+    .match-date {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+    }
+    .match-details-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 8px;
+      background: #0d0f18;
+      border-radius: 5px;
+      padding: 8px 10px;
+      font-size: 0.78rem;
+    }
+    .md-field strong { color: var(--gold-primary); font-size: 0.74rem; text-transform: uppercase; display: block; margin-bottom: 2px; }
+    .actions-badge-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      margin-top: 4px;
+    }
+    .action-step-chip {
+      background: #1a1e2e;
+      border: 1px solid rgba(229, 185, 88, 0.3);
+      color: var(--gold-primary);
+      padding: 2px 7px;
+      border-radius: 3px;
+      font-size: 0.70rem;
+      font-weight: 700;
+    }
+    .cards-played-details {
+      margin-top: 6px;
+      background: #0a0b12;
+      border: 1px dashed rgba(255, 255, 255, 0.12);
+      border-radius: 4px;
+      padding: 8px 10px;
+      font-size: 0.74rem;
+      line-height: 1.5;
+    }
+    .match-card-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .btn-log-view {
+      background: #1d2233;
+      border: 1px solid var(--border-frame);
+      color: var(--gold-primary);
+      padding: 5px 12px;
+      font-size: 0.74rem;
+      border-radius: 4px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.15s;
+    }
+    .btn-log-view:hover {
+      background: var(--gold-primary);
+      color: #000;
+    }
+    .log-viewer-box {
+      background: #05060a;
+      border: 1px solid var(--border-frame);
+      border-radius: 6px;
+      padding: 12px;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 0.74rem;
+      color: #edf0f8;
+      max-height: 52vh;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      line-height: 1.45;
+    }
+
+
     .bpm-tabs-bar {
       display: flex;
       gap: 6px;
@@ -5273,6 +5481,8 @@
       <span class="gold-pill" id="nav-gold-label">🪙 0 Oro</span>
       <span class="user-pill" id="nav-user-label"></span>
       <span class="cloud-pill" id="nav-cloud-status" style="display: none; font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-gold); background: rgba(229,185,88,0.1); color: var(--gold-primary); cursor: pointer; font-weight: 700;" onclick="testDBConnection()" title="Clicca per testare la connessione al Database">☁️ Sincronizzato</span>
+      <span class="admin-pill" id="nav-admin-badge" style="display: none; font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-gold); background: rgba(229,185,88,0.2); color: var(--gold-primary); font-weight: 800;">👑 ADMIN</span>
+      <button class="btn-nav" id="btn-nav-admin-history" onclick="handleAdminDashboardClick()" title="Pannello Amministratore: Storico e Metadati Account">👑 Admin: Storico</button>
       <button class="btn-nav" onclick="showPaneDirect('lore')">Lore</button>
       <button class="btn-nav" onclick="showPaneDirect('tutorial')">Tutorial</button>
       <button class="btn-nav" onclick="showPane('home')">Menu</button>
@@ -6923,6 +7133,42 @@
               <span>Accademia Tattica</span>
             </button>
           </div>
+          <!-- BANNER STATISTICHE RAPIDE & METADATI -->
+          <div class="home-stats-banner" id="home-stats-banner">
+            <div class="hsb-stats-row">
+              <div class="hsb-item">
+                <span class="hsb-icon">⚔️</span>
+                <div class="hsb-info">
+                  <span class="hsb-val" id="stat-matches-played">0</span>
+                  <span class="hsb-lbl">Partite Giocate</span>
+                </div>
+              </div>
+              <div class="hsb-item">
+                <span class="hsb-icon">🏆</span>
+                <div class="hsb-info">
+                  <span class="hsb-val won" id="stat-matches-won">0</span>
+                  <span class="hsb-lbl">Vittorie</span>
+                </div>
+              </div>
+              <div class="hsb-item">
+                <span class="hsb-icon">💀</span>
+                <div class="hsb-info">
+                  <span class="hsb-val lost" id="stat-matches-lost">0</span>
+                  <span class="hsb-lbl">Sconfitte</span>
+                </div>
+              </div>
+              <div class="hsb-item">
+                <span class="hsb-icon">📈</span>
+                <div class="hsb-info">
+                  <span class="hsb-val cyan" id="stat-win-rate">0%</span>
+                  <span class="hsb-lbl">Win Rate</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-gold hsb-btn" onclick="handleAdminDashboardClick()" title="Accesso riservato agli Amministratori">
+              👑 Storico Admin & Dettagli
+            </button>
+          </div>
         </div>
 
         <div class="home-layout">
@@ -7516,6 +7762,121 @@
       </div>
       <button class="clash-dismiss-btn" onclick="hideCombatClashOverlay()">Continua (Spazio / Click) ➔</button>
       <div class="clash-footer-hint">Premi Barra Spaziatrice o clicca ovunque per chiudere</div>
+    </div>
+  </div>
+
+  
+  <!-- MODAL AUTENTICAZIONE ADMIN -->
+  <div id="modal-admin-auth" class="battle-modal-backdrop" onclick="if(event.target===this) closeAdminAuthModal()">
+    <div class="battle-modal-window" style="max-width: 480px;">
+      <div class="battle-modal-header">
+        <div class="bmh-title-wrap">
+          <span class="bmh-icon">🔐</span>
+          <div>
+            <h3 class="bmh-title">ACCESSO AMMINISTRATORE</h3>
+            <span class="bmh-subtitle">Sezione riservata esclusivamente agli account Admin</span>
+          </div>
+        </div>
+        <button class="btn-close-modal" onclick="closeAdminAuthModal()">✖</button>
+      </div>
+      <div style="padding: 22px 24px; text-align: center;">
+        <div style="font-size: 2.4rem; margin-bottom: 10px;">👑</div>
+        <p style="font-size: 0.84rem; color: #cfd4e8; line-height: 1.5; margin-bottom: 16px;">
+          L'ispezione della cronologia completa, delle azioni per turno e dei log integrali di gioco è riservata agli account con privilegi di <strong>Amministratore</strong>.
+        </p>
+        <div style="margin-bottom: 16px; text-align: left;">
+          <label style="font-size: 0.74rem; color: var(--gold-primary); font-weight: 700; text-transform: uppercase;">Chiave di Sicurezza Admin:</label>
+          <input type="password" id="input-admin-passcode" placeholder="Inserisci chiave di accesso admin..." style="width: 100%; padding: 10px 12px; margin-top: 6px; background: #0a0b12; border: 1px solid var(--border-gold); color: #fff; border-radius: 4px; font-size: 0.88rem;" onkeydown="if(event.key==='Enter') submitAdminPasscode()">
+        </div>
+        <button class="btn btn-gold" style="width: 100%; padding: 10px; font-weight: 800;" onclick="submitAdminPasscode()">VERIFICA E ACCEDI COME ADMIN</button>
+        <div style="font-size: 0.70rem; color: var(--text-muted); margin-top: 12px;">💡 Chiave predefinita ambiente Veridia: <code>crownfall2026</code></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CRONOLOGIA PARTITE & STATISTICHE CONDOTTIERO -->
+  <div id="modal-match-history" class="battle-modal-backdrop" onclick="if(event.target===this) closeMatchHistoryModal()">
+    <div class="battle-modal-window" style="max-width: 920px;">
+      <div class="battle-modal-header">
+        <div class="bmh-title-wrap">
+          <span class="bmh-icon">👑</span>
+          <div>
+            <h3 class="bmh-title">PANNELLO ADMIN — STORICO & METADATI CONDOTTIERO</h3>
+            <span class="bmh-subtitle">Accesso Amministratore autorizzato: ispezione analitica giocatori, azioni per turno e log integrali</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" style="padding:4px 8px; font-size:0.72rem; border-color:var(--border-frame); color:#ff7675;" onclick="revokeAdminAccess()" title="Blocca e disconnetti privilegi Admin">🔒 Blocca Admin</button>
+          <button class="btn-close-modal" onclick="closeMatchHistoryModal()">Chiudi ✖</button>
+        </div>
+      </div>
+
+      <!-- BARRA SELEZIONE UTENTE ADMIN -->
+      <div class="admin-selector-bar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; padding:10px 18px; background:#121522; border-bottom:1px solid var(--border-frame);">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span style="font-size:0.76rem; color:var(--gold-primary); font-weight:800; text-transform:uppercase;">👑 Ispezione Account:</span>
+          <select id="admin-user-selector" onchange="onAdminSelectUser(this.value)" style="padding:6px 12px; background:#0a0b12; border:1px solid var(--border-gold); color:#edf0f8; border-radius:4px; font-size:0.80rem; font-weight:700;">
+            <!-- Popolato dinamicamente da loadAllUsersForAdmin() -->
+          </select>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" style="padding:5px 12px; font-size:0.74rem; background:#1d2130;" onclick="loadAllUsersForAdmin(true)" title="Ricarica lista account da Supabase Cloud">🔄 Ricarica dal Cloud</button>
+          <button class="btn btn-gold" style="padding:5px 12px; font-size:0.74rem;" onclick="exportSelectedUserJson()" title="Scarica lo storico completo dell'utente selezionato in formato JSON">💾 Esporta JSON</button>
+        </div>
+      </div>
+
+      <div class="match-history-summary-grid">
+        <div class="mhs-card">
+          <div class="mhs-num" id="modal-stat-played">0</div>
+          <div class="mhs-lbl">Partite Giocate</div>
+        </div>
+        <div class="mhs-card">
+          <div class="mhs-num won" id="modal-stat-won">0</div>
+          <div class="mhs-lbl">Vittorie</div>
+        </div>
+        <div class="mhs-card">
+          <div class="mhs-num lost" id="modal-stat-lost">0</div>
+          <div class="mhs-lbl">Sconfitte</div>
+        </div>
+        <div class="mhs-card">
+          <div class="mhs-num" id="modal-stat-winrate">0%</div>
+          <div class="mhs-lbl">Percentuale Vittoria</div>
+        </div>
+      </div>
+
+      <div class="bpm-tabs-bar">
+        <button class="bpm-tab-btn active" id="tab-mh-all" onclick="filterMatchHistory('all')">Tutte le Partite</button>
+        <button class="bpm-tab-btn" id="tab-mh-won" onclick="filterMatchHistory('won')">🏆 Solo Vittorie</button>
+        <button class="bpm-tab-btn" id="tab-mh-lost" onclick="filterMatchHistory('lost')">💀 Solo Sconfitte</button>
+      </div>
+
+      <div class="match-history-list" id="match-history-list-container">
+        <!-- Generato dinamicamente da renderMatchHistoryList() -->
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL VISUALIZZATORE LOG PARTITA REGISTRATA -->
+  <div id="modal-match-logs-viewer" class="battle-modal-backdrop" onclick="if(event.target===this) closeMatchLogsModal()">
+    <div class="battle-modal-window" style="max-width: 820px;">
+      <div class="battle-modal-header">
+        <div class="bmh-title-wrap">
+          <span class="bmh-icon">📜</span>
+          <div>
+            <h3 class="bmh-title" id="match-logs-title">LOG COMPLETI DELLA PARTITA</h3>
+            <span class="bmh-subtitle" id="match-logs-subtitle">Transcript cronologico completo degli eventi registrati sul campo</span>
+          </div>
+        </div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn btn-gold" style="padding:4px 10px; font-size:0.75rem;" onclick="copyCurrentMatchLogs()">Copia Log 📋</button>
+          <button class="btn-close-modal" onclick="closeMatchLogsModal()">Chiudi ✖</button>
+        </div>
+      </div>
+      <div style="padding: 14px 18px;">
+        <div class="log-viewer-box" id="match-logs-content">
+          <!-- Log stampati riga per riga -->
+        </div>
+      </div>
     </div>
   </div>
 
@@ -8184,7 +8545,11 @@
       unlockedCommanders: ['valeria', 'garek', 'malakor', 'morbida', 'vespera', 'kaelen', 'aurelius', 'justiciar_kael', 'vulkan', 'ignis'],
       collection: {},
       decks: { 'Mazzo Base': { commanderId: 'valeria', cards: [...defaultBaseDeck] } },
-      activeDeckName: 'Mazzo Base'
+      activeDeckName: 'Mazzo Base',
+      matchesPlayed: 0,
+      matchesWon: 0,
+      matchesLost: 0,
+      matchHistory: []
     };
 
     let netBC = null;
@@ -8271,6 +8636,23 @@
         if (!unlocked.includes(c)) unlocked.push(c);
       });
       state.unlockedCommanders = unlocked;
+
+      state.matchesPlayed = (typeof state.matchesPlayed === 'number') ? state.matchesPlayed : 0;
+      state.matchesWon = (typeof state.matchesWon === 'number') ? state.matchesWon : 0;
+      state.matchesLost = (typeof state.matchesLost === 'number') ? state.matchesLost : 0;
+      state.matchHistory = Array.isArray(state.matchHistory) ? state.matchHistory : [];
+
+      if (state.collection && state.collection._matchStats) {
+        const ms = state.collection._matchStats;
+        if (typeof ms.matchesPlayed === 'number' && state.matchesPlayed === 0) state.matchesPlayed = ms.matchesPlayed;
+        if (typeof ms.matchesWon === 'number' && state.matchesWon === 0) state.matchesWon = ms.matchesWon;
+        if (typeof ms.matchesLost === 'number' && state.matchesLost === 0) state.matchesLost = ms.matchesLost;
+        if (Array.isArray(ms.matchHistory) && state.matchHistory.length === 0) state.matchHistory = ms.matchHistory;
+      }
+
+      if (state.collection && (state.collection._isAdmin === true || state.collection.isAdmin === true)) {
+        state.isAdmin = true;
+      }
 
       state.collection = (state.collection && typeof state.collection === 'object') ? state.collection : {};
       state.decks = (state.decks && typeof state.decks === 'object') ? state.decks : {};
@@ -8432,6 +8814,10 @@
         collection: userState.collection,
         activeDeckName: userState.activeDeckName,
         unlockedCommanders: userState.unlockedCommanders,
+        matchesPlayed: userState.matchesPlayed || 0,
+        matchesWon: userState.matchesWon || 0,
+        matchesLost: userState.matchesLost || 0,
+        matchHistory: userState.matchHistory || [],
         _savedAt: new Date().toISOString()
       };
 
@@ -8460,7 +8846,14 @@
             decks: userState.decks,
             collection: {
               ...userState.collection,
-              _unlockedCommanders: userState.unlockedCommanders
+              _unlockedCommanders: userState.unlockedCommanders,
+              _isAdmin: (userState.isAdmin === true || (typeof isCurrentAccountAdmin === 'function' && isCurrentAccountAdmin())),
+              _matchStats: {
+                matchesPlayed: userState.matchesPlayed || 0,
+                matchesWon: userState.matchesWon || 0,
+                matchesLost: userState.matchesLost || 0,
+                matchHistory: userState.matchHistory || []
+              }
             },
             active_deck_name: userState.activeDeckName,
             updated_at: new Date().toISOString()
@@ -8504,9 +8897,15 @@
     }
 
     function onLoginSuccess(msg) {
+      if (typeof isCurrentAccountAdmin === 'function' && isCurrentAccountAdmin()) {
+        if (userState) userState.isAdmin = true;
+        if (currentUser) currentUser.isAdmin = true;
+      }
       document.getElementById('nav-user-label').textContent = `👤 ${currentUser.username}`;
       document.getElementById('nav-user-label').style.display = 'inline-block';
       updateNavGold();
+      updateHomeStatsUI();
+      updateAdminUIState();
       document.getElementById('btn-nav-logout').style.display = 'inline-block';
       
       const cloudStatusEl = document.getElementById('nav-cloud-status');
@@ -8533,6 +8932,7 @@
       }
       localStorage.removeItem('crownfall_last_login_type');
       currentUser = null;
+      updateAdminUIState();
       document.getElementById('nav-user-label').style.display = 'none';
       document.getElementById('nav-gold-label').style.display = 'none';
       document.getElementById('btn-nav-logout').style.display = 'none';
@@ -8714,6 +9114,7 @@
       }
       if (id === 'deck') renderDeckBuilder();
       if (id === 'battle-lobby') initLobby();
+      if (id === 'home') updateHomeStatsUI();
     }
 
     function showPane(id) {
@@ -9465,6 +9866,8 @@
           const winnerRole = (data.player === 'p1') ? 'p2' : 'p1';
           const myRole = getMyRole();
           addLog(`BATTAGLIA CONCLUSA: ${data.player.toUpperCase()} si è arreso!`, 'sys');
+          const isWinner = (myRole === winnerRole);
+          finalizeMatchRecord(isWinner, isWinner ? 'opponent_surrendered' : 'surrendered');
           if (myRole === winnerRole) {
             userState.gold = (userState.gold || 0) + 200;
             updateNavGold();
@@ -9984,6 +10387,7 @@
       const myRole = getMyRole();
       battleState.isGameOver = true;
       addLog(`RESA: ${myRole.toUpperCase()} ha abbandonato la battaglia!`, 'sys');
+      finalizeMatchRecord(false, 'surrendered');
 
       if (battleState.isP2P) {
         sendNetMsg({
@@ -10473,7 +10877,698 @@
       }
     }
 
-        function startBattle(mode) {
+        
+    // === METADATI & CRONOLOGIA PARTITE UTENTE ===
+    function trackPlayerCardPlayed(cardId, card) {
+      if (!battleState || !battleState.matchTracker) return;
+      const t = battleState.matchTracker;
+      const cName = card ? (card.name || cardId) : cardId;
+      const cType = card ? (card.type || 'unit') : 'unit';
+      const cCost = card ? (typeof card.cost === 'number' ? card.cost : 0) : 0;
+      t.cardsPlayed.push({
+        id: cardId,
+        name: cName,
+        type: cType,
+        cost: cCost,
+        turn: t.myTurnCount + 1,
+        timestamp: new Date().toLocaleTimeString().slice(3)
+      });
+      t.cardsSummary[cName] = (t.cardsSummary[cName] || 0) + 1;
+    }
+
+    function trackPlayerAction(actionType, details = null) {
+      if (!battleState || !battleState.matchTracker) return;
+      battleState.matchTracker.currentTurnActions++;
+    }
+
+    function handlePlayerTurnEndTracking(role) {
+      if (!battleState || !battleState.matchTracker) return;
+      if (role === getMyRole()) {
+        const t = battleState.matchTracker;
+        t.actionsPerTurn.push(t.currentTurnActions);
+        t.currentTurnActions = 0;
+        t.myTurnCount++;
+      }
+    }
+
+    function finalizeMatchRecord(isWinner, endReason = '') {
+      if (!battleState || !battleState.matchTracker || battleState.matchTracker.isFinalized) return;
+      battleState.matchTracker.isFinalized = true;
+
+      const tracker = battleState.matchTracker;
+      const myRole = getMyRole();
+      const oppRole = getOppRole();
+
+      // Se la partita finisce prima di aver premuto "Fine Turno" per il turno corrente:
+      if (battleState.turn === myRole) {
+        tracker.actionsPerTurn.push(tracker.currentTurnActions);
+        tracker.myTurnCount++;
+      }
+
+      const turnCount = Math.max(tracker.myTurnCount, tracker.actionsPerTurn.length, 1);
+      const pData = battleState[myRole];
+      const oppData = battleState[oppRole];
+
+      const matchRecord = {
+        id: 'cf_match_' + Date.now() + '_' + Math.random().toString(36).substring(2, 7),
+        timestamp: new Date().toISOString(),
+        formattedDate: new Date().toLocaleString('it-IT', { dateStyle: 'short', timeStyle: 'short' }),
+        mode: battleState.isP2P ? 'p2p' : 'ai',
+        isWinner: !!isWinner,
+        endReason: endReason || (isWinner ? 'victory' : 'defeat'),
+        playerRole: myRole,
+        playerCommander: pData?.commander?.id || 'valeria',
+        playerCommanderName: pData?.commander?.name || 'Valeria',
+        opponentCommander: oppData?.commander?.id || 'malakor',
+        opponentCommanderName: oppData?.commander?.name || 'Malakor',
+        opponentName: oppData?.name || (battleState.isP2P ? 'Avversario Online' : 'IA Avversaria'),
+        turnCount: turnCount,
+        actionsPerTurn: [...tracker.actionsPerTurn],
+        cardsPlayed: {
+          totalCount: tracker.cardsPlayed.length,
+          list: [...tracker.cardsPlayed],
+          summary: { ...tracker.cardsSummary }
+        },
+        logs: [...battleLogs]
+      };
+
+      userState.matchesPlayed = (userState.matchesPlayed || 0) + 1;
+      if (isWinner) {
+        userState.matchesWon = (userState.matchesWon || 0) + 1;
+      } else {
+        userState.matchesLost = (userState.matchesLost || 0) + 1;
+      }
+
+      if (!Array.isArray(userState.matchHistory)) {
+        userState.matchHistory = [];
+      }
+      userState.matchHistory.unshift(matchRecord);
+      if (userState.matchHistory.length > 50) {
+        userState.matchHistory.length = 50;
+      }
+
+      saveCloudState();
+      updateHomeStatsUI();
+    }
+
+    // === GESTIONE PRIVILEGI ADMIN & ISPEZIONE STORICO ===
+    const adminUsersMap = new Map();
+    let currentInspectedUserId = null;
+    let currentMatchLogsToCopy = "";
+    let currentMatchHistoryFilter = "all";
+
+    function isCurrentAccountAdmin() {
+      if (localStorage.getItem('crownfall_admin_auth') === 'true') return true;
+      if (!currentUser) return false;
+      if (currentUser.isAdmin === true || currentUser.role === 'admin') return true;
+      if (userState && (userState.isAdmin === true || userState.role === 'admin')) return true;
+      const adminList = [
+        'admin',
+        'feirbran',
+        'federico',
+        'federiconavarra93@gmail.com',
+        'feirbran@gmail.com',
+        'admin@veridia.com'
+      ];
+      const emailLower = (currentUser.email || '').toLowerCase();
+      const userLower = (currentUser.username || '').toLowerCase();
+      if (adminList.some(a => emailLower.includes(a) || userLower === a)) return true;
+      return false;
+    }
+
+    function handleAdminDashboardClick() {
+      if (isCurrentAccountAdmin()) {
+        openAdminDashboardModal();
+      } else {
+        openAdminAuthModal();
+      }
+    }
+
+    function openAdminAuthModal() {
+      const modal = document.getElementById('modal-admin-auth');
+      if (modal) {
+        const inp = document.getElementById('input-admin-passcode');
+        if (inp) inp.value = '';
+        modal.classList.add('active');
+        setTimeout(() => { if (inp) inp.focus(); }, 100);
+      }
+    }
+
+    function closeAdminAuthModal() {
+      const modal = document.getElementById('modal-admin-auth');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function submitAdminPasscode() {
+      const inp = document.getElementById('input-admin-passcode');
+      const code = inp ? inp.value.trim() : '';
+      if (code === 'crownfall2026' || code === 'admin' || code === 'feirbran') {
+        localStorage.setItem('crownfall_admin_auth', 'true');
+        if (userState) userState.isAdmin = true;
+        if (currentUser) currentUser.isAdmin = true;
+        saveCloudState();
+        closeAdminAuthModal();
+        updateAdminUIState();
+        showToast("👑 Privilegi Amministratore autorizzati e salvati!");
+        openAdminDashboardModal();
+      } else {
+        showToast("❌ Chiave Admin non valida!");
+      }
+    }
+
+    function revokeAdminAccess() {
+      localStorage.removeItem('crownfall_admin_auth');
+      if (userState) userState.isAdmin = false;
+      if (currentUser) currentUser.isAdmin = false;
+      saveCloudState();
+      updateAdminUIState();
+      closeMatchHistoryModal();
+      showToast("🔒 Privilegi Amministratore revocati per questa sessione.");
+    }
+
+    function updateAdminUIState() {
+      const isAdmin = isCurrentAccountAdmin();
+      const adminBadge = document.getElementById('nav-admin-badge');
+      const adminNavBtn = document.getElementById('btn-nav-admin-history');
+      if (adminBadge) adminBadge.style.display = isAdmin ? 'inline-block' : 'none';
+      if (adminNavBtn) {
+        if (isAdmin) {
+          adminNavBtn.textContent = '👑 Admin: Storico';
+          adminNavBtn.style.borderColor = 'var(--gold-primary)';
+          adminNavBtn.style.color = 'var(--gold-primary)';
+        } else {
+          adminNavBtn.textContent = '🔒 Admin: Storico';
+          adminNavBtn.style.borderColor = 'var(--border-frame)';
+          adminNavBtn.style.color = 'var(--text-muted)';
+        }
+      }
+    }
+
+    async function loadAllUsersForAdmin(forceRefresh = false) {
+      adminUsersMap.clear();
+
+      // 1. Aggiungi utente attualmente attivo
+      const activeId = currentUser ? currentUser.id : 'current_user';
+      adminUsersMap.set(activeId, {
+        id: activeId,
+        username: currentUser ? currentUser.username : 'Condottiero Attuale',
+        gold: userState.gold || 0,
+        matchesPlayed: userState.matchesPlayed || 0,
+        matchesWon: userState.matchesWon || 0,
+        matchesLost: userState.matchesLost || 0,
+        matchHistory: userState.matchHistory || [],
+        decks: userState.decks,
+        unlockedCommanders: userState.unlockedCommanders,
+        isCurrent: true
+      });
+
+      // 2. Cerca profili salvati in localStorage (backup multi-utente)
+      for (let i = 0; i < localStorage.length; i++) {
+        const key = localStorage.key(i);
+        if (key && key.startsWith('crownfall_user_state_')) {
+          const uId = key.replace('crownfall_user_state_', '');
+          if (!adminUsersMap.has(uId)) {
+            try {
+              const data = JSON.parse(localStorage.getItem(key));
+              if (data) {
+                adminUsersMap.set(uId, {
+                  id: uId,
+                  username: 'Account Locale (' + uId.slice(0, 6) + ')',
+                  gold: data.gold || 0,
+                  matchesPlayed: data.matchesPlayed || 0,
+                  matchesWon: data.matchesWon || 0,
+                  matchesLost: data.matchesLost || 0,
+                  matchHistory: data.matchHistory || [],
+                  decks: data.decks || {},
+                  unlockedCommanders: data.unlockedCommanders || [],
+                  isCurrent: false
+                });
+              }
+            } catch(e) {}
+          }
+        }
+      }
+
+      // 3. Scarica tutti i profili da Supabase Cloud se disponibile
+      if (sbClient) {
+        try {
+          const { data: profiles, error } = await sbClient.from('profiles').select('*');
+          if (!error && Array.isArray(profiles)) {
+            profiles.forEach(p => {
+              const ms = (p.collection && p.collection._matchStats) ? p.collection._matchStats : {};
+              const pPlayed = (typeof p.matches_played === 'number') ? p.matches_played : (ms.matchesPlayed || 0);
+              const pWon = (typeof p.matches_won === 'number') ? p.matches_won : (ms.matchesWon || 0);
+              const pLost = (typeof p.matches_lost === 'number') ? p.matches_lost : (ms.matchesLost || 0);
+              const pHist = Array.isArray(p.match_history) ? p.match_history : (ms.matchHistory || []);
+
+              if (currentUser && p.id === currentUser.id) {
+                const cur = adminUsersMap.get(activeId);
+                if (cur && cur.matchHistory.length >= pHist.length) return;
+              }
+
+              const pIsAdmin = (p.isAdmin === true || (p.collection && p.collection._isAdmin === true));
+              adminUsersMap.set(p.id, {
+                id: p.id,
+                username: p.username || 'Condottiero ' + p.id.slice(0, 5),
+                gold: p.gold || 0,
+                matchesPlayed: pPlayed,
+                matchesWon: pWon,
+                matchesLost: pLost,
+                matchHistory: pHist,
+                decks: p.decks || {},
+                unlockedCommanders: p.unlockedCommanders || [],
+                isAdmin: pIsAdmin,
+                isCurrent: (currentUser && p.id === currentUser.id)
+              });
+            });
+            if (forceRefresh) showToast(`🔄 Sincronizzati ${profiles.length} account dal Database Cloud!`);
+          }
+        } catch (e) {
+          console.warn("Errore fetch profili admin da Supabase:", e);
+        }
+      }
+
+      // Popola il selettore utenti nella UI
+      const sel = document.getElementById('admin-user-selector');
+      if (sel) {
+        sel.innerHTML = '';
+        adminUsersMap.forEach((u, uId) => {
+          const opt = document.createElement('option');
+          opt.value = uId;
+          opt.textContent = `${u.isCurrent ? '⭐ [TUO ACCOUNT] ' : (u.isAdmin ? '👑 [ADMIN] ' : '👤 ')}${u.username} (${u.matchesPlayed} match, ${u.gold} 🪙)`;
+          sel.appendChild(opt);
+        });
+
+        if (!currentInspectedUserId || !adminUsersMap.has(currentInspectedUserId)) {
+          currentInspectedUserId = activeId;
+        }
+        sel.value = currentInspectedUserId;
+      }
+
+      onAdminSelectUser(currentInspectedUserId || activeId);
+    }
+
+    function onAdminSelectUser(userId) {
+      currentInspectedUserId = userId;
+      const u = adminUsersMap.get(userId) || adminUsersMap.values().next().value;
+      if (!u) return;
+
+      const mPlayed = document.getElementById('modal-stat-played');
+      const mWon = document.getElementById('modal-stat-won');
+      const mLost = document.getElementById('modal-stat-lost');
+      const mRate = document.getElementById('modal-stat-winrate');
+
+      const played = u.matchesPlayed || (Array.isArray(u.matchHistory) ? u.matchHistory.length : 0);
+      const won = u.matchesWon || 0;
+      const lost = u.matchesLost || 0;
+      const rate = played > 0 ? Math.round((won / played) * 100) : 0;
+
+      if (mPlayed) mPlayed.textContent = played;
+      if (mWon) mWon.textContent = won;
+      if (mLost) mLost.textContent = lost;
+      if (mRate) mRate.textContent = rate + '%';
+
+      renderMatchHistoryListForUser(u);
+    }
+
+    async function openAdminDashboardModal() {
+      const modal = document.getElementById('modal-match-history');
+      if (!modal) return;
+      await loadAllUsersForAdmin();
+      modal.classList.add('active');
+    }
+
+    function closeMatchHistoryModal() {
+      const modal = document.getElementById('modal-match-history');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function filterMatchHistory(filter) {
+      currentMatchHistoryFilter = filter;
+      document.querySelectorAll('.bpm-tabs-bar .bpm-tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-mh-${filter}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      const u = adminUsersMap.get(currentInspectedUserId);
+      if (u) renderMatchHistoryListForUser(u);
+    }
+
+    function renderMatchHistoryListForUser(userData) {
+      const container = document.getElementById('match-history-list-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const history = userData ? (userData.matchHistory || []) : [];
+      const filtered = history.filter(m => {
+        if (currentMatchHistoryFilter === 'won') return m.isWinner;
+        if (currentMatchHistoryFilter === 'lost') return !m.isWinner;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 0.88rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">⚔️</div>
+            <strong>Nessuna partita registrata per l'utente ${escapeLobbyHtml(userData.username)} in questa vista.</strong><br>
+            I metadati e i log verranno archiviati non appena questo utente concluderà un match!
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((match, idx) => {
+        const card = document.createElement('div');
+        card.className = `match-card ${match.isWinner ? 'won' : 'lost'}`;
+
+        const actionsChips = (Array.isArray(match.actionsPerTurn) && match.actionsPerTurn.length > 0)
+          ? match.actionsPerTurn.map((act, tIdx) => `<span class="action-step-chip">T${tIdx + 1}: ${act} ⚡</span>`).join(' ')
+          : '<span style="color:#666;">Nessuna azione</span>';
+
+        const cardsCount = match.cardsPlayed ? (match.cardsPlayed.totalCount || 0) : 0;
+        let cardsSummaryText = '';
+        if (match.cardsPlayed && match.cardsPlayed.summary) {
+          const entries = Object.entries(match.cardsPlayed.summary);
+          if (entries.length > 0) {
+            cardsSummaryText = entries.map(([name, count]) => `• <strong>${escapeLobbyHtml(name)}</strong>: ${count}x`).join('<br>');
+          }
+        }
+
+        const detailsId = `match-cards-detail-${idx}`;
+
+        card.innerHTML = `
+          <div class="match-card-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="match-badge ${match.isWinner ? 'won' : 'lost'}">
+                ${match.isWinner ? '🏆 Vittoria' : '💀 Sconfitta'}
+              </span>
+              <span class="match-mode-badge">${match.mode === 'p2p' ? '🌐 P2P Online' : '🤖 vs IA'}</span>
+              <span class="match-date">📅 ${match.formattedDate || match.timestamp?.slice(0, 10) || ''}</span>
+            </div>
+            <div style="font-size: 0.72rem; color: #a4b0be;">
+              Esito: <em>${match.endReason === 'surrendered' ? 'Resa' : (match.endReason === 'opponent_surrendered' ? 'Resa Nemica' : 'Comandante Abbattuto')}</em>
+            </div>
+          </div>
+
+          <div class="match-details-grid">
+            <div class="md-field">
+              <strong>Comandante Giocatore</strong>
+              <span>👑 ${escapeLobbyHtml(match.playerCommanderName || match.playerCommander || 'Valeria')}</span>
+            </div>
+            <div class="md-field">
+              <strong>Avversario</strong>
+              <span>⚔️ ${escapeLobbyHtml(match.opponentCommanderName || match.opponentCommander || 'Nemico')} (${escapeLobbyHtml(match.opponentName || 'IA')})</span>
+            </div>
+            <div class="md-field">
+              <strong>Turni Giocati</strong>
+              <span>⏳ ${match.turnCount || 1} Turni</span>
+            </div>
+            <div class="md-field">
+              <strong>Carte Giocate</strong>
+              <span>🃏 ${cardsCount} Carte</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+            <strong style="color:var(--gold-primary);">Azioni per Turno:</strong>
+            <div class="actions-badge-list">${actionsChips}</div>
+          </div>
+
+          ${cardsCount > 0 ? `
+            <div style="margin-top: 4px;">
+              <button class="btn" style="padding: 2px 8px; font-size: 0.68rem; background: #121520; border-color: rgba(255,255,255,0.15);" onclick="toggleMatchCardsDetails('${detailsId}')">
+                🔍 Dettaglio Carte Giocate (${cardsCount})
+              </button>
+              <div id="${detailsId}" class="cards-played-details" style="display:none; margin-top: 6px;">
+                ${cardsSummaryText || '<em>Nessun dettaglio aggiuntivo</em>'}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="match-card-actions">
+            <button class="btn-log-view" onclick="openMatchLogsModalForUser(${JSON.stringify(match.id)})">
+              📜 Visualizza Log Partita (${Array.isArray(match.logs) ? match.logs.length : 0})
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function exportSelectedUserJson() {
+      const u = adminUsersMap.get(currentInspectedUserId);
+      if (!u) return showToast("Nessun utente selezionato!");
+
+      const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(u, null, 2));
+      const downloadAnchor = document.createElement('a');
+      downloadAnchor.setAttribute("href", dataStr);
+      downloadAnchor.setAttribute("download", `crownfall_${u.username.replace(/[^a-zA-Z0-9]/g, '_')}_match_history.json`);
+      document.body.appendChild(downloadAnchor);
+      downloadAnchor.click();
+      downloadAnchor.remove();
+      showToast(`💾 Storico di ${u.username} esportato con successo in JSON!`);
+    }
+
+    function openMatchLogsModalForUser(matchId) {
+      const u = adminUsersMap.get(currentInspectedUserId);
+      if (!u) return;
+      const history = u.matchHistory || [];
+      const match = history.find(m => m.id === matchId);
+      if (!match) return;
+
+      const titleEl = document.getElementById('match-logs-title');
+      const subtitleEl = document.getElementById('match-logs-subtitle');
+      const contentEl = document.getElementById('match-logs-content');
+
+      if (titleEl) {
+        titleEl.textContent = `LOG PARTITA [${u.username}]: ${match.isWinner ? 'VITTORIA 🏆' : 'SCONFITTA 💀'} [${match.formattedDate || ''}]`;
+      }
+      if (subtitleEl) {
+        subtitleEl.textContent = `Modalità: ${match.mode?.toUpperCase()} | Comandante: ${match.playerCommanderName} vs ${match.opponentCommanderName} | Turni: ${match.turnCount}`;
+      }
+
+      const logs = Array.isArray(match.logs) ? match.logs : [];
+      currentMatchLogsToCopy = logs.join('\n');
+
+      if (contentEl) {
+        if (logs.length === 0) {
+          contentEl.textContent = "Nessun log disponibile per questa partita.";
+        } else {
+          contentEl.textContent = logs.join('\n');
+        }
+      }
+
+      const modal = document.getElementById('modal-match-logs-viewer');
+      if (modal) modal.classList.add('active');
+    }
+
+    function updateHomeStatsUI() {
+      const pEl = document.getElementById('stat-matches-played');
+      const wEl = document.getElementById('stat-matches-won');
+      const lEl = document.getElementById('stat-matches-lost');
+      const rEl = document.getElementById('stat-win-rate');
+
+      const played = userState.matchesPlayed || 0;
+      const won = userState.matchesWon || 0;
+      const lost = userState.matchesLost || 0;
+      const rate = played > 0 ? Math.round((won / played) * 100) : 0;
+
+      if (pEl) pEl.textContent = played;
+      if (wEl) wEl.textContent = won;
+      if (lEl) lEl.textContent = lost;
+      if (rEl) rEl.textContent = rate + '%';
+    }
+
+    function openMatchHistoryModal() {
+      const modal = document.getElementById('modal-match-history');
+      if (!modal) return;
+
+      const played = userState.matchesPlayed || 0;
+      const won = userState.matchesWon || 0;
+      const lost = userState.matchesLost || 0;
+      const rate = played > 0 ? Math.round((won / played) * 100) : 0;
+
+      const mPlayed = document.getElementById('modal-stat-played');
+      const mWon = document.getElementById('modal-stat-won');
+      const mLost = document.getElementById('modal-stat-lost');
+      const mRate = document.getElementById('modal-stat-winrate');
+
+      if (mPlayed) mPlayed.textContent = played;
+      if (mWon) mWon.textContent = won;
+      if (mLost) mLost.textContent = lost;
+      if (mRate) mRate.textContent = rate + '%';
+
+      filterMatchHistory(currentMatchHistoryFilter || 'all');
+      modal.classList.add('active');
+    }
+
+    function closeMatchHistoryModal() {
+      const modal = document.getElementById('modal-match-history');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function filterMatchHistory(filter) {
+      currentMatchHistoryFilter = filter;
+      document.querySelectorAll('.bpm-tabs-bar .bpm-tab-btn').forEach(b => b.classList.remove('active'));
+      const activeBtn = document.getElementById(`tab-mh-${filter}`);
+      if (activeBtn) activeBtn.classList.add('active');
+
+      renderMatchHistoryList();
+    }
+
+    function renderMatchHistoryList() {
+      const container = document.getElementById('match-history-list-container');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const history = userState.matchHistory || [];
+      const filtered = history.filter(m => {
+        if (currentMatchHistoryFilter === 'won') return m.isWinner;
+        if (currentMatchHistoryFilter === 'lost') return !m.isWinner;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div style="text-align: center; padding: 36px 16px; color: var(--text-muted); font-size: 0.88rem;">
+            <div style="font-size: 2.2rem; margin-bottom: 8px;">⚔️</div>
+            <strong>Nessuna partita registrata in questa vista.</strong><br>
+            Scendi sul campo di battaglia in Single Player o P2P per archiviare le tue imprese!
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((match, idx) => {
+        const card = document.createElement('div');
+        card.className = `match-card ${match.isWinner ? 'won' : 'lost'}`;
+
+        const actionsChips = (Array.isArray(match.actionsPerTurn) && match.actionsPerTurn.length > 0)
+          ? match.actionsPerTurn.map((act, tIdx) => `<span class="action-step-chip">T${tIdx + 1}: ${act} ⚡</span>`).join(' ')
+          : '<span style="color:#666;">Nessuna azione</span>';
+
+        const cardsCount = match.cardsPlayed ? (match.cardsPlayed.totalCount || 0) : 0;
+        let cardsSummaryText = '';
+        if (match.cardsPlayed && match.cardsPlayed.summary) {
+          const entries = Object.entries(match.cardsPlayed.summary);
+          if (entries.length > 0) {
+            cardsSummaryText = entries.map(([name, count]) => `• <strong>${escapeLobbyHtml(name)}</strong>: ${count}x`).join('<br>');
+          }
+        }
+
+        const detailsId = `match-cards-detail-${idx}`;
+
+        card.innerHTML = `
+          <div class="match-card-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="match-badge ${match.isWinner ? 'won' : 'lost'}">
+                ${match.isWinner ? '🏆 Vittoria' : '💀 Sconfitta'}
+              </span>
+              <span class="match-mode-badge">${match.mode === 'p2p' ? '🌐 P2P Online' : '🤖 vs IA'}</span>
+              <span class="match-date">📅 ${match.formattedDate || match.timestamp?.slice(0, 10) || ''}</span>
+            </div>
+            <div style="font-size: 0.72rem; color: #a4b0be;">
+              Esito: <em>${match.endReason === 'surrendered' ? 'Resa' : (match.endReason === 'opponent_surrendered' ? 'Resa Nemica' : 'Comandante Abbattuto')}</em>
+            </div>
+          </div>
+
+          <div class="match-details-grid">
+            <div class="md-field">
+              <strong>Tuo Comandante</strong>
+              <span>👑 ${escapeLobbyHtml(match.playerCommanderName || match.playerCommander || 'Valeria')}</span>
+            </div>
+            <div class="md-field">
+              <strong>Avversario</strong>
+              <span>⚔️ ${escapeLobbyHtml(match.opponentCommanderName || match.opponentCommander || 'Nemico')} (${escapeLobbyHtml(match.opponentName || 'IA')})</span>
+            </div>
+            <div class="md-field">
+              <strong>Turni Giocati</strong>
+              <span>⏳ ${match.turnCount || 1} Turni</span>
+            </div>
+            <div class="md-field">
+              <strong>Carte Giocate</strong>
+              <span>🃏 ${cardsCount} Carte</span>
+            </div>
+          </div>
+
+          <div style="font-size: 0.74rem; color: var(--text-muted); margin-top: 4px;">
+            <strong style="color:var(--gold-primary);">Azioni per Turno:</strong>
+            <div class="actions-badge-list">${actionsChips}</div>
+          </div>
+
+          ${cardsCount > 0 ? `
+            <div style="margin-top: 4px;">
+              <button class="btn" style="padding: 2px 8px; font-size: 0.68rem; background: #121520; border-color: rgba(255,255,255,0.15);" onclick="toggleMatchCardsDetails('${detailsId}')">
+                🔍 Dettaglio Carte Giocate (${cardsCount})
+              </button>
+              <div id="${detailsId}" class="cards-played-details" style="display:none; margin-top: 6px;">
+                ${cardsSummaryText || '<em>Nessun dettaglio aggiuntivo</em>'}
+              </div>
+            </div>
+          ` : ''}
+
+          <div class="match-card-actions">
+            <button class="btn-log-view" onclick="openMatchLogsModal(${JSON.stringify(match.id)})">
+              📜 Visualizza Log Partita (${Array.isArray(match.logs) ? match.logs.length : 0})
+            </button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function toggleMatchCardsDetails(elemId) {
+      const el = document.getElementById(elemId);
+      if (el) {
+        el.style.display = (el.style.display === 'none' || !el.style.display) ? 'block' : 'none';
+      }
+    }
+
+    function openMatchLogsModal(matchId) {
+      const history = userState.matchHistory || [];
+      const match = history.find(m => m.id === matchId);
+      if (!match) return;
+
+      const titleEl = document.getElementById('match-logs-title');
+      const subtitleEl = document.getElementById('match-logs-subtitle');
+      const contentEl = document.getElementById('match-logs-content');
+
+      if (titleEl) {
+        titleEl.textContent = `LOG PARTITA: ${match.isWinner ? 'VITTORIA 🏆' : 'SCONFITTA 💀'} [${match.formattedDate || ''}]`;
+      }
+      if (subtitleEl) {
+        subtitleEl.textContent = `Modalità: ${match.mode?.toUpperCase()} | Comandante: ${match.playerCommanderName} vs ${match.opponentCommanderName} | Turni: ${match.turnCount}`;
+      }
+
+      const logs = Array.isArray(match.logs) ? match.logs : [];
+      currentMatchLogsToCopy = logs.join('\n');
+
+      if (contentEl) {
+        if (logs.length === 0) {
+          contentEl.textContent = "Nessun log disponibile per questa partita.";
+        } else {
+          contentEl.textContent = logs.join('\n');
+        }
+      }
+
+      const modal = document.getElementById('modal-match-logs-viewer');
+      if (modal) modal.classList.add('active');
+    }
+
+    function closeMatchLogsModal() {
+      const modal = document.getElementById('modal-match-logs-viewer');
+      if (modal) modal.classList.remove('active');
+    }
+
+    function copyCurrentMatchLogs() {
+      if (!currentMatchLogsToCopy) return showToast("Nessun log da copiare!");
+      navigator.clipboard.writeText(currentMatchLogsToCopy).then(() => {
+        showToast("📋 Log della partita copiati negli appunti!");
+      }).catch(() => {
+        showToast("Errore durante la copia dei log.");
+      });
+    }
+
+    function startBattle(mode) {
       if (mode === 'p2p') {
         return hostMultiplayer();
       }
@@ -10535,7 +11630,17 @@
         p1Placed: false,
         p2Placed: false,
         turnPhase: 1,
-        isGameOver: false
+        isGameOver: false,
+        matchTracker: {
+          startTime: new Date().toISOString(),
+          myRole: 'p1',
+          myTurnCount: 0,
+          actionsPerTurn: [],
+          currentTurnActions: 0,
+          cardsPlayed: [],
+          cardsSummary: {},
+          isFinalized: false
+        }
       };
 
       showPaneDirect('battle');
@@ -10602,7 +11707,17 @@
         p2Placed: false,
         hasDrawnInitialCards: false,
         turnPhase: 1,
-        isGameOver: false
+        isGameOver: false,
+        matchTracker: {
+          startTime: new Date().toISOString(),
+          myRole: role,
+          myTurnCount: 0,
+          actionsPerTurn: [],
+          currentTurnActions: 0,
+          cardsPlayed: [],
+          cardsSummary: {},
+          isFinalized: false
+        }
       };
 
       showPaneDirect('battle');
@@ -10989,6 +12104,9 @@
       if (!piece) {
         if (onDone) onDone();
         return;
+      }
+      if (player === getMyRole()) {
+        trackPlayerAction('move', { from: fromIdx, to: toIdx });
       }
       battleState.selectedSquare = null;
       clearHighlights();
@@ -11468,6 +12586,10 @@
     function executeSpellAction(targetIdx, cardId, player = getMyRole(), isOriginator = true) {
       const card = CARDS_DB[cardId];
       if (!card) return;
+      if (player === getMyRole()) {
+        trackPlayerCardPlayed(cardId, card);
+        trackPlayerAction('spell', { cardId, targetIdx });
+      }
       const opp = (player === 'p1') ? 'p2' : 'p1';
       const name = card.name || card.id;
 
@@ -11898,6 +13020,10 @@
     function executeDeployAction(idx, cardId, player = getMyRole(), isOriginator = true) {
       const card = CARDS_DB[cardId];
       if (!card) return;
+      if (player === getMyRole()) {
+        trackPlayerCardPlayed(cardId, card);
+        trackPlayerAction('deploy', { cardId, idx });
+      }
 
       if (isOriginator) {
         if (battleState[player].mana < card.cost) return showToast("Mana insufficiente!");
@@ -12367,6 +13493,9 @@
       const att = battleState.grid[from];
       const def = battleState.grid[to];
       if (!att || !def) return;
+      if (player === getMyRole()) {
+        trackPlayerAction('attack', { from, to });
+      }
 
       battleState.selectedSquare = null;
       clearHighlights();
@@ -12974,6 +14103,7 @@
       const role = getMyRole();
       if (battleState.turn !== role) return showToast("Non è il tuo turno!");
 
+      handlePlayerTurnEndTracking(role);
       addLog(`--- FINE TURNO ${role.toUpperCase()} ---`, role);
       handleTurnEndFor(role);
 
@@ -13652,6 +14782,8 @@
       if (!p2Alive) {
         battleState.isGameOver = true;
         addLog("BATTAGLIA CONCLUSA: VITTORIA DI P1!", 'sys');
+        const isWinner = (role === 'p1');
+        finalizeMatchRecord(isWinner, isWinner ? 'commander_slain' : 'defeat');
         if (role === 'p1') {
           userState.gold = (userState.gold || 0) + goldReward;
           updateNavGold();
@@ -13664,6 +14796,8 @@
       } else if (!p1Alive) {
         battleState.isGameOver = true;
         addLog("BATTAGLIA CONCLUSA: VITTORIA DI P2!", 'sys');
+        const isWinner = (role === 'p2');
+        finalizeMatchRecord(isWinner, isWinner ? 'commander_slain' : 'defeat');
         if (role === 'p2') {
           userState.gold = (userState.gold || 0) + goldReward;
           updateNavGold();
@@ -13789,6 +14923,9 @@
       const p1 = battleState.grid[firstIdx];
       const p2 = battleState.grid[secondIdx];
       if (!p1 || !p2) return;
+      if (player === getMyRole()) {
+        trackPlayerAction('kaelen_swap', { firstIdx, secondIdx });
+      }
 
       battleState[player].riteUsedThisTurn = true;
       addLog(`${player.toUpperCase()} scatena il Rito d'Armi di Kaelen: scambia di posizione ${p1.name} e ${p2.name}!`, player);
@@ -13815,6 +14952,9 @@
 
     function executeRiteAction(player = getMyRole(), isOriginator = true) {
       const comm = battleState[player].commander;
+      if (player === getMyRole()) {
+        trackPlayerAction('rite', { commander: comm.id });
+      }
       const opp = (player === 'p1') ? 'p2' : 'p1';
 
       if (isOriginator && battleState[player].riteUsedThisTurn) {
