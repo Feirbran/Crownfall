@@ -1,0 +1,928 @@
+[
+  {
+    "it": "Fossa dei Picchieri",
+    "current_en": "Pit of the Picchieri",
+    "found": [
+      "picchieri"
+    ]
+  },
+  {
+    "it": "Guardia Giurata di Ferro",
+    "current_en": "Guard Giurata of the Iron",
+    "found": [
+      "giurata"
+    ]
+  },
+  {
+    "it": "Genio Ferriere",
+    "current_en": "Engineer Ferriere",
+    "found": [
+      "ferriere"
+    ]
+  },
+  {
+    "it": "Sepolcro delle Ceneri Calde",
+    "current_en": "Sepulcher of the Ashes Calde",
+    "found": [
+      "calde"
+    ]
+  },
+  {
+    "it": "Focolare delle Braci Spente",
+    "current_en": "Hearth of the Embers Spente",
+    "found": [
+      "spente"
+    ]
+  },
+  {
+    "it": "Carogna Rianimata",
+    "current_en": "Carogna Rianimata",
+    "found": [
+      "carogna",
+      "rianimata"
+    ]
+  },
+  {
+    "it": "Verme Sepolcrale",
+    "current_en": "Worm Sepolcrale",
+    "found": [
+      "sepolcrale"
+    ]
+  },
+  {
+    "it": "Rianimatore Sepolcrale",
+    "current_en": "Rianimatore Sepolcrale",
+    "found": [
+      "rianimatore",
+      "sepolcrale"
+    ]
+  },
+  {
+    "it": "Necromante Minore",
+    "current_en": "Necromante Minore",
+    "found": [
+      "minore"
+    ]
+  },
+  {
+    "it": "Necro-Abominio",
+    "current_en": "Necro-Abominio",
+    "found": [
+      "necro"
+    ]
+  },
+  {
+    "it": "Offerta Funebre",
+    "current_en": "Offerta Funebre",
+    "found": [
+      "funebre"
+    ]
+  },
+  {
+    "it": "Offerta d'Ossa",
+    "current_en": "Offerta d'Ossa",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Marea Sepolcrale",
+    "current_en": "Tide Sepolcrale",
+    "found": [
+      "sepolcrale"
+    ]
+  },
+  {
+    "it": "Patto della Pira",
+    "current_en": "Patto of the Pyre",
+    "found": [
+      "patto"
+    ]
+  },
+  {
+    "it": "Rianimazione Veloce",
+    "current_en": "Rianimazione Veloce",
+    "found": [
+      "rianimazione"
+    ]
+  },
+  {
+    "it": "Festino Macabro",
+    "current_en": "Festino Macabro",
+    "found": [
+      "macabro"
+    ]
+  },
+  {
+    "it": "Fornace della Tempra Eterna",
+    "current_en": "Furnace of the Tempra Eternal",
+    "found": [
+      "tempra"
+    ]
+  },
+  {
+    "it": "Puntone Semovente",
+    "current_en": "Puntone Self-Propelled",
+    "found": [
+      "puntone"
+    ]
+  },
+  {
+    "it": "Fonditore di Piastre",
+    "current_en": "Fonditore of the Piastre",
+    "found": [
+      "fonditore",
+      "piastre"
+    ]
+  },
+  {
+    "it": "Demolitore Pneumatico",
+    "current_en": "Demolitore Pneumatico",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Saldata d'Urgenza",
+    "current_en": "Saldata d'Urgenza",
+    "found": [
+      "saldata"
+    ]
+  },
+  {
+    "it": "Forgiatura Istantanea",
+    "current_en": "Forgiatura Istantanea",
+    "found": [
+      "istantanea"
+    ]
+  },
+  {
+    "it": "Tempra d'Acciaio",
+    "current_en": "Tempra d'Acciaio",
+    "found": [
+      "tempra"
+    ]
+  },
+  {
+    "it": "Larva Eterea",
+    "current_en": "Larva Eterea",
+    "found": [
+      "eterea"
+    ]
+  },
+  {
+    "it": "Sferzatore Gravitazionale",
+    "current_en": "Sferzatore Gravitazionale",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Pungolatore Stellare",
+    "current_en": "Pungolatore Stellare",
+    "found": [
+      "pungolatore"
+    ]
+  },
+  {
+    "it": "Nocchiero Celeste",
+    "current_en": "Nocchiero Celeste",
+    "found": [
+      "nocchiero",
+      "celeste"
+    ]
+  },
+  {
+    "it": "Catapulta a Trazione",
+    "current_en": "Catapult a Trazione",
+    "found": [
+      "trazione"
+    ]
+  },
+  {
+    "it": "Deviazione Astrale",
+    "current_en": "Deviazione Astral",
+    "found": [
+      "deviazione"
+    ]
+  },
+  {
+    "it": "Ritorno all'Origine",
+    "current_en": "Ritorno all'Origine",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Monolito Giurato di Tassa",
+    "current_en": "Monolith Giurato of the Tithe",
+    "found": [
+      "giurato"
+    ]
+  },
+  {
+    "it": "Altare della Decima",
+    "current_en": "Altar of the Decima",
+    "found": [
+      "decima"
+    ]
+  },
+  {
+    "it": "Censore Minore",
+    "current_en": "Censore Minore",
+    "found": [
+      "censore",
+      "minore"
+    ]
+  },
+  {
+    "it": "Monaco Censore",
+    "current_en": "Monk Censore",
+    "found": [
+      "censore"
+    ]
+  },
+  {
+    "it": "Penitente Incatenato",
+    "current_en": "Penitente Incatenato",
+    "found": [
+      "incatenato"
+    ]
+  },
+  {
+    "it": "Guardiano della Decima",
+    "current_en": "Guardiano of the Decima",
+    "found": [
+      "decima"
+    ]
+  },
+  {
+    "it": "Cerusico Giurato",
+    "current_en": "Cerusico Giurato",
+    "found": [
+      "cerusico",
+      "giurato"
+    ]
+  },
+  {
+    "it": "Dogmatico di Ferro",
+    "current_en": "Dogmatico of the Iron",
+    "found": [
+      "dogmatico"
+    ]
+  },
+  {
+    "it": "Esecutore della Decima",
+    "current_en": "Executioner of the Decima",
+    "found": [
+      "decima"
+    ]
+  },
+  {
+    "it": "Giustiziere Senza Volto",
+    "current_en": "Justiciar Senza Volto",
+    "found": [
+      "senza",
+      "volto"
+    ]
+  },
+  {
+    "it": "Avatar del Giuramento",
+    "current_en": "Avatar of the Giuramento",
+    "found": [
+      "giuramento"
+    ]
+  },
+  {
+    "it": "Interdizione di Legge",
+    "current_en": "Interdizione of the Law",
+    "found": [
+      "interdizione"
+    ]
+  },
+  {
+    "it": "Confisca Forzata",
+    "current_en": "Confisca Forzata",
+    "found": [
+      "forzata"
+    ]
+  },
+  {
+    "it": "Sentenza Inappellabile",
+    "current_en": "Sentence Inappellabile",
+    "found": [
+      "inappellabile"
+    ]
+  },
+  {
+    "it": "Veto Inquisitorio",
+    "current_en": "Veto Inquisitorio",
+    "found": [
+      "inquisitorio"
+    ]
+  },
+  {
+    "it": "Giudizio Immediato",
+    "current_en": "Judgment Immediato",
+    "found": [
+      "immediato"
+    ]
+  },
+  {
+    "it": "Vena Tettorica Instabile",
+    "current_en": "Vena Tettorica Instabile",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Altare del Patto di Sangue",
+    "current_en": "Altar of the Patto of the Blood",
+    "found": [
+      "patto"
+    ]
+  },
+  {
+    "it": "Segugio Randagio",
+    "current_en": "Segugio Randagio",
+    "found": [
+      "randagio"
+    ]
+  },
+  {
+    "it": "Schermagliatore Randagio",
+    "current_en": "Schermagliatore Randagio",
+    "found": [
+      "randagio"
+    ]
+  },
+  {
+    "it": "Tagliagole",
+    "current_en": "Tagliagole",
+    "found": [
+      "tagliagole"
+    ]
+  },
+  {
+    "it": "Disertore Reclutato",
+    "current_en": "Disertore Reclutato",
+    "found": [
+      "reclutato"
+    ]
+  },
+  {
+    "it": "Minatore Randagio",
+    "current_en": "Miner Randagio",
+    "found": [
+      "randagio"
+    ]
+  },
+  {
+    "it": "Mercenario a Giornata",
+    "current_en": "Mercenario a Giornata",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Esploratore a Cavallo",
+    "current_en": "Scout a Cavallo",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Monaco Mendicante",
+    "current_en": "Monk Mendicante",
+    "found": [
+      "mendicante"
+    ]
+  },
+  {
+    "it": "Lanciere a Cavallo",
+    "current_en": "Spearman a Cavallo",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Carrettiere da Trincea",
+    "current_en": "Carrettiere from the Trench",
+    "found": [
+      "carrettiere"
+    ]
+  },
+  {
+    "it": "Balestriere a Cavallo",
+    "current_en": "Crossbowman a Cavallo",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Bracconiere",
+    "current_en": "Bracconiere",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Tagliagole Esperto",
+    "current_en": "Tagliagole Expert",
+    "found": [
+      "tagliagole"
+    ]
+  },
+  {
+    "it": "Guardiano delle Porte",
+    "current_en": "Guardiano of the Porte",
+    "found": [
+      "porte"
+    ]
+  },
+  {
+    "it": "Cavaliere Solitario",
+    "current_en": "Knight Solitario",
+    "found": [
+      "solitario"
+    ]
+  },
+  {
+    "it": "Cavalcagrifi",
+    "current_en": "Cavalcagrifi",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Guardiano dell'Archivio",
+    "current_en": "Guardiano dell'Archivio",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Rinoceronte d'Assedio",
+    "current_en": "Rinoceronte d'Assedio",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Manticora Selvatica",
+    "current_en": "Manticora Selvatica",
+    "found": [
+      "selvatica"
+    ]
+  },
+  {
+    "it": "Condottiero Senza Corona",
+    "current_en": "Condottiero Senza Corona",
+    "found": [
+      "condottiero",
+      "senza"
+    ]
+  },
+  {
+    "it": "Marcia Forzata",
+    "current_en": "Marcia Forzata",
+    "found": [
+      "forzata"
+    ]
+  },
+  {
+    "it": "Barricata Improvvisata",
+    "current_en": "Barricade Improvvisata",
+    "found": [
+      "improvvisata"
+    ]
+  },
+  {
+    "it": "Spaccatura Terrestre",
+    "current_en": "Spaccatura Terrestre",
+    "found": [
+      "terrestre"
+    ]
+  },
+  {
+    "it": "Fendenti Incrociati",
+    "current_en": "Fendenti Incrociati",
+    "found": [
+      "incrociati"
+    ]
+  },
+  {
+    "it": "Giuramento Ancestrale",
+    "current_en": "Giuramento Ancestrale",
+    "found": [
+      "giuramento"
+    ]
+  },
+  {
+    "it": "Contro-Urto",
+    "current_en": "Contro-Urto",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Passo Falso",
+    "current_en": "Passo Falso",
+    "found": [
+      "falso"
+    ]
+  },
+  {
+    "it": "Rinvigorire",
+    "current_en": "Rinvigorire",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Provocazione",
+    "current_en": "Provocazione",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Muro di Piastre Fuso",
+    "current_en": "Wall of the Piastre Molten",
+    "found": [
+      "piastre"
+    ]
+  },
+  {
+    "it": "Impatto Tettonico",
+    "current_en": "Impatto Tettonico",
+    "found": [
+      "tettonico"
+    ]
+  },
+  {
+    "it": "Salasso di Piastre",
+    "current_en": "Bloodletting of the Piastre",
+    "found": [
+      "piastre"
+    ]
+  },
+  {
+    "it": "Muraglia di Scudi",
+    "current_en": "Muraglia of the Scudi",
+    "found": [
+      "scudi"
+    ]
+  },
+  {
+    "it": "Ruggito d'Ossidiana",
+    "current_en": "Ruggito d'Ossidiana",
+    "found": [
+      "ruggito"
+    ]
+  },
+  {
+    "it": "Pietrificazione",
+    "current_en": "Pietrificazione",
+    "found": [
+      "pietrificazione"
+    ]
+  },
+  {
+    "it": "Contro-Sfondamento",
+    "current_en": "Contro-Sfondamento",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Larvone Infetto",
+    "current_en": "Larvone Infetto",
+    "found": [
+      "larvone",
+      "infetto"
+    ]
+  },
+  {
+    "it": "Parassita Sepolcrale",
+    "current_en": "Parassita Sepolcrale",
+    "found": [
+      "sepolcrale"
+    ]
+  },
+  {
+    "it": "Cane Infetto",
+    "current_en": "Cane Infetto",
+    "found": [
+      "infetto"
+    ]
+  },
+  {
+    "it": "Banshee Urlante",
+    "current_en": "Banshee Urlante",
+    "found": [
+      "urlante"
+    ]
+  },
+  {
+    "it": "Spettro Putrido",
+    "current_en": "Spettro Putrido",
+    "found": [
+      "putrido"
+    ]
+  },
+  {
+    "it": "Necro-Geniere",
+    "current_en": "Necro-Geniere",
+    "found": [
+      "necro"
+    ]
+  },
+  {
+    "it": "Banshee Madre",
+    "current_en": "Banshee Madre",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Carro Funebre",
+    "current_en": "Carro Funebre",
+    "found": [
+      "funebre"
+    ]
+  },
+  {
+    "it": "Rianimazione Putrescente",
+    "current_en": "Rianimazione Putrescent",
+    "found": [
+      "rianimazione"
+    ]
+  },
+  {
+    "it": "Contagio",
+    "current_en": "Contagio",
+    "found": [
+      "contagio"
+    ]
+  },
+  {
+    "it": "Patto Sepolcrale",
+    "current_en": "Patto Sepolcrale",
+    "found": [
+      "patto",
+      "sepolcrale"
+    ]
+  },
+  {
+    "it": "Pattugliatore Stellare",
+    "current_en": "Pattugliatore Stellare",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Trazione Forzata",
+    "current_en": "Trazione Forzata",
+    "found": [
+      "trazione",
+      "forzata"
+    ]
+  },
+  {
+    "it": "Bolla Sfasante",
+    "current_en": "Bolla Sfasante",
+    "found": [
+      "sfasante"
+    ]
+  },
+  {
+    "it": "Deviazione Istantanea",
+    "current_en": "Deviazione Istantanea",
+    "found": [
+      "deviazione",
+      "istantanea"
+    ]
+  },
+  {
+    "it": "Censore della Legge",
+    "current_en": "Censore of the Law",
+    "found": [
+      "censore"
+    ]
+  },
+  {
+    "it": "Justiciar Minore",
+    "current_en": "Justiciar Minore",
+    "found": [
+      "minore"
+    ]
+  },
+  {
+    "it": "Cerusico dell'Inquisizione",
+    "current_en": "Cerusico dell'Inquisizione",
+    "found": [
+      "cerusico"
+    ]
+  },
+  {
+    "it": "Paladino Giurato",
+    "current_en": "Paladino Giurato",
+    "found": [
+      "giurato"
+    ]
+  },
+  {
+    "it": "Dogmatico d'Acciaio",
+    "current_en": "Dogmatico d'Acciaio",
+    "found": [
+      "dogmatico"
+    ]
+  },
+  {
+    "it": "Esecutore Minore",
+    "current_en": "Executioner Minore",
+    "found": [
+      "minore"
+    ]
+  },
+  {
+    "it": "Colosso Dogmatico",
+    "current_en": "Colossus Dogmatico",
+    "found": [
+      "dogmatico"
+    ]
+  },
+  {
+    "it": "Decreto d'Interdizione",
+    "current_en": "Decreto d'Interdizione",
+    "found": [
+      "decreto"
+    ]
+  },
+  {
+    "it": "Verdetto Immediato",
+    "current_en": "Verdetto Immediato",
+    "found": [
+      "verdetto",
+      "immediato"
+    ]
+  },
+  {
+    "it": "Veto Inappellabile",
+    "current_en": "Veto Inappellabile",
+    "found": [
+      "inappellabile"
+    ]
+  },
+  {
+    "it": "Puntone d'Ossidiana",
+    "current_en": "Puntone d'Ossidiana",
+    "found": [
+      "puntone"
+    ]
+  },
+  {
+    "it": "Fonditore d'Ossidiana",
+    "current_en": "Fonditore d'Ossidiana",
+    "found": [
+      "fonditore"
+    ]
+  },
+  {
+    "it": "Scavatore a Trivella",
+    "current_en": "Scavatore a Trivella",
+    "found": [
+      "scavatore",
+      "trivella"
+    ]
+  },
+  {
+    "it": "Tempra d'Ossidiana",
+    "current_en": "Tempra d'Ossidiana",
+    "found": [
+      "tempra"
+    ]
+  },
+  {
+    "it": "Riciclo Istantaneo",
+    "current_en": "Riciclo Istantaneo",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Martellata Sismica",
+    "current_en": "Martellata Sismica",
+    "found": [
+      "martellata",
+      "sismica"
+    ]
+  },
+  {
+    "it": "Santuario Sfondato",
+    "current_en": "Santuario Sfondato",
+    "found": [
+      "sfondato"
+    ]
+  },
+  {
+    "it": "Mercenario d'Ossidiana",
+    "current_en": "Mercenario d'Ossidiana",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Schermagliatore a Piedi",
+    "current_en": "Schermagliatore a Piedi",
+    "found": [
+      "piedi"
+    ]
+  },
+  {
+    "it": "Tagliaborse",
+    "current_en": "Tagliaborse",
+    "found": [
+      "tagliaborse"
+    ]
+  },
+  {
+    "it": "Carrettiere Solitario",
+    "current_en": "Carrettiere Solitario",
+    "found": [
+      "carrettiere",
+      "solitario"
+    ]
+  },
+  {
+    "it": "Puntone di Faglia",
+    "current_en": "Puntone of the Rift",
+    "found": [
+      "puntone"
+    ]
+  },
+  {
+    "it": "Balestriere a Cavallo Scelto",
+    "current_en": "Crossbowman a Cavallo Chosen",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Assassino d'Ombra",
+    "current_en": "Assassino d'Ombra",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Schermagliatore a Cavallo",
+    "current_en": "Schermagliatore a Cavallo",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Guardia Giurata Reale",
+    "current_en": "Guard Giurata Reale",
+    "found": [
+      "giurata"
+    ]
+  },
+  {
+    "it": "Mercenario Senza Terra",
+    "current_en": "Mercenario Senza Terra",
+    "found": [
+      "senza"
+    ]
+  },
+  {
+    "it": "Picchiere a Cavallo",
+    "current_en": "Pikeman a Cavallo",
+    "found": [
+      "cavallo"
+    ]
+  },
+  {
+    "it": "Juggernaut d'Assalto",
+    "current_en": "Juggernaut d'Assalto",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Manticora d'Ossidiana",
+    "current_en": "Manticora d'Ossidiana",
+    "found": [
+      "IDENTICAL_NAME"
+    ]
+  },
+  {
+    "it": "Condottiero Supremo",
+    "current_en": "Condottiero Supreme",
+    "found": [
+      "condottiero"
+    ]
+  }
+]

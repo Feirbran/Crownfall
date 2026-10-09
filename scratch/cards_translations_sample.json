@@ -1,0 +1,2242 @@
+{
+  "Baluardo di Granito Vivente": {
+    "name": "Living Granite Bulwark",
+    "desc": "+1 Mana. 8 HP. Massive *(immune to pushes and collisions)*: immune to pushes. Cover: -2 adjacent physical damage."
+  },
+  "Altare della Fortezza": {
+    "name": "Fortress Altar",
+    "desc": "+1 Mana. Adjacent allies deal +1 bonus damage during counterattack."
+  },
+  "Torretta di Ferro Fuso": {
+    "name": "Molten Iron Turret",
+    "desc": "+1 Mana. Counterattacks at range 2 if an adjacent ally suffers orthogonal attacks."
+  },
+  "Fossa dei Picchieri": {
+    "name": "Pikemen's Pit",
+    "desc": "+1 Mana. Enemies that move adjacent to this structure take 1 immediate damage."
+  },
+  "Contrafforte di Trincea": {
+    "name": "Trench Buttress",
+    "desc": "+1 Mana. Absorbs 1 damage taken by an adjacent ally, transferring it to itself."
+  },
+  "Fante Corazzato": {
+    "name": "Armored Infantry",
+    "desc": "Armor: reduces physical damage taken by 1 (minimum 1)."
+  },
+  "Fante con Scudo a Torre": {
+    "name": "Tower Shield Infantry",
+    "desc": "Interception *(enemy ranged attacks against adjacent allies redirect to this unit)*: enemy ranged attacks against adjacent allies redirect to him."
+  },
+  "Recluta con Brocchiero": {
+    "name": "Buckler Recruit",
+    "desc": "Gains 1 temporary armor only in the first round it suffers an attack."
+  },
+  "Sentinella del Bastione": {
+    "name": "Bastion Sentinel",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: non attacca attivamente; contrattacca a 2 ATK solo se colpita in mischia."
+  },
+  "Picchiere di Presidio": {
+    "name": "Garrison Pikeman",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: attacks 2 tiles away without counterattack; moves only forward or backward."
+  },
+  "Guardia alla Porta": {
+    "name": "Gatekeeper Guard",
+    "desc": "Enemies cannot pass through orthogonally adjacent tiles to him."
+  },
+  "Balestriere della Guardia": {
+    "name": "Guard Crossbowman",
+    "desc": "Tiro Coperto: Range 2 senza counterattack; non contrattacca in mischia."
+  },
+  "Picchiere della Guardia": {
+    "name": "Guard Pikeman",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: colpisce a 2 tiles in linea retta senza subire counterattack difensivo."
+  },
+  "Alabardiere da Trincea": {
+    "name": "Trench Halberdier",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)* & Flanking *(deals bonus damage if target is also engaged by an ally)*: infligge 3 damage anziché 2 se attacca con Aggiramento."
+  },
+  "Fante Corazzato Veterano": {
+    "name": "Veteran Armored Infantry",
+    "desc": "Muro di Scudi: allies e Altari adjacent sono immuni a damage da impatto contro ostacoli."
+  },
+  "Guardia Giurata di Ferro": {
+    "name": "Iron Sworn Guard",
+    "desc": "Ottiene +1 ATK se si trova a 2 o meno passi dal Comandante ally."
+  },
+  "Genio Ferriere": {
+    "name": "Ironwright Engineer",
+    "desc": "[1⚡]: ripara 2 HP a una structure o Altare adjacent."
+  },
+  "Cavaliere Corazzato": {
+    "name": "Armored Knight",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli; se atterra adjacent a un enemy lo spinge di 1 tile."
+  },
+  "Lanciere da Breccia": {
+    "name": "Breach Spearman",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* & Range 2 orthogonal: attacca a distanza senza counterattack."
+  },
+  "Scudiero d'Ossidiana": {
+    "name": "Obsidian Squire",
+    "desc": "Assorbe la metà del damage inflitto al Comandante se gli è adjacent."
+  },
+  "Campione del Bastione": {
+    "name": "Campione of the Bastion",
+    "desc": "Contrattacca a 4 ATK se i suoi PV scendono a 2 o meno."
+  },
+  "Mastro d'Armi di Ferro": {
+    "name": "Mastro d'Armi of Iron",
+    "desc": "Le truppe alleate adjacent con armatura infliggono +1 damage in mischia."
+  },
+  "Ariete da Breccia": {
+    "name": "Breach Battering Ram",
+    "desc": "Breach *(deals massive damage to enemy Altars and Walls)*: 6 damage ad Altari e muri. Respinge i pezzi (+2 damage se urtano)."
+  },
+  "Ariete Spaccagranito": {
+    "name": "Battering Ram Spaccagranito",
+    "desc": "Frattura: distruggendo un Altare crea una Voragine permanente impassabile."
+  },
+  "Balista Corazzata": {
+    "name": "Balista Corazzata",
+    "desc": "Range 3: tiro in linea retta senza counterattack; infligge 4 damage a structures."
+  },
+  "Carro di Trincea": {
+    "name": "Carro of the Trench",
+    "desc": "Copertura Mobile: le tiles retrostanti sono protette contro tiri a distanza."
+  },
+  "Titano della Porta": {
+    "name": "Titano della Gate",
+    "desc": "Inespugnabile: immune to pushes e sortilegi diretti. Blocca il transito enemy attorno a sé."
+  },
+  "Comando di Trincea": {
+    "name": "Command of the Trench",
+    "desc": "Comandante e allies adjacent ad Altari azzerano i damage a distanza for 1 round."
+  },
+  "Manto d'Ossidiana": {
+    "name": "Mantle d'Obsidian",
+    "desc": "2 allies diventano immuni a spinte, trascinamenti e damage urto fino al prossimo turno."
+  },
+  "Formazione a Testuggine": {
+    "name": "Formation a Testudo",
+    "desc": "Alleati adjacent tra loro ottengono +1 armatura; non possono muovere in questo turno."
+  },
+  "Carica d'Acciaio": {
+    "name": "Carica d'Steel",
+    "desc": "Un'unità con armatura muove di 1 tile extra a costo 0 Azioni e spinge ostacoli."
+  },
+  "Rinforzo dei Plinti": {
+    "name": "Rinforzo dei Plinti",
+    "desc": "Ripristina 3 HP a un Altare ally o conferisce 3 HP temporanei a una structure."
+  },
+  "Sfondamento di Linea": {
+    "name": "Sfondamento di Linea",
+    "desc": "Il prossimo attacco ally ignora coperture difensive e spinge indietro il difensore."
+  },
+  "Frantumare la Corazza": {
+    "name": "Shatter la Cuirass",
+    "desc": "Rimuove permanentemente armature e scudi passivi da un enemy entro 3 passi."
+  },
+  "Scudo d'Ossidiana": {
+    "name": "Obsidian Shield",
+    "desc": "Cura 3 HP al Comandante e conferisce Scudo Totale contro il prossimo colpo subito."
+  },
+  "Interdizione di Bastione": {
+    "name": "Interdizione di Bastion",
+    "desc": "I enemies non possono attraversare una specifica riga con movimenti lineari nel prossimo round."
+  },
+  "Muro d'Acciaio": {
+    "name": "Wall d'Steel",
+    "desc": "Reazione: azzera completamente il damage di un attacco a distanza enemy."
+  },
+  "Ritorsione dello Scudo": {
+    "name": "Ritorsione dello Shield",
+    "desc": "Reazione su attacco mischia: riduce il damage di 2 e infligge 2 damage all'attaccante."
+  },
+  "Sepolcro delle Ceneri Calde": {
+    "name": "Sepolcro delle Ashes Calde",
+    "desc": "+1 Mana. Se distrutto, genera +2 Segnalini Sangue per te anziché zero."
+  },
+  "Altare del Sepolcro": {
+    "name": "Altar del Sepolcro",
+    "desc": "+1 Mana. Quando un ally muore adjacent a questo Altare, incassi +1 Sangue extra."
+  },
+  "Pira dell'Anima": {
+    "name": "Pyre dell'Anima",
+    "desc": "+1 Mana. Sacrificando volontariamente questa structure ottieni 3 Sangue immediati."
+  },
+  "Cripta dei Condannati": {
+    "name": "Cripta dei Condannati",
+    "desc": "+1 Mana. Consente di schierare truppe a costo 1 Mana adjacent ad essa."
+  },
+  "Focolare delle Braci Spente": {
+    "name": "Focolare of Embers Spente",
+    "desc": "+1 Mana. Quando un'unità muore entro 2 tiles, infligge 1 damage al enemy più vicino."
+  },
+  "Guscio Esplosivo": {
+    "name": "Guscio Esplosivo",
+    "desc": "Detonazione: alla morte infligge 2 damage a tutte le 4 tiles ortogonali adjacent."
+  },
+  "Kamikaze di Braci": {
+    "name": "Kamikaze di Embers",
+    "desc": "Scoppio Frontale: alla morte infligge 3 damage alla tile esattamente frontale."
+  },
+  "Spirito Vagante": {
+    "name": "Spirito Vagante",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (Diagonale): entra, muove lungo le diagonali e attacca subito."
+  },
+  "Cane delle Fosse": {
+    "name": "Cane delle Fosse",
+    "desc": "Sciame: ottiene +1 ATK se attacca assieme a un altro Cane delle Fosse."
+  },
+  "Carogna Rianimata": {
+    "name": "Carogna Rianimata",
+    "desc": "Se distrutta da un attacco a distanza, non fornisce Sangue all'uccisore."
+  },
+  "Verme Sepolcrale": {
+    "name": "Verme Sepolcrale",
+    "desc": "Alla morte genera 1 Sangue extra per il controllore."
+  },
+  "Ghoul Dissotterrato": {
+    "name": "Ghoul Dissotterrato",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* & Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli e attacca subito nel turno di ingresso."
+  },
+  "Ombra delle Fosse": {
+    "name": "Shadow delle Fosse",
+    "desc": "Imboscata: ottiene Rush *(can move and attack on the same turn it enters play)* se entra dove è morta un'unità in questo round."
+  },
+  "Banshee delle Ceneri": {
+    "name": "Banshee delle Ashes",
+    "desc": "Range 2 diagonal: spara a 2 tiles diagonali ignorando armature fisiche."
+  },
+  "Masticatore di Ossa": {
+    "name": "Masticatore di Bones",
+    "desc": "[1⚡]: distrugge un ally con 1 HP per ripristinare interamente la propria salute."
+  },
+  "Sacerdote del Rogo": {
+    "name": "Priest del Rogo",
+    "desc": "Quando lanci un sortilegio che spende Sangue, infligge 1 damage al Comandante enemy."
+  },
+  "Spettro Vorace": {
+    "name": "Wraith Vorace",
+    "desc": "Passo Etereo: attraversa unità amiche e nemiche durante il movimento."
+  },
+  "Urlatore delle Catacombe": {
+    "name": "Urlatore delle Catacombe",
+    "desc": "Range 2: quando colpisce un enemy, gli impedisce di contrattaccare per il turno."
+  },
+  "Flagellatore di Braci": {
+    "name": "Flagellatore di Embers",
+    "desc": "Spine di cenere: infligge 1 damage riflesso a chiunque lo colpisca in mischia."
+  },
+  "Rianimatore Sepolcrale": {
+    "name": "Rianimatore Sepolcrale",
+    "desc": "[1 Azione + 2 Sangue]: schiera un Guscio Esplosivo su una tile libera adjacent."
+  },
+  "Cavaliere del Sudario": {
+    "name": "Knight del Sudario",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: ottiene +1 ATK se attacca bersagli che hanno già subito damage nel round."
+  },
+  "Necromante Minore": {
+    "name": "Necromancer Minore",
+    "desc": "Range 2: se distrugge un pezzo enemy, incassi +1 Sangue addizionale."
+  },
+  "Necro-Abominio": {
+    "name": "Necro-Abominio",
+    "desc": "Banchetto: recupera 2 HP ogni volta che distrugge un pezzo enemy in combattimento."
+  },
+  "Colosso di Cadaveri": {
+    "name": "Colossus di Cadaveri",
+    "desc": "Alla morte genera 2 Carogne Rianimate nelle tiles adjacent libere."
+  },
+  "Drago delle Fosse": {
+    "name": "Drago delle Fosse",
+    "desc": "Soffio di Cenere: Leap *(moves and leaps over pieces and obstacles in an L-pattern)*; attacca a distanza 2 colpendo anche le tiles adjacent al bersaglio."
+  },
+  "Banshee Regina": {
+    "name": "Banshee Regina",
+    "desc": "Range 2 diagonal: sottrae 1 Sangue all'avversario ogni volta che danneggia un pezzo."
+  },
+  "Guerriero Eterno": {
+    "name": "Guerriero Eterno",
+    "desc": "La prima volta che muore ritorna in gioco con 2 HP sulla tile di partenza."
+  },
+  "Offerta Funebre": {
+    "name": "Funeral Offering",
+    "desc": "Sacrifica una tua truppa a costo 1 per incassare 3 Segnalini Sangue e pescare 1 carta."
+  },
+  "Offerta d'Ossa": {
+    "name": "Bone Offering",
+    "desc": "Sacrifica una truppa per pescare 2 carte e incassare 2 Segnalini Sangue."
+  },
+  "Marea Sepolcrale": {
+    "name": "Tide Sepolcrale",
+    "desc": "Rianima 2 truppe a costo 1-2 dal Cimitero adjacent al Comandante o ad Altari."
+  },
+  "Esplosione Spettrale": {
+    "name": "Esplosione Spettrale",
+    "desc": "Fai detonare un tuo Guscio o Carogna infliggendo 3 area damage orthogonal."
+  },
+  "Salasso di Massa": {
+    "name": "Bloodletting di Mass",
+    "desc": "Tutte le unità in campo con salute inferiore a 3 HP subiscono 1 damage immediato."
+  },
+  "Patto della Pira": {
+    "name": "Pyre Pact",
+    "desc": "Subisci 2 damage al Comandante per ottenere 3 Sangue e 1 Azione extra in questo turno."
+  },
+  "Catene di Braci": {
+    "name": "Chains of Embers",
+    "desc": "Immobilizza un pezzo enemy for 1 round; subisce 1 damage se tenta di attaccare."
+  },
+  "Rianimazione Veloce": {
+    "name": "Rianimazione Veloce",
+    "desc": "Rimetti in gioco una truppa a costo 1 morta in questo round conferendole Rush *(can move and attack on the same turn it enters play)*."
+  },
+  "Festino Macabro": {
+    "name": "Macabre Feast",
+    "desc": "Distruggi tutti i tuoi pezzi a costo 1: cura il tuo Comandante di 3 HP per ciascuno."
+  },
+  "Scudo di Brace": {
+    "name": "Shield di Brace",
+    "desc": "Reazione: alla morte di un ally, infligge 2 damage immediati all'uccisore."
+  },
+  "Riflesso di Carne": {
+    "name": "Riflesso di Flesh",
+    "desc": "Reazione: quando subisci damage, trasferisci 3 damage su una truppa nemica."
+  },
+  "Altare della Fornace Eterna": {
+    "name": "Altar della Fornace Eterna",
+    "desc": "+1 Mana. Quando subisce damage senza cadere, infligge 1 damage a tutte le unità adjacent."
+  },
+  "Fornace della Tempra Eterna": {
+    "name": "Fornace della Temper Eterna",
+    "desc": "+1 Mana. Gli automi allies che stazionano adjacent all'Altare ottengono permanentemente +1 ATK."
+  },
+  "Blocco di Scorie Incandescenti": {
+    "name": "Block di Slag Incandescenti",
+    "desc": "+1 Mana. Può essere consumato come azione gratuita per ottenere 1 Mana immediato."
+  },
+  "Torre dei Fumi": {
+    "name": "Tower dei Fumi",
+    "desc": "+1 Mana. Fumo denso: le unità entro 1 tile non possono essere bersagliate a distanza."
+  },
+  "Incudine Ancestrale": {
+    "name": "Anvil Ancestral",
+    "desc": "+1 Mana. Se distrutta conferisce +2 ATK a tutti gli automi allies sul campo."
+  },
+  "Rottame Semovente": {
+    "name": "Rottame Semovente",
+    "desc": "Macerie: alla morte lascia un Blocco di Scorie (0 ATK / 2 HP) sulla tile."
+  },
+  "Costrutto di Scorie": {
+    "name": "Costrutto di Slag",
+    "desc": "Recupero termico: lascia materiale di scarto per le abilità della Forgia."
+  },
+  "Ragno Meccanico": {
+    "name": "Ragno Meccanico",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (Omnidirezionale): muove in ogni direzione e attacca subito."
+  },
+  "Servo di Bronzo": {
+    "name": "Servo di Bronzo",
+    "desc": "Riparatore: ripristina 1 HP a un automa ally adjacent at start of turn."
+  },
+  "Puntone Semovente": {
+    "name": "Puntone Semovente",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: blocca linee; contrattacca con 2 ATK se caricato frontalmente."
+  },
+  "Minatore Meccanico": {
+    "name": "Minatore Meccanico",
+    "desc": "[1⚡]: distrugge un muro adjacent per generare +1 Mana temporaneo."
+  },
+  "Fonditore di Piastre": {
+    "name": "Fonditore di Plates",
+    "desc": "[1⚡]: infligge 2 damage a un Altare per donare +2 ATK / +1 HP a un ally."
+  },
+  "Martellatore Meccanico": {
+    "name": "Martellatore Meccanico",
+    "desc": "Battitura a caldo: quando attacca spinge il bersaglio (+2 damage se urta structures)."
+  },
+  "Automa Rivettato": {
+    "name": "Automaton Rivettato",
+    "desc": "Armatura termica: riduce di -1 i damage subiti da attacchi fisici in mischia."
+  },
+  "Balestriere a Vapore": {
+    "name": "Crossbowman a Vapore",
+    "desc": "Range 2: spara a distanza 2 senza counterattack; spinge il bersaglio di 1 tile."
+  },
+  "Trivellatore di Rovina": {
+    "name": "Trivellatore di Rovina",
+    "desc": "Penetrazione: ignora armature e riduzioni passive del difensore."
+  },
+  "Centauro Meccanico": {
+    "name": "Centauro Meccanico",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli; ottiene +1 ATK se attacca nello stesso turno in cui muove."
+  },
+  "Colatore di Ghisa": {
+    "name": "Colatore di Cast Iron",
+    "desc": "Range 2: ricopre la tile colpita di metallo fuso (1 damage a chi vi sosta)."
+  },
+  "Automa Sentinella": {
+    "name": "Automaton Sentinel",
+    "desc": "Riflette 1 damage da mischia verso l'attaccante ogni volta che incassa un colpo."
+  },
+  "Demolitore Pneumatico": {
+    "name": "Demolitore Pneumatico",
+    "desc": "Infligge 5 damage contro muri, blocchi e Altari enemies."
+  },
+  "Forgiatore di Scaglie": {
+    "name": "Forgemaster di Scaglie",
+    "desc": "A inizio turno conferisce 1 Scudo temporaneo a un'unità amica adjacent."
+  },
+  "Saldatore di Rame": {
+    "name": "Saldatore di Rame",
+    "desc": "Cura 2 HP a una structure o automa ally al costo di 1 Azione."
+  },
+  "Colosso di Scorie": {
+    "name": "Colossus di Slag",
+    "desc": "Devastazione: il damage letale inflitto in eccesso travolge il pezzo retrostante."
+  },
+  "Fornace Semovente": {
+    "name": "Fornace Semovente",
+    "desc": "[1⚡]: consuma un Blocco per conferire +1 ATK a tutte le truppe entro 2 tiles."
+  },
+  "Golem di Bronzo Antico": {
+    "name": "Golem di Bronzo Antico",
+    "desc": "Inarrestabile: riduce tutti i damage subiti di 1. Immune a spinte e trascinamenti."
+  },
+  "Cannone a Vapore": {
+    "name": "Cannone a Vapore",
+    "desc": "Range 3: tiro d'assedio ad alto impatto. Se colpisce un Altare lo demolisce."
+  },
+  "Golia Meccanico": {
+    "name": "Golia Meccanico",
+    "desc": "Alla morte genera 2 Rottami Semoventi nelle tiles libere ortogonali."
+  },
+  "Fusione d'Emergenza": {
+    "name": "Emergency Meltdown",
+    "desc": "Sacrifica un proprio Altare o Blocco per pescare 2 carte e infliggere 2 area damage."
+  },
+  "Fonderia da Campo": {
+    "name": "Fonderia da Field",
+    "desc": "Converte un Muro in Blocco di Scorie e infligge 1 damage alle unità adjacent."
+  },
+  "Ignizione Primordiale": {
+    "name": "Ignizione Primordiale",
+    "desc": "Trasforma un Altare in truppa semovente 4/5 mantenendo la produzione di Mana."
+  },
+  "Sovraccarico Termico": {
+    "name": "Sovraccarico Termico",
+    "desc": "Un automa ottiene +2 ATK per questo round, ma subisce 2 damage alla fine del turno."
+  },
+  "Riciclo Metalli": {
+    "name": "Metal Recycling",
+    "desc": "Rimuovi un Blocco di Scorie per incassare immediatamente +2 Mana spendibili subito."
+  },
+  "Saldata d'Urgenza": {
+    "name": "Saldata d'Urgenza",
+    "desc": "Ripristina 3 HP a un automa ally o al Comandante."
+  },
+  "Gettata di Ghisa": {
+    "name": "Pouring di Cast Iron",
+    "desc": "Infligge 2 damage a un bersaglio e riduce il suo movimento a 0 for 1 round."
+  },
+  "Forgiatura Istantanea": {
+    "name": "Forgiatura Istantanea",
+    "desc": "Schiera immediatamente un automa a costo 1 o 2 dalla mano a costo 0 Azioni."
+  },
+  "Tempra d'Acciaio": {
+    "name": "Steel Temper",
+    "desc": "Conferisce +1 armatura permanente a un automa ally (max 2 per unità)."
+  },
+  "Raffreddamento Istantaneo": {
+    "name": "Raffreddamento Instant",
+    "desc": "Reazione: quando un Altare subisce damage letale, sopravvive a 1 HP diventando Blocco."
+  },
+  "Detonazione di Scorie": {
+    "name": "Detonazione di Slag",
+    "desc": "Reazione: fai esplodere un Blocco adjacent a un attaccante enemy infliggendogli 3 damage."
+  },
+  "Fugace Condotto Astrale": {
+    "name": "Fugace Condotto Astrale",
+    "desc": "+1 Mana. Gli attacchi a distanza enemies che transitano adjacent all'Altare vengono deviati."
+  },
+  "Altare del Vuoto Astrale": {
+    "name": "Altar of the Void Astrale",
+    "desc": "+1 Mana. I enemies non possono entrare nelle 4 tiles ortogonali adjacent muovendo in diagonal."
+  },
+  "Vortice Tellurico": {
+    "name": "Vortex Tellurico",
+    "desc": "+1 Mana. A fine turno trascina di 1 passo verso di sé il enemy più vicino entro 3 tiles."
+  },
+  "Prisma Stellare": {
+    "name": "Prism Stellare",
+    "desc": "+1 Mana. Estende di +1 la gittata dei tiri a distanza delle unità amiche adjacent."
+  },
+  "Pozzo di Gravità": {
+    "name": "Pozzo di Gravità",
+    "desc": "+1 Mana. Le truppe nemiche che tentano di allontanarsi da esso pagano +1 Azione di movimento."
+  },
+  "Sonda di Singolarità": {
+    "name": "Sonda di Singolarità",
+    "desc": "Campo repulsivo: devia i enemies che entrano nelle tiles orthogonally adjacent."
+  },
+  "Scivolatore Astrale": {
+    "name": "Scivolatore Astrale",
+    "desc": "Passo etereo: attraversa le tiles occupate da miniature alleate durante il movimento."
+  },
+  "Vedetta di Nebulosa": {
+    "name": "Vedetta di Nebulosa",
+    "desc": "Range 2 diagonal: tiro rapido senza counterattack lungo diagonali libere."
+  },
+  "Larva Eterea": {
+    "name": "Larva Eterea",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: scatta di 2 passi diagonali e attacca subito nel turno di ingresso."
+  },
+  "Devia-Frecce Astrale": {
+    "name": "Devia-Frecce Astrale",
+    "desc": "Immune a damage a distanza; contrattacca solo a bersagli che la colpiscono in mischia."
+  },
+  "Riflesso di Marea": {
+    "name": "Riflesso of the Tide",
+    "desc": "Scambia di posizione con un ally adjacent quando viene ingaggiato."
+  },
+  "Tessitore di Vortici": {
+    "name": "Tessitore di Vortici",
+    "desc": "Range 2 diagonal: colpisce a distanza 2 e trascina il bersaglio di 1 tile verso di sé."
+  },
+  "Tessitore d'Ombre": {
+    "name": "Tessitore d'Ombre",
+    "desc": "Tiro sfasante: se colpisce inverte la posizione del bersaglio con una tile libera."
+  },
+  "Corsaro delle Onde": {
+    "name": "Corsaro delle Onde",
+    "desc": "Spostamento rapido: può scattare fino a 2 tiles diagonali prima di colpire."
+  },
+  "Mistico di Vespera": {
+    "name": "Mistico di Vespera",
+    "desc": "Ogni volta che trascina o sposta un enemy, gli infligge 1 damage da distorsione."
+  },
+  "Sferzatore Gravitazionale": {
+    "name": "Sferzatore Gravitazionale",
+    "desc": "Spinge indietro di 2 tiles qualsiasi bersaglio che colpisce a distanza."
+  },
+  "Pungolatore Stellare": {
+    "name": "Pungolatore Stellare",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli; ignora riduzioni di damage e coperture."
+  },
+  "Danzatore dei Flussi": {
+    "name": "Danzatore dei Flussi",
+    "desc": "Schiva il primo attacco in mischia subito in ciascun round scambiandosi di tile."
+  },
+  "Arcanista di Flusso": {
+    "name": "Arcanista di Flusso",
+    "desc": "Range 3 diagonal: tira a lunga distanza lungo assi diagonali liberi senza counterattack."
+  },
+  "Medusa del Vuoto": {
+    "name": "Medusa of the Void",
+    "desc": "Stordimento: chi la colpisce in mischia non può muovere nel suo turno successivo."
+  },
+  "Nocchiero Celeste": {
+    "name": "Nocchiero Celeste",
+    "desc": "[1⚡]: teletrasporta un ally adjacent su una tile libera entro 2 passi."
+  },
+  "Scudiero di Corallo": {
+    "name": "Squire di Corallo",
+    "desc": "Ottiene +1 armatura se posizionato su una tile adjacent a un Altare."
+  },
+  "Sentinella dell'Eclissi": {
+    "name": "Sentinel dell'Eclissi",
+    "desc": "Freno: enemies che muovono adjacent a lei spendono entrambe le loro 2 Azioni."
+  },
+  "Catapulta a Trazione": {
+    "name": "Catapulta a Traction",
+    "desc": "Range 4 diagonal: scaglia proiettili a distanza 4; raddoppia i damage contro Altari."
+  },
+  "Kraken di Nebulosa": {
+    "name": "Kraken di Nebulosa",
+    "desc": "Trascina tutti i enemies entro raggio 2 verso di sé quando sferra un attacco."
+  },
+  "Leviatano dei Vuoti": {
+    "name": "Leviathan dei Vuoti",
+    "desc": "Occupa 1 tile ma proietta aura d'impatto: enemies adjacent pagano +1 Mana per agire."
+  },
+  "Colosso d'Ossidiana Fluida": {
+    "name": "Colossus d'Obsidian Fluida",
+    "desc": "Immune a damage da collisione; si sposta di 1 tile gratis se colpito da sortilegi."
+  },
+  "Singolarità Tascabile": {
+    "name": "Singolarità Pocket",
+    "desc": "Trascina una truppa nemica di 2 tiles in linea retta verso il Comandante."
+  },
+  "Pressione di Marea": {
+    "name": "Pressione of the Tide",
+    "desc": "Trascina 2 unità nemiche qualsiasi di 1 tile verso l'asse centrale della scacchiera."
+  },
+  "Deviazione Astrale": {
+    "name": "Deviazione Astrale",
+    "desc": "Reazione: quando un enemy dichiara una mossa verso di te, devia la destinazione di 1 asse."
+  },
+  "Collasso di Marea": {
+    "name": "Collapse of the Tide",
+    "desc": "Nemici entro 2 passi da un proprio Altare subiscono 2 damage e vengono respinti."
+  },
+  "Spostamento di Fase": {
+    "name": "Spostamento di Fase",
+    "desc": "Scambia istantaneamente di posizione 2 miniature amiche sulla plancia."
+  },
+  "Salto di Quanta": {
+    "name": "Salto di Quanta",
+    "desc": "Teletrasporta un'unità amica su una qualsiasi tile adjacent a un proprio Altare."
+  },
+  "Frattura Spazio-Temporale": {
+    "name": "Frattura Spazio-Temporal",
+    "desc": "Rimuove dal gioco un'unità per 1 intero round; riappare al round dopo nella stessa tile."
+  },
+  "Ritorno all'Origine": {
+    "name": "Ritorno all'Origine",
+    "desc": "Rimanda una miniatura nemica non-Comandante sulla sua riga di partenza (riga 8)."
+  },
+  "Marea Crescente": {
+    "name": "Tide Rising",
+    "desc": "Tutte le unità che muovono in diagonal ottengono +1 passo di movimento in questo round."
+  },
+  "Bolla di Vuoto": {
+    "name": "Bubble di Vuoto",
+    "desc": "Reazione: annulla un attacco contro un ally e lo sposta di 1 tile diagonal."
+  },
+  "Barriera di Risonanza": {
+    "name": "Barriera di Risonanza",
+    "desc": "Reazione: respinge l'attaccante di 3 tiles in linea retta (+2 damage se urta ostacoli)."
+  },
+  "Monolito Giurato di Tassa": {
+    "name": "Monolith Giurato di Tassa",
+    "desc": "+1 Mana. Sanzione: se distrutto dal enemy, l'avversario perde 1 Azione nel suo turno successivo."
+  },
+  "Altare della Decima": {
+    "name": "Altar della Decima",
+    "desc": "+1 Mana. Anatema: se distrutto dal enemy, l'avversario perde 2 Mana a turno per 2 round."
+  },
+  "Sigillo di Marmo Bianco": {
+    "name": "Sigil di Marble Bianco",
+    "desc": "+1 Mana. Finché è integro, l'avversario non può lanciare più di 1 sortilegio a turno."
+  },
+  "Pulpito della Regola": {
+    "name": "Pulpito della Regola",
+    "desc": "+1 Mana. I enemies che sostano entro 2 tiles da questo Altare non generano Sangue se muoiono."
+  },
+  "Obelisco dell'Indulto": {
+    "name": "Obelisco dell'Indulto",
+    "desc": "+1 Mana. Se sacrificato, rimuove tutte le alterazioni e penalità dalle tue unità."
+  },
+  "Censore Minore": {
+    "name": "Censore Minore",
+    "desc": "Silenziatore: rimuove passive, armature e abilità speciali ai enemies adjacent."
+  },
+  "Monaco del Voto": {
+    "name": "Monk del Vow",
+    "desc": "Voto di fermezza: le unità nemiche adjacent non possono ricevere aumenti di ATT o cure."
+  },
+  "Novizio della Regola": {
+    "name": "Novizio della Regola",
+    "desc": "Contrattacca sempre a 2 ATK se il enemy attaccante possiede più di 2 Sangue."
+  },
+  "Scriba Inquisitore": {
+    "name": "Scriba Inquisitor",
+    "desc": "Quando muore fa scartare 1 carta casuale dalla mano dell'avversario."
+  },
+  "Sentinella Silente": {
+    "name": "Sentinel Silente",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: blocca linee; contrattacca con 2 ATK solo se caricata direttamente."
+  },
+  "Portatore del Canone": {
+    "name": "Portatore del Canone",
+    "desc": "Gli allies adjacent non possono essere presi a bersaglio da magie nemiche a costo 1."
+  },
+  "Arbitro di Pegni": {
+    "name": "Arbiter di Pegni",
+    "desc": "Tassa di rappresaglia: se subisce damage sottrae 1 Sangue all'avversario."
+  },
+  "Inquisitore di Pegni": {
+    "name": "Inquisitor di Pegni",
+    "desc": "Tassa di Sangue: quando contrattacca con successo in mischia ruba 1 Sangue al enemy."
+  },
+  "Monaco Censore": {
+    "name": "Monk Censore",
+    "desc": "Le truppe nemiche adjacent pagano +1 Azione per muoversi via dalla sua tile."
+  },
+  "Custode delle Leggi": {
+    "name": "Custode delle Leggi",
+    "desc": "Immune a sortilegi diretti; trasferisce la sua immunità alle structures adjacent."
+  },
+  "Giudice di Prima Istanza": {
+    "name": "Giudice di Prima Istanza",
+    "desc": "Infligge 4 damage a pezzi enemies che non hanno ancora contrattaccato in questo round."
+  },
+  "Epuratore di Mana": {
+    "name": "Epuratore di Mana",
+    "desc": "Range 2: colpisce a distanza riducendo di 1 il Mana del enemy per il round successivo."
+  },
+  "Penitente Incatenato": {
+    "name": "Penitente Incatenato",
+    "desc": "Non può muoversi a meno che il controllore non spenda 1 Sangue oltre all'Azione."
+  },
+  "Guardiano della Decima": {
+    "name": "Guardiano della Decima",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra sottraendo 1 Sangue al giocatore avversario se adjacent a un enemy."
+  },
+  "Paladino del Silenzio": {
+    "name": "Paladin del Silence",
+    "desc": "Armatura: -1 damage; non può essere scavalcato da movimenti a Leap *(moves and leaps over pieces and obstacles in an L-pattern)*."
+  },
+  "Cerusico Giurato": {
+    "name": "Cerusico Giurato",
+    "desc": "[1⚡]: cura 2 HP al Comandante o a un'unità amica spendendo 1 Sangue."
+  },
+  "Dogmatico di Ferro": {
+    "name": "Dogmatico of Iron",
+    "desc": "Scatta di 2 tiles ortogonali per colpire enemies che hanno accumulato Sangue."
+  },
+  "Esecutore della Decima": {
+    "name": "Esecutore della Decima",
+    "desc": "Sentenza: Leap *(moves and leaps over pieces and obstacles in an L-pattern)*. Infligge 5 damage se il bersaglio ha già agito nel turno."
+  },
+  "Giustiziere Senza Volto": {
+    "name": "Justiciar Senza Volto",
+    "desc": "Castigo puro: Leap *(moves and leaps over pieces and obstacles in an L-pattern)*; i suoi attacchi ignorano armature fisiche e coperture."
+  },
+  "Archivista Supremo": {
+    "name": "Archivista Supremo",
+    "desc": "Range 2: blocca il lancio di sortilegi enemies entro 3 tiles attorno a sé."
+  },
+  "Colosso dell'Interdizione": {
+    "name": "Colossus dell'Interdizione",
+    "desc": "Tassa suprema: finché è in vita, l'avversario deve spendere 1 Mana extra per ogni attacco."
+  },
+  "Avatar del Giuramento": {
+    "name": "Avatar del Oath",
+    "desc": "Se distrutto, sigilla tutte le abilità attive del pezzo uccisore per il resto del match."
+  },
+  "Editto di Quarantena": {
+    "name": "Edict di Quarantena",
+    "desc": "Sigilla un'area 2x2 for 1 round: nessuna unità può entrarvi o attaccare attraverso."
+  },
+  "Editto di Confisca": {
+    "name": "Edict of Confiscation",
+    "desc": "Sottrae 1 Mana dalla riserva iniziale dell'avversario nel suo turno successivo."
+  },
+  "Sigillo di Confisca": {
+    "name": "Sigil of Confiscation",
+    "desc": "Sottrae 2 Sangue al enemy (infligge 2 damage al Comandante se a secco)."
+  },
+  "Interdizione di Legge": {
+    "name": "Interdizione di Law",
+    "desc": "Reazione: annulla e dissipa completamente un sortilegio enemy appena lanciato."
+  },
+  "Manto del Giudizio": {
+    "name": "Mantle del Giudizio",
+    "desc": "Reazione su attacco a Comandante: nega il damage e sottrae 1 Azione al turno enemy."
+  },
+  "Tassa Imperiale": {
+    "name": "Tassa Imperiale",
+    "desc": "L'avversario deve pagare 1 Sangue per ogni unità che muove nel suo prossimo turno."
+  },
+  "Anatema del Silenzio": {
+    "name": "Anathema of Silence",
+    "desc": "Rimuove permanentemente il testo di abilità di un'unità nemica non-Comandante."
+  },
+  "Confisca Forzata": {
+    "name": "Confiscation Forced",
+    "desc": "Distrugge un Altare enemy se l'avversario controlla più Altari di te."
+  },
+  "Sentenza Inappellabile": {
+    "name": "Sentenza Inappellabile",
+    "desc": "Distrugge istantaneamente una truppa nemica che ha sferrato un attacco in questo round."
+  },
+  "Veto Inquisitorio": {
+    "name": "Veto Inquisitorio",
+    "desc": "Reazione: nega l'attivazione di un Rito d'Armi o abilità [1⚡] nemica."
+  },
+  "Giudizio Immediato": {
+    "name": "Giudizio Immediato",
+    "desc": "Reazione: quando un enemy muove adjacent al Comandante, subisce 2 damage immediati."
+  },
+  "Altare": {
+    "name": "Altar",
+    "desc": "+1 Mana/turno. Struttura solida impassabile. Copertura: -1 physical damage adjacent."
+  },
+  "Vena Tettorica Instabile": {
+    "name": "Vena Tettorica Instabile",
+    "desc": "+2 Mana/turno! Fragile (4 HP): se distrutto infligge 2 damage al Comandante ally."
+  },
+  "Altare del Patto di Sangue": {
+    "name": "Altar del Pact di Blood",
+    "desc": "+2 Mana/turno! Subisci 1 damage at start of turn se incassi il secondo Mana."
+  },
+  "Il Cuore della Griglia": {
+    "name": "Il Cuore della Griglia",
+    "desc": "Mitico: +2 Mana e +1 Sangue. Solo tiles centrali. Se sconfitto si converte al enemy!"
+  },
+  "Monolito dell'Eclissi Totale": {
+    "name": "Monolith dell'Eclissi Totale",
+    "desc": "+1 Mana. Tutti i sortilegi enemies costano +1 Mana addizionale finché è integro."
+  },
+  "Monolito di Basalto": {
+    "name": "Monolith di Basalto",
+    "desc": "+1 Mana. Immune a sortilegi diretti enemies (non bersagliabile da Frantumare)."
+  },
+  "Pilastro delle Terre Aride": {
+    "name": "Pilastro delle Terre Aride",
+    "desc": "+1 Mana. Fornisce copertura a 360 gradi alle unità amiche adjacent."
+  },
+  "Sorgente Primordiale": {
+    "name": "Sorgente Primordiale",
+    "desc": "+1 Mana. Rigenera 1 HP at start of turn all'unità amica con meno salute adjacent."
+  },
+  "Altare dell'Assedio": {
+    "name": "Altar dell'Assedio",
+    "desc": "+1 Mana. Le truppe con tiro a distanza adjacent ottengono +1 damage contro Altari."
+  },
+  "Tomba Anonima": {
+    "name": "Tomba Anonima",
+    "desc": "+1 Mana. Genera 1 Segnalino Sangue per chiunque la demolisca per primo."
+  },
+  "Recluta di Leva": {
+    "name": "Recruit di Leva",
+    "desc": "Fanteria economica per occupare le tiles chiave iniziali."
+  },
+  "Scudiero Rovinato": {
+    "name": "Squire Rovinato",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: non attacca attivamente; contrattacca solo se colpito."
+  },
+  "Ladro di Tombe": {
+    "name": "Ladro di Tombe",
+    "desc": "Passo Diagonale: muove e attacca solo lungo le diagonali libere."
+  },
+  "Segugio Randagio": {
+    "name": "Segugio Randagio",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: muove fino a 2 tiles ortogonali e attacca subito."
+  },
+  "Sentinella delle Mura": {
+    "name": "Sentinel delle Mura",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: contrattacca a 2 ATK solo se ingaggiata in mischia."
+  },
+  "Schermagliatore Randagio": {
+    "name": "Schermagliatore Randagio",
+    "desc": "Unità multi-asse: muove di 1 tile in qualsiasi direzione."
+  },
+  "Mastino da Guerra": {
+    "name": "Mastino da Guerra",
+    "desc": "Cacciatore rapido: muove fino a 2 tiles con Rush *(can move and attack on the same turn it enters play)*."
+  },
+  "Tagliagole": {
+    "name": "Tagliagole",
+    "desc": "Colpo letale: ignora armature nel primo turno di ingaggio."
+  },
+  "Disertore Reclutato": {
+    "name": "Disertore Reclutato",
+    "desc": "Muove di 1 tile gratis all'inizio della partita."
+  },
+  "Cacciatore di Ratti": {
+    "name": "Cacciatore di Ratti",
+    "desc": "Ottiene +1 ATK se attacca unità con salute pari o inferiore a 2 HP."
+  },
+  "Strillone delle Strade": {
+    "name": "Strillone delle Strade",
+    "desc": "Alla morte rivela le prime 2 carte del mazzo enemy."
+  },
+  "Esploratore Cieco": {
+    "name": "Esploratore Cieco",
+    "desc": "Muove solo in diagonal; ignora la debolezza da schieramento."
+  },
+  "Minatore Randagio": {
+    "name": "Minatore Randagio",
+    "desc": "Infligge 3 damage contro structures e barriere solide."
+  },
+  "Guerriero Tribale": {
+    "name": "Guerriero Tribale",
+    "desc": "+1 ATK durante il counterattack se combatte adjacent a un ally."
+  },
+  "Cane da Pastore": {
+    "name": "Cane da Pastore",
+    "desc": "Può saltare sopra una pedina alleata durante il movimento."
+  },
+  "Picchiere della Plebe": {
+    "name": "Pikeman della Plebe",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: attacca a 2 tiles in linea retta senza counterattack."
+  },
+  "Ragazzo di Trincea": {
+    "name": "Ragazzo of the Trench",
+    "desc": "Può scambiare posizione con una structure adjacent a costo 1 Azione."
+  },
+  "Sentinella di Campagna": {
+    "name": "Sentinel di Campagna",
+    "desc": "Subisce -1 damage se posizionata nella propria metà campo."
+  },
+  "Mercenario a Giornata": {
+    "name": "Mercenario a Giornata",
+    "desc": "Costo economico ma non può contrattaccare se attaccato."
+  },
+  "Guida delle Paludi": {
+    "name": "Guida delle Paludi",
+    "desc": "Immune a Voragini e terreni dannosi sulla scacchiera."
+  },
+  "Mercenario Veterano": {
+    "name": "Mercenario Veteran",
+    "desc": "+1 ATK addizionale (3 ATK effettivi) durante il counterattack."
+  },
+  "Giavellottiere Cieco": {
+    "name": "Giavellottiere Cieco",
+    "desc": "Range 2 orthogonal: attacca a 2 tiles senza subire counterattack."
+  },
+  "Arciere Cieco": {
+    "name": "Arciere Cieco",
+    "desc": "Range 2 orthogonal: tiro a distanza lungo assi liberi."
+  },
+  "Esploratore delle Cripte": {
+    "name": "Esploratore delle Cripte",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli, truppe e Altari come il cavallo."
+  },
+  "Picchiere Mercenario": {
+    "name": "Pikeman Mercenario",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: attacca a 2 tiles ortogonali senza counterattack."
+  },
+  "Esploratore a Cavallo": {
+    "name": "Esploratore a Cavallo",
+    "desc": "Balzo scacchistico a L: scavalca pezzi, ostacoli e Altari."
+  },
+  "Monaco Mendicante": {
+    "name": "Monk Mendicant",
+    "desc": "Elemosina: fa pescare 1 carta al controllore quando viene distrutto."
+  },
+  "Alchimista Dissidente": {
+    "name": "Alchimista Dissidente",
+    "desc": "Pozza tossica: alla morte avvelena la propria tile per 2 turni."
+  },
+  "Baluardo di Rovina": {
+    "name": "Bulwark di Rovina",
+    "desc": "Ancorato al suolo: immune to pushes, trascinamenti e damage da urto."
+  },
+  "Balestriere d'Élite": {
+    "name": "Crossbowman d'Élite",
+    "desc": "Mira Fissa (Range 3): colpisce fino a 3 tiles ortogonali libere senza counterattack."
+  },
+  "Spadaccino Errante": {
+    "name": "Spadaccino Errante",
+    "desc": "Duellante: infligge 4 damage se il bersaglio non ha allies adjacent."
+  },
+  "Lanciere a Cavallo": {
+    "name": "Spearman a Cavallo",
+    "desc": "Carica d'Reach *(can strike 2 tiles in a straight line without taking counterattack)*: Leap *(moves and leaps over pieces and obstacles in an L-pattern)* e Gittata orthogonal 2 senza counterattack."
+  },
+  "Custode del Tempio": {
+    "name": "Custode del Tempio",
+    "desc": "Baluardo mobile: allies e Altari adjacent subiscono -1 damage da attacchi."
+  },
+  "Duellante di Rovina": {
+    "name": "Duellante di Rovina",
+    "desc": "Maestro di Flanking *(deals bonus damage if target is also engaged by an ally)*: +2 damage se attacca con Aggiramento Tattico."
+  },
+  "Carrettiere da Trincea": {
+    "name": "Carrettiere da Trench",
+    "desc": "Scorta protetta: quando muove traina un ally adjacent nella tile liberata."
+  },
+  "Assassino di Tombe": {
+    "name": "Assassino di Tombe",
+    "desc": "Colpo invisibile: se attacca in diagonal, il bersaglio non contrattacca mai."
+  },
+  "Automa Disertore": {
+    "name": "Automaton Disertore",
+    "desc": "Scudo arcano: annulla automaticamente il primo sortilegio enemy subito."
+  },
+  "Balestriere a Cavallo": {
+    "name": "Crossbowman a Cavallo",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* & Range 2: salta ostacoli e tira a distanza orthogonal."
+  },
+  "Medico di Guerra": {
+    "name": "Medico di Guerra",
+    "desc": "[1⚡]: cura 2 HP a un ally adjacent."
+  },
+  "Bracconiere": {
+    "name": "Bracconiere",
+    "desc": "Range 2: ottiene +1 ATK contro bestie o segugi."
+  },
+  "Ufficiale di Ventura": {
+    "name": "Ufficiale di Ventura",
+    "desc": "Le reclute e unità a costo 1 adjacent ottengono +1 ATK."
+  },
+  "Spadaccino con Stocco": {
+    "name": "Spadaccino con Stocco",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (lineare): scatta di 2 tiles in linea retta per attaccare."
+  },
+  "Tagliagole Esperto": {
+    "name": "Tagliagole Esperto",
+    "desc": "Infligge 5 damage se attacca alle spalle di un'unità già ingaggiata."
+  },
+  "Guardiano delle Porte": {
+    "name": "Guardiano delle Porte",
+    "desc": "Immobilizza for 1 turn il primo enemy che muove adjacent a lui."
+  },
+  "Cavaliere Solitario": {
+    "name": "Knight Solitario",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: ottiene +1 ATK se non ha allies entro 2 tiles."
+  },
+  "Fanatico di Pietra": {
+    "name": "Fanatico di Pietra",
+    "desc": "Immune a veleni e Voragini; non può essere spinto."
+  },
+  "Mago di Trincea": {
+    "name": "Mago of the Trench",
+    "desc": "Range 2: il suo colpo infligge damage magico che ignora armature."
+  },
+  "Geniere Dissidente": {
+    "name": "Sapper Dissidente",
+    "desc": "[1⚡]: piazza una mina su una tile libera (2 damage a chi vi passa)."
+  },
+  "Ladro di Bestiame": {
+    "name": "Ladro di Bestiame",
+    "desc": "Ruba 1 Sangue all'avversario se distrugge una bestia o segugio."
+  },
+  "Veterano Sfregiato": {
+    "name": "Veteran Sfregiato",
+    "desc": "Contrattacca sempre, anche se il colpo subito è letale."
+  },
+  "Schermagliatore con Rete": {
+    "name": "Schermagliatore con Rete",
+    "desc": "Range 2: intrappola il bersaglio impedendogli di muoversi for 1 round."
+  },
+  "Arciere Scelto": {
+    "name": "Arciere Scelto",
+    "desc": "Range 3 orthogonal libera senza subire counterattack."
+  },
+  "Cavalcagrifi": {
+    "name": "Cavalcagrifi",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* & Volo *(scavalca pedine e ostacoli)*: scavalca ostacoli muovendo di 2 passi diagonali."
+  },
+  "Lottatore delle Fosse": {
+    "name": "Lottatore delle Fosse",
+    "desc": "Spinge indietro di 1 tile qualsiasi bersaglio che colpisce in mischia."
+  },
+  "Chierico Errante": {
+    "name": "Cleric Errante",
+    "desc": "Quando muore cura 3 HP al Comandante ally."
+  },
+  "Golia di Rifiuti": {
+    "name": "Golia di Rifiuti",
+    "desc": "Frantumatore: damage raddoppiati (6 damage base) contro Altari e structures."
+  },
+  "Cavaliere Senz'Armi": {
+    "name": "Knight Senz'Armi",
+    "desc": "Fendente d'Urto: Leap *(moves and leaps over pieces and obstacles in an L-pattern)*; infligge 1 damage ad area ai enemies all'atterraggio."
+  },
+  "Guardiano dell'Archivio": {
+    "name": "Guardiano dell'Archivio",
+    "desc": "Tassa: enemies adjacent pagano +1 Mana per attivare abilità con Azioni."
+  },
+  "Balista da Campo": {
+    "name": "Balista da Field",
+    "desc": "Range 3 orthogonal libera senza subire counterattack difensivo."
+  },
+  "Veterano di Mille Assedi": {
+    "name": "Veteran di Mille Assedi",
+    "desc": "Contrattacco letale: infligge +2 ATK addizionali (5 ATK) in counterattack."
+  },
+  "Juggernaut di Rifiuti": {
+    "name": "Juggernaut di Rifiuti",
+    "desc": "Trample *(pushes back the defender and claims their square)*: spinge indietro il pezzo colpito e occupa la sua tile."
+  },
+  "Colosso di Rame": {
+    "name": "Colossus di Rame",
+    "desc": "Monolito vivente: genera anche +1 Mana at start of turn finché è in vita."
+  },
+  "Titano di Basalto": {
+    "name": "Titano di Basalto",
+    "desc": "Steadfast *(immune to pushes, collisions and Chasms)*: demolisce muri al passaggio; immune to pushes e voragini."
+  },
+  "Gigante delle Rocce": {
+    "name": "Gigante delle Rocce",
+    "desc": "Spazza via: quando colpisce in mischia danneggia anche le tiles ai fianchi."
+  },
+  "Mangiatore di Uomini": {
+    "name": "Mangiatore di Uomini",
+    "desc": "Forza bruta: attacca con 4 ATK ma subisce +1 damage da attacchi a distanza."
+  },
+  "Catapulta a Molla": {
+    "name": "Catapulta a Molla",
+    "desc": "Range 3: infligge 4 damage a structures e barriere."
+  },
+  "Behemoth Corazzato": {
+    "name": "Behemoth Armored",
+    "desc": "Armatura pesante: riduce di -1 ogni damage subito da qualsiasi fonte."
+  },
+  "Rinoceronte d'Assedio": {
+    "name": "Rinoceronte d'Assedio",
+    "desc": "Carica: infligge +2 damage se muove di 2 tiles prima di attaccare."
+  },
+  "Manticora Selvatica": {
+    "name": "Manticora Selvatica",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* e spina velenosa a distanza 2 orthogonal senza counterattack."
+  },
+  "Condottiero Senza Corona": {
+    "name": "Condottiero Senza Corona",
+    "desc": "Tutti gli allies entro 2 tiles ottengono +1 ATK."
+  },
+  "Frantumare la Pietra": {
+    "name": "Shatter the Stone",
+    "desc": "Distrugge istantaneamente 1 Altare o Muro enemy entro 4 tiles dal Comandante."
+  },
+  "Marcia Forzata": {
+    "name": "Forced March",
+    "desc": "Muove 1 truppa alleata di 1 tile orthogonal extra a costo 0 Azioni Tattiche."
+  },
+  "Carica Sfondante": {
+    "name": "Carica Sfondante",
+    "desc": "Muove un'unità di 1 passo extra e le conferisce +1 ATK sul prossimo attacco."
+  },
+  "Salasso Crudele": {
+    "name": "Cruel Bloodletting",
+    "desc": "3 direct damage a un'unità ferita o a costo <= 2 entro 3 tiles."
+  },
+  "Barricata Improvvisata": {
+    "name": "Improvised Barricade",
+    "desc": "Evoca un Muro di Detriti solido (0 ATK / 3 HP) su una tile libera entro 3 passi."
+  },
+  "Sguardo del Monolito": {
+    "name": "Gaze of the Monolith",
+    "desc": "Blocca completamente movimento e attacchi di un enemy fino al prossimo turno."
+  },
+  "Pozza di Sangue": {
+    "name": "Pozza di Blood",
+    "desc": "Incanta una tile: chiunque vi transiti conferisce 2 Sangue al controllore."
+  },
+  "Genio del Geniere": {
+    "name": "Engineer del Sapper",
+    "desc": "Ripristina 3 HP a un Altare o Muro ally entro 3 passi dal Comandante."
+  },
+  "Rito di Comunione": {
+    "name": "Rite of Communion",
+    "desc": "Pesca 2 carte (draws 3 cards se il Comandante ha meno di 10 HP rimasti)."
+  },
+  "Furia dei Relitti": {
+    "name": "Furia dei Relitti",
+    "desc": "Danni diretti pari alle unità morte in questo round a una truppa entro 3 passi."
+  },
+  "Spaccatura Terrestre": {
+    "name": "Earthen Fracture",
+    "desc": "Apre una Voragine permanente su una tile libera entro 3 passi dal Comandante."
+  },
+  "Fendenti Incrociati": {
+    "name": "Cross Strikes",
+    "desc": "Per questo turno, tutti gli attacchi con Flanking *(deals bonus damage if target is also engaged by an ally)* infliggono +2 damage extra."
+  },
+  "Giuramento Ancestrale": {
+    "name": "Ancestral Oath",
+    "desc": "Pesca 3 carte dal Grimorio e rigenera 4 HP al tuo Comandante."
+  },
+  "Contro-Urto": {
+    "name": "Contro-Urto",
+    "desc": "Reazione su attacco mischia: riduce di 2 il damage e respinge l'attaccante (+2 damage urto)."
+  },
+  "Tagliola da Campo": {
+    "name": "Tagliola da Field",
+    "desc": "Trappola invisibile: il primo enemy che vi entra subisce 2 damage e si ferma."
+  },
+  "Passo Falso": {
+    "name": "Passo Falso",
+    "desc": "Reazione: quando un enemy dichiara una mossa, riduci il suo movimento a 0 per il round."
+  },
+  "Rinvigorire": {
+    "name": "Invigorate",
+    "desc": "Un'unità alleata che ha già agito in questo round può muovere di 1 tile extra."
+  },
+  "Saccheggio Rapido": {
+    "name": "Quick Plunder",
+    "desc": "Se hai distrutto una structure nemica in questo round, incassi +2 Mana immediati."
+  },
+  "Nebbia di Guerra": {
+    "name": "Nebbia di Guerra",
+    "desc": "Tutti gli attacchi a distanza sono impediti per 1 intero round di gioco."
+  },
+  "Provocazione": {
+    "name": "Provocazione",
+    "desc": "Costringe una truppa nemica entro 2 tiles ad attaccare l'ally bersaglio nel suo turno."
+  },
+  "Monolito di Granito Nero": {
+    "name": "Black Granite Monolith",
+    "desc": "+1 Mana. 9 HP. Steadfast *(immune to pushes, collisions and Chasms)*: non subisce mai damage doppi da Arieti o macchine d'assedio."
+  },
+  "Faglia d'Ossidiana": {
+    "name": "Obsidian Rift",
+    "desc": "+2 Mana! Se distrutto, trasforma permanentemente la propria tile in Voragine."
+  },
+  "Torre degli Arpioni": {
+    "name": "Harpoon Tower",
+    "desc": "+1 Mana. Range 3 orthogonal: at end of turn trascina di 1 tile verso di sé un enemy a tiro."
+  },
+  "Muro di Piastre Fuso": {
+    "name": "Molten Plate Wall",
+    "desc": "+1 Mana. Gli allies adjacent a questo muro sono immuni al Flanking *(deals bonus damage if target is also engaged by an ally)*(accerchiamento)."
+  },
+  "Redotta del Cavaliere": {
+    "name": "Knight's Redoubt",
+    "desc": "+1 Mana. Le truppe alleate con Leap *(moves and leaps over pieces and obstacles in an L-pattern)* possono partire da questa tile saltando 1 passo extra."
+  },
+  "Picconiere di Faglia": {
+    "name": "Rift Pickman",
+    "desc": "Infligge 4 damage a structures e barricate se attacca da una tile adjacent."
+  },
+  "Guardia di Magma": {
+    "name": "Magma Guard",
+    "desc": "Armatura fusa: subisce -1 physical damage e infligge 1 damage riflesso a chi lo colpisce in mischia."
+  },
+  "Scudiero Pesante": {
+    "name": "Heavy Squire",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: 0 ATK / 6 HP. Blocca completamente la linea di carica di cavalli e segugi."
+  },
+  "Geniere da Breccia": {
+    "name": "Breach Sapper",
+    "desc": "[1⚡]: piazza una Carica Esplosiva su una structure adjacent (3 damage at end of turn)."
+  },
+  "Balestriere di Trincea": {
+    "name": "Trench Crossbowman",
+    "desc": "Range 2 orthogonal: infligge 2 damage se spara stando adjacent a un Altare ally."
+  },
+  "Sentinella Rinforzata": {
+    "name": "Reinforced Sentinel",
+    "desc": "Non può essere spinta o deviata. Se urta un ostacolo, non subisce damage da collisione."
+  },
+  "Spezzatore di Garek": {
+    "name": "Spezzatore di Garek",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra bloccando for 1 round il movimento di tutti i enemies orthogonally adjacent."
+  },
+  "Picchiere d'Ossidiana": {
+    "name": "Pikeman d'Obsidian",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)* (Range 2): se colpisce un'unità con armatura, ignora la riduzione di damage."
+  },
+  "Cavaliere Corazzato di Garek": {
+    "name": "Knight Armored di Garek",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: ottiene +1 armatura fisica permanente se atterra adjacent a un Altare ally."
+  },
+  "Martellatore Pesante": {
+    "name": "Martellatore Heavy",
+    "desc": "Schianto: spinge indietro di 2 tiles il bersaglio in mischia (+2 damage urto)."
+  },
+  "Custode della Frattura": {
+    "name": "Custode della Frattura",
+    "desc": "Le Voragini adjacent a questa unità sono considerate ponti calpestabili solo per gli allies."
+  },
+  "Balestriere a Doppia Corda": {
+    "name": "Crossbowman a Doppia Corda",
+    "desc": "Range 3 orthogonal: spara a 3 tiles; se non muove nel turno, può sferrare due attacchi distinti."
+  },
+  "Veterano della Voragine": {
+    "name": "Veteran della Chasm",
+    "desc": "+2 ATK extra se combatte contro un'unità posizionata a bordo plancia o vicino a una Voragine."
+  },
+  "Alabardiere Pesante": {
+    "name": "Halberdier Heavy",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)* (Range 2): impedisce ai enemies di compiere Balzi a L nelle tiles che controlla."
+  },
+  "Geniere da Fortezza": {
+    "name": "Sapper da Fortress",
+    "desc": "[1⚡]: erige una Barricata solida (0 ATK / 3 HP) su una tile libera adjacent."
+  },
+  "Scudiero della Faglia": {
+    "name": "Squire della Rift",
+    "desc": "Subisce i damage al posto del Comandante Garek se si trova entro 2 tiles da lui."
+  },
+  "Campione Spezzatore": {
+    "name": "Campione Spezzatore",
+    "desc": "Breach *(deals massive damage to enemy Altars and Walls)*: demolisce armature nemiche al primo colpo inferto."
+  },
+  "Golia di Ossidiana": {
+    "name": "Golia di Obsidian",
+    "desc": "Titanico: armatura fissa -1. Quando muore si spacca in due Blocchi di Granito (4 HP ciascuno)."
+  },
+  "Ariete Cataclismatico": {
+    "name": "Cataclysmic Ram",
+    "desc": "Breach *(deals massive damage to enemy Altars and Walls)*: 8 damage ad Altari. Se distrugge una structure, danneggia i enemies attorno."
+  },
+  "Balista Pesante da Fortezza": {
+    "name": "Balista Heavy da Fortress",
+    "desc": "Range 3: tiro in linea retta che trapassa il primo bersaglio colpendo anche quello retrostante."
+  },
+  "Carro Corazzato da Breccia": {
+    "name": "Carro Armored da Breach",
+    "desc": "Trample *(pushes back the defender and claims their square)*: attraversa pedine nemiche di costo 1-2 spingendole ai lati della sua corsia."
+  },
+  "Mastodonte d'Acciaio": {
+    "name": "Mastodonte d'Steel",
+    "desc": "Non può subire più di 2 damage da un singolo attacco o sortilegio."
+  },
+  "Faglia Improvvisa": {
+    "name": "Sudden Rift",
+    "desc": "Apre una Voragine permanente su una tile libera entro 3 passi dal Comandante."
+  },
+  "Impatto Tettonico": {
+    "name": "Impatto Tettonico",
+    "desc": "Infligge 2 damage a tutte le unità adjacent a muri o Altari e le respinge di 1 tile."
+  },
+  "Salasso di Piastre": {
+    "name": "Bloodletting di Plates",
+    "desc": "Rimuovi l'armatura da un ally per conferirgli +2 ATK immediati in questo round."
+  },
+  "Riparazione di Garek": {
+    "name": "Riparazione di Garek",
+    "desc": "Ripristina 4 HP a un Altare ally o a una macchina d'assedio."
+  },
+  "Muraglia di Scudi": {
+    "name": "Shield Wall",
+    "desc": "Tutte le unità alleate guadagnano +1 armatura temporanea fino all'inizio del prossimo turno."
+  },
+  "Carica Inarrestabile": {
+    "name": "Carica Inarrestabile",
+    "desc": "Un colosso ally muove di 2 passi extra e travolge il primo ostacolo che incontra."
+  },
+  "Bastione Spezzato": {
+    "name": "Broken Bastion",
+    "desc": "Distruggi un tuo muro o blocco per pescare 2 carte dal Grimorio."
+  },
+  "Ruggito d'Ossidiana": {
+    "name": "Ruggito d'Obsidian",
+    "desc": "Tutti i enemies adjacent a Garek vengono spinti indietro di 2 passi (+2 damage urto)."
+  },
+  "Pietrificazione": {
+    "name": "Petrification",
+    "desc": "Trasforma una truppa nemica ferita in un Muro solido (0 ATK / 4 HP) permanente."
+  },
+  "Contro-Sfondamento": {
+    "name": "Contro-Sfondamento",
+    "desc": "Reazione: quando un enemy carica un ally, nega la carica e gli infligge 3 damage."
+  },
+  "Scudo Fratturato": {
+    "name": "Shield Fratturato",
+    "desc": "Reazione: riduce a 0 il damage subito da un attacco; scaglia schegge infliggendo 2 damage all'attaccante."
+  },
+  "Cimitero Putrescente": {
+    "name": "Cimitero Putrescente",
+    "desc": "+1 Mana. I enemies che transitano sulle tiles adjacent subiscono 1 damage e perdono 1 movimento."
+  },
+  "Nido della Nutrice": {
+    "name": "Nido della Nutrice",
+    "desc": "+1 Mana. All'inizio del tuo turno genera gratuitamente un Larvone Infetto (1/1 con Rush *(can move and attack on the same turn it enters play)*) adjacent."
+  },
+  "Calderone di Pece": {
+    "name": "Calderone di Pece",
+    "desc": "+1 Mana. Se distrutto, sparge pece bollente nelle 4 tiles attorno (2 damage a chiunque vi sosti)."
+  },
+  "Altare dei Vermi": {
+    "name": "Altar dei Vermi",
+    "desc": "+2 Mana! Drawback: alla fine del tuo turno infligge 1 damage a una tua truppa a caso."
+  },
+  "Tumulo d'Ossa": {
+    "name": "Tumulo d'Bones",
+    "desc": "+1 Mana. Rilascia 2 Segnalini Sangue se sacrificato volontariamente dal controllore."
+  },
+  "Larvone Infetto": {
+    "name": "Infected Plague Worm",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (diagonal): muove in diagonal e attacca subito; alla morte avvelena la tile."
+  },
+  "Parassita Sepolcrale": {
+    "name": "Parassita Sepolcrale",
+    "desc": "Se muore attaccando in mischia, si attacca al bersaglio infliggendogli 1 damage at start of turn."
+  },
+  "Sciame di Tarme": {
+    "name": "Sciame di Tarme",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (omnidirezionale): muove ovunque di 1 passo e attacca subito; muore dopo l'attacco."
+  },
+  "Scheletro di Trincea": {
+    "name": "Skeleton of the Trench",
+    "desc": "Se distrutto da armi contundenti o da mischia si ricompone con 1 HP all'inizio del round dopo."
+  },
+  "Cane Infetto": {
+    "name": "Cane Infected",
+    "desc": "Scatta di 2 tiles ortogonali; se distrugge una truppa nemica guarisce 1 HP."
+  },
+  "Guscio di Morbida": {
+    "name": "Guscio di Morbida",
+    "desc": "Detonazione Diagonale: alla morte infligge 2 damage alle 4 tiles diagonali adjacent."
+  },
+  "Nutrice di Morbida": {
+    "name": "Nutrice di Morbida",
+    "desc": "Passo Diagonale: quando una truppa alleata muore entro 2 tiles, guadagna permanentemente +1 ATK."
+  },
+  "Ghoul Vorace": {
+    "name": "Ghoul Vorace",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* & Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: 2 ATK. Se attacca un'unità ferita non subisce counterattack."
+  },
+  "Inquisitore delle Ceneri": {
+    "name": "Inquisitor delle Ashes",
+    "desc": "Range 2 orthogonal: i suoi colpi lasciano braci ardenti sulla tile colpita."
+  },
+  "Mangiatore di Carogne": {
+    "name": "Mangiatore di Carogne",
+    "desc": "[1⚡]: consuma un Cimitero o una truppa morta sulla sua tile per ottenere +2 ATK fisso."
+  },
+  "Banshee Urlante": {
+    "name": "Banshee Urlante",
+    "desc": "Range 2 diagonal: riduce di -1 l'ATT del bersaglio colpito fino alla fine del round."
+  },
+  "Sacerdotessa della Piaga": {
+    "name": "Sacerdotessa della Piaga",
+    "desc": "Range 2: trasforma la tile bersaglio in Cimitero permanente spendendo 1 Sangue."
+  },
+  "Spettro Putrido": {
+    "name": "Wraith Putrido",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli; se atterra adjacent al Comandante enemy gli sottrae 1 Sangue."
+  },
+  "Necro-Geniere": {
+    "name": "Necro-Sapper",
+    "desc": "[1⚡]: fa detonare un Altare ally infliggendo 4 damage a tutti i pezzi attorno."
+  },
+  "Biacco delle Fosse": {
+    "name": "Biacco delle Fosse",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: scatta di 2 passi diagonali; velenoso (1 damage at start of turn al enemy ferito)."
+  },
+  "Cavaliere Putrefatto": {
+    "name": "Knight Putrefatto",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: se distrugge una truppa nemica genera un Cimitero sulla tile del caduto."
+  },
+  "Guerriero di Morbida": {
+    "name": "Guerriero di Morbida",
+    "desc": "Infligge 5 damage se attacca un enemy che staziona sopra un Cimitero."
+  },
+  "Verme Behemoth": {
+    "name": "Verme Behemoth",
+    "desc": "Scava nel sottosuolo: può muovere attraverso muri e Altari distruggendoli al passaggio."
+  },
+  "Abominio Putrescente": {
+    "name": "Abominio Putrescente",
+    "desc": "Aura pestilenziale: tutte le unità adjacent at start of turn subiscono 1 damage velenoso."
+  },
+  "Banshee Madre": {
+    "name": "Banshee Madre",
+    "desc": "Range 3 diagonal: colpisce a distanza 3 lungo diagonali libere senza counterattack."
+  },
+  "Carro Funebre": {
+    "name": "Carro Funeral",
+    "desc": "Raccoglitore: ottieni 1 Sangue extra ogni volta che un'unità qualsiasi muore sulla plancia."
+  },
+  "Colosso di Ceneri": {
+    "name": "Colossus di Ashes",
+    "desc": "Alla morte esplode infliggendo 2 damage a tutti i enemies entro 2 passi di distanza."
+  },
+  "Infestazione di Vermi": {
+    "name": "Infestazione di Vermi",
+    "desc": "Genera 3 Cimiteri su tiles libere a scelta; ciascuno infligge 1 damage ai enemies che vi passano."
+  },
+  "Masticazione Rapida": {
+    "name": "Masticazione Swift",
+    "desc": "Distruggi un tuo pezzo a costo 1 per curare 3 HP a un'altra truppa o a Morbida."
+  },
+  "Rianimazione Putrescente": {
+    "name": "Rianimazione Putrescente",
+    "desc": "Rimetti in gioco dal Cimitero un colosso a costo 4 con 3 HP su una tile libera adjacent."
+  },
+  "Nube di Larve": {
+    "name": "Cloud of Maggots",
+    "desc": "Acceca un'unità nemica: la sua gittata massima è ridotta a 1 for 1 round."
+  },
+  "Contagio": {
+    "name": "Contagion",
+    "desc": "Infligge 1 damage a un bersaglio; se muore in questo turno, il damage si diffonde a catena attorno."
+  },
+  "Patto Sepolcrale": {
+    "name": "Pact Sepolcrale",
+    "desc": "Pesca 2 carte dal Grimorio e genera 1 Cimitero sotto la posizione del Comandante."
+  },
+  "Scoppio di Braciere": {
+    "name": "Scoppio di Braciere",
+    "desc": "Fai brillare tutti i Cimiteri: ciascun Cimitero infligge 2 damage alle unità che vi sostano sopra."
+  },
+  "Marea di Larve": {
+    "name": "Tide of Maggots",
+    "desc": "Evoca 3 Larvoni Infetti (1/1 con Rush *(can move and attack on the same turn it enters play)*) adjacent a Morbida o ad Altari."
+  },
+  "Carne Putrida": {
+    "name": "Flesh Rotten",
+    "desc": "Conferisce +2 HP massimi a una truppa delle Ceneri ma ne riduce l'ATT di 1."
+  },
+  "Ritorsione Putrescente": {
+    "name": "Ritorsione Putrescente",
+    "desc": "Reazione: quando un ally muore in mischia, trasforma la tile in Cimitero e infligge 2 damage."
+  },
+  "Muro di Cadaveri": {
+    "name": "Wall di Cadaveri",
+    "desc": "Reazione: evoca istantaneamente un Muro di Ossa (3 HP) davanti a una carica nemica."
+  },
+  "Occhio del Vortice": {
+    "name": "Occhio del Vortex",
+    "desc": "+1 Mana. Respinge di 1 tile qualsiasi unità nemica che entri nelle tiles adjacent."
+  },
+  "Singolarità Stabile": {
+    "name": "Singolarità Stabile",
+    "desc": "+2 Mana! Drawback: at start of turn attira di 1 passo verso di sé il pezzo ally più vicino."
+  },
+  "Faro delle Maree": {
+    "name": "Faro delle Maree",
+    "desc": "+1 Mana. Aumenta di +1 la gittata di tutte le truppe alleate con tiro a distanza diagonal."
+  },
+  "Barriera di Rifrazione": {
+    "name": "Barriera di Rifrazione",
+    "desc": "+1 Mana. I tiri a distanza enemies che attraversano le sue tiles adjacent falliscono automaticamente."
+  },
+  "Condotto di Kaelen": {
+    "name": "Condotto di Kaelen",
+    "desc": "+1 Mana. Kaelen può usare la sua abilità di scambio posizione anche attraverso questo Altare."
+  },
+  "Sonda Devettrice": {
+    "name": "Sonda Devettrice",
+    "desc": "Respinge di 1 passo qualsiasi truppa nemica che tenti di attaccarla frontalmente."
+  },
+  "Pattugliatore Stellare": {
+    "name": "Pattugliatore Stellare",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (diagonal): si muove in diagonal e sferra attacchi fulminei al turno 1."
+  },
+  "Sonda Gravitazionale": {
+    "name": "Sonda Gravitazionale",
+    "desc": "Range 2: non infligge damage; trascina il pezzo bersaglio di 1 tile verso di sé."
+  },
+  "Scivolatore dei Vortici": {
+    "name": "Scivolatore dei Vortici",
+    "desc": "Può saltare sopra una Voragine senza cadervi dentro durante il movimento diagonal."
+  },
+  "Sentinella Astrale": {
+    "name": "Sentinel Astrale",
+    "desc": "Non può subire damage da impatto contro muri o structures."
+  },
+  "Nave da Schermaglia": {
+    "name": "Nave da Schermaglia",
+    "desc": "Ottiene +1 ATK se attacca dallo stesso asse diagonal di Kaelen."
+  },
+  "Vorticista di Kaelen": {
+    "name": "Vorticista di Kaelen",
+    "desc": "Doppio passo orthogonal: spinge di 1 tile qualsiasi bersaglio che colpisce in mischia."
+  },
+  "Tessitore di Singolarità": {
+    "name": "Tessitore di Singolarità",
+    "desc": "Range 2 diagonal: spara a distanza 2 e scambia la posizione del bersaglio con un vuoto."
+  },
+  "Tiratore Stellare": {
+    "name": "Tiratore Stellare",
+    "desc": "Range 3 diagonal: tira a lunga gittata diagonal senza subire counterattack difensivo."
+  },
+  "Cavalleria di Comete": {
+    "name": "Cavalleria di Comete",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra respingendo le truppe nemiche adjacent di 1 tile."
+  },
+  "Mago Gravitazionale": {
+    "name": "Mago Gravitazionale",
+    "desc": "Range 2: [1⚡] inverte la posizione di due miniature nemiche adjacent tra loro."
+  },
+  "Corsaro dei Flussi": {
+    "name": "Corsaro dei Flussi",
+    "desc": "Scatta di 2 passi diagonali; ottiene +1 ATK se attacca con Aggiramento (Flanking *(deals bonus damage if target is also engaged by an ally)*)."
+  },
+  "Deviatore di Flussi": {
+    "name": "Deviatore di Flussi",
+    "desc": "Riflette il primo attacco a distanza subito in ogni round verso una tile adjacent."
+  },
+  "Nocchiere del Vortice": {
+    "name": "Nocchiere del Vortex",
+    "desc": "Consente alle truppe amiche adjacent di muovere spendendo 1 passo extra."
+  },
+  "Spadaccino Gravitazionale": {
+    "name": "Spadaccino Gravitazionale",
+    "desc": "Quando colpisce in mischia trascina il difensore nella tile che ha appena lasciato."
+  },
+  "Sacerdote dell'Ossidiana Stellare": {
+    "name": "Priest of Obsidian Stellare",
+    "desc": "Range 2: scambia la propria posizione con quella di un Altare ally spendendo 1 Azione."
+  },
+  "Sentinella del Vortice": {
+    "name": "Sentinel del Vortex",
+    "desc": "I enemies adjacent non possono compiere attacchi a distanza contro altri bersagli."
+  },
+  "Leviatano del Vortice": {
+    "name": "Leviathan del Vortex",
+    "desc": "Trascina tutti i enemies entro raggio 2 verso di sé prima di sferrare il suo attacco."
+  },
+  "Catapulta a Gravità Inversa": {
+    "name": "Catapulta a Gravità Inversa",
+    "desc": "Range 4 diagonal: tira a distanza 4 scavalcando qualsiasi ostacolo sulla linea di tiro."
+  },
+  "Colosso Sfasatore": {
+    "name": "Colossus Sfasatore",
+    "desc": "Può scambiare posizione con un'unità nemica se la porta a 0 HP in combattimento."
+  },
+  "Golia di Singolarità": {
+    "name": "Golia di Singolarità",
+    "desc": "Devastazione: infligge 6 damage a muri e Altari; crea una Voragine alla distruzione della structure."
+  },
+  "Titano delle Onde Nere": {
+    "name": "Titano delle Onde Nere",
+    "desc": "Inarrestabile: spinge indietro di 2 tiles tutti i enemies che incontra lungo il suo tragitto."
+  },
+  "Faglia Gravitazionale Rapida": {
+    "name": "Rift Gravitazionale Swift",
+    "desc": "Inverte istantaneamente la posizione di 2 unità qualsiasi sulla plancia."
+  },
+  "Trazione Forzata": {
+    "name": "Forced Traction",
+    "desc": "Trascina un'unità nemica di 2 tiles ortogonali verso il pezzo ally più vicino."
+  },
+  "Onda d'Urto Astrale": {
+    "name": "Onda d'Urto Astrale",
+    "desc": "Respinge tutti i enemies adjacent a Kaelen di 2 passi (+2 damage se impattano ostacoli)."
+  },
+  "Sfasamento di Kaelen": {
+    "name": "Sfasamento di Kaelen",
+    "desc": "Kaelen scambia posizione con una sua truppa senza spendere Azioni Tattiche."
+  },
+  "Vortice Temporale": {
+    "name": "Temporal Vortex",
+    "desc": "Ricarica 1 Azione Tattica per questo round spendendo 3 Segnalini Sangue."
+  },
+  "Prisma di Distorsione": {
+    "name": "Prism di Distortion",
+    "desc": "Tutti gli attacchi a distanza allies ottengono +1 gittata fino alla fine del round."
+  },
+  "Bolla Sfasante": {
+    "name": "Phasing Bubble",
+    "desc": "Rende un ally immune ad attacchi fisici for 1 turn; non può attaccare durante l'effetto."
+  },
+  "Spinta nel Vuoto": {
+    "name": "Spinta nel Vuoto",
+    "desc": "Spinge una miniatura nemica di 2 passi: se finisce in una Voragine, viene rimossa dal gioco."
+  },
+  "Corrente di Marea": {
+    "name": "Corrente of the Tide",
+    "desc": "Muove 2 pedine amiche di 1 tile diagonal gratis."
+  },
+  "Deviazione Istantanea": {
+    "name": "Deviazione Istantanea",
+    "desc": "Reazione: quando un enemy ti attacca a distanza, devia il colpo su un'altra unità a portata."
+  },
+  "Riflesso del Vuoto": {
+    "name": "Riflesso of the Void",
+    "desc": "Reazione: scambia di posto Kaelen con l'attaccante prima che il damage venga calcolato."
+  },
+  "Sigillo della Legge": {
+    "name": "Sigil of the Law",
+    "desc": "+1 Mana. Se l'avversario guadagna 3+ Sangue in un turno, subisce 2 damage immediati."
+  },
+  "Cella di Giudizio": {
+    "name": "Cella di Giudizio",
+    "desc": "+1 Mana. Le truppe nemiche adjacent non possono usare abilità [1⚡] o Riti."
+  },
+  "Tassa di Pietra": {
+    "name": "Tassa di Pietra",
+    "desc": "+2 Mana! Drawback: all'inizio del turno devi possedere almeno 1 Sangue o subisci 1 damage."
+  },
+  "Colonna dell'Inquisizione": {
+    "name": "Colonna dell'Inquisizione",
+    "desc": "+1 Mana. Rimuove permanentemente la parola chiave Rush *(can move and attack on the same turn it enters play)* a tutti i enemies che entrano."
+  },
+  "Cattedrale Sbarrata": {
+    "name": "Cattedrale Sbarrata",
+    "desc": "+1 Mana. Non può essere bersagliata da magie o tiri a distanza enemies."
+  },
+  "Censore della Legge": {
+    "name": "Censore of the Law",
+    "desc": "I enemies adjacent non possono usare sortilegi istantanei di Reazione."
+  },
+  "Chierico di Giustizia": {
+    "name": "Cleric di Giustizia",
+    "desc": "Cura 1 HP al Comandante ogni volta che un'unità nemica muore senza generare Sangue."
+  },
+  "Guardia Inquisitoria": {
+    "name": "Guard Inquisitoria",
+    "desc": "Armatura fissa -1 contro attacchi provenienti da unità con costo 3 o superiore."
+  },
+  "Balestriere Inquisitore": {
+    "name": "Crossbowman Inquisitor",
+    "desc": "Range 2 orthogonal: infligge +1 damage se il bersaglio possiede abilità attive [1⚡]."
+  },
+  "Novizio del Voto": {
+    "name": "Novizio del Vow",
+    "desc": "Contrattacca sempre a 2 ATK; muove esclusivamente lungo le diagonali libere."
+  },
+  "Sentinella Dogmatica": {
+    "name": "Sentinel Dogmatica",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: i enemies adjacent non possono compiere mosse a doppio passo o balzi a L."
+  },
+  "Justiciar Minore": {
+    "name": "Justiciar Minore",
+    "desc": "Ogni volta che contrattacca in mischia, annulla le passive del bersaglio fino at end of turn."
+  },
+  "Arbitro di Legge": {
+    "name": "Arbiter di Law",
+    "desc": "Se ferito fa pagare 1 Mana extra all'avversario sul suo prossimo schieramento di truppe."
+  },
+  "Inquisitore d'Ossidiana": {
+    "name": "Inquisitor d'Obsidian",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra infliggendo 1 damage a tutti i enemies che possiedono Sangue non speso."
+  },
+  "Cavaliere del Dogma": {
+    "name": "Knight del Dogma",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: immune to pushes e trascinamenti; blocca i Riti dei enemies adjacent."
+  },
+  "Monaco Tassatore": {
+    "name": "Monk Tassatore",
+    "desc": "All'inizio del turno avversario sottrae 1 Sangue dalla riserva del enemy."
+  },
+  "Balestriere Giudicante": {
+    "name": "Crossbowman Giudicante",
+    "desc": "Range 3: tiro d'inquisizione. Se colpisce un'unità con Rush *(can move and attack on the same turn it enters play)*, la elimina sul colpo."
+  },
+  "Custode della Sentenza": {
+    "name": "Custode della Sentenza",
+    "desc": "Doppio passo orthogonal: infligge 4 damage a pezzi enemies che hanno già agito nel round."
+  },
+  "Cerusico dell'Inquisizione": {
+    "name": "Cerusico dell'Inquisizione",
+    "desc": "[1⚡]: cura 3 HP al Comandante spendendo 1 Sangue rubato all'avversario."
+  },
+  "Paladino Giurato": {
+    "name": "Paladin Giurato",
+    "desc": "Armatura fissa -1; riflette 1 damage da mischia verso l'attaccante se colpito."
+  },
+  "Dogmatico d'Acciaio": {
+    "name": "Dogmatico d'Steel",
+    "desc": "Le unità nemiche adjacent non possono ricevere aumenti di ATT o armature temporanee."
+  },
+  "Esecutore Minore": {
+    "name": "Esecutore Minore",
+    "desc": "Passo Diagonale: infligge 5 damage contro pezzi enemies che non hanno compagni adjacent."
+  },
+  "Giudice Supremo": {
+    "name": "Giudice Supremo",
+    "desc": "Sentenza di morte: [1 Azione + 3 Sangue] distrugge all'istante un'unità non-Comandante a vista."
+  },
+  "Colosso Dogmatico": {
+    "name": "Colossus Dogmatico",
+    "desc": "Aura di silenzio: l'avversario non può giocare sortilegi fintanto che è entro 3 tiles dal Colosso."
+  },
+  "Esecutore d'Ossidiana": {
+    "name": "Esecutore d'Obsidian",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: salta ostacoli; i suoi attacchi trapassano qualsiasi tipo di barriera o armatura."
+  },
+  "Cavaliere del Giudizio": {
+    "name": "Knight del Giudizio",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra infliggendo 2 damage al pezzo enemy con più PV entro 2 passi."
+  },
+  "Avatar della Legge": {
+    "name": "Avatar of the Law",
+    "desc": "Ogni volta che l'avversario sferra un attacco, deve pagare 1 Mana o subire 2 direct damage."
+  },
+  "Sigillo di Kael": {
+    "name": "Seal of Kael",
+    "desc": "Blocca completamente i Riti d'Armi e le abilità speciali del Comandante enemy for 1 round."
+  },
+  "Confisca Totale": {
+    "name": "Total Confiscation",
+    "desc": "Azzera la riserva di Sangue dell'avversario; cura il tuo Comandante di 2 HP per ogni Sangue tolto."
+  },
+  "Quarantena di Faglia": {
+    "name": "Quarantena of the Rift",
+    "desc": "Sigilla una tile per il resto del match: non può essere attraversata né occupata."
+  },
+  "Decreto d'Interdizione": {
+    "name": "Decreto d'Interdizione",
+    "desc": "L'avversario non può schierare più di 1 carta dalla mano nel suo turno successivo."
+  },
+  "Tassa sulle Armi": {
+    "name": "Tassa sulle Armi",
+    "desc": "Il prossimo attacco dichiarato dall'avversario costa 1 Mana addizionale."
+  },
+  "Verdetto Immediato": {
+    "name": "Verdict Immediato",
+    "desc": "Infligge 3 direct damage a una truppa nemica che ha già compiuto un'azione in questo turno."
+  },
+  "Voto di Silenzio": {
+    "name": "Vow of Silence",
+    "desc": "Nessun giocatore può lanciare sortilegi non-Reazione fino all'inizio del prossimo round."
+  },
+  "Manto di Marmo": {
+    "name": "Mantle di Marble",
+    "desc": "Conferisce Scudo Totale a un Altare ally: previene la prossima fonte di damage su di esso."
+  },
+  "Castigo della Legge": {
+    "name": "Castigo of the Law",
+    "desc": "Infligge 4 damage a un'unità nemica; se muore, l'avversario non guadagna Segnalini Sangue."
+  },
+  "Veto Inappellabile": {
+    "name": "Veto Inappellabile",
+    "desc": "Reazione: annulla e scarta un sortilegio enemy; infligge 2 damage al Comandante enemy."
+  },
+  "Giudizio Riflesso": {
+    "name": "Giudizio Riflesso",
+    "desc": "Reazione: quando un ally subisce damage letale, infligge lo stesso damage all'attaccante."
+  },
+  "Fornace di Magma Vivo": {
+    "name": "Fornace of Magma Vivo",
+    "desc": "+1 Mana. Quando cade un Altare ally, Ignis ottiene +1 ATK fisso e la Fornace eroga +1 Mana extra."
+  },
+  "Calderone di Scorie Fuso": {
+    "name": "Calderone di Slag Molten",
+    "desc": "+2 Mana! Se distrutto, trasforma tutte le 4 tiles ortogonali in lava dannosa (1 damage a chi passa)."
+  },
+  "Incudine di Faglia": {
+    "name": "Anvil of the Rift",
+    "desc": "+1 Mana. Gli automi allies possono essere schierati direttamente adjacent a questa Incudine."
+  },
+  "Muro di Scorie Incandescenti": {
+    "name": "Wall di Slag Incandescenti",
+    "desc": "+1 Mana. Infligge 1 damage a qualsiasi unità nemica che tenti di attaccarlo o oltrepassarlo."
+  },
+  "Sfiato a Vapore": {
+    "name": "Sfiato a Vapore",
+    "desc": "+1 Mana. Respinge indietro di 1 passo qualsiasi enemy che sferri un attacco in mischia adjacent."
+  },
+  "Rottame Esplosivo": {
+    "name": "Rottame Esplosivo",
+    "desc": "Detonazione metallica: alla morte infligge 2 damage a una structure o Altare adjacent."
+  },
+  "Scoria Vivente": {
+    "name": "Scoria Living",
+    "desc": "Può fondersi con un altro automa adjacent donandogli +1 ATK / +2 HP permanentemente."
+  },
+  "Ragno da Fucina": {
+    "name": "Ragno da Forge",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: muove ovunque di 1 passo e attacca subito; ripara 1 HP a un Altare se lo tocca."
+  },
+  "Puntone d'Ossidiana": {
+    "name": "Puntone d'Obsidian",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: blocca linee; se distrutto lascia un Blocco solido da 3 HP."
+  },
+  "Automa Minatore": {
+    "name": "Automaton Minatore",
+    "desc": "[1⚡]: distrugge una Voragine trasformandola in terreno normale calpestabile."
+  },
+  "Costrutto Bruciante": {
+    "name": "Costrutto Bruciante",
+    "desc": "Infligge 1 damage da bruciatura all'attaccante ogni volta che riceve un attacco in mischia."
+  },
+  "Martellatore di Ignis": {
+    "name": "Martellatore di Ignis",
+    "desc": "Fucina d'impatto: infligge 5 damage ad Altari e muri; spinge indietro i pezzi enemies."
+  },
+  "Colatore di Magma": {
+    "name": "Colatore of Magma",
+    "desc": "Range 2: spara magma fluido a distanza 2; lascia una Voragine di lava sulla tile."
+  },
+  "Balestriere a Fornace": {
+    "name": "Crossbowman a Fornace",
+    "desc": "Range 2: i suoi dardi infuocati ignorano coperture fornite da muri o structures."
+  },
+  "Centauro di Ghisa": {
+    "name": "Centauro di Cast Iron",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra spargendo schegge di ghisa (1 damage a tutti i enemies adjacent)."
+  },
+  "Automa Demolitore": {
+    "name": "Automaton Demolitore",
+    "desc": "Se distrugge una structure nemica, il controllore incassa immediatamente +2 Mana."
+  },
+  "Fonditore d'Ossidiana": {
+    "name": "Fonditore d'Obsidian",
+    "desc": "[1⚡]: distrugge un Altare ally per conferire permanentemente +2 ATK a tutti gli automi."
+  },
+  "Automa a Vapore Pesante": {
+    "name": "Automaton a Vapore Heavy",
+    "desc": "Doppio passo orthogonal: rilascia fumo denso (non bersagliabile da tiri a distanza)."
+  },
+  "Saldatore da Battaglia": {
+    "name": "Saldatore da Battaglia",
+    "desc": "[1⚡]: ripristina 3 HP a una macchina d'assedio o a un Altare ally."
+  },
+  "Scavatore a Trivella": {
+    "name": "Scavatore a Trivella",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: scatta di 2 passi ortogonali; ignora completamente le armature del bersaglio."
+  },
+  "Costrutto Corazzato di Ghisa": {
+    "name": "Costrutto Armored di Cast Iron",
+    "desc": "Armatura pesante fissa: subisce sempre -1 damage da ogni attacco fisico."
+  },
+  "Guardiano della Fucina": {
+    "name": "Guardiano della Forge",
+    "desc": "Mentre difende un Altare adjacent, contrattacca con 4 ATK effettivi."
+  },
+  "Fornace Vivente di Ignis": {
+    "name": "Fornace Living di Ignis",
+    "desc": "Conta sia come Colosso che come Altare (+1 Mana). A fine turno infligge 1 damage ad area attorno a sé."
+  },
+  "Colosso d'Ossidiana Fusa": {
+    "name": "Colossus d'Obsidian Fusa",
+    "desc": "Devastazione: il damage letale in eccesso trapassa il bersaglio colpendo la tile dietro."
+  },
+  "Cannone Cataclismatico": {
+    "name": "Cannone Cataclysmic",
+    "desc": "Range 4 orthogonal: tiro d'assedio devastante; distrugge qualsiasi Altare colpito in 1 colpo."
+  },
+  "Golia di Ghisa": {
+    "name": "Golia di Cast Iron",
+    "desc": "Immune a veleni, spinte e trascinamenti. Spinge indietro i pezzi enemies che carica."
+  },
+  "Titano delle Fornaci": {
+    "name": "Titano delle Fornaci",
+    "desc": "Può distruggere un Altare ally per compiere un attacco aggiuntivo a costo 0 Azioni."
+  },
+  "Eruzione di Scorie Rapida": {
+    "name": "Swift Slag Eruption",
+    "desc": "Distrugge un proprio Altare infliggendo 4 damage a tutti i enemies entro 2 tiles."
+  },
+  "Fusione di Emergenza": {
+    "name": "Emergency Meltdown",
+    "desc": "Sacrifica un blocco o rottame per pescare 2 carte e infliggere 2 damage alle tiles adjacent."
+  },
+  "Tempra d'Ossidiana": {
+    "name": "Obsidian Temper",
+    "desc": "Conferisce +2 armatura temporanea a un automa ally per questo round."
+  },
+  "Sovraccarico di Vapore": {
+    "name": "Sovraccarico di Vapore",
+    "desc": "Un automa ally muove di 2 passi extra ortogonali e spinge il primo ostacolo toccato."
+  },
+  "Riciclo Istantaneo": {
+    "name": "Instant Recycling",
+    "desc": "Rimuovi un automa distrutto per incassare immediatamente +2 Mana spendibili subito."
+  },
+  "Ignizione di Ignis": {
+    "name": "Ignizione di Ignis",
+    "desc": "Anima permanentemente un Altare in un costrutto semovente 4/5 che attacca subito."
+  },
+  "Colata di Magma": {
+    "name": "Colata of Magma",
+    "desc": "Inonda una riga della scacchiera di lava: chiunque vi transiti subisce 2 damage immediati."
+  },
+  "Martellata Sismica": {
+    "name": "Martellata Sismica",
+    "desc": "Infligge 3 direct damage a una structure o a un'unità che staziona su un muro."
+  },
+  "Fucina da Campo": {
+    "name": "Field Forge",
+    "desc": "Schiera immediatamente un blocco di scorie solido (4 HP) su una tile libera."
+  },
+  "Raffreddamento d'Urgenza": {
+    "name": "Raffreddamento d'Urgenza",
+    "desc": "Reazione: quando un automa subisce damage letale, sopravvive con 1 HP diventando solido."
+  },
+  "Scoppio di Caldaia": {
+    "name": "Scoppio di Caldaia",
+    "desc": "Reazione: alla distruzione di un automa, infligge 3 area damage a tutti i pezzi attorno."
+  },
+  "Monolito della Frattura": {
+    "name": "Monolith della Frattura",
+    "desc": "+2 Mana! Fragile (5 HP): se distrutto, collassa generando una Voragine permanente."
+  },
+  "Altare dell'Ossidiana Nera": {
+    "name": "Altar of Obsidian Nera",
+    "desc": "+1 Mana. 8 HP. Riflette 1 damage da mischia a chiunque lo attacchi direttamente."
+  },
+  "Faro di Guerra": {
+    "name": "Faro di Guerra",
+    "desc": "+1 Mana. Gli allies adjacent infliggono +1 damage quando attaccano bersagli a distanza."
+  },
+  "Trincea Scavata": {
+    "name": "Trench Scavata",
+    "desc": "+1 Mana. Le truppe che sostano su questa structure sono immuni a spinte e cariche."
+  },
+  "Altare del Salasso": {
+    "name": "Altar del Bloodletting",
+    "desc": "+2 Mana! Pedaggio: all'inizio del turno perdi 1 Sangue (se ne hai zero subisci 1 damage)."
+  },
+  "Muro di Detriti Pesanti": {
+    "name": "Wall di Debris Pesanti",
+    "desc": "+1 Mana. Blocco solido impassabile; blocca completamente qualsiasi linea di tiro."
+  },
+  "Pulpito delle Braci": {
+    "name": "Pulpito of Embers",
+    "desc": "+1 Mana. Chi distrugge questo Altare subisce 2 damage immediati da ustione."
+  },
+  "Monolito dell'Avamposto": {
+    "name": "Monolith dell'Avamposto",
+    "desc": "+1 Mana. Consente di schierare miniature amiche a costo 1 direttamente adjacent ad esso."
+  },
+  "Altare dei Sacrifici": {
+    "name": "Altar dei Sacrifici",
+    "desc": "+1 Mana. Rilascia 3 Segnalini Sangue anziché zero se viene distrutto da un proprio sortilegio."
+  },
+  "Santuario Sfondato": {
+    "name": "Santuario Sfondato",
+    "desc": "+1 Mana. Fa pescare 1 carta al primo giocatore che muove una truppa adjacent ad esso."
+  },
+  "Mercenario d'Ossidiana": {
+    "name": "Mercenario d'Obsidian",
+    "desc": "Taglio netto: 2 ATK ma non può contrattaccare se attaccato in mischia."
+  },
+  "Sentinella della Frattura": {
+    "name": "Sentinel della Frattura",
+    "desc": "Immune a Voragini; non può essere trascinata o deviata da magie nemiche."
+  },
+  "Segugio di Faglia": {
+    "name": "Segugio of the Rift",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: scatta fino a 2 tiles ortogonali e colpisce subito al turno 1."
+  },
+  "Arciere di Ventura": {
+    "name": "Arciere di Ventura",
+    "desc": "Range 2 orthogonal: tiro leggero a distanza lungo corridoi liberi."
+  },
+  "Recluta con Picca Corta": {
+    "name": "Recruit con Picca Corta",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: attacca a 2 tiles in linea retta senza subire counterattack."
+  },
+  "Scudiero della Barricata": {
+    "name": "Squire della Barricade",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: blocca linee; contrattacca con 2 ATK se caricato frontalmente."
+  },
+  "Geniere Minatore": {
+    "name": "Sapper Minatore",
+    "desc": "Infligge 3 damage ad Altari e barriere solide."
+  },
+  "Ladro della Voragine": {
+    "name": "Ladro della Chasm",
+    "desc": "Passo Diagonale: muove solo lungo le diagonali libere; scavalca le Voragini."
+  },
+  "Schermagliatore a Piedi": {
+    "name": "Schermagliatore a Piedi",
+    "desc": "Muove in qualsiasi direzione (orthogonal o diagonal) di 1 passo."
+  },
+  "Cacciatore di Teste": {
+    "name": "Cacciatore di Teste",
+    "desc": "Range 2 diagonal: tiro angolare senza counterattack difensivo."
+  },
+  "Tagliaborse": {
+    "name": "Tagliaborse",
+    "desc": "Ruba 1 Sangue al giocatore enemy se lo colpisce in mischia."
+  },
+  "Fante Spadaccino": {
+    "name": "Infantryman Spadaccino",
+    "desc": "Unità standard da prima linea con buon bilanciamento attacco/difesa."
+  },
+  "Esploratore delle Rovine": {
+    "name": "Esploratore delle Rovine",
+    "desc": "Riconoscimento: rivela la prima carta del mazzo ally at start of turn."
+  },
+  "Veterano delle Paludi": {
+    "name": "Veteran delle Paludi",
+    "desc": "Subisce -1 damage se posizionato su una tile d'acqua o palude."
+  },
+  "Bravaccio da Taverna": {
+    "name": "Bravaccio da Taverna",
+    "desc": "Combattente da rissa economico e aggressivo nelle prime schermaglie."
+  },
+  "Guerriero con Scudo Tondo": {
+    "name": "Guerriero con Shield Tondo",
+    "desc": "Contrattacca sempre per primo se attaccato da un'altra truppa a costo 1."
+  },
+  "Balestriere Cieco da Fossa": {
+    "name": "Crossbowman Cieco da Pit",
+    "desc": "Range 2: non contrattacca mai se attaccato in mischia."
+  },
+  "Carrettiere Solitario": {
+    "name": "Carrettiere Solitario",
+    "desc": "Muove di 2 passi ortogonali; può trasportare una truppa amica adjacent."
+  },
+  "Monaco Errante": {
+    "name": "Monk Errante",
+    "desc": "Quando muore cura 2 HP a un ally adjacent."
+  },
+  "Puntone di Faglia": {
+    "name": "Puntone of the Rift",
+    "desc": "Garrison *(cannot perform active attacks; counterattacks only when struck in melee)*: non può muoversi dopo essere stato schierato."
+  },
+  "Veterano d'Ossidiana": {
+    "name": "Veteran d'Obsidian",
+    "desc": "+1 ATK addizionale se contrattacca contro unità dotate di armatura."
+  },
+  "Balestriere d'Assedio": {
+    "name": "Crossbowman d'Assedio",
+    "desc": "Range 3 orthogonal: infligge 4 damage se colpisce Altari o structures."
+  },
+  "Cavaliere d'Ossidiana": {
+    "name": "Knight d'Obsidian",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: atterra spingendo indietro il difensore di 1 tile (+2 damage urto)."
+  },
+  "Picchiere Pesante": {
+    "name": "Pikeman Heavy",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)* (Range 2): infligge +1 damage contro enemies a cavallo o con Leap *(moves and leaps over pieces and obstacles in an L-pattern)*."
+  },
+  "Duellante d'Ossidiana": {
+    "name": "Duellante d'Obsidian",
+    "desc": "Scatta di 2 passi diagonali; infligge 5 damage se attacca un enemy isolato."
+  },
+  "Lottatore da Trincea": {
+    "name": "Lottatore da Trench",
+    "desc": "Spinge indietro di 1 tile qualsiasi pezzo colpito in mischia."
+  },
+  "Balestriere a Cavallo Scelto": {
+    "name": "Crossbowman a Cavallo Scelto",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* e Range 2 orthogonal senza subire counterattack difensivo."
+  },
+  "Monaco Eremita": {
+    "name": "Monk Eremita",
+    "desc": "Elemosina: fa pescare 2 carte al controllore se viene distrutto da un colosso."
+  },
+  "Custode della Voragine": {
+    "name": "Custode della Chasm",
+    "desc": "Ancorato: le unità nemiche non possono spingerlo dentro Voragini."
+  },
+  "Arciere Composito": {
+    "name": "Arciere Composito",
+    "desc": "Range 3 orthogonal lungo corridoi liberi; ignora le armature nemiche."
+  },
+  "Spadaccino con Scudo": {
+    "name": "Spadaccino con Shield",
+    "desc": "Armatura fissa: riduce di -1 ogni damage subito da attacchi frontali."
+  },
+  "Cacciatore di Mostri": {
+    "name": "Cacciatore di Mostri",
+    "desc": "Ottiene +2 ATK extra se attacca colossi con costo 4 o superiore."
+  },
+  "Geniere da Demolizione": {
+    "name": "Sapper da Demolizione",
+    "desc": "Infligge 5 damage contro qualsiasi structure solida nemica."
+  },
+  "Assassino d'Ombra": {
+    "name": "Assassino d'Shadow",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* (diagonal): salta fino a 2 passi diagonali e attacca senza counterattack."
+  },
+  "Medico da Campo Esperto": {
+    "name": "Medico da Field Esperto",
+    "desc": "[1⚡]: cura 3 HP al Comandante o a un ally adjacent."
+  },
+  "Ufficiale Veterano": {
+    "name": "Ufficiale Veteran",
+    "desc": "Tutte le truppe a costo 1 entro 2 passi ottengono +1 ATK e +1 movimento."
+  },
+  "Schermagliatore a Cavallo": {
+    "name": "Schermagliatore a Cavallo",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: può ritirarsi di 1 tile dopo aver sferrato il suo attacco."
+  },
+  "Lanciere da Trincea": {
+    "name": "Spearman da Trench",
+    "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: impedisce alle truppe nemiche di compiere movimenti a doppio passo attorno a sé."
+  },
+  "Guerriero con Mazza Chiodata": {
+    "name": "Guerriero con Mazza Chiodata",
+    "desc": "I suoi colpi spaccano le armature nemiche rimuovendole permanentemente."
+  },
+  "Fanatico delle Rovine": {
+    "name": "Fanatico delle Rovine",
+    "desc": "Rush *(can move and attack on the same turn it enters play)*: scatta di 2 tiles ortogonali per sferrare un attacco suicida."
+  },
+  "Balestriere Pesante Scelto": {
+    "name": "Crossbowman Heavy Scelto",
+    "desc": "Range 3 orthogonal libera: 3 damage senza counterattack."
+  },
+  "Guardia Giurata Reale": {
+    "name": "Guard Sworn Reale",
+    "desc": "Assorbe i damage inflitti al Comandante se staziona entro 1 tile da lui."
+  },
+  "Cavaliere del Falco": {
+    "name": "Knight del Falco",
+    "desc": "Rush *(can move and attack on the same turn it enters play)* & Leap *(moves and leaps over pieces and obstacles in an L-pattern)*: muove come un cavallo e attacca subito nel turno di spawn."
+  },
+  "Duellante con Daga": {
+    "name": "Duellante con Daga",
+    "desc": "Contrattacca sempre per primo quando viene attaccato in mischia."
+  },
+  "Tiratore Scelto da Breccia": {
+    "name": "Tiratore Scelto da Breach",
+    "desc": "Range 3: i suoi tiri attraversano muri e structures senza perdere potenza."
+  },
+  "Mercenario Senza Terra": {
+    "name": "Mercenario Senza Terra",
+    "desc": "+1 ATK se combatte nella metà campo avversaria."
+  },
+  "Scudiero delle Cripte": {
+    "name": "Squire delle Cripte",
+    "desc": "Immune a veleni e damage riflessi; protegge le structures adjacent."
+  },
+  "Pattinatore di Cenere": {
+    "name": "Pattinatore of Ashes",
+    "desc": "Muove di 2 passi diagonali gratis se transita su tiles occupate da macerie."
+  },
+  "Guerriero con Spadone": {
+    "name": "Guerriero con Spadone",
+    "desc": "Spazza: quando attacca in mischia danneggia anche le 2 tiles ai fianchi del bersaglio."
+  },
+  "Balestriere a Rotella": {
+    "name": "Crossbowman a Rotella",
+    "desc": "Range 2: spara a distanza 2 e può muovere di 1 passo dopo aver attaccato."
+  },
+  "Picchiere a Cavallo": {
+    "name": "Pikeman a Cavallo",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* & Reach *(can strike 2 tiles in a straight line without taking counterattack)*: salta ostacoli e colpisce a distanza 2 orthogonal."
+  },
+  "Veterano delle Tombe": {
+    "name": "Veteran delle Tombe",
+    "desc": "Guadagna +1 ATK ogni volta che un'altra truppa muore nel round."
+  },
+  "Cacciatore delle Fosse": {
+    "name": "Cacciatore delle Fosse",
+    "desc": "Range 2: immobilizza for 1 round il bersaglio colpito."
+  },
+  "Duellante Sfregiato": {
+    "name": "Duellante Sfregiato",
+    "desc": "Contrattacca con 4 ATK se la sua salute è ridotta a metà."
+  },
+  "Alchimista da Trincea": {
+    "name": "Alchimista da Trench",
+    "desc": "Range 2: scaglia fuoco liquido creando terreno dannoso sulla tile colpita."
+  },
+  "Golia d'Ossidiana": {
+    "name": "Golia d'Obsidian",
+    "desc": "Frantumatore: 8 damage contro structures. Respinge indietro qualsiasi pezzo enemy."
+  },
+  "Titano di Faglia": {
+    "name": "Titano of the Rift",
+    "desc": "Steadfast *(immune to pushes, collisions and Chasms)*: immune to pushes; calpesta e cancella Voragini trasformandole in solido."
+  },
+  "Cavaliere del Dragone": {
+    "name": "Knight del Dragone",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* e soffio a distanza 2 orthogonal senza subire counterattack."
+  },
+  "Balista da Assedio a Doppia Corsa": {
+    "name": "Balista da Assedio a Doppia Corsa",
+    "desc": "Range 3 orthogonal: infligge 6 damage ad Altari e muri."
+  },
+  "Veterano Inviolabile": {
+    "name": "Veteran Inviolabile",
+    "desc": "Armatura pesante fissa: riduce di -1 tutti i damage subiti da ogni fonte."
+  },
+  "Juggernaut d'Assalto": {
+    "name": "Juggernaut d'Assalto",
+    "desc": "Trample *(pushes back the defender and claims their square)*: spinge indietro il difensore e occupa istantaneamente la sua tile."
+  },
+  "Colosso Monolitico": {
+    "name": "Colossus Monolitico",
+    "desc": "Conta anche come Altare (+1 Mana/turno); non può essere mosso contro la sua volontà."
+  },
+  "Behemoth di Roccia": {
+    "name": "Behemoth di Roccia",
+    "desc": "Quando attacca danneggia anche le tiles adjacent al bersaglio principale."
+  },
+  "Catapulta da Faglia": {
+    "name": "Catapulta da Rift",
+    "desc": "Range 3: se colpisce un Altare, distrugge anche un muro adjacent."
+  },
+  "Ogre delle Caverne": {
+    "name": "Ogre delle Caverne",
+    "desc": "Forza devastante: 5 ATK fisici; subisce +1 damage da attacchi a distanza."
+  },
+  "Rinoceronte Corazzato": {
+    "name": "Rinoceronte Armored",
+    "desc": "Carica pesante: infligge +2 damage se muove di 2 passi prima di attaccare."
+  },
+  "Manticora d'Ossidiana": {
+    "name": "Manticora d'Obsidian",
+    "desc": "Leap *(moves and leaps over pieces and obstacles in an L-pattern)* e Range 2: tira aculei velenosi che ignorano riduzioni di armatura."
+  },
+  "Condottiero Supremo": {
+    "name": "Condottiero Supremo",
+    "desc": "Tutti gli allies entro 2 passi ottengono +1 ATK e +1 damage durante il counterattack."
+  },
+  "Mastodonte delle Trincee": {
+    "name": "Mastodonte delle Trincee",
+    "desc": "Armatura titanica: subisce sempre -1 physical damage da ogni fonte."
+  },
+  "Colosso delle Rovine": {
+    "name": "Colossus delle Rovine",
+    "desc": "Spazza via: spinge di 2 tiles all'indietro qualsiasi unità che colpisce in mischia."
+  }
+}

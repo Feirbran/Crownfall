@@ -10,6 +10,8 @@
   <script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
   <script src="cards_alpha.js"></script>
   <script src="cards_beta.js"></script>
+  <script src="cards_i18n.js"></script>
+  <script src="lore_tutorial_i18n.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Cinzel+Decorative:wght@700;900&family=Crimson+Pro:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -7982,11 +7984,27 @@
             <span style="font-weight: 800; color: var(--gold-primary); font-size: 0.78rem; text-transform: uppercase;">Comando SQL da eseguire in Supabase:</span>
             <button class="btn btn-gold" style="padding: 3px 10px; font-size: 0.72rem;" onclick="copyRLSSql()">Copia SQL 📋</button>
           </div>
-          <pre id="rls-sql-code" style="margin: 0; background: #000; padding: 10px; border-radius: 4px; color: #00ffcc; font-size: 0.80rem; overflow-x: auto; font-family: monospace;">-- 1. Sblocca la visibilità di tutti i profili per l'Admin e il gioco:
+          <pre id="rls-sql-code" style="margin: 0; background: #000; padding: 10px; border-radius: 4px; color: #00ffcc; font-size: 0.80rem; overflow-x: auto; font-family: monospace;">-- 1. Sblocca la visibilità dei profili per l'Admin e il gioco:
 ALTER TABLE public.profiles DISABLE ROW LEVEL SECURITY;
+GRANT ALL ON TABLE public.profiles TO anon, authenticated;
 
--- 2. Permetti lettura e scrittura pubblica per i profili:
-GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
+-- 2. Crea la tabella Feedbacks per i Beta Tester (Reddit & Community):
+CREATE TABLE IF NOT EXISTS public.feedbacks (
+    id TEXT PRIMARY KEY,
+    created_at TIMESTAMPTZ DEFAULT NOW(),
+    timestamp TEXT,
+    "formattedDate" TEXT,
+    category TEXT,
+    rating INTEGER DEFAULT 5,
+    title TEXT,
+    message TEXT,
+    contact TEXT,
+    "user" TEXT,
+    "userId" TEXT,
+    diagnostics JSONB
+);
+ALTER TABLE public.feedbacks DISABLE ROW LEVEL SECURITY;
+GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         </div>
 
         <div style="font-size: 0.80rem; color: #a4b0be; margin-bottom: 16px;">
@@ -8651,19 +8669,37 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       C: 'Common', U: 'Uncommon', R: 'Rare', M: 'Mythic', L: 'Legendary'
     };
 
+    function getCardDisplayName(cardOrName) {
+      if (!cardOrName) return '';
+      const rawName = typeof cardOrName === 'string' ? cardOrName : (cardOrName.name || '');
+      if (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') {
+        if (typeof CARDS_I18N !== 'undefined' && CARDS_I18N[rawName] && CARDS_I18N[rawName].name) {
+          return CARDS_I18N[rawName].name;
+        }
+      }
+      return rawName;
+    }
+
+    function getCardDisplayDesc(cardOrName) {
+      if (!cardOrName) return '';
+      const rawName = typeof cardOrName === 'string' ? cardOrName : (cardOrName.name || '');
+      const rawDesc = typeof cardOrName === 'object' ? (cardOrName.desc || cardOrName.riteDesc || '') : '';
+      if (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') {
+        if (typeof CARDS_I18N !== 'undefined' && CARDS_I18N[rawName] && CARDS_I18N[rawName].desc) {
+          return CARDS_I18N[rawName].desc;
+        }
+      }
+      return rawDesc;
+    }
+
     let currentLanguage = 'en';
 
     function detectInitialLanguage() {
       try {
         const saved = localStorage.getItem('crownfall_lang');
         if (saved === 'it' || saved === 'en') return saved;
-        const navLangs = navigator.languages || [navigator.language || navigator.userLanguage || ''];
-        for (let i = 0; i < navLangs.length; i++) {
-          const l = (navLangs[i] || '').toLowerCase();
-          if (l.startsWith('it')) return 'it';
-        }
       } catch (e) {}
-      return 'en'; // Default English for Reddit beta launch
+      return 'en'; // Default English for global release & Reddit beta launch
     }
 
     function t(key, fallback = '') {
@@ -8695,161 +8731,438 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
 
     function applyLanguage() {
       const lang = currentLanguage || 'en';
+      const isEn = (lang === 'en');
 
-      // Navigation Bar
+      // --- Navigation Bar ---
       const navFeedback = document.getElementById('btn-nav-feedback');
-      if (navFeedback) navFeedback.textContent = t('nav_feedback');
+      if (navFeedback) navFeedback.textContent = isEn ? '💬 Beta Feedback' : '💬 Feedback Beta';
       const navLang = document.getElementById('btn-nav-lang');
       if (navLang) {
-        navLang.textContent = lang === 'it' ? '🇮🇹 IT' : '🇬🇧 EN';
-        navLang.title = lang === 'it' ? 'Cambia lingua in Inglese' : 'Switch language to Italian';
+        navLang.textContent = isEn ? '🇬🇧 EN' : '🇮🇹 IT';
+        navLang.title = isEn ? 'Switch language to Italian' : 'Cambia lingua in Inglese';
       }
       const navLore = document.getElementById('btn-nav-lore');
-      if (navLore) navLore.textContent = t('nav_lore');
+      if (navLore) navLore.textContent = isEn ? '📖 Lore & Universe' : '📖 Lore & Universo';
       const navTut = document.getElementById('btn-nav-tutorial');
-      if (navTut) navTut.textContent = t('nav_tutorial');
+      if (navTut) navTut.textContent = isEn ? '⚔️ Tactical Manual' : '⚔️ Accademia Tattica';
       const navMenu = document.getElementById('btn-nav-menu');
-      if (navMenu) navMenu.textContent = t('nav_menu');
+      if (navMenu) navMenu.textContent = isEn ? '🏛️ Menu' : '🏛️ Menu';
       const navBattle = document.getElementById('btn-nav-battle');
-      if (navBattle) navBattle.textContent = t('nav_battle');
+      if (navBattle) navBattle.textContent = isEn ? '⚔️ Battle' : '⚔️ Battaglia';
       const navDeck = document.getElementById('btn-nav-deck');
-      if (navDeck) navDeck.textContent = t('nav_deck');
+      if (navDeck) navDeck.textContent = isEn ? '📜 Decks' : '📜 Mazzi';
       const navShop = document.getElementById('btn-nav-shop');
-      if (navShop) navShop.textContent = t('nav_shop');
+      if (navShop) navShop.textContent = isEn ? '📦 Card Packs' : '📦 Mercato Box';
 
       if (typeof updateNavGold === 'function') updateNavGold();
       if (typeof updateAdminUIState === 'function') updateAdminUIState();
 
-      // Auth Pane
+      // --- Lore & Tactical Tutorial Containers ---
+      try {
+        if (!window._LORE_HTML_IT) {
+          const lEl = document.querySelector('#pane-lore .lore-content-pane');
+          if (lEl) window._LORE_HTML_IT = lEl.innerHTML;
+        }
+        if (!window._TUTORIAL_HTML_IT) {
+          const tEl = document.querySelector('#pane-tutorial .tutorial-container');
+          if (tEl) window._TUTORIAL_HTML_IT = tEl.innerHTML;
+        }
+
+        if (typeof LORE_TUTORIAL_I18N !== 'undefined' && LORE_TUTORIAL_I18N.en) {
+          const lEl = document.querySelector('#pane-lore .lore-content-pane');
+          if (lEl) lEl.innerHTML = isEn ? LORE_TUTORIAL_I18N.en.lore : window._LORE_HTML_IT;
+          const tEl = document.querySelector('#pane-tutorial .tutorial-container');
+          if (tEl) tEl.innerHTML = isEn ? LORE_TUTORIAL_I18N.en.tutorial : window._TUTORIAL_HTML_IT;
+        }
+      } catch(e) {}
+
+      // --- Auth Pane ---
       const authP = document.querySelector('#pane-auth .auth-header p');
-      if (authP) authP.innerHTML = t('auth_subtitle');
+      if (authP) authP.innerHTML = isEn ? "Cloud Authentication & Deck Synchronization.<br>Enter the Dark Fantasy Arena." : "Autenticazione Cloud & Deck Synchronization.<br>Entra nell'Arena Dark Fantasy.";
       const tabLogin = document.getElementById('tab-login');
-      if (tabLogin) tabLogin.textContent = t('auth_tab_login');
+      if (tabLogin) tabLogin.textContent = isEn ? 'Login' : 'Accedi';
       const tabReg = document.getElementById('tab-register');
-      if (tabReg) tabReg.textContent = t('auth_tab_register');
+      if (tabReg) tabReg.textContent = isEn ? 'Register' : 'Registrati';
       const authSubBtn = document.getElementById('auth-submit-btn');
       if (authSubBtn) {
-        authSubBtn.textContent = (typeof currentAuthMode !== 'undefined' && currentAuthMode === 'register')
-          ? t('auth_submit_register') : t('auth_submit_login');
+        const isReg = (typeof currentAuthMode !== 'undefined' && currentAuthMode === 'register');
+        authSubBtn.textContent = isEn
+          ? (isReg ? 'REGISTER IN CLOUD REALM' : 'LOGIN TO CLOUD REALM')
+          : (isReg ? 'REGISTRATI AL REGNO CLOUD' : 'ACCEDI AL REGNO CLOUD');
       }
+      const fieldUserLbl = document.querySelector('#field-username label');
+      if (fieldUserLbl) fieldUserLbl.textContent = isEn ? 'Commander Username' : 'Nome Condottiero';
+      const inpUser = document.getElementById('auth-username');
+      if (inpUser) inpUser.placeholder = isEn ? 'Enter public username...' : 'Inserisci username pubblico...';
+      const fieldEmailLbl = document.querySelector('.auth-form .form-field:nth-of-type(2) label');
+      if (fieldEmailLbl) fieldEmailLbl.textContent = isEn ? 'Email / Seal' : 'Email Sigillo';
+      const fieldEmailInp = document.getElementById('auth-email');
+      if (fieldEmailInp) fieldEmailInp.placeholder = isEn ? 'commander@veridia.com' : 'condottiero@veridia.com';
+      const fieldPassLbl = document.querySelector('.auth-form .form-field:nth-of-type(3) label');
+      if (fieldPassLbl) fieldPassLbl.textContent = isEn ? 'Password / Seal' : 'Password / Sigillo';
+      const fieldPassInp = document.getElementById('auth-password');
+      if (fieldPassInp) fieldPassInp.placeholder = isEn ? 'Enter password...' : 'Inserisci password...';
+      const guestBtn = document.querySelector('#pane-auth button.btn-gold');
+      if (guestBtn) guestBtn.textContent = isEn ? '⚔️ PLAY NOW (INSTANT GUEST ACCESS)' : '⚔️ GIOCA SUBITO (ACCESSO OSPITE IMMEDIATO)';
+      const guestSub = document.querySelector('#pane-auth .auth-form > p');
+      if (guestSub) guestSub.textContent = isEn ? 'Skip login and jump straight into local play' : 'Salta il login e inizia subito a giocare in locale';
 
-      // Home Pane
+      // --- Home Pane ---
       const homeSub = document.querySelector('#pane-home .home-subtitle');
-      if (homeSub) homeSub.textContent = t('home_subtitle');
+      if (homeSub) homeSub.textContent = isEn ? 'Dark Fantasy Chess-TCG Arena' : 'Arena TCG Dark Fantasy';
       const heroTag = document.querySelector('#pane-home .hh-tag');
-      if (heroTag) heroTag.textContent = t('home_hero_tag');
+      if (heroTag) heroTag.textContent = isEn ? 'VERSION 4.7 • STANDARD LEAGUE' : 'VERSIONE 4.7 • LEGA STANDARD';
       const heroTitle = document.querySelector('#pane-home .hh-title');
-      if (heroTitle) heroTitle.textContent = t('home_hero_title');
+      if (heroTitle) heroTitle.textContent = isEn ? 'THE DUEL FOR THE CROWN' : 'IL DUELLO DELLA CORONA';
       const heroDesc = document.querySelector('#pane-home .hh-desc');
-      if (heroDesc) heroDesc.textContent = t('home_hero_desc');
+      if (heroDesc) heroDesc.textContent = isEn
+        ? 'Deploy your army on the 8x8 Board of Judgment, channel Mana through ancient Altars and decapitate the enemy Commander.'
+        : "Schiera la tua armata sulla Zolla del Giudizio 8x8, canalizza il Mana dagli Altari ancestrali e decapita il Comandante nemico.";
       const heroBtnAi = document.querySelector('#pane-home .btn-hero-primary span:last-child');
-      if (heroBtnAi) heroBtnAi.textContent = t('home_quick_ai');
+      if (heroBtnAi) heroBtnAi.textContent = isEn ? 'QUICK DUEL VS AI' : 'BATTAGLIA RAPIDA VS IA';
       const heroBtnSecs = document.querySelectorAll('#pane-home .btn-hero-secondary span:last-child');
       if (heroBtnSecs.length >= 2) {
-        heroBtnSecs[0].textContent = t('home_lobby_p2p');
-        heroBtnSecs[1].textContent = t('home_academy');
+        heroBtnSecs[0].textContent = isEn ? 'MULTIPLAYER LOBBY' : 'LOBBY MULTIPLAYER';
+        heroBtnSecs[1].textContent = isEn ? 'TACTICAL ACADEMY' : 'ACCADEMIA TATTICA';
       }
       const statLbls = document.querySelectorAll('#pane-home .hsb-lbl');
       if (statLbls.length >= 4) {
-        statLbls[0].textContent = t('home_stat_played');
-        statLbls[1].textContent = t('home_stat_won');
-        statLbls[2].textContent = t('home_stat_lost');
-        statLbls[3].textContent = t('home_stat_winrate');
+        statLbls[0].textContent = isEn ? 'Played' : 'Giocate';
+        statLbls[1].textContent = isEn ? 'Won' : 'Vinte';
+        statLbls[2].textContent = isEn ? 'Lost' : 'Perse';
+        statLbls[3].textContent = isEn ? 'Winrate' : 'Winrate';
+      }
+      const statHeader = document.querySelector('#pane-home .hsb-header span:last-child');
+      if (statHeader) statHeader.textContent = isEn ? 'Arena Statistics' : 'Statistiche Arena';
+      const profileName = document.querySelector('#pane-home .hp-name');
+      if (profileName && (!userState || !userState.username)) {
+        profileName.textContent = isEn ? 'Unauthenticated Commander' : 'Condottiero non autenticato';
+      }
+      const profileSub = document.querySelector('#pane-home .hp-meta');
+      if (profileSub && (!userState || !userState.username)) {
+        profileSub.textContent = isEn ? 'Offline / Guest Progression' : 'Progressione Offline / Ospite';
+      }
+      const deckBadgeLbl = document.querySelector('#pane-home .hp-badge');
+      if (deckBadgeLbl && (deckBadgeLbl.textContent.includes('Mazz') || deckBadgeLbl.textContent.includes('Deck'))) {
+        const dCount = (userState && userState.decks) ? Object.keys(userState.decks).length : 1;
+        deckBadgeLbl.textContent = isEn ? (dCount + ' Registered Decks') : (dCount + ' Mazzi Registrati');
       }
 
-      // Lobby Pane
+      // Home Chronicles Box
+      const hlBadge = document.querySelector('#pane-home .hl-badge');
+      if (hlBadge) hlBadge.textContent = isEn ? 'CHRONICLES OF VERIDIA' : 'CRONACHE DI VERIDIA';
+      const hlTitle = document.querySelector('#pane-home .home-lore-header h3');
+      if (hlTitle) hlTitle.textContent = isEn ? '📖 The Five Orders' : '📖 I Cinque Ordini';
+      const hlText = document.querySelector('#pane-home .home-lore-text');
+      if (hlText) {
+        hlText.innerHTML = isEn
+          ? 'Following the <em>Subtraction of the Absolute</em>, the Primal Crown shattered. The five reigning Orders clash for dominance: <strong>Iron Bastion</strong>, <strong>Ashes of Judgment</strong>, <strong>Abyssal Tide</strong>, <strong>Eternal Silence</strong>, and <strong>Magma Forge</strong>.'
+          : "Dopo la <em>Sottrazione dell'Assoluto</em>, la Corona Primordiale si è spezzata. I cinque Ordini dominanti si sfidano: <strong>Bastione di Ferro</strong>, <strong>Ceneri del Giudizio</strong>, <strong>Marea Abissale</strong>, <strong>Silenzio Eterno</strong> e <strong>Forgia del Magma</strong>.";
+      }
+
+      // Home Actions (Right Column)
+      const actionsTitle = document.querySelector('#pane-home .actions-title');
+      if (actionsTitle) actionsTitle.textContent = isEn ? '⚔️ ARENA & ARMORY' : '⚔️ ARENA & ARMERIA';
+
+      const arenaActionTitle = document.querySelector('.battle-arena-action .action-title');
+      if (arenaActionTitle) arenaActionTitle.textContent = isEn ? 'BATTLE LOBBY & LIVE DUELS' : 'LOBBY DI BATTAGLIA & STANZE LIVE';
+      const arenaActionDesc = document.querySelector('.battle-arena-action .action-desc');
+      if (arenaActionDesc) arenaActionDesc.textContent = isEn
+        ? 'Select your opponent Commander, configure custom matches, or duel online against other players in P2P rooms!'
+        : 'Scegli il Comandante avversario, configura match personalizzati o duella online contro altri giocatori in stanze P2P!';
+      const arenaActionBtn = document.querySelector('.battle-arena-action .action-btn');
+      if (arenaActionBtn) arenaActionBtn.textContent = isEn ? 'OPEN LOBBY' : 'APRI LOBBY';
+
+      const deckActionTitle = document.querySelector('.deck-action .action-title');
+      if (deckActionTitle) deckActionTitle.textContent = isEn ? 'ARENA DECKBUILDER' : 'DECKBUILDER ARENA';
+      const deckActionBadge = document.querySelector('.deck-action .action-badge');
+      if (deckActionBadge) deckActionBadge.textContent = isEn ? '40 CARDS STANDARD' : '40 CARTE STANDARD';
+      const deckActionDesc = document.querySelector('.deck-action .action-desc');
+      if (deckActionDesc) deckActionDesc.textContent = isEn
+        ? 'Build your custom spellbook or use the 40-card AI Professional Auto-Complete.'
+        : "Costruisci il tuo grimorio personalizzato o usa l'Autocompletamento Professionale IA a 40 carte.";
+      const deckActionBtn = document.querySelector('.deck-action .action-btn');
+      if (deckActionBtn) deckActionBtn.textContent = isEn ? 'BUILD DECK' : 'COMPONI MAZZO';
+
+      const shopActionTitle = document.querySelector('.pack-shop-action .action-title');
+      if (shopActionTitle) shopActionTitle.textContent = isEn ? 'PACK MARKET & CARD UNBOXING' : 'MERCATO BOX & SBUSTA BUSTINE';
+      const shopActionBadge = document.querySelector('.pack-shop-action .action-badge');
+      if (shopActionBadge) shopActionBadge.textContent = isEn ? 'REWARDS' : 'RICOMPENSE';
+      const shopActionDesc = document.querySelector('.pack-shop-action .action-desc');
+      if (shopActionDesc) shopActionDesc.textContent = isEn
+        ? 'Spend gold coins earned from battles to open expansion boxes and unlock Rare and Mythic cards!'
+        : "Spendi le monete d'oro vinte nelle battaglie per aprire box d'espansione e sbloccare carte Rare e Mitiche!";
+      const shopActionBtn = document.querySelector('.pack-shop-action .action-btn');
+      if (shopActionBtn) shopActionBtn.textContent = isEn ? 'OPEN PACK (100 🪙)' : 'SBUSTA (100 🪙)';
+
+      const miniTitles = document.querySelectorAll('#pane-home .mini-title');
+      const miniDescs = document.querySelectorAll('#pane-home .mini-desc');
+      if (miniTitles.length >= 2) {
+        miniTitles[0].textContent = isEn ? 'Tactical Academy' : 'Accademia Tattica';
+        miniTitles[1].textContent = isEn ? 'Grimoire of Lore' : 'Grimorio della Lore';
+      }
+      if (miniDescs.length >= 2) {
+        miniDescs[0].textContent = isEn ? 'Guide to movement, range, altars & phases' : 'Guida a movimento, gittata, altari e fasi';
+        miniDescs[1].textContent = isEn ? 'The 5 Commanders, the Subtraction & the Shards' : 'I 5 Comandanti, la Sottrazione e i Frammenti';
+      }
+
+      const legalFooter = document.querySelector('#pane-home .home-legal-footer');
+      if (legalFooter) {
+        legalFooter.innerHTML = isEn
+          ? '<div>© 2024–2026 <strong>CROWNFALL</strong> — Conceived & Designed by <strong>Federico Navarra (Feirbran)</strong>. All rights reserved.</div>' +
+            '<div style="font-size: 0.70rem; color: #6e768e; margin-top: 4px;">Intellectual Property & Game Design protected under the Berne Convention for the Protection of Literary and Artistic Works. Unauthorized reproduction, plagiarism, commercial cloning, or physical production is strictly prohibited.</div>'
+          : "<div>© 2024–2026 <strong>CROWNFALL</strong> — Ideato da <strong>Federico Navarra (Feirbran)</strong>. Tutti i diritti riservati.</div>" +
+            '<div style="font-size: 0.70rem; color: #6e768e; margin-top: 4px;">Proprietà Intellettuale &amp; Game Design protetti e tutelati ai sensi delle convenzioni internazionali sul diritto d\'autore (Convenzione di Berna). È severamente vietata la riproduzione, il plagio, la clonazione, la produzione fisica non autorizzata o lo sfruttamento commerciale del sistema di gioco da tavolo, del catalogo carte e dell\'universo narrativo di Veridia.</div>';
+      }
+
+      // --- Deck Builder UI ---
+      const arenaSearch = document.getElementById('arena-search');
+      if (arenaSearch) arenaSearch.placeholder = isEn ? '🔍 Search card name...' : '🔍 Cerca nome...';
+      const fAllMana = document.querySelector('.mana-pip-filter[data-mana="all"]');
+      if (fAllMana) fAllMana.textContent = isEn ? 'All' : 'Tutti';
+      
+      const fTypeAll = document.getElementById('filter-type-all');
+      if (fTypeAll) fTypeAll.textContent = isEn ? 'All' : 'Tutto';
+      const fTypeAltar = document.getElementById('filter-type-altar');
+      if (fTypeAltar) fTypeAltar.textContent = isEn ? '🏛️ Altars' : '🏛️ Altari';
+      const fTypeUnit = document.getElementById('filter-type-unit');
+      if (fTypeUnit) fTypeUnit.textContent = isEn ? 'Miniatures' : 'Truppe';
+      const fTypeSpell = document.getElementById('filter-type-spell');
+      if (fTypeSpell) fTypeSpell.textContent = isEn ? 'Spells' : 'Sortilegi';
+      const fSetAll = document.getElementById('filter-set-all');
+      if (fSetAll) fSetAll.textContent = isEn ? 'All Sets' : 'Tutti i Set';
+      const btnNewDeck = document.querySelector('#pane-deck .arena-filter-group button:nth-of-type(1)');
+      if (btnNewDeck) btnNewDeck.textContent = isEn ? '+ New' : '+ Nuovo';
+      const btnTutDeck = document.querySelector('#pane-deck .arena-filter-group button:nth-of-type(2)');
+      if (btnTutDeck) btnTutDeck.textContent = isEn ? '📖 Deckbuilding Guide' : '📖 Guida Deckbuilding';
+
+      const trayCommLabel = document.querySelector('.tray-commander-banner div div div:first-child');
+      if (trayCommLabel) trayCommLabel.textContent = isEn ? 'Commander' : 'Comandante';
+      const trayCommSub = document.querySelector('.tray-commander-banner div div div:last-child');
+      if (trayCommSub) trayCommSub.textContent = isEn ? 'Click to change' : 'Clicca per cambiare';
+      const trayCommEdit = document.querySelector('.tray-commander-banner > span:last-child');
+      if (trayCommEdit) trayCommEdit.textContent = isEn ? 'Edit' : 'Modifica';
+
+      const mcTitle = document.querySelector('.tray-mana-curve-wrap .tmc-header span:first-child');
+      if (mcTitle) mcTitle.textContent = isEn ? 'Mana Curve 💧' : 'Curva di Mana 💧';
+      const archTitle = document.querySelector('.tray-archetypes-wrap .tmc-header span');
+      if (archTitle) archTitle.textContent = isEn ? '🎯 Synergies & Archetypes' : '🎯 Sinergie & Archetipi';
+
+      const btnAutoComplete = document.querySelector('.tray-footer-actions button.btn-gold');
+      if (btnAutoComplete) btnAutoComplete.textContent = isEn ? '✨ Auto-Complete (40 Cards)' : '✨ Autocompleta (40 Carte)';
+      const btnSaveDeck = document.querySelector('.tray-footer-actions button.btn-arena-done');
+      if (btnSaveDeck) btnSaveDeck.textContent = isEn ? 'SAVE DECK' : 'SALVA MAZZO';
+
+      // --- Shop / Packs UI ---
+      const shopH2 = document.querySelector('#pane-packs .pack-shop-container h2');
+      if (shopH2) shopH2.textContent = isEn ? 'Skirmish Box Market' : 'Mercato Skirmish Box';
+      const shopP = document.querySelector('#pane-packs .pack-shop-container > p');
+      if (shopP) shopP.textContent = isEn ? 'Spend Gold earned from battles to purchase Expansion 1 Blind Packs and unlock new Commanders and cards!' : "Spendi l'Oro guadagnato vincendo le battaglie per acquistare i Blind Pack dell'Espansione 1 e sbloccare nuovi Comandanti e carte!";
+      const shopBoxTitle = document.querySelector('.shop-box-card > span:first-child');
+      if (shopBoxTitle) shopBoxTitle.textContent = isEn ? 'SET β — HEIRS OF SECESSION' : 'SET β — EREDI DELLA SECESSIONE';
+      const shopBoxDesc = document.querySelector('.shop-box-card > p');
+      if (shopBoxDesc) {
+        shopBoxDesc.innerHTML = isEn
+          ? 'Contains <strong>5 Guaranteed Cards</strong>:<br><span style="color:var(--gold-primary); font-weight:700;">⚔️ 2 Miniatures</span> • <span style="color:var(--mana-cyan); font-weight:700;">🏛️ 1 Altar</span> • <span style="color:#ffd32a; font-weight:700;">✨ 2 Spells</span><br><span style="font-size:0.78rem; color:#a55eea;">+ Chance to awaken a Set β Commander!</span>'
+          : 'Contiene <strong>5 Carte Garantite</strong>:<br><span style="color:var(--gold-primary); font-weight:700;">⚔️ 2 Miniature</span> • <span style="color:var(--mana-cyan); font-weight:700;">🏛️ 1 Altare</span> • <span style="color:#ffd32a; font-weight:700;">✨ 2 Incantesimi</span><br><span style="font-size:0.78rem; color:#a55eea;">+ Possibilità di risvegliare un Comandante Set β!</span>';
+      }
+      const shopBoxCost = document.querySelector('.shop-box-card > div:nth-of-type(2)');
+      if (shopBoxCost) shopBoxCost.textContent = isEn ? 'Cost: 100 🪙' : 'Costo: 100 🪙';
+      const shopBuyBtn = document.querySelector('.shop-box-card button.btn-arena-done');
+      if (shopBuyBtn) shopBuyBtn.textContent = isEn ? 'BUY BOX (100 🪙)' : 'ACQUISTA BOX (100 🪙)';
+
+      // --- Battle Lobby ---
       const lobbyH2 = document.querySelector('#pane-battle-lobby .lobby-main-col h2');
-      if (lobbyH2) lobbyH2.textContent = t('lobby_title');
+      if (lobbyH2) lobbyH2.textContent = isEn ? 'Battle Lobby' : 'Lobby di Battaglia';
       const lobbyP = document.querySelector('#pane-battle-lobby .lobby-main-col p');
-      if (lobbyP) lobbyP.textContent = t('lobby_subtitle');
+      if (lobbyP) lobbyP.textContent = isEn ? 'Train against tactical AI or challenge an online Commander in real-time.' : "Scegli se allenarti contro l'IA tattica o sfidare un Condottiero online in tempo reale.";
       const lobbyCardTitles = document.querySelectorAll('#pane-battle-lobby .lobby-card-title span:last-child');
       if (lobbyCardTitles.length >= 2) {
-        lobbyCardTitles[0].textContent = t('lobby_ai_title');
-        lobbyCardTitles[1].textContent = t('lobby_p2p_title');
+        lobbyCardTitles[0].textContent = isEn ? 'Skirmish vs AI' : 'Skirmish vs IA';
+        lobbyCardTitles[1].textContent = isEn ? 'Online Multiplayer Duel' : 'Duello Multiplayer Online';
       }
       const lobbyLabels = document.querySelectorAll('#pane-battle-lobby .lobby-field-label');
-      if (lobbyLabels.length >= 3) {
-        lobbyLabels[0].textContent = t('lobby_active_deck_lbl');
-        lobbyLabels[1].textContent = t('lobby_ai_opp_lbl');
-        lobbyLabels[2].textContent = t('lobby_active_deck_lbl');
+      if (lobbyLabels.length >= 4) {
+        lobbyLabels[0].textContent = isEn ? '📜 Your Spellbook:' : '📜 Tuo Grimorio:';
+        lobbyLabels[1].textContent = isEn ? '👹 Opponent AI Commander:' : '👹 Condottiero IA Avversario:';
+        lobbyLabels[2].textContent = isEn ? '📜 Your Spellbook:' : '📜 Tuo Grimorio:';
+        lobbyLabels[3].textContent = isEn ? '🔑 Or join with room code:' : '🔑 Oppure entra con codice:';
       }
       const btnStartAi = document.querySelector('#pane-battle-lobby .lobby-mode-card button.btn-gold');
-      if (btnStartAi) btnStartAi.textContent = t('lobby_ai_start_btn');
+      if (btnStartAi) btnStartAi.textContent = isEn ? '⚔️ PLAY VS AI' : '⚔️ GIOCA VS IA';
       const btnHost = document.querySelector('#pane-battle-lobby .multiplayer-card button.btn-gold');
-      if (btnHost) btnHost.textContent = t('lobby_host_btn');
+      if (btnHost) btnHost.textContent = isEn ? '👑 CREATE ROOM (HOST)' : '👑 CREA STANZA (HOST)';
       const btnJoin = document.querySelector('#pane-battle-lobby .multiplayer-card button.btn-crimson');
-      if (btnJoin) btnJoin.textContent = t('lobby_join_btn');
+      if (btnJoin) btnJoin.textContent = isEn ? '⚔️ JOIN WITH CODE' : '⚔️ ENTRA CON CODICE';
       const btnPaste = document.querySelector('#pane-battle-lobby .lobby-btn-paste');
-      if (btnPaste) btnPaste.textContent = t('lobby_paste_code');
+      if (btnPaste) btnPaste.textContent = isEn ? '📋 Paste' : '📋 Incolla';
+      const joinInput = document.getElementById('join-room-input');
+      if (joinInput) joinInput.placeholder = isEn ? 'E.G. CF-8492' : 'ES. CF-8492';
       const openRoomsTitle = document.querySelector('#pane-battle-lobby .open-rooms-title span:first-child');
-      if (openRoomsTitle) openRoomsTitle.textContent = t('lobby_open_rooms');
+      if (openRoomsTitle) openRoomsTitle.textContent = isEn ? '🏛️ OPEN ROOMS' : '🏛️ STANZE APERTE';
       const openRoomsDesc = document.querySelector('#pane-battle-lobby .lobby-open-rooms-panel p');
-      if (openRoomsDesc) openRoomsDesc.innerHTML = t('lobby_open_rooms_sub');
+      if (openRoomsDesc) openRoomsDesc.innerHTML = isEn
+        ? 'Online Commanders appear here in real-time. Click <strong>"CHALLENGE"</strong> to duel instantly!'
+        : 'I Condottieri online compaiono qui in tempo reale. Clicca su <strong>"SFIDA ORA"</strong> per duellare istantaneamente!';
+      const openRoomsRefresh = document.querySelector('#pane-battle-lobby .open-rooms-header button');
+      if (openRoomsRefresh) openRoomsRefresh.textContent = isEn ? '🔄 Refresh' : '🔄 Aggiorna';
 
-      // Battle HUD
+      // --- Overlays ---
+      const scHeader = document.getElementById('sc-header-text');
+      if (scHeader) scHeader.textContent = isEn ? 'CARD SUMMONED' : 'CARTA EVOCATA';
+      const clashTitle = document.querySelector('.clash-header .clash-title');
+      if (clashTitle) clashTitle.textContent = isEn ? 'TACTICAL COMBAT ON THE BOARD' : 'SCONTRO TATTICO SULLA PLANCIA';
+      const clashAttBadge = document.getElementById('clash-att-badge');
+      if (clashAttBadge) clashAttBadge.textContent = isEn ? 'ATTACKER' : 'ATTACCANTE';
+      const clashDefBadge = document.getElementById('clash-def-badge');
+      if (clashDefBadge) clashDefBadge.textContent = isEn ? 'DEFENDER' : 'DIFENSORE';
+      const clashDismissBtns = document.querySelectorAll('.clash-dismiss-btn');
+      clashDismissBtns.forEach(btn => btn.textContent = isEn ? 'Continue (Space / Click) ➔' : 'Continua (Spazio / Click) ➔');
+      const clashHints = document.querySelectorAll('.clash-footer-hint');
+      clashHints.forEach(h => h.textContent = isEn ? 'Press Spacebar or click anywhere to close' : 'Premi Barra Spaziatrice o clicca ovunque per chiudere');
+
+      // --- Battle HUD & Phase Tracker ---
       const hudActionLbls = document.querySelectorAll('.hud-actions-label');
-      hudActionLbls.forEach(el => el.textContent = t('hud_actions') + ': ');
+      hudActionLbls.forEach(el => el.textContent = (isEn ? 'Actions' : 'Azioni') + ': ');
       const btnSurrender = document.getElementById('btn-surrender');
-      if (btnSurrender) btnSurrender.textContent = t('hud_surrender_btn');
+      if (btnSurrender) btnSurrender.textContent = isEn ? '🏳️ Surrender' : '🏳️ Resa';
       const btnBattleFb = document.getElementById('btn-battle-feedback');
-      if (btnBattleFb) btnBattleFb.textContent = t('hud_feedback_btn');
+      if (btnBattleFb) btnBattleFb.textContent = isEn ? '💬 Feedback' : '💬 Feedback';
       const activeCardsTitle = document.querySelector('.active-field-header strong');
-      if (activeCardsTitle) activeCardsTitle.textContent = t('hud_active_units');
+      if (activeCardsTitle) activeCardsTitle.textContent = isEn ? '🛡️ ACTIVE UNITS & STRUCTURES' : '🛡️ TRUPPE & STRUTTURE IN CAMPO';
       const activeCardsHint = document.querySelector('.active-field-header span:last-child');
-      if (activeCardsHint) activeCardsHint.textContent = t('hud_active_units_hint');
+      if (activeCardsHint) activeCardsHint.textContent = isEn ? 'Hover or click to highlight piece on the board' : 'Passa sopra o clicca per evidenziare la pedina sulla plancia';
 
-      // Phase Tracker
       for (let i = 1; i <= 4; i++) {
-        const stepEl = document.getElementById(`phase-step-${i}`);
+        const stepEl = document.getElementById('phase-step-' + i);
         if (stepEl) {
           const fullEl = stepEl.querySelector('.phase-label-full');
           const shortEl = stepEl.querySelector('.phase-label-short');
-          if (fullEl) fullEl.textContent = t(`hud_phase_${i}`);
-          if (shortEl) shortEl.textContent = t(`hud_phase_${i}_short`);
+          if (i === 1) {
+            if (fullEl) fullEl.textContent = isEn ? 'Phase 1: Upkeep' : '1ª Fase: Mantenimento';
+            if (shortEl) shortEl.textContent = isEn ? '1: Upkeep' : '1: Mantenimento';
+          } else if (i === 2) {
+            if (fullEl) fullEl.textContent = isEn ? 'Phase 2: Actions / Move' : '2ª Fase: Azioni / Movimento';
+            if (shortEl) shortEl.textContent = isEn ? '2: Actions ⚔️' : '2: Azioni ⚔️';
+          } else if (i === 3) {
+            if (fullEl) fullEl.textContent = isEn ? 'Phase 3: Final Upkeep' : '3ª Fase: Mantenimento';
+            if (shortEl) shortEl.textContent = isEn ? '3: Upkeep 💧' : '3: Mantenimento';
+          } else if (i === 4) {
+            if (fullEl) fullEl.textContent = isEn ? 'Phase 4: End Turn' : '4ª Fase: Fine Turno';
+            if (shortEl) shortEl.textContent = isEn ? '4: End ⏳' : '4: Fine';
+          }
         }
       }
 
-      // Feedback Modal
+      // --- Feedback Modal ---
       const fbTitle = document.getElementById('fb-modal-title');
-      if (fbTitle) fbTitle.textContent = t('feedback_title');
+      if (fbTitle) fbTitle.textContent = isEn ? 'SUBMIT BETA FEEDBACK' : 'INVIA FEEDBACK BETA';
       const fbSub = document.getElementById('fb-modal-subtitle');
-      if (fbSub) fbSub.textContent = t('feedback_subtitle');
+      if (fbSub) fbSub.textContent = isEn ? 'Your comments and bug reports directly shape the future of Crownfall!' : 'I tuoi commenti e segnalazioni guidano lo sviluppo di Crownfall!';
       const fbLblCat = document.getElementById('fb-lbl-category');
-      if (fbLblCat) fbLblCat.textContent = t('feedback_cat_lbl');
+      if (fbLblCat) fbLblCat.textContent = isEn ? 'Report Category:' : 'Categoria Segnalazione:';
       const fbCatBug = document.getElementById('fb-cat-bug');
-      if (fbCatBug) fbCatBug.textContent = t('feedback_cat_bug');
+      if (fbCatBug) fbCatBug.textContent = isEn ? '🐛 Bug Report' : '🐛 Bug Report';
       const fbCatBal = document.getElementById('fb-cat-balance');
-      if (fbCatBal) fbCatBal.textContent = t('feedback_cat_balance');
+      if (fbCatBal) fbCatBal.textContent = isEn ? '⚖️ Card Balance' : '⚖️ Balance';
       const fbCatUi = document.getElementById('fb-cat-ui');
-      if (fbCatUi) fbCatUi.textContent = t('feedback_cat_ui');
+      if (fbCatUi) fbCatUi.textContent = isEn ? '🎨 Visuals & UI' : '🎨 UI / UX';
       const fbCatSug = document.getElementById('fb-cat-suggestion');
-      if (fbCatSug) fbCatSug.textContent = t('feedback_cat_suggestion');
+      if (fbCatSug) fbCatSug.textContent = isEn ? '💡 Suggestion' : '💡 Suggestion';
       const fbCatGen = document.getElementById('fb-cat-general');
-      if (fbCatGen) fbCatGen.textContent = t('feedback_cat_general');
+      if (fbCatGen) fbCatGen.textContent = isEn ? '⭐ General' : '⭐ General';
       const fbLblRate = document.getElementById('fb-lbl-rating');
-      if (fbLblRate) fbLblRate.textContent = t('feedback_rating_lbl');
+      if (fbLblRate) fbLblRate.textContent = isEn ? 'Overall Rating (1-5):' : 'Valutazione Complessiva (1-5):';
       const fbLblSub = document.getElementById('fb-lbl-subject');
-      if (fbLblSub) fbLblSub.textContent = t('feedback_subject_lbl');
+      if (fbLblSub) fbLblSub.textContent = isEn ? 'Title / Subject (Summary):' : 'Titolo / Oggetto (Sintesi):';
       const fbInpSub = document.getElementById('fb-input-title');
-      if (fbInpSub) fbInpSub.placeholder = t('feedback_subject_ph');
+      if (fbInpSub) fbInpSub.placeholder = isEn ? "E.g. 'Knight move blocked', 'Valeria feels great to play'..." : "Es. 'Blocco su mossa del cavallo', 'Ottimo bilanciamento'...";
       const fbLblMsg = document.getElementById('fb-lbl-message');
-      if (fbLblMsg) fbLblMsg.innerHTML = `${t('feedback_msg_lbl')} <span style="color:#ff7675;">*</span>`;
+      if (fbLblMsg) fbLblMsg.innerHTML = isEn ? 'Detailed Description: <span style="color:#ff7675;">*</span>' : 'Descrizione Dettagliata: <span style="color:#ff7675;">*</span>';
       const fbInpMsg = document.getElementById('fb-input-message');
-      if (fbInpMsg) fbInpMsg.placeholder = t('feedback_msg_ph');
+      if (fbInpMsg) fbInpMsg.placeholder = isEn ? "Describe what happened, what you were doing, or what you'd like improved..." : "Descrivi cosa è successo o cosa vorresti migliorare...";
       const fbLblCt = document.getElementById('fb-lbl-contact');
-      if (fbLblCt) fbLblCt.textContent = t('feedback_contact_lbl');
+      if (fbLblCt) fbLblCt.textContent = isEn ? 'Reddit Username or Contact (Optional):' : 'Reddit Username o Contatto (Opzionale):';
       const fbInpCt = document.getElementById('fb-input-contact');
-      if (fbInpCt) fbInpCt.placeholder = t('feedback_contact_ph');
+      if (fbInpCt) fbInpCt.placeholder = isEn ? 'E.g. u/yourname, Discord tag, or Email...' : 'Es. u/yourname, Discord tag o Email...';
       const fbInfoDiag = document.getElementById('fb-info-diagnostics');
-      if (fbInfoDiag) fbInfoDiag.textContent = t('feedback_diag_info');
+      if (fbInfoDiag) fbInfoDiag.textContent = isEn ? 'Device, browser, screen resolution, and current match context included automatically.' : 'Dati tecnici (browser, risoluzione, utente e stato partita) verranno allegati automaticamente per facilitare la risoluzione.';
       const fbBtnCancel = document.getElementById('fb-btn-cancel');
-      if (fbBtnCancel) fbBtnCancel.textContent = t('feedback_cancel_btn');
+      if (fbBtnCancel) fbBtnCancel.textContent = isEn ? 'Cancel' : 'Annulla';
       const fbBtnSubmit = document.getElementById('fb-btn-submit');
-      if (fbBtnSubmit) fbBtnSubmit.textContent = t('feedback_submit_btn');
+      if (fbBtnSubmit) fbBtnSubmit.textContent = isEn ? 'SUBMIT FEEDBACK 🚀' : 'INVIA SEGNALAZIONE 🚀';
+
+      // --- Match Logs Modal Filters ---
+      
+      // Additional elements translated
+      const menuBackAuthBtn = document.querySelector("#pane-auth button[onclick*=\"showPaneDirect\"]");
+      if (menuBackAuthBtn) menuBackAuthBtn.textContent = isEn ? '🏛️ Return to Main Menu' : '🏛️ Torna al Menu Principale';
+      const authLinks = document.querySelectorAll('#pane-auth .auth-links a');
+      if (authLinks.length >= 2) {
+        authLinks[0].textContent = isEn ? '📖 Read the Lore' : '📖 Leggi la Lore';
+        authLinks[1].textContent = isEn ? '⚔️ Tactical Academy' : '⚔️ Accademia Tattica';
+      }
+
+      const searchInp = document.getElementById('arena-search');
+      if (searchInp) searchInp.placeholder = isEn ? '🔍 Search by name, text or type...' : '🔍 Cerca nome...';
+
+      // Battle HUD Controls
+      const btnRiteP1 = document.getElementById('btn-rite-p1');
+      if (btnRiteP1) btnRiteP1.textContent = isEn ? '🩸 Rite' : '🩸 Rito';
+      const btnLogToggle = document.querySelector('.btn-log-toggle');
+      if (btnLogToggle) {
+        btnLogToggle.textContent = isEn ? '📜 Log' : '📜 Log';
+        btnLogToggle.title = isEn ? 'View battle event transcript' : 'Visualizza registro eventi';
+      }
+      const hudP2Grave = document.getElementById('btn-hud-p2-grave');
+      if (hudP2Grave) hudP2Grave.title = isEn ? 'Examine enemy Graveyard' : 'Esamina Cimitero nemico';
+      const hudP2Deck = document.getElementById('btn-hud-p2-deck');
+      if (hudP2Deck) hudP2Deck.title = isEn ? 'Enemy Grimoire card count' : 'Conteggio carte Grimorio nemico';
+      const logDrawerTitle = document.querySelector('#battle-log-drawer .bld-header span:first-child');
+      if (logDrawerTitle) logDrawerTitle.textContent = isEn ? '📜 BATTLE TRANSCRIPT' : '📜 REGISTRO DI BATTAGLIA';
+      const btnCopyLog = document.querySelector('#battle-log-drawer .bld-header button');
+      if (btnCopyLog) btnCopyLog.textContent = isEn ? '📋 Copy Log' : '📋 Copia Log';
+
+      // Battle Pile Modal Controls
+      const bpmSubtitle = document.getElementById('bpm-subtitle');
+      if (bpmSubtitle && currentPileModalView === 'my-deck') {
+        bpmSubtitle.textContent = isEn ? 'Remaining Cards to Draw' : 'Carte Rimanenti da Pescare';
+      }
+      const bpmCloseBtn = document.querySelector('#battle-pile-modal .btn-close-modal');
+      if (bpmCloseBtn) bpmCloseBtn.textContent = isEn ? 'CLOSE ✕' : 'CHIUDI ✕';
+      const bpmFAll = document.getElementById('bpm-f-all');
+      if (bpmFAll) bpmFAll.textContent = isEn ? 'All' : 'Tutte';
+      const bpmSearch = document.getElementById('bpm-search');
+      if (bpmSearch) bpmSearch.placeholder = isEn ? 'Search card...' : 'Cerca carta...';
+
+      // Battle End Overlay
+      const bemActions = document.querySelectorAll('#battle-end-overlay .bem-actions button');
+      if (bemActions.length >= 3) {
+        bemActions[0].textContent = isEn ? '⚔️ PLAY AGAIN (QUICK BATTLE)' : '⚔️ GIOCA ANCORA (BATTAGLIA RAPIDA)';
+        bemActions[1].textContent = isEn ? '📦 Open Packs in Market' : '📦 Apri Box nel Mercato';
+        bemActions[2].textContent = isEn ? '🏛️ Return to Main Menu' : '🏛️ Torna al Menu Principale';
+      }
+
+      const logSearch = document.getElementById('log-search-filter');
+      if (logSearch) logSearch.placeholder = isEn ? "🔍 Search logs (e.g. 'Damage', 'Valeria', 'Spell')..." : "🔍 Cerca nei log (es. 'Danno', 'Valeria', 'Effetto')...";
+
+      // --- Dynamic Re-renders for Active Screen ---
+      if (typeof currentPane !== 'undefined') {
+        if (currentPane === 'deck' && typeof renderDeckBuilder === 'function') {
+          renderDeckBuilder();
+        } else if (currentPane === 'battle-lobby') {
+          if (typeof updateLobbyP1Preview === 'function') updateLobbyP1Preview();
+          if (typeof updateLobbyP2Preview === 'function') updateLobbyP2Preview();
+          if (typeof updateLobbyP2PPreview === 'function') updateLobbyP2PPreview();
+        }
+      }
 
       if (typeof battleState !== 'undefined' && battleState) {
         if (typeof updateHUD === 'function') updateHUD();
         if (typeof updatePhaseUI === 'function') updatePhaseUI();
+        if (typeof renderHand === 'function') renderHand();
+        if (typeof renderPieces === 'function') renderPieces();
+        if (typeof renderActiveFieldCards === 'function') renderActiveFieldCards();
       }
     }
 
@@ -9205,13 +9518,24 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     function showCardPlayedBanner(card) {
       const banner = document.getElementById('card-played-banner');
       if (!banner) return;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       const glyphEl = document.getElementById('cpb-glyph');
       const titleEl = document.getElementById('cpb-title');
       const typeEl = document.getElementById('cpb-type');
       if (glyphEl) glyphEl.textContent = card.glyph || '⚔️';
-      if (titleEl) titleEl.textContent = card.name || 'Carta';
+      if (titleEl) titleEl.textContent = getCardDisplayName(card) || 'Card';
       if (typeEl) {
-        const typeLabels = { 'unit': 'MINIATURA SCHIERATA', 'altar': 'ALTARE CONSACRATO', 'spell': 'SORTILEGIO LANCIATO', 'reaction': 'REAZIONE' };
+        const typeLabels = isEn ? {
+          'unit': 'MINIATURE DEPLOYED',
+          'altar': 'ALTAR CONSECRATED',
+          'spell': 'SPELL CAST',
+          'reaction': 'REACTION ACTIVATED'
+        } : {
+          'unit': 'MINIATURA SCHIERATA',
+          'altar': 'ALTARE CONSACRATO',
+          'spell': 'SORTILEGIO LANCIATO',
+          'reaction': 'REAZIONE'
+        };
         typeEl.textContent = typeLabels[card.type] || (card.type || '').toUpperCase();
       }
       banner.classList.add('active');
@@ -9344,6 +9668,42 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     function formatCardDesc(desc) {
       if (!desc) return '';
       let res = desc;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+
+      // Converts action and blood notations into emoji ⚡ and 🩸
+      res = res.replace(/\[1\s*Azione\]/gi, '[1⚡]');
+      res = res.replace(/\[1\s*Action\]/gi, '[1⚡]');
+      res = res.replace(/\bconsuma\s+(\d+)\s*A\b/gi, 'consuma $1⚡');
+      res = res.replace(/\bconsuma\s+(\d+)\s*S\b/gi, 'consuma $1🩸');
+      res = res.replace(/\b(\d+)S,\s*(\d+)Az\b/gi, '$1🩸, $2⚡');
+
+      // Converts markdown *(...)* to <em class="reminder-text">*(...)*</em>
+      res = res.replace(/\*\(([^)]+)\)\*/g, '<em class="reminder-text">*($1)*</em>');
+
+      if (isEn) {
+        if (!res.includes('can move and attack')) {
+          res = res.replace(/\bRush\s*:(?!\s*<em)/gi, 'Rush <em class="reminder-text">*(can move and attack on the turn it enters the battlefield)*</em>:');
+        }
+        if (!res.includes('moves and leaps over')) {
+          res = res.replace(/\bL-Leap\s*:(?!\s*<em)/gi, 'L-Leap <em class="reminder-text">*(moves and leaps over pieces and obstacles in an L-pattern)*</em>:');
+        }
+        if (!res.includes('without taking counterattack')) {
+          res = res.replace(/\bReach\s*:(?!\s*<em)/gi, 'Reach <em class="reminder-text">*(can strike 2 tiles in a straight line without taking counterattacks)*</em>:');
+        }
+        if (!res.includes('engaged by an ally')) {
+          res = res.replace(/\bFlanking\s*:(?!\s*<em)/gi, 'Flanking <em class="reminder-text">*(deals bonus damage if target is also engaged by an ally)*</em>:');
+        }
+        if (!res.includes('counterattacks only')) {
+          res = res.replace(/\bGarrison\s*:(?!\s*<em)/gi, 'Garrison <em class="reminder-text">*(cannot make active attacks; counterattacks only in melee)*</em>:');
+        }
+        if (!res.includes('massive damage to enemy Altars')) {
+          res = res.replace(/\bBreach\s*:(?!\s*<em)/gi, 'Breach <em class="reminder-text">*(deals massive damage to enemy Altars and Walls)*</em>:');
+        }
+        if (!res.includes('immune to pushes')) {
+          res = res.replace(/\bMassive\s*:(?!\s*<em)/gi, 'Massive <em class="reminder-text">*(immune to pushes and collisions)*</em>:');
+        }
+        return res;
+      }
 
       // Converte notazioni di Azione e Sangue in emoji ⚡ e 🩸
       res = res.replace(/\[1\s*Azione\]/gi, '[1⚡]');
@@ -9663,7 +10023,72 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     let battleState = null;
     let deckFilters = { mana: 'all', type: 'all', set: 'all', search: '', mode: 'cards' };
 
+    function translateLog(msg) {
+      if (!msg || typeof msg !== 'string') return msg;
+      if (typeof currentLanguage === 'undefined' || currentLanguage !== 'en') return msg;
+      let s = msg;
+      const logMap = [
+        [/--- INIZIO BATTAGLIA \(Turno P1\) ---/i, "--- BATTLE COMMENCED (Turn: P1) ---"],
+        [/Nuova battaglia avviata:\s*Single Player vs IA/i, "New battle initiated: Single Player vs AI"],
+        [/Nuova battaglia avviata:\s*Multiplayer P2P\s*\[([^\]]+)\]/i, "New battle initiated: Multiplayer P2P [$1]"],
+        [/piazza Comandante su cella/i, "places Commander on tile"],
+        [/avanza di 1 casella con/i, "advances 1 tile with"],
+        [/BATTAGLIA CONCLUSA:\s*(.+) si è arreso!/i, "BATTLE CONCLUDED: $1 surrendered!"],
+        [/RESA:\s*(.+) ha abbandonato la battaglia!/i, "SURRENDER: $1 abandoned the battle!"],
+        [/\[Movimento\] -> \[Cella (\d+) ➔ (\d+)\] = \[Successo \(Azioni rimaste: (\d+)\)\]/i, "[Movement] -> [Tile $1 ➔ $2] = [Success (Actions remaining: $3)]"],
+        [/Esaurimento Mazzo \(Deck-Out\)/i, "Deck-Out (Fatigue)"],
+        [/Danno Affaticamento/i, "Fatigue Damage"],
+        [/Danno Vitale/i, "Life Damage"],
+        [/PV residui:/i, "Remaining HP:"],
+        [/Pescata/i, "Draw"],
+        [/Mano Piena \(6\/6\)\] = \[Pescata Ignorata \(Limite Mano Raggiunto\)\]/i, "Hand Full (6/6)] = [Draw Skipped (Max Hand Size)]"],
+        [/1 Carta Pescata/i, "1 Card Drawn"],
+        [/Sortilegio:\s*([^\]]+)\] -> \[Cella (\d+)\] = \[Lanciato\]/i, "Spell: $1] -> [Tile $2] = [Cast]"],
+        [/fallito:/i, "failed:"],
+        [/inefficace:/i, "ineffective:"],
+        [/polverizza istantaneamente/i, "instantly pulverizes"],
+        [/pesca (\d+) carte!/i, "draws $1 cards!"],
+        [/pesca 3 carte e rigenera 4 PV al Comandante!/i, "draws 3 cards and restores 4 HP to Commander!"],
+        [/Patto della Pira:\s*-2 PV Comandante,\s*\+3 Sangue e \+1 Azione Tattica!/i, "Pact of the Pyre: -2 Commander HP, +3 Blood and +1 Tactical Action!"],
+        [/Vortice Temporale:\s*\+1 Azione Tattica per (.+)!/i, "Temporal Vortex: +1 Tactical Action for $1!"],
+        [/Scudo d'Ossidiana:\s*Comandante curato di 3 PV e protetto da Scudo Totale!/i, "Obsidian Shield: Commander healed 3 HP and protected by Total Shield!"],
+        [/Muraglia di Scudi:\s*tutte le unità alleate ottengono \+1 armatura per 1 round!/i, "Shield Wall: all allied units gain +1 armor for 1 round!"],
+        [/Tempra d'Acciaio:\s*\+1 armatura permanente a (.+) \(Armatura:\s*(\d+)\)!/i, "Steel Tempering: +1 permanent armor to $1 (Armor: $2)!"],
+        [/Tempra d'Ossidiana:\s*\+2 armatura temporanea a (.+)!/i, "Obsidian Tempering: +2 temporary armor to $1!"],
+        [/Bolla Sfasante:\s*(.+) è immune ai danni fisici per 1 turno!/i, "Phasing Bubble: $1 is immune to physical damage for 1 turn!"],
+        [/Fendenti Incrociati attivo:\s*\+2 danni extra da Flanking in questo turno!/i, "Cross Cleaves active: +2 bonus Flanking damage this turn!"],
+        [/Offerta Funebre sacrifica (.+):\s*\+3 Sangue e 1 carta pescata!/i, "Funerary Offering sacrifices $1: +3 Blood and 1 card drawn!"],
+        [/Offerta d'Ossa sacrifica (.+):\s*\+2 Sangue e 2 carte pescate!/i, "Bone Offering sacrifices $1: +2 Blood and 2 cards drawn!"],
+        [/Bastione Spezzato demolisce (.+):\s*\+2 carte pescate!/i, "Broken Bastion demolishes $1: +2 cards drawn!"],
+        [/Festino Macabro sacrifica (\d+) pedine minori \(\+\s*(\d+) PV al Comandante\)!/i, "Macabre Feast sacrifices $1 lesser pieces (+ $2 HP to Commander)!"],
+        [/Editto di Confisca:\s*(.+) subirà -1 Mana al prossimo turno!/i, "Edict of Confiscation: $1 will suffer -1 Mana next turn!"],
+        [/Sigillo di Confisca ruba (\d+) Sangue e infligge (\d+) danni al Comandante avversario!/i, "Seal of Confiscation steals $1 Blood and deals $2 damage to enemy Commander!"],
+        [/Sigillo di Confisca ruba 2 Sangue all'avversario!/i, "Seal of Confiscation steals 2 Blood from opponent!"],
+        [/Confisca Totale:\s*prosciugati (\d+) Sangue nemico \(\+\s*(\d+) PV al Comandante\)!/i, "Total Confiscation: drained $1 enemy Blood (+ $2 HP to Commander)!"],
+        [/ottiene \+(\d+) PV da Genio del Geniere/i, "gains +$1 HP from Engineer's Genius"],
+        [/Rinforzo dei Plinti ripristina (\d+) PV a (.+)!/i, "Plinth Reinforcement restores $1 HP to $2!"],
+        [/Riparazione di Garek ripristina (\d+) PV a (.+)!/i, "Garek's Repair restores $1 HP to $2!"],
+        [/Saldata d'Urgenza ripristina (\d+) PV a (.+)!/i, "Emergency Weld restores $1 HP to $2!"],
+        [/Marcia Forzata rinvigorisce (.+) \(\+2 PV\)/i, "Forced March invigorates $1 (+2 HP)"],
+        [/subisce (\d+) danni da Salasso Crudele/i, "takes $1 damage from Cruel Bloodletting"],
+        [/Castigo della Legge punisce (.+) \(-4 PV, nessun Sangue concesso\)!/i, "Retribution of the Law punishes $1 (-4 HP, no Blood granted)!"],
+        [/ha usato il Rito d'Armi Supremo/i, "unleashed Supreme Weapon Rite"],
+        [/ha scatenato/i, "unleashed"],
+        [/infligge (\d+) danni ad area/i, "deals $1 area damage"],
+        [/subisce (\d+) danni da contrattacco/i, "takes $1 counterattack damage"],
+        [/subisce (\d+) danni/i, "takes $1 damage"],
+        [/infligge (\d+) danni/i, "deals $1 damage"],
+        [/è stato distrutto/i, "was destroyed"],
+        [/è stata distrutta/i, "was destroyed"]
+      ];
+      for (const [re, repl] of logMap) {
+        if (re.test(s)) s = s.replace(re, repl);
+      }
+      return s;
+    }
+
     function addLog(msg, type = 'sys') {
+      msg = translateLog(msg);
       const timeStr = new Date().toLocaleTimeString().slice(3);
       const text = msg.startsWith('[') ? `[${timeStr}] ${msg}` : `[${timeStr}] ${msg}`;
       battleLogs.push(text);
@@ -9694,7 +10119,8 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     }
   
     function copyBattleLog() {
-      navigator.clipboard.writeText(battleLogs.join("\n")).then(() => showToast("Log copiato!"));
+      const isEn = (typeof currentLanguage !== "undefined" && currentLanguage === "en");
+      navigator.clipboard.writeText(battleLogs.join("\n")).then(() => showToast(isEn ? "Log copied to clipboard!" : "Log copiato!"));
     }
 
     // --- 4. GESTIONE AUTENTICAZIONE E CLOUD SYNC ---
@@ -9709,12 +10135,12 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         tReg.classList.add('active');
         tLogin.classList.remove('active');
         fUser.style.display = 'flex';
-        btnSubmit.textContent = 'REGISTRATI E CREA GRIMORIO';
+        btnSubmit.textContent = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'REGISTER IN CLOUD REALM' : 'REGISTRATI E CREA GRIMORIO';
       } else {
         tLogin.classList.add('active');
         tReg.classList.remove('active');
         fUser.style.display = 'none';
-        btnSubmit.textContent = 'ACCEDI AL REGNO CLOUD';
+        btnSubmit.textContent = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'LOGIN TO CLOUD REALM' : 'ACCEDI AL REGNO CLOUD';
       }
     }
 
@@ -10040,7 +10466,84 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       showToast("Disconnesso.");
     }
 
+    
+    function translateToast(msg) {
+      if (!msg || typeof msg !== 'string') return msg;
+      let s = msg;
+      const toastMap = [
+        [/Non è il tuo turno!?/i, "Not your turn!"],
+        [/Attendi il tuo turno!?/i, "Wait for your turn!"],
+        [/Attendi il turno dell'avversario!?/i, "Wait for the opponent's turn!"],
+        [/Turno avversario\.\.\./i, "Opponent's turn..."],
+        [/Turno dell'avversario\.\.\./i, "Opponent's turn..."],
+        [/Turno avversario \(IA\)/i, "Opponent's turn (AI)"],
+        [/È il tuo Turno!\s*\(1ª Fase:\s*Mantenimento\)/i, "It's your Turn! (Phase 1: Upkeep)"],
+        [/Tuo Turno!\s*\(1ª Fase:\s*Mantenimento\)/i, "Your Turn! (Phase 1: Upkeep)"],
+        [/⚔️ 2ª Fase:\s*Movimento e Azioni! Spendi le tue 2 Azioni ⚡\./i, "⚔️ Phase 2: Movement & Actions! Spend your 2 Actions ⚡."],
+        [/💧 3ª Fase:\s*Mantenimento! Puoi schierare truppe o usare magie residue\./i, "💧 Phase 3: Upkeep! You may deploy units or cast remaining spells."],
+        [/⏳ 4ª Fase:\s*Fine Turno! Passaggio del turno in corso\.\.\./i, "⏳ Phase 4: End Turn! Ending your turn..."],
+        [/🏰 Schieramento truppe\/altari disponibile solo in Fase 1 o 3!/i, "🏰 Unit/Altar deployment available only in Phase 1 or 3!"],
+        [/🏰 Lo schieramento truppe\/altari avviene in Fase Mantenimento/i, "🏰 Deployment happens in the Upkeep Phase"],
+        [/⚔️ Movimenti e attacchi richiedono la 2ª Fase \(Azioni\)/i, "⚔️ Movement and attacks require Phase 2 (Actions)"],
+        [/Questa unità ha già agito in questo turno!/i, "This unit has already acted this turn!"],
+        [/⚠️ Mana insufficiente!\s*\(Richiede (\d+) Mana,\s*hai (\d+) Mana\)/i, "⚠️ Insufficient Mana! (Requires $1 Mana, you have $2 Mana)"],
+        [/⚠️ Sangue insufficiente!\s*\(Richiede (\d+)🩸,\s*hai (\d+)🩸\)/i, "⚠️ Insufficient Blood! (Requires $1🩸, you have $2🩸)"],
+        [/Mana insufficiente!?/i, "Insufficient Mana!"],
+        [/Sangue insufficiente!?/i, "Insufficient Blood!"],
+        [/⚠️ Limite raggiunto:\s*massimo 4 Altari contemporanei sulla plancia!/i, "⚠️ Limit reached: maximum 4 Altars on the board!"],
+        [/⚠️ Puoi schierare al massimo 1 Altare per turno!/i, "⚠️ You can deploy at most 1 Altar per turn!"],
+        [/Limite raggiunto:\s*massimo 4 Altari contemporanei!?/i, "Limit reached: maximum 4 Altars!"],
+        [/Puoi schierare al massimo 1 Altare per turno!?/i, "You can deploy at most 1 Altar per turn!"],
+        [/Altare attivo!\s*\+1 Mana subito!/i, "Altar active! +1 Mana immediately!"],
+        [/Nessuna casella adiacente libera attorno a questa unità!/i, "No free adjacent tiles around this unit!"],
+        [/Rito d'Armi scatenato con successo!?/i, "Supreme Rite unleashed successfully!"],
+        [/I Riti possono essere usati al MASSIMO una volta per turno!/i, "Rites can be used at MOST once per turn!"],
+        [/Sangue insufficiente!\s*Richiede (\d+)\s*🩸\./i, "Insufficient Blood! Requires $1 🩸."],
+        [/Entrambi i Comandanti schierati!\s*Turno di P1\./i, "Both Commanders deployed! Turn of P1."],
+        [/Entrambi i Comandanti schierati!\s*Inizia il duello\.\s*Turno di P1\./i, "Both Commanders deployed! Duel begins. Turn of P1."],
+        [/Comandante schierato!\s*In attesa che l'avversario piazzi il suo\.\.\./i, "Commander deployed! Waiting for opponent to place theirs..."],
+        [/Comandante schierato!\s*In attesa che P1 piazzi il suo\.\.\./i, "Commander deployed! Waiting for P1 to place theirs..."],
+        [/Comandanti schierati!\s*Inizia la battaglia\./i, "Commanders deployed! Battle begins."],
+        [/Piazza il tuo Comandante sulla prima riga\s*\(a1–h1\)/i, "Place your Commander on the 1st row (a1–h1)"],
+        [/Piazza il tuo Comandante sull'ottava riga\s*\(a8–h8\)/i, "Place your Commander on the 8th row (a8–h8)"],
+        [/Hai già piazzato il tuo Comandante!/i, "You have already placed your Commander!"],
+        [/Sei P1 \(Host\)/i, "You are P1 (Host)"],
+        [/Sei P2 \(Ospite\)/i, "You are P2 (Guest)"],
+        [/📋 Codice Stanza copiato:\s*(.+)/i, "📋 Room Code copied: $1"],
+        [/Codice incollato!/i, "Code pasted!"],
+        [/Incolla manualmente con Ctrl\+V/i, "Paste manually with Ctrl+V"],
+        [/Seleziona e copia il codice manualmente\./i, "Select and copy code manually."],
+        [/🔄 Elenco stanze aggiornato!/i, "🔄 Room list refreshed!"],
+        [/Stanza annullata\./i, "Room cancelled."],
+        [/Stanza (.+) creata e pubblicata nell'elenco!/i, "Room $1 created and published!"],
+        [/Inserisci il codice della stanza fornito dall'Host!/i, "Enter the room code provided by Host!"],
+        [/Connessione alla stanza (.+)\.\.\./i, "Connecting to room $1..."],
+        [/Tempo scaduto\.\s*Verifica che l'Host abbia la stanza aperta!/i, "Timed out. Check that Host has the room open!"],
+        [/Grimorio al completo\s*\(massimo 40 carte\)/i, "Grimoire full (maximum 40 cards)"],
+        [/Il grimorio ha già raggiunto le 40 carte massime consentite!/i, "Grimoire has already reached the maximum 40 cards allowed!"],
+        [/Limite 4x raggiunto per (.+)!/i, "4x limit reached for $1!"],
+        [/Il mazzo deve avere tra 30 e 40 carte per il formato Standard!/i, "Deck must have between 30 and 40 cards for Standard!"],
+        [/Mazzo non valido!\s*Contiene carte di fazioni nemiche per (.+):/i, "Invalid deck! Contains enemy faction cards for $1:"],
+        [/👑 Clicca su un Comandante per renderlo leader del Grimorio!/i, "👑 Click a Commander to make them Grimoire leader!"],
+        [/👑 Leader impostato:\s*(.+)/i, "👑 Leader set: $1"],
+        [/✨ Grimorio completato professionalmente a 40 carte/i, "✨ Grimoire professionally filled to 40 cards"],
+        [/Accedi prima di continuare!/i, "Sign in before continuing!"],
+        [/Disconnesso\./i, "Signed out."],
+        [/☁️ Dati salvati nel Cloud DB!/i, "☁️ Data saved to Cloud DB!"],
+        [/📋 Log della partita copiati negli appunti!/i, "📋 Match logs copied to clipboard!"],
+        [/Log copiato!/i, "Log copied!"],
+        [/💾 File di testo dei log scaricato con successo!/i, "💾 Log text file downloaded successfully!"],
+        [/Nessun log da scaricare\./i, "No logs to download."],
+        [/Nessun log da copiare!/i, "No logs to copy!"]
+      ];
+      for (const [re, repl] of toastMap) {
+        if (re.test(s)) return s.replace(re, repl);
+      }
+      return s;
+    }
+
     function showToast(msg) {
+      if (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') msg = translateToast(msg);
       const t = document.getElementById('app-toast');
       t.textContent = msg;
       t.classList.add('show');
@@ -10055,7 +10558,8 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
 
       const el = document.getElementById('hover-card-preview');
       if(!el) return;
-      document.getElementById('hcp-title').textContent = card.name;
+      const displayName = getCardDisplayName(card);
+      document.getElementById('hcp-title').textContent = displayName;
       
       const costWrap = document.getElementById('hcp-cost-wrap');
       if (costWrap) {
@@ -10096,10 +10600,11 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       const rarityStr = isEn ? (RARITY_NAMES_EN[r] || 'COMMON') : (RARITY_NAMES[r] || 'COMUNE');
       rb.textContent = rarityStr.toUpperCase();
       
+      const displayDesc = getCardDisplayDesc(card);
       if (isComm) {
         document.getElementById('hcp-desc').innerHTML = formatCommanderDesc(card);
       } else {
-        document.getElementById('hcp-desc').innerHTML = formatCardDesc(card.desc || card.riteDesc || '');
+        document.getElementById('hcp-desc').innerHTML = formatCardDesc(displayDesc);
       }
 
       const setBadge = document.getElementById('hcp-set-badge');
@@ -10206,7 +10711,10 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       renderDeckBuilder();
     }
 
+    let currentPane = 'auth';
+
     function showPaneDirect(id) {
+      currentPane = id;
       hideHoverCard();
       document.querySelectorAll('.pane').forEach(p => {
         p.classList.remove('active');
@@ -10220,6 +10728,7 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       if (id === 'deck') renderDeckBuilder();
       if (id === 'battle-lobby') initLobby();
       if (id === 'home') updateHomeStatsUI();
+      if (typeof applyLanguage === 'function') applyLanguage();
     }
 
     function showPane(id) {
@@ -11014,10 +11523,13 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       const deck = userState.decks[userState.activeDeckName];
 
       if (deckFilters.mode === 'commander_select') {
+        const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+        const commObj = COMMANDERS[deck.commanderId];
+        const commDispName = getCardDisplayName(commObj) || (commObj ? commObj.name : '');
         document.getElementById('arena-step-banner').innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
-            <span>👑 Scegli il Comandante per <strong>${userState.activeDeckName}</strong> (Attuale: <strong>${COMMANDERS[deck.commanderId].name}</strong>)</span>
-            <button class="btn" style="padding: 3px 10px; font-size: 0.72rem;" onclick="exitCommanderSelectionMode()">✖ Chiudi / Torna alle Carte</button>
+            <span>👑 ${isEn ? 'Choose Commander for' : 'Scegli il Comandante per'} <strong>${userState.activeDeckName}</strong> (${isEn ? 'Current:' : 'Attuale:'} <strong>${commDispName}</strong>)</span>
+            <button class="btn" style="padding: 3px 10px; font-size: 0.72rem;" onclick="exitCommanderSelectionMode()">${isEn ? '✖ Close / Return to Cards' : '✖ Chiudi / Torna alle Carte'}</button>
           </div>
         `;
 
@@ -11071,12 +11583,14 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             };
           }
 
+          const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+          const commDisplayName = getCardDisplayName(comm);
           cardEl.innerHTML = `
-            <div class="mtg-card-header"><span class="mtg-card-title" title="${comm.name}">${comm.name}</span><span class="mtg-cost-pip gold">👑</span></div>
+            <div class="mtg-card-header"><span class="mtg-card-title" title="${commDisplayName}">${commDisplayName}</span><span class="mtg-cost-pip gold">👑</span></div>
             <div class="mtg-card-art"><div class="mtg-card-art-glyph">${comm.glyph}</div></div>
             <div class="mtg-type-banner">
-              <span>CAMPIONE</span>
-              <span class="rarity-badge ${r}">${RARITY_NAMES[r]}</span>
+              <span>${isEn ? 'CHAMPION' : 'CAMPIONE'}</span>
+              <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || 'LEGENDARY') : RARITY_NAMES[r]}</span>
             </div>
             <div class="mtg-text-box">${formatCommanderDesc(comm)}</div>
             <div class="mtg-set-badge">${comm.set || 'α'}</div>
@@ -11085,26 +11599,36 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
           grid.appendChild(cardEl);
         });
       } else {
+        const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
         const comm = COMMANDERS[deck.commanderId] || COMMANDERS['valeria'];
         const commFaction = comm ? comm.faction : 'Neutral';
-        const factionNames = {
+        const factionNames = isEn ? {
+          Ferro: 'Iron Bastion 🛡️',
+          Ceneri: 'Ashes of Judgment 💀',
+          Marea: 'Abyssal Tide 🌊',
+          Silenzio: 'Eternal Silence ⚖️',
+          Forgia: 'Magma Forge 🌋',
+          Neutral: 'Neutral ⚔️'
+        } : {
           Ferro: 'Bastione di Ferro 🛡️',
           Ceneri: 'Ceneri del Giudizio 💀',
           Marea: 'Marea Abissale 🌊',
           Silenzio: 'Silenzio Eterno ⚖️',
-          Forgia: 'Forgia del Magma 🌋'
+          Forgia: 'Forgia del Magma 🌋',
+          Neutral: 'Neutrale ⚔️'
         };
         const fName = factionNames[commFaction] || commFaction;
+        const commName = getCardDisplayName(comm);
 
         document.getElementById('arena-step-banner').innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-              <span>Comandante: <strong>${comm.name}</strong> (${comm.glyph} PV: ${comm.hp}, ATT: ${comm.att})</span>
+              <span>${isEn ? 'Commander:' : 'Comandante:'} <strong>${commName}</strong> (${comm.glyph} ${isEn ? 'HP' : 'PV'}: ${comm.hp}, ${isEn ? 'ATK' : 'ATT'}: ${comm.att})</span>
               <span style="background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border-gold); padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; color: var(--gold-primary);">
-                Fazione: ${fName.toUpperCase()} + NEUTRALE ⚔️
+                ${isEn ? 'Faction:' : 'Fazione:'} ${fName.toUpperCase()} + ${isEn ? 'NEUTRAL ⚔️' : 'NEUTRALE ⚔️'}
               </span>
             </div>
-            <button class="btn" style="padding: 3px 10px; font-size: 0.72rem; color: var(--gold-primary); border-color: var(--border-gold);" onclick="startCommanderSelectionMode()">👑 Cambia Comandante</button>
+            <button class="btn" style="padding: 3px 10px; font-size: 0.72rem; color: var(--gold-primary); border-color: var(--border-gold);" onclick="startCommanderSelectionMode()">${isEn ? '👑 Change Commander' : '👑 Cambia Comandante'}</button>
           </div>
         `;
 
@@ -11150,16 +11674,21 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             };
           }
 
-          const typeLabel = card.type === 'unit' ? 'Miniatura' : (card.type === 'altar' ? 'Altare' : (card.type === 'reaction' ? 'Reazione' : 'Magia'));
+          const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+          const displayName = getCardDisplayName(card);
+          const displayDesc = getCardDisplayDesc(card);
+          const typeLabel = isEn
+            ? (card.type === 'unit' ? 'Miniature' : (card.type === 'altar' ? 'Altar' : (card.type === 'reaction' ? 'Reaction' : 'Spell')))
+            : (card.type === 'unit' ? 'Miniatura' : (card.type === 'altar' ? 'Altare' : (card.type === 'reaction' ? 'Reazione' : 'Magia')));
           const ptBoxHtml = card.type === 'unit'
             ? `<div class="mtg-pt-box">${card.att}/${card.hp}</div>`
-            : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} PV</div>` : '');
+            : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} ${isEn ? 'HP' : 'PV'}</div>` : '');
 
           cardEl.innerHTML = `
-            <div class="mtg-card-header"><span class="mtg-card-title" title="${card.name}">${card.name}</span>${getCardCostPipsHtml(card)}</div>
+            <div class="mtg-card-header"><span class="mtg-card-title" title="${displayName}">${displayName}</span>${getCardCostPipsHtml(card)}</div>
             <div class="mtg-card-art">${card.glyph} ${isMaxedOut ? '<div style="position:absolute;top:2px;right:4px;font-size:0.6rem;background:#000;color:#ff7675;padding:1px 4px;border-radius:3px;z-index:4;">4/4 MAX</div>' : ''}</div>
-            <div class="mtg-type-banner"><span>${typeLabel}</span><span class="rarity-badge ${r}">${RARITY_NAMES[r]}</span></div>
-            <div class="mtg-text-box">${card.desc}</div>
+            <div class="mtg-type-banner"><span>${typeLabel}</span><span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span></div>
+            <div class="mtg-text-box">${formatCardDesc(displayDesc)}</div>
             <div class="mtg-set-badge">${card.set || 'α'}</div>
             ${ptBoxHtml}
           `;
@@ -11184,8 +11713,9 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       const isValid = isValidLength && !hasIllegal;
 
       const count = document.getElementById('tray-counter-badge');
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       if (hasIllegal) {
-        count.textContent = `${deck.cards.length}/40 (Fazione Errata!)`;
+        count.textContent = isEn ? `${deck.cards.length}/40 (Illegal Faction!)` : `${deck.cards.length}/40 (Fazione Errata!)`;
         count.className = 'tray-card-counter invalid';
       } else {
         count.textContent = `${deck.cards.length}/40 (min 30)`;
@@ -11197,7 +11727,15 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       let altarCount = 0, unitCount = 0, spellCount = 0;
       let totalCostSum = 0;
       const manaCurve = { 0: 0, 1: 0, 2: 0, 3: 0, 4: 0, 5: 0 };
-      const archetypeScores = {
+      const archetypeScores = isEn ? {
+        slancio: { label: 'Momentum', icon: '🏃', count: 0 },
+        balzo: { label: 'L-Leap', icon: '♞', count: 0 },
+        difesa: { label: 'Armor / Bastion', icon: '🛡️', count: 0 },
+        gittata: { label: 'Range / Reach', icon: '🏹', count: 0 },
+        urto: { label: 'Push & Impact', icon: '💥', count: 0 },
+        sangue: { label: 'Blood & Sacrifice', icon: '🩸', count: 0 },
+        altari: { label: 'Altar Domain', icon: '🏛️', count: 0 }
+      } : {
         slancio: { label: 'Slancio', icon: '🏃', count: 0 },
         balzo: { label: 'Balzo a L', icon: '♞', count: 0 },
         difesa: { label: 'Bastione/Armatura', icon: '🛡️', count: 0 },
@@ -11254,7 +11792,7 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       const elAvg = document.getElementById('tmc-cost-avg');
       if (elAvg) {
         const avg = deck.cards.length > 0 ? (totalCostSum / deck.cards.length).toFixed(1) : '0.0';
-        elAvg.textContent = `Medio: ${avg}💧`;
+        elAvg.textContent = isEn ? `Avg: ${avg}💧` : `Medio: ${avg}💧`;
       }
 
       // Aggiorna badge archetipi e sinergie
@@ -11301,7 +11839,7 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
           <div class="tray-row-left">
             <span style="min-width: 24px;">${costDisplay}</span>
             <span class="tray-qty-pill">${grouped[id]}x</span>
-            <span class="tray-card-name" title="${card.name}">${card.name}</span>
+            <span class="tray-card-name" title="${getCardDisplayName(card)}">${getCardDisplayName(card)}</span>
             ${isCardIllegal ? `<span style="color:#ff7675; font-size:0.6rem; font-weight:800; margin-left:4px;">[NON CONFORME]</span>` : ''}
           </div>
           <button class="btn-tray-minus" onclick="event.stopPropagation(); removeCard('${id}')" title="Rimuovi 1 copia">−</button>
@@ -11518,23 +12056,24 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         clashOverlayTimer = null;
       }
 
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       // Attacker data
       const attInitialHp = attPiece.hp;
       const attResultHp = Math.max(0, attPiece.hp - (counterDmg || 0));
       document.getElementById('clash-att-glyph').textContent = attPiece.glyph || (attPiece.type === 'commander' ? '👑' : '⚔️');
-      document.getElementById('clash-att-name').textContent = attPiece.name || 'Attaccante';
+      document.getElementById('clash-att-name').textContent = getCardDisplayName(attPiece) || (isEn ? 'Attacker' : 'Attaccante');
       if (counterDmg > 0) {
-        document.getElementById('clash-att-stats').textContent = `⚔️ ${attPiece.att} ATT  •  ❤️ ${attInitialHp} ➔ ${attResultHp <= 0 ? '💀 CADUTO' : attResultHp + ' PV'}`;
+        document.getElementById('clash-att-stats').textContent = `⚔️ ${attPiece.att} ${isEn ? 'ATK' : 'ATT'}  •  ❤️ ${attInitialHp} ➔ ${attResultHp <= 0 ? (isEn ? '💀 FALLEN' : '💀 CADUTO') : attResultHp + (isEn ? ' HP' : ' PV')}`;
       } else {
-        document.getElementById('clash-att-stats').textContent = `⚔️ ${attPiece.att} ATT  •  ❤️ ${attPiece.hp} PV`;
+        document.getElementById('clash-att-stats').textContent = `⚔️ ${attPiece.att} ${isEn ? 'ATK' : 'ATT'}  •  ❤️ ${attPiece.hp} ${isEn ? 'HP' : 'PV'}`;
       }
 
       // Defender data
       const defInitialHp = defPiece.hp;
       const defResultHp = Math.max(0, defPiece.hp - damage);
       document.getElementById('clash-def-glyph').textContent = defPiece.glyph || (defPiece.type === 'altar' ? '🏛️' : (defPiece.type === 'commander' ? '👑' : '🛡️'));
-      document.getElementById('clash-def-name').textContent = defPiece.name || 'Difensore';
-      document.getElementById('clash-def-stats').textContent = `❤️ ${defInitialHp} ➔ ${defResultHp <= 0 ? '💀 CADUTO' : defResultHp + ' PV'}`;
+      document.getElementById('clash-def-name').textContent = getCardDisplayName(defPiece) || (isEn ? 'Defender' : 'Difensore');
+      document.getElementById('clash-def-stats').textContent = `❤️ ${defInitialHp} ➔ ${defResultHp <= 0 ? (isEn ? '💀 FALLEN' : '💀 CADUTO') : defResultHp + (isEn ? ' HP' : ' PV')}`;
 
       // Formula breakdown
       const formulaEl = document.getElementById('clash-formula-box');
@@ -11638,7 +12177,8 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     }
 
     function buyExpansion1Pack() {
-      if ((userState.gold || 0) < 100) return showToast("Oro insufficiente! Vinci altre partite (serve 100 🪙).");
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+      if ((userState.gold || 0) < 100) return showToast(isEn ? "Insufficient Gold! Win more battles (100 🪙 needed)." : "Oro insufficiente! Vinci altre partite (serve 100 🪙).");
       userState.gold -= 100;
       
       // Separazione categorie dal database carte
@@ -11672,11 +12212,11 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
 
       // Le 5 carte garantite nell'ordine esatto concordato
       const packCards = [
-        { id: wonUnits[0], slotName: '⚔️ Miniatura 1' },
-        { id: wonUnits[1], slotName: '⚔️ Miniatura 2' },
-        { id: wonAltar, slotName: '🏛️ Altare' },
-        { id: wonSpells[0], slotName: '✨ Magia 1' },
-        { id: wonSpells[1], slotName: '✨ Magia 2' }
+        { id: wonUnits[0], slotName: isEn ? '⚔️ Miniature 1' : '⚔️ Miniatura 1' },
+        { id: wonUnits[1], slotName: isEn ? '⚔️ Miniature 2' : '⚔️ Miniatura 2' },
+        { id: wonAltar, slotName: isEn ? '🏛️ Altar' : '🏛️ Altare' },
+        { id: wonSpells[0], slotName: isEn ? '✨ Spell 1' : '✨ Magia 1' },
+        { id: wonSpells[1], slotName: isEn ? '✨ Spell 2' : '✨ Magia 2' }
       ];
 
       // Aggiunge tutte e 5 le carte alla collezione
@@ -11698,8 +12238,10 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       saveCloudState();
       updateNavGold();
 
-      let toastMsg = `Box aperto! Ottenute 5 carte (2 Miniature, 1 Altare, 2 Magie)`;
-      if (wonComm) toastMsg += ` e sbloccato il Comandante ${wonComm.name}!`;
+      let toastMsg = isEn
+        ? "Box opened! Obtained 5 cards (2 Miniatures, 1 Altar, 2 Spells)"
+        : "Box aperto! Ottenute 5 carte (2 Miniature, 1 Altare, 2 Magie)";
+      if (wonComm) toastMsg += isEn ? ` and unlocked Commander ${wonComm.name}!` : ` e sbloccato il Comandante ${wonComm.name}!`;
       showToast(toastMsg);
 
       // Renderizzazione nel Mercato
@@ -11707,10 +12249,12 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       resContainer.innerHTML = `
         <div style="width: 100%; text-align: center; margin-top: 10px; margin-bottom: 6px;">
           <h3 style="color: var(--gold-primary); font-size: 1.25rem; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px;">
-            🎉 BUSTA APERTA — 5 CARTE TROVATE!
+            ${isEn ? '🎉 PACK OPENED — 5 CARDS FOUND!' : '🎉 BUSTA APERTA — 5 CARTE TROVATE!'}
           </h3>
           <p style="font-size: 0.82rem; color: var(--text-muted);">
-            2 Miniature, 1 Altare e 2 Magie sono state aggiunte alla tua Collezione. Passa sopra per i dettagli.
+            ${isEn
+              ? '2 Miniatures, 1 Altar, and 2 Spells have been added to your Collection. Hover for details.'
+              : '2 Miniature, 1 Altare e 2 Magie sono state aggiunte alla tua Collezione. Passa sopra per i dettagli.'}
           </p>
         </div>
       `;
@@ -11719,8 +12263,8 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         const commBanner = document.createElement('div');
         commBanner.style.cssText = 'width: 100%; background: linear-gradient(90deg, rgba(229,185,88,0.2) 0%, rgba(229,185,88,0.05) 100%); border: 2px solid var(--gold-primary); border-radius: 8px; padding: 12px; margin-bottom: 8px; text-align: center;';
         commBanner.innerHTML = `
-          <div style="font-size: 1.1rem; font-weight: 900; color: var(--gold-primary);">👑 COMANDANTE RISVEGLIATO: ${wonComm.name}!</div>
-          <div style="font-size: 0.78rem; color: #f1f2f6; margin-top: 2px;">Ora puoi selezionarlo nel Grimorio o nella Lobby per guidare il tuo esercito!</div>
+          <div style="font-size: 1.1rem; font-weight: 900; color: var(--gold-primary);">${isEn ? '👑 COMMANDER AWAKENED:' : '👑 COMANDANTE RISVEGLIATO:'} ${wonComm.name}!</div>
+          <div style="font-size: 0.78rem; color: #f1f2f6; margin-top: 2px;">${isEn ? 'You can now select them in your Spellbook or Lobby to lead your army!' : 'Ora puoi selezionarlo nel Grimorio o nella Lobby per guidare il tuo esercito!'}</div>
         `;
         resContainer.appendChild(commBanner);
       }
@@ -11737,20 +12281,21 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         cEl.onmouseenter = (e) => showHoverCard(wonComm, e);
         cEl.onmousemove = (e) => updateHoverCardPos(e);
         cEl.onmouseleave = () => hideHoverCard();
+        const wonCommDisplayName = getCardDisplayName(wonComm);
         cEl.innerHTML = `
           <div style="background: rgba(229,185,88,0.25); color: var(--gold-primary); font-size: 0.6rem; font-weight: 900; padding: 2px; text-align: center; border-bottom: 1px solid var(--border-gold);">
-            👑 COMANDANTE SBLOCCATO
+            ${isEn ? '👑 COMMANDER UNLOCKED' : '👑 COMANDANTE SBLOCCATO'}
           </div>
           <div class="mtg-card-header">
-            <span class="mtg-card-title" title="${wonComm.name}">${wonComm.name}</span>
+            <span class="mtg-card-title" title="${wonCommDisplayName}">${wonCommDisplayName}</span>
             <span class="mtg-cost-pip gold">👑</span>
           </div>
           <div class="mtg-card-art"><div class="mtg-card-art-glyph">${wonComm.glyph}</div></div>
           <div class="mtg-type-banner">
-            <span>CAMPIONE</span>
-            <span class="rarity-badge ${r}">${RARITY_NAMES[r]}</span>
+            <span>${isEn ? 'CHAMPION' : 'CAMPIONE'}</span>
+            <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || 'LEGENDARY') : RARITY_NAMES[r]}</span>
           </div>
-          <div class="mtg-text-box">${wonComm.desc}</div>
+          <div class="mtg-text-box">${formatCommanderDesc(wonComm)}</div>
           <div class="mtg-set-badge">${wonComm.set || 'β'}</div>
           <div class="mtg-pt-box">${wonComm.att}/${wonComm.hp}</div>
         `;
@@ -11770,25 +12315,29 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         cardEl.onmousemove = (e) => updateHoverCardPos(e);
         cardEl.onmouseleave = () => hideHoverCard();
 
-        const typeLabel = card.type === 'unit' ? 'TRUPPA' : (card.type === 'altar' ? 'ALTARE' : (card.type === 'reaction' ? 'REAZIONE' : 'INCANTESIMO'));
+        const displayName = getCardDisplayName(card);
+        const displayDesc = getCardDisplayDesc(card);
+        const typeLabel = isEn
+          ? (card.type === 'unit' ? 'MINIATURE' : (card.type === 'altar' ? 'ALTAR' : (card.type === 'reaction' ? 'REACTION' : 'SPELL')))
+          : (card.type === 'unit' ? 'TRUPPA' : (card.type === 'altar' ? 'ALTARE' : (card.type === 'reaction' ? 'REAZIONE' : 'INCANTESIMO')));
         const ptBox = card.type === 'unit'
           ? `<div class="mtg-pt-box">${card.att}/${card.hp}</div>`
-          : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} PV</div>` : '');
+          : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} ${isEn ? 'HP' : 'PV'}</div>` : '');
 
         cardEl.innerHTML = `
           <div style="background: rgba(0,0,0,0.6); color: var(--gold-primary); font-size: 0.6rem; font-weight: 800; padding: 2px; text-align: center; border-bottom: 1px solid var(--border-frame);">
             ${item.slotName}
           </div>
           <div class="mtg-card-header">
-            <span class="mtg-card-title" title="${card.name}">${card.name}</span>
+            <span class="mtg-card-title" title="${displayName}">${displayName}</span>
             ${getCardCostPipsHtml(card)}
           </div>
           <div class="mtg-card-art"><div class="mtg-card-art-glyph">${card.glyph}</div></div>
           <div class="mtg-type-banner">
             <span>${typeLabel}</span>
-            <span class="rarity-badge ${r}">${RARITY_NAMES[r]}</span>
+            <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span>
           </div>
-          <div class="mtg-text-box">${card.desc}</div>
+          <div class="mtg-text-box">${formatCardDesc(displayDesc)}</div>
           <div class="mtg-set-badge">${card.set || 'α'}</div>
           ${ptBox}
         `;
@@ -11798,7 +12347,6 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       resContainer.appendChild(gridEl);
     }
 
-    /* PIAZZAMENTO IA E LOBBY */
     function selectStrategicAIPlacement(p1Idx) {
       const p1Col = p1Idx % 8;
       const aiComm = battleState.p2.commander;
@@ -11894,57 +12442,79 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     }
 
     function getLobbyMoveLabel(move) {
-      if (!move) return '1 Casella';
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+      if (!move) return isEn ? '1 Tile' : '1 Casella';
       const m = String(move).toLowerCase();
-      if (m === 'orth' || m === 'ortho') return 'Ortogonale (1)';
-      if (m === 'orth2' || m === 'ortho2') return 'Orto (2)';
-      if (m === 'diag') return 'Diagonale (1)';
-      if (m === 'diag2') return 'Diag (2)';
-      if (m === 'knight') return 'Balzo a L';
-      if (m === 'omni') return 'Omni (8 dir)';
-      if (m === 'none') return 'Statico';
+      if (m === 'orth' || m === 'ortho') return isEn ? 'Orthogonal (1)' : 'Ortogonale (1)';
+      if (m === 'orth2' || m === 'ortho2') return isEn ? 'Ortho (2)' : 'Orto (2)';
+      if (m === 'diag') return isEn ? 'Diagonal (1)' : 'Diagonale (1)';
+      if (m === 'diag2') return isEn ? 'Diag (2)' : 'Diag (2)';
+      if (m === 'knight') return isEn ? 'L-Leap' : 'Balzo a L';
+      if (m === 'omni') return isEn ? 'Omni (8 dir)' : 'Omni (8 dir)';
+      if (m === 'none') return isEn ? 'Static' : 'Statico';
       return move;
     }
 
     function renderLobbyCommanderCard(c, roleLabel, isEnemy) {
       if (!c) return '';
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       const rarity = c.rarity || 'legendary';
-      const rarityName = RARITY_NAMES[rarity] || 'LEGGENDA';
+      const rarityName = isEn ? (RARITY_NAMES_EN[rarity] || 'LEGENDARY') : (RARITY_NAMES[rarity] || 'LEGGENDA');
       const moveText = getLobbyMoveLabel(c.move || c.rawMove);
-      const factionName = c.faction || 'Neutrale';
+      const factionKey = c.faction || 'Neutral';
+      const factionNamesEn = {
+        Ferro: 'Iron',
+        Ceneri: 'Ashes',
+        Marea: 'Tide',
+        Silenzio: 'Silence',
+        Forgia: 'Forge',
+        Neutral: 'Neutral'
+      };
+      const factionName = isEn ? (factionNamesEn[factionKey] || factionKey) : (factionKey === 'Neutral' ? 'Neutrale' : factionKey);
       const borderColor = isEnemy ? 'rgba(235, 77, 75, 0.4)' : 'rgba(229, 185, 88, 0.4)';
       const nameColor = isEnemy ? '#ff7675' : 'var(--gold-primary)';
       const roleColor = isEnemy ? '#ff7675' : '#9ec5fe';
+      const displayRole = roleLabel ? roleLabel : (isEnemy ? (isEn ? 'Enemy AI Commander' : 'Condottiero IA Nemico') : (isEn ? 'Your Commander' : 'Tuo Condottiero'));
+
+      let riteTitle = isEn ? 'Supreme Rite' : "Rito d'Armi";
+      let riteDesc = c.riteDesc || c.desc || '';
+      if (isEn && typeof COMMANDERS_I18N !== 'undefined' && COMMANDERS_I18N.en && COMMANDERS_I18N.en[c.name]) {
+        const enData = COMMANDERS_I18N.en[c.name];
+        if (enData.rite) riteTitle = enData.rite;
+        if (enData.desc) riteDesc = enData.desc;
+      } else if (c.rite) {
+        riteTitle = (isEn ? 'Rite: ' : 'Rito: ') + c.rite;
+      }
 
       return '<div class="lobby-comm-card-inner" style="border-color: ' + borderColor + ';">' +
         '<div class="lobby-comm-header">' +
           '<span class="lobby-comm-role" style="color: ' + roleColor + ';">' +
-            (isEnemy ? '👹 ' : '👑 ') + roleLabel +
+            (isEnemy ? '👹 ' : '👑 ') + displayRole +
           '</span>' +
           '<span class="rarity-badge ' + rarity + '">' + rarityName + '</span>' +
         '</div>' +
         '<div class="lobby-comm-identity">' +
           '<span class="lobby-comm-glyph">' + (c.glyph || '🛡️') + '</span>' +
           '<div class="lobby-comm-names">' +
-            '<div class="lobby-comm-name" style="color: ' + nameColor + ';">' + c.name + '</div>' +
+            '<div class="lobby-comm-name" style="color: ' + nameColor + ';">' + getCardDisplayName(c) + '</div>' +
             '<div class="lobby-comm-tags">' +
-              '<span class="lobby-comm-tag faction-' + factionName.toLowerCase() + '">' + factionName + '</span>' +
+              '<span class="lobby-comm-tag faction-' + String(c.faction || '').toLowerCase() + '">' + factionName + '</span>' +
               '<span class="lobby-comm-tag set-tag">Set ' + (c.set || 'α') + '</span>' +
             '</div>' +
           '</div>' +
         '</div>' +
         '<div class="lobby-comm-stats-grid">' +
-          '<div class="lobby-stat-badge stat-pv"><span class="stat-icon">❤️</span><span class="stat-lbl">PV</span><span class="stat-val">' + c.hp + '</span></div>' +
-          '<div class="lobby-stat-badge stat-att"><span class="stat-icon">⚔️</span><span class="stat-lbl">ATT</span><span class="stat-val">' + c.att + '</span></div>' +
-          '<div class="lobby-stat-badge stat-move"><span class="stat-icon">👟</span><span class="stat-lbl">Passo</span><span class="stat-val">' + moveText + '</span></div>' +
+          '<div class="lobby-stat-badge stat-pv"><span class="stat-icon">❤️</span><span class="stat-lbl">' + (isEn ? 'HP' : 'PV') + '</span><span class="stat-val">' + c.hp + '</span></div>' +
+          '<div class="lobby-stat-badge stat-att"><span class="stat-icon">⚔️</span><span class="stat-lbl">' + (isEn ? 'ATK' : 'ATT') + '</span><span class="stat-val">' + c.att + '</span></div>' +
+          '<div class="lobby-stat-badge stat-move"><span class="stat-icon">👟</span><span class="stat-lbl">' + (isEn ? 'Move' : 'Passo') + '</span><span class="stat-val">' + moveText + '</span></div>' +
         '</div>' +
         '<div class="lobby-comm-rite-box">' +
           '<div class="lobby-rite-header">' +
             '<span class="lobby-rite-icon">🩸</span>' +
-            '<span class="lobby-rite-title">' + (c.rite ? 'Rito: ' + c.rite : 'Potere del Condottiero') + '</span>' +
+            '<span class="lobby-rite-title">' + riteTitle + '</span>' +
             '<span class="lobby-rite-cost-badge">' + (c.riteCost || c.bloodCost || 3) + ' 🩸</span>' +
           '</div>' +
-          '<div class="lobby-rite-desc">' + (c.riteDesc || c.desc || '') + '</div>' +
+          '<div class="lobby-rite-desc">' + riteDesc + '</div>' +
         '</div>' +
       '</div>';
     }
@@ -14141,14 +14711,14 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             <span class="pile-glyph">📚</span>
             <span class="pile-counter" id="hand-deck-count">${myDeckCount}</span>
           </div>
-          <span class="pile-label">MAZZO</span>
+          <span class="pile-label">${(typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'DECK' : 'MAZZO'}</span>
         </div>
         <div class="pile-slot grave-slot" onclick="openGraveyardModal('${role}')" title="Visualizza Carte nel tuo Cimitero (${myGraveCount} giocate e caduti)">
           <div class="pile-card-back grave">
             <span class="pile-glyph">🪦</span>
             <span class="pile-counter" id="hand-grave-count">${myGraveCount}</span>
           </div>
-          <span class="pile-label">CIMITERO</span>
+          <span class="pile-label">${(typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'GRAVEYARD' : 'CIMITERO'}</span>
         </div>
       `;
       bar.appendChild(pilesWrap);
@@ -14262,7 +14832,7 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             <span class="rarity-badge ${r}" style="font-size:0.52rem; padding:1px 4px; font-weight:800;">${(RARITY_NAMES[r] || 'COM').slice(0,3)}</span>
           </div>
           ${glyphHtml}
-          <div style="font-size:0.72rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;" title="${c.name}">${c.name}</div>
+          <div style="font-size:0.72rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;" title="${getCardDisplayName(c)}">${getCardDisplayName(c)}</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
             <span style="font-family:'Cinzel',serif; font-size:0.72rem; font-weight:900; color:var(--gold-primary); text-transform:none;">${c.set || 'α'}</span>
             ${ptBadgeHtml}
@@ -15600,8 +16170,9 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
 
       if (countEl) countEl.textContent = pieces.length;
 
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       if (pieces.length === 0) {
-        container.innerHTML = '<div style="font-size:0.72rem; color:#8b93b0; font-style:italic; padding:4px;">Nessuna truppa schierata sulla plancia.</div>';
+        container.innerHTML = `<div style="font-size:0.72rem; color:#8b93b0; font-style:italic; padding:4px;">${isEn ? 'No units deployed on the board.' : 'Nessuna truppa schierata sulla plancia.'}</div>`;
         return;
       }
 
@@ -15621,7 +16192,9 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         const isDamaged = (p.maxHp && p.hp < p.maxHp) || false;
         const hpClass = isDamaged ? 'damaged' : '';
         const statusIcon = p.exhausted ? '💤' : '⚡';
-        const statusTitle = p.exhausted ? 'Esausta (ha già agito questo turno)' : 'Pronta ad agire';
+        const statusTitle = p.exhausted
+          ? (isEn ? 'Exhausted (already acted this turn)' : 'Esausta (ha già agito questo turno)')
+          : (isEn ? 'Ready to act' : 'Pronta ad agire');
 
         const glyph = p.glyph || (p.type === 'commander' ? '👑' : (p.type === 'altar' ? '🏛️' : (p.type === 'wall' ? '🧱' : '⚔️')));
 
@@ -15631,15 +16204,15 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             <span class="field-card-coord">${coordStr}</span>
           </div>
           <div class="field-card-info">
-            <div class="field-card-name" title="${p.name}">${p.name}</div>
+            <div class="field-card-name" title="${getCardDisplayName(p)}">${getCardDisplayName(p)}</div>
             <div class="field-card-type-row">
-              <span class="field-card-badge ${p.owner}">${isMine ? 'ALLEATO' : 'NEMICO'}</span>
+              <span class="field-card-badge ${p.owner}">${isMine ? (isEn ? 'ALLY' : 'ALLEATO') : (isEn ? 'ENEMY' : 'NEMICO')}</span>
               <span class="field-card-status" title="${statusTitle}">${statusIcon}</span>
             </div>
           </div>
           <div class="field-card-stats-box">
-            ${p.type !== 'altar' && p.type !== 'wall' ? '<span class="fc-stat atk" title="Attacco: ' + p.att + '">⚔️' + p.att + '</span>' : ''}
-            <span class="fc-stat hp ' + hpClass + '" title="Punti Vita: ' + p.hp + '">❤️' + p.hp + '</span>
+            ${p.type !== 'altar' && p.type !== 'wall' ? '<span class="fc-stat atk" title="' + (isEn ? 'Attack: ' : 'Attacco: ') + p.att + '">⚔️' + p.att + '</span>' : ''}
+            <span class="fc-stat hp ' + hpClass + '" title="' + (isEn ? 'Health: ' : 'Punti Vita: ') + p.hp + '">❤️' + p.hp + '</span>
           </div>
         `;
 
@@ -15692,11 +16265,14 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
             }
 
             const commData = (p.type === 'commander') ? (p.owner === 'p1' ? battleState.p1.commander : battleState.p2.commander) : null;
-            const descText = p.desc || (commData ? '👑 Leader (' + (commData.archetype || 'Campione') + ')\nPasso: ' + commData.move + '\n🩸 Rito d\'Armi (' + commData.riteCost + '🩸):\n' + commData.riteDesc : '');
+            const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+            const descText = getCardDisplayDesc(p) || (commData ? (isEn
+              ? '👑 Leader (' + (commData.archetype || 'Champion') + ')\nStep: ' + getLobbyMoveLabel(commData.move) + '\n🩸 Supreme Rite (' + commData.riteCost + '🩸):\n' + (COMMANDERS_I18N?.en?.[commData.name]?.desc || commData.riteDesc)
+              : '👑 Leader (' + (commData.archetype || 'Campione') + ')\nPasso: ' + commData.move + '\n🩸 Rito d\'Armi (' + commData.riteCost + '🩸):\n' + commData.riteDesc) : '');
             showHoverCard({
-              name: p.name,
+              name: getCardDisplayName(p),
               cost: p.type === 'commander' ? '👑' : (p.type === 'altar' ? 0 : 1),
-              type: p.type === 'commander' ? 'COMANDANTE' : (p.type === 'altar' ? 'ALTARE' : (p.type === 'wall' ? 'MURO' : p.type.toUpperCase())),
+              type: p.type === 'commander' ? (isEn ? 'CHAMPION' : 'COMANDANTE') : (p.type === 'altar' ? (isEn ? 'ALTAR' : 'ALTARE') : (p.type === 'wall' ? (isEn ? 'WALL' : 'MURO') : p.type.toUpperCase())),
               glyph: p.glyph,
               desc: descText,
               att: p.att,
@@ -16665,6 +17241,7 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
     function showVictoryModal(isVictory, goldReward = 100) {
       const overlay = document.getElementById('battle-end-overlay');
       if (!overlay) return;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       const iconEl = document.getElementById('bem-icon');
       const titleEl = document.getElementById('bem-title');
       const descEl = document.getElementById('bem-desc');
@@ -16673,23 +17250,31 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       if (isVictory) {
         if (iconEl) iconEl.textContent = '👑';
         if (titleEl) {
-          titleEl.textContent = 'VITTORIA TRIONFALE';
+          titleEl.textContent = isEn ? 'TRIUMPHANT VICTORY' : 'VITTORIA TRIONFALE';
           titleEl.className = 'bem-title';
         }
-        if (descEl) descEl.textContent = 'Il Comandante nemico è caduto! Hai conquistato il Frammento della Corona.';
+        if (descEl) descEl.textContent = isEn ? 'The enemy Commander has fallen! You claimed the Crown Shard.' : 'Il Comandante nemico è caduto! Hai conquistato il Frammento della Corona.';
         if (rewardEl) {
           rewardEl.style.display = 'block';
-          rewardEl.textContent = `+${goldReward} 🪙 Monete d'Oro Guadagnate!`;
+          rewardEl.textContent = isEn ? `+${goldReward} 🪙 Gold Coins Earned!` : `+${goldReward} 🪙 Monete d'Oro Guadagnate!`;
         }
       } else {
         if (iconEl) iconEl.textContent = '💀';
         if (titleEl) {
-          titleEl.textContent = 'SCONFITTA';
+          titleEl.textContent = isEn ? 'DEFEAT' : 'SCONFITTA';
           titleEl.className = 'bem-title defeat';
         }
-        if (descEl) descEl.textContent = 'Il tuo Comandante è caduto. Riorganizza il tuo grimorio e torna a combattere!';
+        if (descEl) descEl.textContent = isEn ? 'Your Commander has fallen. Reorganize your Spellbook and return to the fray!' : 'Il tuo Comandante è caduto. Riorganizza il tuo grimorio e torna a combattere!';
         if (rewardEl) rewardEl.style.display = 'none';
       }
+
+      const bemBtns = overlay.querySelectorAll('.bem-actions button');
+      if (bemBtns.length >= 3) {
+        bemBtns[0].textContent = isEn ? '⚔️ PLAY AGAIN (QUICK BATTLE)' : '⚔️ GIOCA ANCORA (BATTAGLIA RAPIDA)';
+        bemBtns[1].textContent = isEn ? '📦 Open Packs in Market' : '📦 Apri Box nel Mercato';
+        bemBtns[2].textContent = isEn ? '🏛️ Back to Main Menu' : '🏛️ Torna al Menu Principale';
+      }
+
       overlay.classList.add('active');
     }
 
@@ -17190,11 +17775,29 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       const summaryBar = document.getElementById('bpm-summary-bar');
       const body = document.getElementById('bpm-cards-body');
       const filterBar = document.querySelector('.bpm-filter-bar');
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+
+      // Update tabs and filters in modal
+      const tabMyDeck = document.getElementById('bpm-tab-my-deck');
+      if (tabMyDeck && tabMyDeck.firstChild) tabMyDeck.firstChild.textContent = isEn ? '📚 YOUR DECK ' : '📚 TUO MAZZO ';
+      const tabMyGrave = document.getElementById('bpm-tab-my-grave');
+      if (tabMyGrave && tabMyGrave.firstChild) tabMyGrave.firstChild.textContent = isEn ? '🪦 YOUR GRAVEYARD ' : '🪦 TUO CIMITERO ';
+      const tabOppGrave = document.getElementById('bpm-tab-opp-grave');
+      if (tabOppGrave && tabOppGrave.firstChild) tabOppGrave.firstChild.textContent = isEn ? '💀 OPPONENT GRAVEYARD ' : '💀 CIMITERO NEMICO ';
+      const tabOppDeck = document.getElementById('bpm-tab-opp-deck');
+      if (tabOppDeck && tabOppDeck.firstChild) tabOppDeck.firstChild.textContent = isEn ? '👁️‍🗨️ OPPONENT DECK ' : '👁️‍🗨️ MAZZO NEMICO ';
+
+      const fAll = document.getElementById('bpm-f-all'); if (fAll) fAll.textContent = isEn ? 'All' : 'Tutte';
+      const fUnit = document.getElementById('bpm-f-unit'); if (fUnit) fUnit.textContent = isEn ? 'Miniatures' : 'Truppe';
+      const fAltar = document.getElementById('bpm-f-altar'); if (fAltar) fAltar.textContent = isEn ? '🏛️ Altars' : '🏛️ Altari';
+      const fSpell = document.getElementById('bpm-f-spell'); if (fSpell) fSpell.textContent = isEn ? 'Spells' : 'Sortilegi';
+      const pSearch = document.getElementById('bpm-search-filter');
+      if (pSearch) pSearch.placeholder = isEn ? '🔍 Search in pile...' : '🔍 Cerca nel mazzo / cimitero...';
 
       if (currentPileModalView === 'my-deck') {
         if (iconEl) iconEl.textContent = '📚';
-        if (titleEl) titleEl.textContent = 'ISPETTORE TATTICO: IL TUO GRIMORIO';
-        if (subEl) subEl.textContent = `${myDeck.length} Carte Rimanenti da Pescare`;
+        if (titleEl) titleEl.textContent = isEn ? 'TACTICAL INSPECTOR: YOUR SPELLBOOK' : 'ISPETTORE TATTICO: IL TUO GRIMORIO';
+        if (subEl) subEl.textContent = isEn ? `${myDeck.length} Cards Remaining to Draw` : `${myDeck.length} Carte Rimanenti da Pescare`;
         if (filterBar) filterBar.style.display = 'flex';
 
         const inHandCount = (battleState[role].hand || []).length;
@@ -17212,18 +17815,19 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         });
 
         if (summaryBar) {
-          summaryBar.innerHTML = `
-            <div><strong>Rimanenti nel Mazzo:</strong> <span style="color:var(--gold-primary); font-weight:800;">${myDeck.length} carte</span> | ⚔️ ${uCount} Miniature • 🏛️ ${aCount} Altari • ✨ ${sCount} Sortilegi</div>
-            <div style="font-size:0.74rem; color:#a4b0be;">🖐️ In Mano: <strong>${inHandCount}</strong> • 🛡️ In Campo: <strong>${onBoardCount}</strong> • 🪦 Cimitero: <strong>${inGraveCount}</strong> (Mazzo Totale: ${totalKnown})</div>
-          `;
+          summaryBar.innerHTML = isEn
+            ? `<div><strong>Remaining in Deck:</strong> <span style="color:var(--gold-primary); font-weight:800;">${myDeck.length} cards</span> | ⚔️ ${uCount} Miniatures • 🏛️ ${aCount} Altars • ✨ ${sCount} Spells</div>
+               <div style="font-size:0.74rem; color:#a4b0be;">🖐️ In Hand: <strong>${inHandCount}</strong> • 🛡️ On Board: <strong>${onBoardCount}</strong> • 🪦 Graveyard: <strong>${inGraveCount}</strong> (Total Deck: ${totalKnown})</div>`
+            : `<div><strong>Rimanenti nel Mazzo:</strong> <span style="color:var(--gold-primary); font-weight:800;">${myDeck.length} carte</span> | ⚔️ ${uCount} Miniature • 🏛️ ${aCount} Altari • ✨ ${sCount} Sortilegi</div>
+               <div style="font-size:0.74rem; color:#a4b0be;">🖐️ In Mano: <strong>${inHandCount}</strong> • 🛡️ In Campo: <strong>${onBoardCount}</strong> • 🪦 Cimitero: <strong>${inGraveCount}</strong> (Mazzo Totale: ${totalKnown})</div>`;
         }
 
         renderGroupedCards(myDeck, body, false);
 
       } else if (currentPileModalView === 'my-grave') {
         if (iconEl) iconEl.textContent = '🪦';
-        if (titleEl) titleEl.textContent = 'CIMITERO ALLEATO (CARTE GIOCATE & CADUTI)';
-        if (subEl) subEl.textContent = `${myGrave.length} Carte Giocate o Distrutte in Battaglia`;
+        if (titleEl) titleEl.textContent = isEn ? 'FRIENDLY GRAVEYARD (PLAYED CARDS & FALLEN)' : 'CIMITERO ALLEATO (CARTE GIOCATE & CADUTI)';
+        if (subEl) subEl.textContent = isEn ? `${myGrave.length} Cards Played or Fallen in Battle` : `${myGrave.length} Carte Giocate o Distrutte in Battaglia`;
         if (filterBar) filterBar.style.display = 'flex';
 
         let deadUnits = 0, spentSpells = 0;
@@ -17234,63 +17838,76 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
         });
 
         if (summaryBar) {
-          summaryBar.innerHTML = `
-            <div><strong>Scarti & Caduti:</strong> <span style="color:#ff7675; font-weight:800;">${myGrave.length} carte totali</span> | ⚔️ ${deadUnits} Miniature perse • ✨ ${spentSpells} Sortilegi usati</div>
-            <div style="font-size:0.74rem; color:#a4b0be;">Queste carte sono state consumate e non possono più essere pescate in questo scontro.</div>
-          `;
+          summaryBar.innerHTML = isEn
+            ? `<div><strong>Discards & Casualties:</strong> <span style="color:#ff7675; font-weight:800;">${myGrave.length} total cards</span> | ⚔️ ${deadUnits} Miniatures lost • ✨ ${spentSpells} Spells used</div>
+               <div style="font-size:0.74rem; color:#a4b0be;">These cards have been spent or destroyed and cannot be drawn normally in this duel.</div>`
+            : `<div><strong>Scarti & Caduti:</strong> <span style="color:#ff7675; font-weight:800;">${myGrave.length} carte totali</span> | ⚔️ ${deadUnits} Miniature perse • ✨ ${spentSpells} Sortilegi usati</div>
+               <div style="font-size:0.74rem; color:#a4b0be;">Queste carte sono state consumate e non possono più essere pescate in questo scontro.</div>`;
         }
 
         renderGroupedCards(myGrave, body, true);
 
       } else if (currentPileModalView === 'opp-grave') {
         if (iconEl) iconEl.textContent = '💀';
-        if (titleEl) titleEl.textContent = 'CIMITERO AVVERSARIO (CADUTI & SORTILEGI NEMICI)';
-        if (subEl) subEl.textContent = `${oppGrave.length} Carte Nemiche Giocate o Distrutte`;
+        if (titleEl) titleEl.textContent = isEn ? "ENEMY GRAVEYARD (FALLEN & SPENT SPELLS)" : "CIMITERO AVVERSARIO (CADUTI & SORTILEGI NEMICI)";
+        if (subEl) subEl.textContent = isEn ? `${oppGrave.length} Enemy Cards Played or Destroyed` : `${oppGrave.length} Carte Nemiche Giocate o Distrutte`;
         if (filterBar) filterBar.style.display = 'flex';
 
         if (summaryBar) {
-          summaryBar.innerHTML = `
-            <div><strong>Risorse Spese dall'Avversario:</strong> <span style="color:#ff7675; font-weight:800;">${oppGrave.length} carte cadute/giocate</span></div>
-            <div style="font-size:0.74rem; color:#a4b0be;">Consulta i sortilegi e le truppe già spesi dal nemico per anticipare le sue prossime mosse!</div>
-          `;
+          summaryBar.innerHTML = isEn
+            ? `<div><strong>Enemy Resources Spent:</strong> <span style="color:#ff7675; font-weight:800;">${oppGrave.length} cards fallen/played</span></div>
+               <div style="font-size:0.74rem; color:#a4b0be;">Inspect enemy spells and fallen units to anticipate their next moves!</div>`
+            : `<div><strong>Risorse Spese dall'Avversario:</strong> <span style="color:#ff7675; font-weight:800;">${oppGrave.length} carte cadute/giocate</span></div>
+               <div style="font-size:0.74rem; color:#a4b0be;">Consulta i sortilegi e le truppe già spesi dal nemico per anticipare le sue prossime mosse!</div>`;
         }
 
         renderGroupedCards(oppGrave, body, true);
 
       } else if (currentPileModalView === 'opp-deck') {
         if (iconEl) iconEl.textContent = '👁️';
-        if (titleEl) titleEl.textContent = 'GRIMORIO DELL\'AVVERSARIO';
-        if (subEl) subEl.textContent = `${oppDeck.length} Carte Rimanenti nel Mazzo Nemico`;
+        if (titleEl) titleEl.textContent = isEn ? "OPPONENT'S SPELLBOOK" : "GRIMORIO DELL'AVVERSARIO";
+        if (subEl) subEl.textContent = isEn ? `${oppDeck.length} Cards Remaining in Enemy Deck` : `${oppDeck.length} Carte Rimanenti nel Mazzo Nemico`;
         if (filterBar) filterBar.style.display = 'none';
 
         if (summaryBar) {
-          summaryBar.innerHTML = `
-            <div><strong>Grimorio Nemico:</strong> <span style="color:var(--gold-primary); font-weight:800;">${oppDeck.length} carte rimaste da pescare</span></div>
-            <div style="font-size:0.74rem; color:#a4b0be;">Nei regolamenti di Veridia, la composizione del mazzo nemico non ancora pescato è protetta dalla nebbia di guerra.</div>
-          `;
+          summaryBar.innerHTML = isEn
+            ? '<div style="color: #ffd32a;">🔒 Under Veridian rules, the undrawn opponent deck is protected by fog of war.</div>'
+            : '<div style="color: #ffd32a;">🔒 Nei regolamenti di Veridia, la composizione del mazzo nemico non ancora pescato è protetta dalla nebbia di guerra.</div>';
         }
 
-        body.innerHTML = `
-          <div class="bpm-empty-msg" style="padding: 48px 20px;">
-            <div style="font-size: 3rem; margin-bottom: 10px;">👁️‍🗨️</div>
-            <div style="font-size: 1.1rem; color: #fff; font-weight: 800; margin-bottom: 6px;">L'Avversario ha ancora ${oppDeck.length} carte nel proprio Grimorio</div>
-            <div style="max-width: 440px; margin: 0 auto; line-height: 1.5; color: #a4b0be;">
-              Le carte che l'avversario deve ancora pescare sono segrete. Puoi tuttavia ispezionare liberamente il suo <strong>Cimitero</strong> per scoprire quali carte ha già utilizzato!
-            </div>
-            <button class="btn btn-gold" style="margin-top: 18px; padding: 6px 16px;" onclick="setPileModalView('opp-grave')">
-              💀 Esamina Cimitero Nemico (${oppGrave.length})
-            </button>
-          </div>
-        `;
+        body.innerHTML = isEn
+          ? `<div class="bpm-empty-msg" style="padding: 48px 20px;">
+               <div style="font-size: 3rem; margin-bottom: 10px;">👁️‍🗨️</div>
+               <div style="font-size: 1.1rem; color: #fff; font-weight: 800; margin-bottom: 6px;">The Opponent still has ${oppDeck.length} cards in their Spellbook</div>
+               <div style="max-width: 440px; margin: 0 auto; line-height: 1.5; color: #a4b0be;">
+                 Undrawn cards are secret. However, you may freely inspect their <strong>Graveyard</strong> to see what cards they have already used!
+               </div>
+               <button class="btn btn-gold" style="margin-top: 18px; padding: 6px 16px;" onclick="setPileModalView('opp-grave')">
+                 💀 Inspect Enemy Graveyard (${oppGrave.length})
+               </button>
+             </div>`
+          : `<div class="bpm-empty-msg" style="padding: 48px 20px;">
+               <div style="font-size: 3rem; margin-bottom: 10px;">👁️‍🗨️</div>
+               <div style="font-size: 1.1rem; color: #fff; font-weight: 800; margin-bottom: 6px;">L'Avversario ha ancora ${oppDeck.length} carte nel proprio Grimorio</div>
+               <div style="max-width: 440px; margin: 0 auto; line-height: 1.5; color: #a4b0be;">
+                 Le carte che l'avversario deve ancora pescare sono segrete. Puoi tuttavia ispezionare liberamente il suo <strong>Cimitero</strong> per scoprire quali carte ha già utilizzato!
+               </div>
+               <button class="btn btn-gold" style="margin-top: 18px; padding: 6px 16px;" onclick="setPileModalView('opp-grave')">
+                 💀 Esamina Cimitero Nemico (${oppGrave.length})
+               </button>
+             </div>`;
       }
     }
 
     function renderGroupedCards(cardIds, containerEl, isGraveyard) {
       containerEl.innerHTML = '';
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       if (!cardIds || cardIds.length === 0) {
+        const emptyGrave = isEn ? '🪦 No cards in the Graveyard yet. The dust of conflict has yet to settle.' : '🪦 Nessuna carta ancora nel Cimitero. La polvere del conflitto deve ancora posarsi.';
+        const emptyDeck = isEn ? '📚 The Grimoire is completely empty! No more cards left to draw.' : '📚 Il Grimorio è completamente vuoto! Non ci sono più carte da pescare.';
         containerEl.innerHTML = `
           <div class="bpm-empty-msg">
-            ${isGraveyard ? '🪦 Nessuna carta ancora nel Cimitero. La polvere del conflitto deve ancora posarsi.' : '📚 Il Grimorio è completamente vuoto! Non ci sono più carte da pescare.'}
+            ${isGraveyard ? emptyGrave : emptyDeck}
           </div>
         `;
         return;
@@ -17316,23 +17933,39 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
       }
 
       if (currentPileSearchQuery) {
-        items = items.filter(item => item.card.name.toLowerCase().includes(currentPileSearchQuery));
+        items = items.filter(item => {
+          const dispName = (getCardDisplayName(item.card) || '').toLowerCase();
+          const origName = (item.card.name || '').toLowerCase();
+          return dispName.includes(currentPileSearchQuery) || origName.includes(currentPileSearchQuery);
+        });
       }
 
       if (items.length === 0) {
         containerEl.innerHTML = `
-          <div class="bpm-empty-msg">Nessuna carta corrisponde ai filtri selezionati.</div>
+          <div class="bpm-empty-msg">${isEn ? 'No cards match the selected filters.' : 'Nessuna carta corrisponde ai filtri selezionati.'}</div>
         `;
         return;
       }
 
-      items.sort((a, b) => (a.card.cost - b.card.cost) || a.card.name.localeCompare(b.card.name));
+      items.sort((a, b) => (a.card.cost - b.card.cost) || (getCardDisplayName(a.card) || '').localeCompare(getCardDisplayName(b.card) || ''));
 
       items.forEach(item => {
         const c = item.card;
         const r = c.rarity || 'common';
-        const typeLabel = c.type === 'unit' ? 'Miniatura' : (c.type === 'altar' ? 'Altare' : (c.type === 'reaction' ? 'Reazione' : 'Magia'));
-        const ptStr = c.type === 'unit' ? `${c.att !== undefined ? c.att : 1}/${c.hp !== undefined ? c.hp : 1}` : (c.type === 'altar' ? `${c.hp || 5} PV` : '');
+        const cardName = getCardDisplayName(c);
+        const typeLabels = isEn ? {
+          'unit': 'Miniature',
+          'altar': 'Altar',
+          'reaction': 'Reaction',
+          'spell': 'Spell'
+        } : {
+          'unit': 'Miniatura',
+          'altar': 'Altare',
+          'reaction': 'Reazione',
+          'spell': 'Magia'
+        };
+        const typeLabel = typeLabels[c.type] || c.type || 'Card';
+        const ptStr = c.type === 'unit' ? `${c.att !== undefined ? c.att : 1}/${c.hp !== undefined ? c.hp : 1}` : (c.type === 'altar' ? `${c.hp || 5} ${isEn ? 'HP' : 'PV'}` : '');
 
         const chip = document.createElement('div');
         chip.className = `bpm-card-chip rarity-${r}`;
@@ -17346,15 +17979,19 @@ GRANT ALL ON TABLE public.profiles TO anon, authenticated;</pre>
           ? `${c.cost ? c.cost + ' ' : ''}<span style="color:#ff7675;">${c.bloodCost}🩸</span>`
           : `<span style="color:var(--mana-cyan); font-weight:bold;">${c.cost !== undefined ? c.cost : 0} 💧</span>`;
 
+        const countBadgeText = isEn
+          ? `${item.count}x ${isGraveyard ? 'fallen' : 'remaining'}`
+          : `${item.count}x ${isGraveyard ? 'cadute' : 'rimaste'}`;
+
         chip.innerHTML = `
           <div class="bpm-chip-header">
             <span class="bpm-chip-cost">${costDisplay}</span>
             <span class="bpm-chip-count-badge ${isGraveyard ? 'grave' : ''}">
-              ${item.count}x ${isGraveyard ? 'cadute' : 'rimaste'}
+              ${countBadgeText}
             </span>
           </div>
-          <div class="bpm-chip-title" title="${c.name}">
-            <span>${c.glyph || '⚔️'}</span> ${c.name}
+          <div class="bpm-chip-title" title="${cardName}">
+            <span>${c.glyph || '⚔️'}</span> ${cardName}
           </div>
           <div class="bpm-chip-footer">
             <span>${typeLabel}</span>
