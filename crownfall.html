@@ -10994,28 +10994,37 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     /* AUDIO PRESETS FOR EACH ARENA */
     const ARENA_AUDIO_PRESETS = {
       dusk: {
+        name: 'Santuario del Crepuscolo',
+        tempoBpm: 110,
+        bassFreqs: [73.42, 73.42, 87.31, 98.00, 73.42, 73.42, 65.41, 55.00], // D2-D2-F2-G2-D2-D2-C2-A1
         chords: [
           [146.83, 174.61, 220.00, 293.66], // Dm
           [130.81, 164.81, 196.00, 261.63], // C
           [116.54, 146.83, 174.61, 233.08], // Bb
-          [110.00, 164.81, 220.00, 261.63]  // Asus4
+          [110.00, 164.81, 220.00, 261.63]  // Am
         ],
         scale: [220.00, 246.94, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00],
-        tempoMs: 2200,
-        percussionType: 'war_drum'
+        percussionType: 'war_drum',
+        timbre: 'gothic_brass'
       },
       forge: {
+        name: 'Forgia delle Ceneri',
+        tempoBpm: 122,
+        bassFreqs: [73.42, 77.78, 73.42, 58.27, 73.42, 77.78, 98.00, 87.31], // D2-Eb2-D2-Bb1...
         chords: [
           [146.83, 174.61, 220.00, 293.66], // Dm
-          [155.56, 196.00, 233.08, 311.13], // Eb (Phrygian)
+          [155.56, 196.00, 233.08, 311.13], // Eb
           [130.81, 155.56, 196.00, 261.63], // Cm
           [146.83, 185.00, 220.00, 293.66]  // D
         ],
         scale: [146.83, 155.56, 174.61, 196.00, 220.00, 233.08, 261.63, 293.66],
-        tempoMs: 1600,
-        percussionType: 'anvil_strike'
+        percussionType: 'anvil_strike',
+        timbre: 'fire_brass'
       },
       crypt: {
+        name: 'Cripta del Silenzio',
+        tempoBpm: 96,
+        bassFreqs: [87.31, 87.31, 73.42, 73.42, 110.00, 110.00, 65.41, 65.41],
         chords: [
           [174.61, 220.00, 261.63, 329.63], // Fmaj7
           [146.83, 174.61, 220.00, 261.63], // Dm7
@@ -11023,10 +11032,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [130.81, 164.81, 196.00, 246.94]  // Cmaj7
         ],
         scale: [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25],
-        tempoMs: 2600,
-        percussionType: 'sacred_gong'
+        percussionType: 'sacred_gong',
+        timbre: 'celestial_glass'
       },
       tide: {
+        name: 'Abisso delle Maree',
+        tempoBpm: 104,
+        bassFreqs: [49.00, 73.42, 98.00, 116.54, 49.00, 73.42, 87.31, 110.00],
         chords: [
           [98.00, 146.83, 196.00, 233.08],  // Gm
           [116.54, 146.83, 174.61, 233.08], // Bb
@@ -11034,10 +11046,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [146.83, 174.61, 220.00, 261.63]  // Dm
         ],
         scale: [196.00, 233.08, 261.63, 293.66, 349.23, 392.00, 466.16],
-        tempoMs: 2400,
-        percussionType: 'deep_surge'
+        percussionType: 'deep_surge',
+        timbre: 'sub_wave'
       },
       iron: {
+        name: 'Bastione di Ferro',
+        tempoBpm: 114,
+        bassFreqs: [73.42, 73.42, 110.00, 73.42, 58.27, 58.27, 87.31, 65.41],
         chords: [
           [146.83, 220.00, 293.66, 440.00], // D5
           [116.54, 174.61, 233.08, 349.23], // Bb5
@@ -11045,10 +11060,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [98.00, 146.83, 196.00, 293.66]   // G5
         ],
         scale: [146.83, 164.81, 174.61, 220.00, 246.94, 293.66, 329.63, 440.00],
-        tempoMs: 1800,
-        percussionType: 'iron_march'
+        percussionType: 'iron_march',
+        timbre: 'steel_horns'
       },
       blood: {
+        name: 'Rupi del Patto di Sangue',
+        tempoBpm: 124,
+        bassFreqs: [73.42, 77.78, 69.30, 73.42, 73.42, 77.78, 103.83, 69.30],
         chords: [
           [146.83, 174.61, 220.00, 277.18], // Dm(maj7)
           [155.56, 185.00, 220.00, 261.63], // Ebdim
@@ -11056,10 +11074,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [138.59, 174.61, 207.65, 246.94]  // C#dim
         ],
         scale: [146.83, 164.81, 174.61, 207.65, 220.00, 233.08, 277.18, 293.66],
-        tempoMs: 1500,
-        percussionType: 'blood_heartbeat'
+        percussionType: 'blood_heartbeat',
+        timbre: 'sanguine_strings'
       },
       shadow: {
+        name: 'Bosco delle Ombre',
+        tempoBpm: 100,
+        bassFreqs: [55.00, 55.00, 82.41, 110.00, 43.65, 43.65, 65.41, 82.41],
         chords: [
           [110.00, 164.81, 220.00, 261.63], // Am
           [82.41, 123.47, 164.81, 196.00],  // Em
@@ -11067,10 +11088,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [98.00, 146.83, 196.00, 246.94]   // G
         ],
         scale: [220.00, 261.63, 293.66, 329.63, 349.23, 440.00, 523.25],
-        tempoMs: 2500,
-        percussionType: 'shadow_pulse'
+        percussionType: 'shadow_pulse',
+        timbre: 'ethereal_reed'
       },
       clockwork: {
+        name: "Apice dell'Astrolabio",
+        tempoBpm: 116,
+        bassFreqs: [65.41, 98.00, 65.41, 130.81, 73.42, 110.00, 98.00, 130.81],
         chords: [
           [130.81, 164.81, 196.00, 246.94], // Cmaj7
           [146.83, 185.00, 220.00, 293.66], // D
@@ -11078,8 +11102,8 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           [164.81, 196.00, 246.94, 293.66]  // Em
         ],
         scale: [261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25],
-        tempoMs: 1700,
-        percussionType: 'clockwork_tick'
+        percussionType: 'clockwork_tick',
+        timbre: 'brass_astrolabe'
       }
     };
 
@@ -11092,9 +11116,10 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     const MENU_HARP_SCALE = [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33, 659.25];
 
     /* ==========================================================================
-       PROCEDURAL DUAL-MODE MUSIC ENGINE (SYNTHESIZED LIVE IN WEB AUDIO)
-       Mode 1: Regal Tavern/Citadel Harp & Pad (Menu)
-       Mode 2: 8 Dynamic Thematic Skirmish Soundscapes (Battle Arenas)
+       PROCEDURAL DUAL-MODE MUSIC ENGINE V2 (SYNTHESIZED LIVE IN WEB AUDIO)
+       Mode 1: Regal Tavern/Citadel Harp & Cathedral Pad (Menu / Deck / Packs)
+       Mode 2: 8 Dynamic Thematic Skirmish Soundscapes with Driving Battle Rhythms
+               (Instant Battle Stinger, Rhythmic Bass Ostinato, War Drums, Fanfares)
        ========================================================================== */
     const CrownfallMusic = (function() {
       let masterGain = null;
@@ -11103,9 +11128,10 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       let mode = 'ambient'; // 'ambient' | 'battle'
       let currentArena = 'dusk';
       let chordIndex = 0;
-      let chordTimer = null;
-      let melodyTimer = null;
-      let drumTimer = null;
+      let stepIndex = 0;
+      let ambientChordTimer = null;
+      let ambientMelodyTimer = null;
+      let battleStepTimer = null;
       let activeNodes = [];
 
       function ensureMaster() {
@@ -11113,137 +11139,245 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         if (!c) return null;
         if (!masterGain) {
           masterGain = c.createGain();
-          masterGain.gain.setValueAtTime(0.38, c.currentTime);
+          masterGain.gain.setValueAtTime(0.34, c.currentTime);
           masterGain.connect(c.destination);
         }
         return masterGain;
       }
 
-      function playDrone() {
+      function stopActiveNodes() {
+        activeNodes.forEach(n => {
+          try { n.stop(); n.disconnect(); } catch(e) {}
+        });
+        activeNodes = [];
+      }
+
+      /* AMBIENT MODE IMPLEMENTATION */
+      function playAmbientDrone() {
         const c = getCrownfallAudioContext();
-        if (!c || !isPlaying) return;
+        if (!c || !isPlaying || mode !== 'ambient') return;
         try {
           const mg = ensureMaster();
           if (!mg) return;
           const t = c.currentTime;
-          const baseFreq = mode === 'battle' && currentArena === 'tide' ? 65.41 : 73.42;
-
-          [baseFreq, baseFreq * 1.5].forEach((freq, idx) => {
+          [73.42, 110.00].forEach((freq, idx) => {
             const osc = c.createOscillator();
             const filter = c.createBiquadFilter();
             const gain = c.createGain();
-
             osc.type = idx === 0 ? 'triangle' : 'sine';
             osc.frequency.setValueAtTime(freq, t);
-
             filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(mode === 'battle' ? 220 : 160, t);
-
-            gain.gain.setValueAtTime(0.16 / (idx + 1), t);
-
+            filter.frequency.setValueAtTime(160, t);
+            gain.gain.setValueAtTime(0.12 / (idx + 1), t);
             osc.connect(filter);
             filter.connect(gain);
             gain.connect(mg);
-
             osc.start(t);
             activeNodes.push(osc);
           });
         } catch(e) {}
       }
 
-      function playPadChord() {
+      function playAmbientChord() {
         const c = getCrownfallAudioContext();
-        if (!c || !isPlaying) return;
+        if (!c || !isPlaying || mode !== 'ambient') return;
         try {
           const mg = ensureMaster();
           if (!mg) return;
           const t = c.currentTime;
-          let chordsList = MENU_CHORDS;
-          if (mode === 'battle') {
-            const preset = ARENA_AUDIO_PRESETS[currentArena] || ARENA_AUDIO_PRESETS.dusk;
-            chordsList = preset.chords;
-          }
-
-          const chord = chordsList[chordIndex % chordsList.length];
+          const chord = MENU_CHORDS[chordIndex % MENU_CHORDS.length];
           chordIndex++;
-          const duration = mode === 'battle' ? 5.5 : 7.5;
-
+          const duration = 7.0;
           chord.forEach((freq, i) => {
             const osc = c.createOscillator();
             const filter = c.createBiquadFilter();
             const gain = c.createGain();
-
-            if (mode === 'ambient') {
-              osc.type = i % 2 === 0 ? 'triangle' : 'sine';
-            } else {
-              osc.type = i % 2 === 0 ? 'triangle' : 'sawtooth';
-            }
-
-            osc.frequency.setValueAtTime(freq + (Math.random() * 0.3 - 0.15), t);
-
-            filter.type = mode === 'ambient' ? 'lowpass' : 'bandpass';
-            filter.frequency.setValueAtTime(freq * (mode === 'ambient' ? 2.0 : 1.6), t);
-            filter.Q.setValueAtTime(mode === 'ambient' ? 1.0 : 2.2, t);
-
-            const targetGain = mode === 'ambient' ? 0.14 : 0.18;
+            osc.type = i % 2 === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq, t);
+            filter.type = 'lowpass';
+            filter.frequency.setValueAtTime(freq * 2.2, t);
             gain.gain.setValueAtTime(0.001, t);
-            gain.gain.linearRampToValueAtTime(targetGain, t + (mode === 'ambient' ? 2.5 : 1.8));
-            gain.gain.setValueAtTime(targetGain, t + duration - 2.0);
-            gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
-
+            gain.gain.linearRampToValueAtTime(0.12, t + 2.2);
+            gain.gain.setValueAtTime(0.12, t + duration - 2.0);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
             osc.connect(filter);
             filter.connect(gain);
             gain.connect(mg);
-
             osc.start(t);
             osc.stop(t + duration);
+            activeNodes.push(osc);
           });
         } catch(e) {}
       }
 
-      function playMelodicNote() {
+      function playAmbientHarpNote() {
+        const c = getCrownfallAudioContext();
+        if (!c || !isPlaying || mode !== 'ambient') return;
+        try {
+          const mg = ensureMaster();
+          if (!mg) return;
+          const t = c.currentTime;
+          const freq = MENU_HARP_SCALE[Math.floor(Math.random() * MENU_HARP_SCALE.length)];
+          const osc = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(freq * 3.5, t);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.0001, t + 2.0);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(mg);
+          osc.start(t);
+          osc.stop(t + 2.1);
+        } catch(e) {}
+      }
+
+      /* BATTLE MODE IMPLEMENTATION (IMMEDIATE, MARTIAL, PUNCHY) */
+      function playBattleStinger() {
         const c = getCrownfallAudioContext();
         if (!c || !isPlaying) return;
         try {
           const mg = ensureMaster();
           if (!mg) return;
           const t = c.currentTime;
+          // 1. War Horn Call (Power Fifth D3 + A3 sliding up to D4)
+          [146.83, 220.00].forEach((baseFreq) => {
+            const osc = c.createOscillator();
+            const filter = c.createBiquadFilter();
+            const gain = c.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(baseFreq, t);
+            osc.frequency.exponentialRampToValueAtTime(baseFreq * 1.5, t + 0.45);
+            filter.type = 'bandpass';
+            filter.frequency.setValueAtTime(800, t);
+            filter.frequency.linearRampToValueAtTime(1600, t + 0.3);
+            filter.Q.setValueAtTime(3.0, t);
+            gain.gain.setValueAtTime(0.25, t);
+            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.9);
+            osc.connect(filter);
+            filter.connect(gain);
+            gain.connect(mg);
+            osc.start(t);
+            osc.stop(t + 0.95);
+          });
 
-          let scale = MENU_HARP_SCALE;
-          let oscType = 'triangle';
-          let decay = 1.8;
-
-          if (mode === 'battle') {
-            const preset = ARENA_AUDIO_PRESETS[currentArena] || ARENA_AUDIO_PRESETS.dusk;
-            scale = preset.scale;
-            if (currentArena === 'forge') oscType = 'sawtooth';
-            else if (currentArena === 'crypt' || currentArena === 'clockwork') oscType = 'sine';
-          }
-
-          const freq = scale[Math.floor(Math.random() * scale.length)];
-          const osc = c.createOscillator();
-          const filter = c.createBiquadFilter();
-          const gain = c.createGain();
-
-          osc.type = oscType;
-          osc.frequency.setValueAtTime(freq, t);
-
-          filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(freq * 3.0, t);
-
-          gain.gain.setValueAtTime(mode === 'ambient' ? 0.20 : 0.24, t);
-          gain.gain.exponentialRampToValueAtTime(0.0001, t + decay);
-
-          osc.connect(filter);
-          filter.connect(gain);
-          gain.connect(mg);
-
-          osc.start(t);
-          osc.stop(t + decay + 0.1);
+          // 2. Battle Entry Gong / Drum Crash
+          const drumOsc = c.createOscillator();
+          const drumGain = c.createGain();
+          drumOsc.type = 'sine';
+          drumOsc.frequency.setValueAtTime(180, t);
+          drumOsc.frequency.exponentialRampToValueAtTime(42, t + 0.6);
+          drumGain.gain.setValueAtTime(0.40, t);
+          drumGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.7);
+          drumOsc.connect(drumGain);
+          drumGain.connect(mg);
+          drumOsc.start(t);
+          drumOsc.stop(t + 0.75);
         } catch(e) {}
       }
 
-      function playArenaPercussion() {
+      function playBattleDrum(type, t, mg, c, isAccent) {
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        const startPitch = isAccent ? 210 : 160;
+        const endPitch = isAccent ? 48 : 38;
+        osc.type = type === 'anvil_strike' ? 'triangle' : 'sine';
+        osc.frequency.setValueAtTime(startPitch, t);
+        osc.frequency.exponentialRampToValueAtTime(endPitch, t + (isAccent ? 0.35 : 0.22));
+        gain.gain.setValueAtTime(isAccent ? 0.42 : 0.32, t);
+        gain.gain.exponentialRampToValueAtTime(0.0001, t + (isAccent ? 0.38 : 0.26));
+        osc.connect(gain);
+        gain.connect(mg);
+        osc.start(t);
+        osc.stop(t + (isAccent ? 0.40 : 0.30));
+
+        // Metallic transient / rim snap for cadence
+        if (type === 'anvil_strike' || type === 'iron_march' || type === 'clockwork_tick') {
+          const snap = c.createOscillator();
+          const snapFilter = c.createBiquadFilter();
+          const snapGain = c.createGain();
+          snap.type = 'square';
+          snap.frequency.setValueAtTime(type === 'clockwork_tick' ? 1600 : 920, t);
+          snapFilter.type = 'bandpass';
+          snapFilter.frequency.setValueAtTime(1400, t);
+          snapGain.gain.setValueAtTime(0.20, t);
+          snapGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.08);
+          snap.connect(snapFilter);
+          snapFilter.connect(snapGain);
+          snapGain.connect(mg);
+          snap.start(t);
+          snap.stop(t + 0.09);
+        }
+      }
+
+      function playBattleBassStep(freq, t, mg, c) {
+        const osc = c.createOscillator();
+        const filter = c.createBiquadFilter();
+        const gain = c.createGain();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, t);
+        filter.type = 'lowpass';
+        filter.frequency.setValueAtTime(320, t);
+        filter.Q.setValueAtTime(3.0, t);
+        gain.gain.setValueAtTime(0.24, t);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + 0.28);
+        osc.connect(filter);
+        filter.connect(gain);
+        gain.connect(mg);
+        osc.start(t);
+        osc.stop(t + 0.30);
+      }
+
+      function playBattleChordStab(chord, t, mg, c, duration) {
+        duration = duration || 1.4;
+        chord.forEach((freq, idx) => {
+          const osc = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
+          osc.type = idx % 2 === 0 ? 'sawtooth' : 'triangle';
+          osc.frequency.setValueAtTime(freq, t);
+          filter.type = 'bandpass';
+          filter.frequency.setValueAtTime(freq * 1.8, t);
+          filter.Q.setValueAtTime(2.0, t);
+          gain.gain.setValueAtTime(0.18, t);
+          gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(mg);
+          osc.start(t);
+          osc.stop(t + duration + 0.05);
+        });
+      }
+
+      function playBattleLeadMotif(scale, t, mg, c) {
+        const notes = [
+          scale[Math.floor(Math.random() * scale.length)],
+          scale[Math.floor(Math.random() * scale.length)],
+          scale[Math.floor(Math.random() * scale.length)]
+        ];
+        notes.forEach((freq, idx) => {
+          const noteTime = t + (idx * 0.22);
+          const osc = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
+          osc.type = 'sawtooth';
+          osc.frequency.setValueAtTime(freq, noteTime);
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(freq * 2.5, noteTime);
+          gain.gain.setValueAtTime(0.22, noteTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, noteTime + 0.35);
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(mg);
+          osc.start(noteTime);
+          osc.stop(noteTime + 0.40);
+        });
+      }
+
+      function onBattleStep() {
         const c = getCrownfallAudioContext();
         if (!c || !isPlaying || mode !== 'battle') return;
         try {
@@ -11251,156 +11385,71 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           if (!mg) return;
           const t = c.currentTime;
           const preset = ARENA_AUDIO_PRESETS[currentArena] || ARENA_AUDIO_PRESETS.dusk;
-          const pType = preset.percussionType;
+          const step = stepIndex % 16;
+          stepIndex++;
 
-          if (pType === 'war_drum') {
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(95, t);
-            osc.frequency.exponentialRampToValueAtTime(32, t + 0.38);
-            gain.gain.setValueAtTime(0.35, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
-            osc.connect(gain);
-            gain.connect(mg);
-            osc.start(t);
-            osc.stop(t + 0.45);
-          } else if (pType === 'anvil_strike') {
-            const oscClank = c.createOscillator();
-            const clankFilter = c.createBiquadFilter();
-            const clankGain = c.createGain();
-            oscClank.type = 'square';
-            oscClank.frequency.setValueAtTime(760, t);
-            clankFilter.type = 'bandpass';
-            clankFilter.frequency.setValueAtTime(1200, t);
-            clankFilter.Q.setValueAtTime(6.0, t);
-            clankGain.gain.setValueAtTime(0.22, t);
-            clankGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.14);
-            oscClank.connect(clankFilter);
-            clankFilter.connect(clankGain);
-            clankGain.connect(mg);
-            oscClank.start(t);
-            oscClank.stop(t + 0.16);
+          // 1. Driving Bass Ostinato on EVERY eighth note
+          const bassFreqs = preset.bassFreqs || [73.42];
+          const bassFreq = bassFreqs[step % bassFreqs.length];
+          playBattleBassStep(bassFreq, t, mg, c);
 
-            const oscBass = c.createOscillator();
-            const bassGain = c.createGain();
-            oscBass.type = 'triangle';
-            oscBass.frequency.setValueAtTime(130, t);
-            oscBass.frequency.exponentialRampToValueAtTime(36, t + 0.30);
-            bassGain.gain.setValueAtTime(0.34, t);
-            bassGain.gain.exponentialRampToValueAtTime(0.0001, t + 0.35);
-            oscBass.connect(bassGain);
-            bassGain.connect(mg);
-            oscBass.start(t);
-            oscBass.stop(t + 0.38);
-          } else if (pType === 'sacred_gong') {
-            [110.00, 275.00].forEach((f, idx) => {
-              const osc = c.createOscillator();
-              const gain = c.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(f, t);
-              gain.gain.setValueAtTime(idx === 0 ? 0.30 : 0.18, t);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.2);
-              osc.connect(gain);
-              gain.connect(mg);
-              osc.start(t);
-              osc.stop(t + 1.25);
-            });
-          } else if (pType === 'deep_surge') {
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(68, t);
-            osc.frequency.exponentialRampToValueAtTime(38, t + 0.7);
-            gain.gain.setValueAtTime(0.32, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.85);
-            osc.connect(gain);
-            gain.connect(mg);
-            osc.start(t);
-            osc.stop(t + 0.9);
-          } else if (pType === 'iron_march') {
-            const osc = c.createOscillator();
-            const gain = c.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(110, t);
-            osc.frequency.exponentialRampToValueAtTime(42, t + 0.28);
-            gain.gain.setValueAtTime(0.36, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.32);
-            osc.connect(gain);
-            gain.connect(mg);
-            osc.start(t);
-            osc.stop(t + 0.35);
-          } else if (pType === 'blood_heartbeat') {
-            [0, 0.22].forEach((offset, idx) => {
-              const osc = c.createOscillator();
-              const gain = c.createGain();
-              osc.type = 'sine';
-              osc.frequency.setValueAtTime(idx === 0 ? 88 : 82, t + offset);
-              osc.frequency.exponentialRampToValueAtTime(32, t + offset + 0.20);
-              gain.gain.setValueAtTime(idx === 0 ? 0.32 : 0.38, t + offset);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t + offset + 0.22);
-              osc.connect(gain);
-              gain.connect(mg);
-              osc.start(t + offset);
-              osc.stop(t + offset + 0.25);
-            });
-          } else if (pType === 'shadow_pulse') {
-            const osc = c.createOscillator();
-            const filter = c.createBiquadFilter();
-            const gain = c.createGain();
-            osc.type = 'triangle';
-            osc.frequency.setValueAtTime(210, t);
-            filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(340, t);
-            gain.gain.setValueAtTime(0.28, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(mg);
-            osc.start(t);
-            osc.stop(t + 0.2);
-          } else if (pType === 'clockwork_tick') {
-            const osc = c.createOscillator();
-            const filter = c.createBiquadFilter();
-            const gain = c.createGain();
-            osc.type = 'square';
-            osc.frequency.setValueAtTime(1400, t);
-            filter.type = 'bandpass';
-            filter.frequency.setValueAtTime(2200, t);
-            filter.Q.setValueAtTime(8.0, t);
-            gain.gain.setValueAtTime(0.18, t);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
-            osc.connect(filter);
-            filter.connect(gain);
-            gain.connect(mg);
-            osc.start(t);
-            osc.stop(t + 0.06);
+          // 2. Battle Percussion
+          if (step === 0) {
+            playBattleDrum(preset.percussionType, t, mg, c, true);
+          } else if (step === 4 || step === 12) {
+            playBattleDrum(preset.percussionType, t, mg, c, false);
+          } else if (step === 8) {
+            playBattleDrum(preset.percussionType, t, mg, c, false);
+          } else if (step === 14) {
+            playBattleDrum(preset.percussionType, t, mg, c, false);
+          }
+
+          // 3. Battle Chord Stab every 8 steps
+          if (step === 0 || step === 8) {
+            const chordList = preset.chords;
+            const chord = chordList[chordIndex % chordList.length];
+            chordIndex++;
+            playBattleChordStab(chord, t, mg, c, 1.6);
+          }
+
+          // 4. Dramatic Battle Fanfare on step 8
+          if (step === 8 && Math.random() < 0.75) {
+            playBattleLeadMotif(preset.scale, t, mg, c);
           }
         } catch(e) {}
       }
 
       function restartLoops() {
-        clearInterval(chordTimer);
-        clearTimeout(melodyTimer);
-        clearInterval(drumTimer);
+        clearInterval(ambientChordTimer);
+        clearTimeout(ambientMelodyTimer);
+        clearInterval(battleStepTimer);
+        stopActiveNodes();
 
         if (!isPlaying) return;
 
-        const chordInterval = mode === 'battle' ? 5200 : 7200;
-        chordTimer = setInterval(playPadChord, chordInterval);
+        if (mode === 'ambient') {
+          playAmbientDrone();
+          playAmbientChord();
+          ambientChordTimer = setInterval(playAmbientChord, 6800);
 
-        function scheduleMelody() {
-          if (!isPlaying) return;
-          playMelodicNote();
-          const delay = mode === 'battle' ? (1500 + Math.random() * 1900) : (2400 + Math.random() * 2600);
-          melodyTimer = setTimeout(scheduleMelody, delay);
-        }
-        scheduleMelody();
-
-        if (mode === 'battle') {
+          function loopHarp() {
+            if (!isPlaying || mode !== 'ambient') return;
+            playAmbientHarpNote();
+            ambientMelodyTimer = setTimeout(loopHarp, 2200 + Math.random() * 2400);
+          }
+          loopHarp();
+        } else if (mode === 'battle') {
           const preset = ARENA_AUDIO_PRESETS[currentArena] || ARENA_AUDIO_PRESETS.dusk;
-          drumTimer = setInterval(playArenaPercussion, preset.tempoMs || 2200);
-          playArenaPercussion();
+          const bpm = preset.tempoBpm || 110;
+          const stepIntervalMs = Math.round(60000 / (bpm * 2));
+          stepIndex = 0;
+          chordIndex = 0;
+
+          // Play immediate battle intro stinger + first downbeat
+          playBattleStinger();
+          onBattleStep();
+
+          battleStepTimer = setInterval(onBattleStep, stepIntervalMs);
         }
       }
 
@@ -11419,15 +11468,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
           if (c.state === 'suspended') {
             c.resume().then(() => {
-              if (isPlaying) {
-                playDrone();
-                playPadChord();
-                restartLoops();
-              }
+              if (isPlaying) restartLoops();
             }).catch(() => {});
           } else {
-            playDrone();
-            playPadChord();
             restartLoops();
           }
           this.updateUi();
@@ -11435,13 +11478,10 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         stop() {
           if (!isPlaying) return;
           isPlaying = false;
-          clearInterval(chordTimer);
-          clearTimeout(melodyTimer);
-          clearInterval(drumTimer);
-          activeNodes.forEach(node => {
-            try { node.stop(); node.disconnect(); } catch(e) {}
-          });
-          activeNodes = [];
+          clearInterval(ambientChordTimer);
+          clearTimeout(ambientMelodyTimer);
+          clearInterval(battleStepTimer);
+          stopActiveNodes();
           this.updateUi();
         },
         toggle() {
@@ -11462,14 +11502,15 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           mode = newMode;
           const c = getCrownfallAudioContext();
           if (masterGain && c) {
-            masterGain.gain.setValueAtTime(mode === 'battle' ? 0.44 : 0.36, c.currentTime);
+            masterGain.gain.setValueAtTime(mode === 'battle' ? 0.38 : 0.32, c.currentTime);
           }
           restartLoops();
         },
         setArena(arenaId) {
           if (!ARENA_AUDIO_PRESETS[arenaId]) return;
+          const changed = currentArena !== arenaId;
           currentArena = arenaId;
-          if (mode === 'battle' && isPlaying) {
+          if (mode === 'battle' && isPlaying && changed) {
             restartLoops();
           }
         },
@@ -11483,7 +11524,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           const btn = document.getElementById('btn-music-toggle');
           if (btn) {
             const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
-            btn.textContent = isEnabled ? '🎵 Musica' : (isEn ? '🔇 Mute Music' : '🔇 No Musica');
+            btn.textContent = isEnabled ? '🎵 Musica' : (isEn ? '🔇 Muta' : '🔇 Muta');
             btn.style.color = isEnabled ? 'var(--gold-primary)' : 'var(--text-muted)';
             btn.style.borderColor = isEnabled ? 'var(--border-gold)' : 'var(--border-frame)';
           }

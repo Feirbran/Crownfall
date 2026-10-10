@@ -98,7 +98,17 @@
   - **Eliminazione Scrollbar Centrale Anti-estetica:**
     - Rimosso `height: 100%` e `overflow-y: auto` interno da `.home-container` che generava una doppia scrollbar tagliata a metà schermo sui monitor larghi.
     - Lo scorrimento è ora delegato unicamente al viewport/pane naturale ai bordi dello schermo, con scrollbar personalizzata dark fantasy dorata (7px).
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.022.097 byte ciascuno).
+- **Nuovo:** **Motore Musicale Procedurale da Battaglia V2 (Dinamico, Marziale & Reattivo):**
+  - **Transizione Istantanea & Stinger d'Ingresso in Battaglia (`playBattleStinger`):**
+    - Corretto il ritardo di 5.2s e la permanenza dei toni del menu: all'ingresso in battaglia, tutti i pad e i droni ambientali della taverna vengono interrotti istantaneamente.
+    - Esecuzione immediata di una fanfara di corni da guerra (quinte parallele in glissando ascendente) e impatto percussivo/gong di scontro sul primo millisecondo di combattimento.
+  - **Clock Ritmico Marziale Incalzante (100–124 BPM su Griglia in Ottavi):**
+    - Sostituito il vecchio battito statico a 27 BPM con un vero motore ritmico da skirmish: griglia in ottavi con kick pesante/taiko (step 0), colpi di rullante/incudine (step 4, 12), cassa secondaria (step 8) e rullata di pickup (step 14).
+  - **Ostinato di Basso Ritmico Incalzante (`playBattleBassStep`):**
+    - Linea di basso sawtooth scolpita con filtro risonante che pompa ritmicamente ad ogni ottavo per creare autentica tensione da scontro campale (linee dedicate per ciascuna delle 8 arene).
+  - **Stoccate di Accordi d'Attacco & Fanfare d'Avanzata:**
+    - Accordi d'impatto ad attacco immediato (brass/strings) ogni misura e riff tematici improvvisati ad ogni ciclo.
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.024.170 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
