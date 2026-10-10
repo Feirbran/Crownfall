@@ -88,7 +88,17 @@
 ---
 
 ## 2. INTEGRITÀ E SINCRONIZZAZIONE CODICE
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.020.145 byte ciascuno).
+- **Nuovo:** **Ottimizzazione UI Top Banner & Risoluzione Scroll Centrale:**
+  - **Banner Superiore Compatto (`.global-nav`):**
+    - Ridotta altezza da 52px a 48px con padding ottimizzato e raggruppamento in 3 cluster orizzontali ben distinti:
+      1. *Cluster Condottiero:* Oro, Nome giocatore, stato Cloud compatto, pill ADMIN.
+      2. *Cluster Navigazione Core:* Menu, Battaglia, Imprese (con contatore badge animato), Grimorio, Mercato.
+      3. *Cluster Utilità & Strumenti:* Alpha Feedback, Audio SFX, Musica BGM, Lingua (EN/IT), Admin Storico (visibile solo se admin), Lore, Guida, Esci.
+    - Etichette pulsanti snellite ed eleganti, con allineamento i18n (`applyLanguage` e `updateAdminUIState`).
+  - **Eliminazione Scrollbar Centrale Anti-estetica:**
+    - Rimosso `height: 100%` e `overflow-y: auto` interno da `.home-container` che generava una doppia scrollbar tagliata a metà schermo sui monitor larghi.
+    - Lo scorrimento è ora delegato unicamente al viewport/pane naturale ai bordi dello schermo, con scrollbar personalizzata dark fantasy dorata (7px).
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.022.097 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
