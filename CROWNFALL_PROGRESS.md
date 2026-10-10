@@ -6,7 +6,27 @@
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
-- **Nuovo:** **8 Scenari & Arene Tematiche di Battaglia con Plancia Dinamica e Motore Musicale Duale:**
+- **Nuovo:** **Sistema di Imprese del Condottiero (Quests Giornaliere & Pietre Miliari) & Ribilanciamento Economia:**
+  - **Motore Imprese Completo (`DEFAULT_QUESTS`, `trackQuestProgress`, `claimQuestReward`):**
+    - **4 Imprese Giornaliere con Rotazione e Reset Automatico:**
+      1. ⚔️ *Battesimo della Spada:* Gioca 2 partite nel Reame (vs IA o P2P) -> **+150 🪙**
+      2. 👑 *Corona Trionfante:* Conquista la vittoria in 1 battaglia tattica -> **+200 🪙**
+      3. 🩸 *Sangue del Condottiero:* Scatena 2 Riti d'Arma Supremi in combattimento -> **+150 🪙**
+      4. 💬 *La Voce dell'Araldo:* Invia 1 Feedback / Segnalazione Alpha -> **+250 🪙** *(Incentivo diretto ai playtester)*
+    - **3 Pietre Miliari di Veridia a Lungo Termine:**
+      1. 🛡️ *Comandante Emerito:* Conquista 5 vittorie complessive -> **+500 🪙**
+      2. 🏛️ *Architetto del Reame:* Schiera 10 Altari tattici sul campo -> **+350 🪙**
+      3. ⚔️ *Duellante Senza Confini:* Gioca 3 sfide multigiocatore P2P -> **+1 Box d'Espansione Gratuito (Premio Epico)**
+    - Reset giornaliero automatico con persistenza cloud Supabase (`profiles.collection._quests`) e `localStorage`.
+    - Pulsante dedicato di re-roll manuale per playtester ("🔄 Nuove Giornaliere").
+  - **Integrazione UI & HUD Imprese:**
+    - Badge numerato dinamico ad impulsi nella barra di navigazione superiore (`#nav-quests-btn .nav-quests-badge`).
+    - Widget compatto e interattivo nella schermata Home (`.home-quests-widget`) con stato e progressi in tempo reale.
+    - Modale Dark Fantasy personalizzato (`#quests-modal`) con schede Giornaliere / Pietre Miliari, animazione barre di avanzamento, bottone di riscatto e feedback sonoro arpa/oro (`SoundEngine.gold()` / `SoundEngine.rite()`).
+  - **Ribilanciamento Economico per i Playtester:**
+    - Costo del Box d'Espansione aggiornato da **100 🪙** a **250 🪙** su tutta la UI (Home, Mercato Box, JS logic, Localizzazione IT/EN).
+    - L'oro guadagnato dalle Imprese (fino a 750 🪙 al giorno) premia l'attività costante del giocatore senza saturare immediatamente la collezione di carte.
+- **8 Scenari & Arene Tematiche di Battaglia con Plancia Dinamica e Motore Musicale Duale:**
   - **8 Arene Panoramic Fantasy con Frazioni e Lore di Veridia (`assets/arenas/`):**
     1. ⚜️ **Santuario del Crepuscolo (`dusk`):** Rovine gotiche e nebbia lunare di Veridia, spesse volte in pietra e bracieri ardenti (`assets/arenas/arena_dusk.jpg`).
     2. 🔥 **Forgia delle Ceneri (`forge`):** Crateri vulcanici, basalto nero, fiumi di magma fuso e incudini titaniche (`assets/arenas/arena_forge.jpg`).
@@ -65,8 +85,9 @@
 ---
 
 ## 2. INTEGRITÀ E SINCRONIZZAZIONE CODICE
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (964.666 byte ciascuno).
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (990.055 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
+- **Validazione Motore Imprese:** 100% PASS (`node scratch/test_quests_engine.js`).
 - **Integrità Repository:** Asset in `assets/arenas/` verificati e caricati.
