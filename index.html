@@ -2379,7 +2379,7 @@
 
     .arena-catalog-area { overflow-y: auto; padding: 18px 22px; display: flex; flex-direction: column; gap: 16px; min-height: 0; }
     .arena-step-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, rgba(201, 155, 66, 0.2) 0%, transparent 80%); padding: 8px 14px; border-left: 3px solid var(--gold-primary); border-radius: 2px; font-size: 0.82rem; font-weight: 700; }
-    .arena-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; align-content: start; }
+    .arena-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 22px; align-content: start; }
 
     /* =============================================================================
        CROWNFALL — LASTRA RUNICA GOTICA (AAA DARK FANTASY RELIC LAYER)
@@ -2397,20 +2397,20 @@
       50% { box-shadow: 0 12px 34px rgba(0,0,0,0.96), 0 0 20px rgba(0, 206, 201, 0.7); }
     }
 
-    /* Sleek Gothic Relic Tablet */
+    /* Sleek Gothic Relic Tablet — Imposing Grand Scale */
     .cf-relic-card, .mtg-card {
-      width: 174px;
-      height: 254px;
+      width: 222px;
+      height: 326px;
       background: #0a0c12;
-      border-radius: 16px 16px 6px 6px;
-      border: 2px solid #283042;
+      border-radius: 18px 18px 8px 8px;
+      border: 2.5px solid #283042;
       display: flex;
       flex-direction: column;
       position: relative;
       cursor: pointer;
       transition: transform 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.25), border-color 0.2s ease, box-shadow 0.2s ease;
       overflow: hidden;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.88), inset 0 1px 0 rgba(255,255,255,0.15), inset 0 0 0 1px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.92), inset 0 1px 0 rgba(255,255,255,0.18), inset 0 0 0 1px rgba(0,0,0,0.65);
       user-select: none;
     }
     .cf-relic-card:hover, .mtg-card:hover {
@@ -2506,15 +2506,15 @@
 
     /* Faction Tag Badge in Type Banner */
     .cf-card-faction-badge {
-      font-size: 0.52rem;
+      font-size: 0.60rem;
       font-weight: 900;
-      padding: 1px 4px;
+      padding: 2px 6px;
       border-radius: 3px;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       text-transform: uppercase;
       display: inline-flex;
       align-items: center;
-      gap: 2px;
+      gap: 3px;
       flex-shrink: 0;
     }
     .cf-card-faction-badge.faction-ferro { background: rgba(74, 105, 189, 0.28); color: #70a1ff; border: 1px solid rgba(84, 160, 255, 0.5); }
@@ -2629,12 +2629,12 @@
       background: linear-gradient(90deg, #1e1604 0%, #785207 20%, #d4af37 50%, #785207 80%, #1e1604 100%);
       color: #fff9e6;
       font-family: 'Cinzel', serif;
-      font-size: 0.52rem;
+      font-size: 0.58rem;
       font-weight: 900;
-      letter-spacing: 2px;
+      letter-spacing: 2.2px;
       text-align: center;
       text-transform: uppercase;
-      padding: 3px 0;
+      padding: 4px 0;
       border-bottom: 1px solid #ffd32a;
       text-shadow: 0 1px 2px #000, 0 0 8px rgba(255, 211, 42, 0.9);
       display: flex;
@@ -2685,7 +2685,8 @@
       border: 1px solid #ffd32a;
       font-weight: 900;
       letter-spacing: 1px;
-      font-size: 0.58rem;
+      font-size: 0.64rem;
+      padding: 2px 8px;
       text-shadow: 0 0 6px rgba(255, 211, 42, 0.8);
       box-shadow: 0 0 8px rgba(255, 211, 42, 0.4);
     }
@@ -2696,8 +2697,9 @@
       color: #ffeaa7 !important;
       box-shadow: 0 0 14px rgba(255, 211, 42, 0.6), inset 0 1px 0 rgba(255,255,255,0.4) !important;
       font-weight: 900 !important;
-      font-size: 0.72rem !important;
-      min-width: 58px !important;
+      font-size: 0.86rem !important;
+      min-width: 68px !important;
+      padding: 2px 8px !important;
       text-align: center !important;
       text-shadow: 0 0 6px rgba(255, 211, 42, 0.8) !important;
     }
@@ -2724,49 +2726,49 @@
     /* Sculpted Top Header & Title Bar */
     .cf-relic-header, .mtg-card-header {
       background: linear-gradient(180deg, rgba(28,34,48,0.95) 0%, rgba(13,16,24,0.98) 100%);
-      border-bottom: 1px solid rgba(255,255,255,0.12);
-      padding: 4px 7px;
+      border-bottom: 1px solid rgba(255,255,255,0.14);
+      padding: 5px 9px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      height: 27px;
+      height: 32px;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
     }
     .cf-relic-title, .mtg-card-title {
       font-family: 'Cinzel', serif;
-      font-size: 0.73rem;
+      font-size: 0.86rem;
       font-weight: 800;
       color: #fff;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-width: 102px;
-      text-shadow: 1px 1px 3px #000, 0 0 6px rgba(0,0,0,0.9);
-      letter-spacing: 0.3px;
+      max-width: 138px;
+      text-shadow: 1px 1px 3px #000, 0 0 8px rgba(0,0,0,0.9);
+      letter-spacing: 0.4px;
     }
 
     /* 3D Runic Keystone Sockets (Mana / Blood / Gold) */
-    .cf-relic-keystone-wrap, .mtg-cost-pips-wrap { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .cf-relic-keystone-wrap, .mtg-cost-pips-wrap { display: flex; align-items: center; gap: 4px; flex-shrink: 0; }
     .cf-relic-rune-pip, .mtg-cost-pip {
-      min-width: 19px;
-      height: 19px;
+      min-width: 23px;
+      height: 23px;
       padding: 0 4px;
-      border-radius: 5px;
+      border-radius: 6px;
       transform: rotate(45deg);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       box-sizing: border-box;
       flex-shrink: 0;
-      box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 2px 5px rgba(0,0,0,0.85);
-      border: 1.2px solid rgba(255,255,255,0.8);
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.8), 0 3px 6px rgba(0,0,0,0.9);
+      border: 1.5px solid rgba(255,255,255,0.85);
       margin: 0 2px;
     }
     .cf-relic-rune-pip > span, .mtg-cost-pip > span, .cf-relic-rune-val {
       transform: rotate(-45deg);
       color: #fff;
-      font-size: 0.68rem;
+      font-size: 0.78rem;
       font-weight: 900;
       line-height: 1;
       text-shadow: 0 1px 2px rgba(0,0,0,0.9);
@@ -2785,18 +2787,18 @@
       border-color: #ffd32a;
     }
 
-    /* Heroic Art Window (Expansive & Immersive ~120px) */
+    /* Heroic Art Window (Expansive & Immersive ~148px) */
     .cf-relic-art, .mtg-card-art {
-      height: 118px;
+      height: 146px;
       background: #040508;
       position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      border-bottom: 1.5px solid rgba(0,0,0,0.8);
+      border-bottom: 1.5px solid rgba(0,0,0,0.85);
       flex-shrink: 0;
-      box-shadow: inset 0 0 14px rgba(0,0,0,0.95);
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.95);
     }
     .cf-relic-art-img, .mtg-card-art-img {
       width: 100%;
@@ -2823,42 +2825,42 @@
       left: 50%;
       transform: translate(-50%, -50%) rotate(-16deg);
       font-family: 'Cinzel', serif, sans-serif;
-      font-size: 0.72rem;
+      font-size: 0.82rem;
       font-weight: 900;
-      letter-spacing: 2.4px;
-      color: rgba(255, 255, 255, 0.22);
-      text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.95);
+      letter-spacing: 3px;
+      color: rgba(255, 255, 255, 0.24);
+      text-shadow: 0 0 8px rgba(0, 0, 0, 0.95), 0 1px 2px rgba(0, 0, 0, 0.95);
       pointer-events: none;
       z-index: 2;
       white-space: nowrap;
       text-transform: uppercase;
-      border-top: 1px dashed rgba(255, 255, 255, 0.22);
-      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
-      padding: 1px 12px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.24);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.24);
+      padding: 2px 14px;
       user-select: none;
     }
     .cf-art-placeholder-badge {
       position: absolute;
-      bottom: 4px;
-      right: 5px;
-      background: rgba(14, 18, 28, 0.86);
+      bottom: 5px;
+      right: 6px;
+      background: rgba(14, 18, 28, 0.88);
       backdrop-filter: blur(4px);
       -webkit-backdrop-filter: blur(4px);
       color: #ffbe76;
-      border: 1px solid rgba(255, 190, 118, 0.45);
+      border: 1px solid rgba(255, 190, 118, 0.5);
       font-family: 'Cinzel', serif, sans-serif;
-      font-size: 0.48rem;
+      font-size: 0.54rem;
       font-weight: 800;
-      letter-spacing: 0.6px;
-      padding: 1px 5px;
-      border-radius: 3px;
+      letter-spacing: 0.8px;
+      padding: 2px 6px;
+      border-radius: 4px;
       text-transform: uppercase;
       pointer-events: none;
       z-index: 3;
       display: flex;
       align-items: center;
-      gap: 3.5px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      gap: 4px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.75);
       user-select: none;
     }
     .cf-art-placeholder-badge .ph-dot {
@@ -2888,8 +2890,8 @@
     .cf-relic-type-banner, .mtg-type-banner {
       background: linear-gradient(180deg, #1c212f 0%, #0e111a 100%);
       border-bottom: 1px solid rgba(255,255,255,0.08);
-      padding: 2px 7px;
-      font-size: 0.58rem;
+      padding: 3px 8px;
+      font-size: 0.66rem;
       font-weight: 800;
       color: #95a5a6;
       text-transform: uppercase;
@@ -2898,19 +2900,20 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      height: 26px;
     }
 
-    /* Obsidian Rules Tablet & Watermark */
+    /* Obsidian Rules Tablet & Watermark — High Legibility */
     .cf-relic-rules, .mtg-text-box {
       flex: 1;
-      padding: 4px 7px 18px 7px;
+      padding: 7px 9px 24px 9px;
       background: radial-gradient(circle at 50% 30%, rgba(16, 20, 28, 0.98), rgba(6, 8, 12, 0.99));
-      font-size: 0.62rem;
+      font-size: 0.74rem;
       color: #d1d8e0;
-      line-height: 1.25;
+      line-height: 1.38;
       overflow-y: auto;
       position: relative;
-      box-shadow: inset 0 0 10px rgba(0,0,0,0.92);
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.94);
     }
     .cf-relic-rules em, .mtg-text-box em, .hcp-desc em, .reminder-text { font-style: italic; color: #a5b1c2; font-weight: normal; }
     .cf-relic-watermark, .mtg-watermark-svg {
@@ -2918,8 +2921,8 @@
       top: 50%;
       left: 50%;
       transform: translate(-50%, -50%);
-      width: 58px;
-      height: 58px;
+      width: 74px;
+      height: 74px;
       opacity: 0.08;
       pointer-events: none;
       z-index: 0;
@@ -2934,27 +2937,29 @@
     /* Sculpted Combat Plinth [ ⚔️ ATK | 🛡️ HP ] */
     .cf-relic-plinth, .mtg-pt-box {
       position: absolute;
-      bottom: 4px;
-      right: 5px;
+      bottom: 5px;
+      right: 7px;
       background: linear-gradient(180deg, #222938 0%, #0e1118 100%);
-      border: 1.5px solid var(--gold-primary);
-      border-radius: 4px;
-      padding: 1px 6px;
+      border: 2px solid var(--gold-primary);
+      border-radius: 5px;
+      padding: 2px 8px;
       font-family: 'Cinzel', serif;
-      font-size: 0.72rem;
+      font-size: 0.84rem;
       font-weight: 900;
       color: #fff;
-      letter-spacing: 0.5px;
-      box-shadow: 0 3px 8px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.35);
+      letter-spacing: 0.6px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.92), inset 0 1px 1px rgba(255,255,255,0.4);
       z-index: 5;
-      line-height: 1.2;
+      line-height: 1.25;
+      min-width: 52px;
+      text-align: center;
     }
     .cf-relic-set-seal, .mtg-set-badge {
       position: absolute;
-      bottom: 4px;
-      left: 5px;
+      bottom: 5px;
+      left: 7px;
       font-family: 'Cinzel', serif;
-      font-size: 0.65rem;
+      font-size: 0.72rem;
       font-weight: 900;
       color: #838da1;
       z-index: 5;
@@ -2997,49 +3002,117 @@
       box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
     }
 
-    /* CAMPO 8X8 */
-    #pane-battle { height: 100%; background: #050608; }
-    .battle-hud { padding: 10px 16px; background: #0d0f16; border-bottom: 2px solid var(--border-frame); display: flex; justify-content: space-between; align-items: center; font-size: 0.85rem; flex-shrink: 0; }
-    .player-hud-box { display: flex; align-items: center; gap: 14px; }
-    .hud-stat { display: flex; align-items: center; gap: 5px; font-weight: 700; }
-    .hud-stat.mana { color: var(--mana-cyan); }
-    .hud-stat.blood { color: #ff7675; }
-    .hud-stat.actions { color: var(--gold-primary); }
+    /* =============================================================================
+       BATTLEFIELD ENVIRONMENT — CALM, TRANQUIL, MYSTICAL DUSK TAPESTRY
+       ============================================================================= */
+    #pane-battle {
+      height: 100%;
+      background: #06070a;
+      background-image:
+        radial-gradient(ellipse at 15% 25%, rgba(20, 52, 94, 0.28) 0%, transparent 55%),
+        radial-gradient(ellipse at 85% 25%, rgba(72, 22, 28, 0.26) 0%, transparent 55%),
+        radial-gradient(circle at 50% 50%, rgba(24, 30, 44, 0.45) 0%, rgba(6, 7, 10, 0.96) 78%),
+        radial-gradient(circle at 50% 100%, rgba(14, 18, 30, 0.6) 0%, transparent 60%);
+      position: relative;
+      overflow: hidden;
+    }
+    #pane-battle::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(3, 4, 6, 0.65) 100%);
+      pointer-events: none;
+      z-index: 1;
+    }
+    /* ASYMMETRIC COMMAND CITADEL (TOP HUD) */
+    .battle-hud {
+      padding: 8px 18px;
+      background: linear-gradient(180deg, rgba(14, 17, 26, 0.98) 0%, rgba(9, 11, 18, 0.96) 100%);
+      border-bottom: 2px solid #23293a;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.7), inset 0 -1px 0 rgba(212, 175, 55, 0.15);
+      position: relative;
+      z-index: 10;
+    }
+    .player-hud-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: rgba(18, 22, 34, 0.65);
+      padding: 4px 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+    }
+    .player-hud-box.hero-dock {
+      border-left: 3px solid #54a0ff;
+      background: linear-gradient(90deg, rgba(24, 48, 86, 0.45) 0%, rgba(13, 17, 27, 0.6) 100%);
+    }
+    .player-hud-box.adversary-dock {
+      border-right: 3px solid #ff6b6b;
+      background: linear-gradient(270deg, rgba(74, 24, 28, 0.45) 0%, rgba(13, 17, 27, 0.6) 100%);
+    }
+    .hud-stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: 0.3px;
+    }
+    .hud-stat.mana {
+      color: var(--mana-cyan);
+      text-shadow: 0 0 8px rgba(0, 229, 255, 0.4);
+    }
+    .hud-stat.blood {
+      color: #ff7675;
+      text-shadow: 0 0 8px rgba(255, 118, 117, 0.4);
+    }
+    .hud-stat.actions {
+      color: var(--gold-primary);
+      text-shadow: 0 0 8px rgba(229, 185, 88, 0.4);
+    }
 
-    /* TRACKER DELLE FASI DEL TURNO */
+    /* TURN NEXUS & CHRONO-ASTROLABE (ASYMMETRIC CENTER ARCH) */
     .turn-phase-tracker {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
-      padding: 6px 14px;
-      background: linear-gradient(180deg, #10131d, #090b10);
-      border-bottom: 1px solid rgba(212, 175, 55, 0.25);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.05), 0 4px 10px rgba(0,0,0,0.5);
+      padding: 6px 16px;
+      background: linear-gradient(180deg, rgba(16, 20, 30, 0.95) 0%, rgba(9, 11, 16, 0.98) 100%);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 6px 16px rgba(0,0,0,0.6);
       flex-shrink: 0;
       user-select: none;
       flex-wrap: wrap;
+      position: relative;
+      z-index: 9;
     }
     .phase-step {
       display: flex;
       align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 4px;
+      gap: 7px;
+      padding: 5px 12px;
+      border-radius: 6px;
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      font-size: 0.74rem;
+      font-size: 0.76rem;
       color: #718093;
       font-weight: 600;
       transition: all 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .phase-step.active {
-      background: linear-gradient(135deg, rgba(212, 175, 55, 0.22), rgba(230, 126, 34, 0.18));
-      border: 1px solid var(--gold-primary);
-      color: #f5cd79;
-      box-shadow: 0 0 14px rgba(212, 175, 55, 0.4);
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.26), rgba(230, 126, 34, 0.22));
+      border: 1.5px solid var(--gold-primary);
+      color: #ffeaa7;
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.5), inset 0 1px 0 rgba(255,255,255,0.25);
       font-weight: 800;
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
     .phase-num {
       width: 17px;
@@ -3067,15 +3140,99 @@
     }
 
     .battle-arena-wrap { flex: 1; display: flex; align-items: center; justify-content: center; padding: 8px; position: relative; overflow: hidden; min-height: 0; }
-    .chessboard-container { width: min(85vw, 530px); height: min(85vw, 530px); display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr); border: 2px solid #3c425c; position: relative; box-shadow: 0 0 40px rgba(0,0,0,0.9); }
-    .square { position: relative; display: flex; align-items: center; justify-content: center; }
-    .square.light { background-color: #242938; }
-    .square.dark { background-color: #141722; }
-    .square.highlight-move { background-color: rgba(46, 204, 113, 0.5) !important; cursor: pointer; }
-    .square.highlight-attack { background-color: rgba(201, 0, 18, 0.55) !important; cursor: pointer; }
-    .square.highlight-deploy { background-color: rgba(0, 229, 255, 0.45) !important; cursor: pointer; }
-    .square.highlight-spell-target { background-color: rgba(255, 165, 0, 0.6) !important; border: 2px dashed #ffa500; cursor: pointer; }
-    .square.highlight-placement { background-color: rgba(212, 175, 55, 0.5) !important; border: 2px dashed #d4af37; cursor: pointer; }
+    /* FANTASY TACTICAL CHESSBOARD TABLETOP */
+    .chessboard-container {
+      width: min(88vw, calc(100vh - 330px), 620px);
+      height: min(88vw, calc(100vh - 330px), 620px);
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      grid-template-rows: repeat(8, 1fr);
+      gap: 2px;
+      padding: 4px;
+      border: 8px solid #1a202d;
+      border-radius: 12px;
+      position: relative;
+      box-shadow: 
+        0 28px 75px rgba(0,0,0,0.98),
+        0 0 35px rgba(212, 175, 55, 0.16),
+        inset 0 0 25px rgba(0,0,0,0.95);
+      background: #0d1017;
+      outline: 2px solid rgba(212, 175, 55, 0.4);
+      outline-offset: -3px;
+    }
+    .square {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 3px;
+      transition: background-color 0.2s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+    }
+    /* Square coordinates stamped by CSS ::after */
+    .square::after {
+      content: attr(data-coord);
+      position: absolute;
+      bottom: 2px;
+      right: 3px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.52rem;
+      font-weight: 800;
+      color: rgba(212, 175, 55, 0.22);
+      pointer-events: none;
+      user-select: none;
+      letter-spacing: 0.5px;
+      z-index: 1;
+      transition: color 0.2s ease;
+    }
+    .square:hover::after {
+      color: rgba(212, 175, 55, 0.65);
+    }
+    /* Weathered Moonstone / Granite slab */
+    .square.light {
+      background: linear-gradient(135deg, #272e40 0%, #1c2230 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 8px rgba(0,0,0,0.45);
+    }
+    /* Obsidian / Basalt slab */
+    .square.dark {
+      background: linear-gradient(135deg, #131722 0%, #0a0d14 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), inset 0 0 10px rgba(0,0,0,0.8);
+    }
+    .square:hover {
+      box-shadow: inset 0 0 14px rgba(229, 185, 88, 0.35);
+    }
+
+    /* Radiant Tactical Leyline Highlights */
+    .square.highlight-move {
+      background: radial-gradient(circle at center, rgba(46, 204, 113, 0.58) 0%, rgba(39, 174, 96, 0.28) 100%) !important;
+      box-shadow: inset 0 0 14px #2ecc71, 0 0 10px rgba(46, 204, 113, 0.7) !important;
+      border: 1.5px solid #2ecc71 !important;
+      cursor: pointer;
+    }
+    .square.highlight-attack {
+      background: radial-gradient(circle at center, rgba(235, 77, 75, 0.68) 0%, rgba(192, 57, 43, 0.35) 100%) !important;
+      box-shadow: inset 0 0 16px #ff4757, 0 0 14px rgba(255, 71, 87, 0.85) !important;
+      border: 1.5px solid #ff4757 !important;
+      cursor: pointer;
+    }
+    .square.highlight-deploy {
+      background: radial-gradient(circle at center, rgba(0, 229, 255, 0.6) 0%, rgba(9, 132, 227, 0.3) 100%) !important;
+      box-shadow: inset 0 0 14px #00e5ff, 0 0 12px rgba(0, 229, 255, 0.75) !important;
+      border: 1.5px solid #00e5ff !important;
+      cursor: pointer;
+    }
+    .square.highlight-spell-target {
+      background: radial-gradient(circle at center, rgba(255, 159, 67, 0.68) 0%, rgba(230, 126, 34, 0.35) 100%) !important;
+      box-shadow: inset 0 0 16px #ff9f43, 0 0 12px rgba(255, 159, 67, 0.8) !important;
+      border: 2px dashed #ff9f43 !important;
+      cursor: pointer;
+    }
+    .square.highlight-placement {
+      background: radial-gradient(circle at center, rgba(241, 196, 15, 0.6) 0%, rgba(212, 175, 55, 0.3) 100%) !important;
+      box-shadow: inset 0 0 14px #ffd32a, 0 0 10px rgba(255, 211, 42, 0.7) !important;
+      border: 2px dashed #ffd32a !important;
+      cursor: pointer;
+    }
 
     .piece {
       width: 88%; height: 88%; border-radius: 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; position: relative; z-index: 10; font-weight: bold; font-size: 0.72rem; border: 2.5px solid #fff; cursor: pointer; will-change: transform; box-shadow: 0 4px 14px rgba(0,0,0,0.85); transition: transform 0.12s ease, box-shadow 0.12s ease, border-color 0.12s ease;
@@ -3333,43 +3490,48 @@
     .fc-stat.hp { color: #2ed573; }
     .fc-stat.hp.damaged { color: #ff4757; }
 
-    /* === MANO CARTE PIÙ VISIBILE & IMPONENTE === */
+    /* === TACTICAL COMMAND HAND BAR (SPACIOUS & GRAND) === */
     .battle-hand-bar {
-      height: 124px;
-      background: #06070a;
-      border-top: 2px solid var(--border-frame);
+      height: 168px;
+      background: radial-gradient(ellipse at 50% 0%, #121624 0%, #06080d 100%);
+      border-top: 2.5px solid #283042;
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       padding: 6px 16px;
       overflow-x: auto;
       flex-shrink: 0;
+      box-shadow: 0 -8px 25px rgba(0,0,0,0.88), inset 0 1px 0 rgba(212, 175, 55, 0.12);
+      position: relative;
+      z-index: 15;
     }
     .hand-card {
-      min-width: 102px;
-      width: 102px;
-      height: 108px;
-      background: var(--bg-card);
-      border: 1.5px solid var(--border-frame);
-      border-radius: 8px;
-      padding: 6px 7px;
+      min-width: 140px;
+      width: 140px;
+      height: 156px;
+      background: linear-gradient(180deg, #161a26 0%, #0c0e15 100%);
+      border: 2px solid var(--border-frame);
+      border-radius: 12px 12px 6px 6px;
+      padding: 6px 8px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
       flex-shrink: 0;
-      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.7);
+      transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.25), box-shadow 0.2s ease, border-color 0.2s ease;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.12);
     }
     .hand-card:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.85);
-      border-color: var(--border-gold);
+      transform: translateY(-16px) scale(1.08) !important;
+      box-shadow: 0 18px 36px rgba(0,0,0,0.96), 0 0 22px rgba(212, 175, 55, 0.5) !important;
+      border-color: var(--border-gold) !important;
+      z-index: 40 !important;
     }
     .hand-card.selected {
       border-color: var(--mana-cyan) !important;
-      transform: translateY(-8px);
-      box-shadow: 0 0 16px var(--mana-cyan) !important;
+      transform: translateY(-18px) scale(1.08) !important;
+      box-shadow: 0 0 24px var(--mana-cyan), 0 18px 36px rgba(0,0,0,0.98) !important;
+      z-index: 45 !important;
     }
 
     /* LOBBY BROWSER & OPEN ROOMS SIDEBAR (PREMIUM REDESIGN) */
@@ -3773,7 +3935,7 @@
     }
 
     .open-room-host {
-      font-size: 0.88rem;
+      font-size: 1.02rem;
       font-weight: 800;
       color: #fff;
       display: flex;
@@ -3957,12 +4119,45 @@
       animation: pieceBumpShake 0.4s ease-out forwards;
     }
 
-    .battle-hand-bar { height: 110px; background: #06070a; border-top: 2px solid var(--border-frame); display: flex; align-items: center; gap: 10px; padding: 6px 16px; overflow-x: auto; flex-shrink: 0; }
+    /* .battle-hand-bar elevated to 168px */
     /* .hand-card styled with Gothic Relic layer */
 
-    /* LOG DI BATTAGLIA */
+    /* LOG DI BATTAGLIA — GOTHIC ILLUMINATED CHRONICLE TOME */
     #battle-log-drawer {
-      position: absolute; bottom: 120px; right: 14px; width: 290px; height: 190px; background: rgba(10, 12, 18, 0.94); border: 1px solid var(--border-gold); border-radius: 8px; display: flex; flex-direction: column; z-index: 200; box-shadow: 0 8px 30px rgba(0,0,0,0.85);
+      position: absolute;
+      bottom: 18px;
+      right: 18px;
+      width: 330px;
+      height: 245px;
+      background: linear-gradient(180deg, rgba(16, 20, 30, 0.97) 0%, rgba(8, 10, 16, 0.98) 100%);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      z-index: 200;
+      box-shadow: 0 16px 42px rgba(0,0,0,0.95), 0 0 24px rgba(212, 175, 55, 0.18), inset 0 1px 0 rgba(255,255,255,0.12);
+      overflow: hidden;
+      transition: height 0.25s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    #battle-log-drawer.minimized {
+      height: 38px !important;
+    }
+    #battle-log-drawer.minimized .log-entries {
+      display: none !important;
+    }
+    .btn-log-minimize {
+      background: transparent;
+      border: none;
+      color: var(--gold-primary);
+      cursor: pointer;
+      font-size: 0.85rem;
+      padding: 2px 6px;
+      border-radius: 3px;
+      transition: all 0.15s ease;
+    }
+    .btn-log-minimize:hover {
+      background: rgba(255,255,255,0.1);
+      color: #fff;
     }
     .log-header { background: #141724; padding: 6px 10px; font-size: 0.72rem; font-weight: 800; color: var(--gold-primary); display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-frame); }
     .log-entries { flex: 1; overflow-y: auto; padding: 6px 10px; font-family: monospace; font-size: 0.68rem; line-height: 1.4; color: #cfd4e8; display: flex; flex-direction: column; gap: 3px; }
@@ -4057,16 +4252,16 @@
     }
 
     /* =============================================================================
-       HOVER CARD PREVIEW — GRAND CATHEDRAL RELIC INSPECTOR
+       HOVER CARD PREVIEW — GRAND CATHEDRAL RELIC INSPECTOR (ENLARGED & CRYSTAL CLEAR)
        ============================================================================= */
     #hover-card-preview {
       position: fixed;
-      width: 270px;
-      height: 395px;
+      width: 320px;
+      height: 465px;
       background: #080a10;
       border: 2.5px solid var(--gold-primary);
       border-radius: 20px 20px 8px 8px;
-      box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(212, 175, 55, 0.45);
+      box-shadow: 0 26px 60px rgba(0,0,0,0.98), 0 0 32px rgba(212, 175, 55, 0.5);
       display: none;
       flex-direction: column;
       overflow: hidden;
@@ -4175,7 +4370,7 @@
     }
     .hcp-set-badge {
       font-family: 'Cinzel', serif;
-      font-size: 0.85rem;
+      font-size: 1.05rem;
       font-weight: 900;
       color: var(--gold-primary);
       background: #141822;
@@ -4216,8 +4411,8 @@
     }
     .hand-card-art-thumb {
       width: 100%;
-      height: 40px;
-      border-radius: 6px 6px 3px 3px;
+      height: 76px;
+      border-radius: 8px 8px 4px 4px;
       border: 1px solid rgba(255,255,255,0.12);
       overflow: hidden;
       position: relative;
@@ -4347,12 +4542,12 @@
     }
 
     .pile-slot {
-      width: 66px;
-      height: 94px;
+      width: 82px;
+      height: 150px;
       background: #0f121b;
-      border: 1px solid var(--border-gold);
-      border-radius: 6px;
-      padding: 4px;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 8px;
+      padding: 6px 4px;
       display: flex;
       flex-direction: column;
       align-items: center;
@@ -4360,7 +4555,7 @@
       cursor: pointer;
       transition: all 0.2s;
       user-select: none;
-      box-shadow: 0 4px 14px rgba(0,0,0,0.6);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.7);
       flex-shrink: 0;
     }
     .pile-slot:hover {
@@ -4378,7 +4573,7 @@
 
     .pile-card-back {
       width: 100%;
-      height: 58px;
+      height: 104px;
       background: radial-gradient(circle at center, #1f2538 0%, #0c0e15 90%);
       border: 1px solid rgba(255, 255, 255, 0.1);
       border-radius: 4px;
@@ -4393,7 +4588,7 @@
       background: radial-gradient(circle at center, #2d181c 0%, #0c0809 90%);
       border-color: rgba(199, 0, 57, 0.3);
     }
-    .pile-glyph { font-size: 1.2rem; line-height: 1; }
+    .pile-glyph { font-size: 1.7rem; line-height: 1; margin-bottom: 2px; }
     .pile-counter {
       font-size: 0.85rem;
       font-weight: 900;
@@ -4416,7 +4611,7 @@
 
     .piles-divider {
       width: 1px;
-      height: 80px;
+      height: 120px;
       background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.15), transparent);
       margin-right: 4px;
       flex-shrink: 0;
@@ -8316,8 +8511,11 @@
         <div id="chessboard" class="chessboard-container"></div>
         <div id="battle-log-drawer">
           <div class="log-header">
-            <span>📜 REGISTRO DI BATTAGLIA</span>
-            <button class="btn" style="padding: 2px 6px; font-size: 0.65rem;" onclick="copyBattleLog()">📋 Copia Log</button>
+            <span style="display:flex; align-items:center; gap:5px; font-family:'Cinzel',serif; letter-spacing:0.5px;">📜 CRONACA DELLE IMPRESE</span>
+            <div style="display:flex; align-items:center; gap:4px;">
+              <button class="btn" style="padding: 2px 6px; font-size: 0.65rem;" onclick="copyBattleLog()" title="Copia registro negli appunti">📋 Copia</button>
+              <button class="btn-log-minimize" onclick="toggleBattleLogMinimize()" title="Riduci/Espandi cronaca" id="btn-log-min-toggle">➖</button>
+            </div>
           </div>
           <div class="log-entries" id="log-entries"></div>
         </div>
@@ -11266,6 +11464,15 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
     }
   
+        function toggleBattleLogMinimize() {
+      const drawer = document.getElementById('battle-log-drawer');
+      const btn = document.getElementById('btn-log-min-toggle');
+      if (!drawer) return;
+      drawer.classList.toggle('minimized');
+      if (btn) {
+        btn.textContent = drawer.classList.contains('minimized') ? '➕' : '➖';
+      }
+    }
     function copyBattleLog() {
       const isEn = (typeof currentLanguage !== "undefined" && currentLanguage === "en");
       navigator.clipboard.writeText(battleLogs.join("\n")).then(() => showToast(isEn ? "Log copied to clipboard!" : "Log copiato!"));
@@ -11729,7 +11936,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
       const artEl = document.getElementById('hcp-art');
       if (artEl) {
-        artEl.innerHTML = renderCardArtHtml(card, { height: '160px' });
+        artEl.innerHTML = renderCardArtHtml(card, { height: '185px' });
       }
       
       const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
@@ -11811,8 +12018,8 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if(!el) return;
       let x = e.clientX + 15;
       let y = e.clientY + 15;
-      if (x + 240 > window.innerWidth) x = e.clientX - 255;
-      if (y + 350 > window.innerHeight) y = window.innerHeight - 360;
+      if (x + 330 > window.innerWidth) x = e.clientX - 340;
+      if (y + 475 > window.innerHeight) y = window.innerHeight - 485;
       el.style.left = x + 'px';
       el.style.top = y + 'px';
     }
@@ -15519,6 +15726,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           const sq = document.createElement('div');
           sq.className = `square ${(r + c) % 2 === 0 ? 'dark' : 'light'}`;
           sq.dataset.index = idx;
+          const colLetter = String.fromCharCode(97 + c);
+          const rowNum = r + 1;
+          sq.setAttribute('data-coord', `${colLetter}${rowNum}`);
           sq.onclick = () => onSquareClick(idx);
           b.appendChild(sq);
         }
@@ -16151,13 +16361,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         cardEl.className = `hand-card faction-${(c.faction || 'neutral').toLowerCase()} ${battleState.selectedHandIndex === i ? 'selected' : ''}`;
         cardEl.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="font-size:0.78rem; font-weight:900;">${costHtml}</div>
-            <span class="rarity-badge ${r}" style="font-size:0.52rem; padding:1px 4px; font-weight:800;">${(RARITY_NAMES[r] || 'COM').slice(0,3)}</span>
+            <div style="font-size:0.88rem; font-weight:900;">${costHtml}</div>
+            <span class="rarity-badge ${r}" style="font-size:0.58rem; padding:2px 5px; font-weight:800;">${(RARITY_NAMES[r] || 'COM').slice(0,3)}</span>
           </div>
           ${artThumbHtml}
-          <div style="font-size:0.72rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;" title="${getCardDisplayName(c)}">${getCardDisplayName(c)}</div>
+          <div style="font-size:0.80rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center; margin: 3px 0;" title="${getCardDisplayName(c)}">${getCardDisplayName(c)}</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
-            <span style="font-family:'Cinzel',serif; font-size:0.72rem; font-weight:900; color:var(--gold-primary); text-transform:none;">${c.set || 'α'}</span>
+            <span style="font-family:'Cinzel',serif; font-size:0.78rem; font-weight:900; color:var(--gold-primary); text-transform:none;">${c.set || 'α'}</span>
             ${ptBadgeHtml}
           </div>
         `;
@@ -17504,7 +17714,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         const idx = item.idx;
         const isMine = (p.owner === myRole);
         const col = String.fromCharCode(65 + (idx % 8));
-        const row = 8 - Math.floor(idx / 8);
+        const row = Math.floor(idx / 8) + 1;
         const coordStr = col + row;
 
         const card = document.createElement('div');
