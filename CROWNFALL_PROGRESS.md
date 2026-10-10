@@ -121,3 +121,16 @@
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
 - **Validazione Catalogo 255 Imprese:** 100% PASS (`node scratch/test_full_quest_rotation_system.js`).
 - **Integrità Repository:** Asset in `assets/arenas/` verificati e caricati.
+
+---
+
+## 3. PROSSIME INIZIATIVE IN ROADMAP & PIANO DI SVILUPPO
+1. **Creare un Tema Unificato per la UI (Dark Fantasy Gothic Design System):**
+   - **Obiettivo:** Definire un set organico di CSS Tokens, palette imperiale (Ossidiana, Oro Antico, Sangue di Drago, Cobalto), typography gotica ad alta leggibilità, bordi scolpiti e componenti standardizzati (`.btn-gold`, `.card-frame`, `.glass-panel`).
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1 - 2 ore.
+2. **Rivedere tutta la UI (Login / Auth, Menù Home, Lobby di Battaglia, Modali):**
+   - **Obiettivo:** Trasformare l'esperienza visiva in un'interfaccia dark fantasy monumentale e coerente; portale d'ingresso cinematografico, home page immersiva, lobby di selezione match con preview visiva dei comandanti e delle arene.
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~2 - 3 ore.
+3. **Gestione, Generazione e Implementazione Codici di Accesso Closed Alpha:**
+   - **Obiettivo:** Sistema di chiavi di invito per playtester (`CROWN-ALPHA-XXXX-YYYY` o `VERIDIA-XXXX-YYYY`) gestite tramite tabella relazionale PostgreSQL 17 / Supabase (`public.alpha_access_keys`) con fallback locale. Supporto codici monouso e multi-uso, generatore batch integrato nella dashboard Admin (`👑 Admin`) e verifica obbligatoria in fase di registrazione con bonus di benvenuto per i tester.
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1.5 - 2 ore.
