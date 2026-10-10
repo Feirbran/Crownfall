@@ -1,12 +1,19 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-10 15:25 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-10 15:58 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
-- **Nuovo:** **L'Autobuilder e la creazione mazzi costruiscono ora mazzi da esattamente 40 carte** (non più 30):
+- **Nuovo:** **Design epico ed esclusivo per le carte dei Comandanti (Supreme Commander Cards):**
+  - **Standardizzazione Terminologia:** In inglese è ora sempre rigorosamente **"COMMANDER"** (non più "CHAMPION"). In italiano sempre **"COMANDANTE"**.
+  - **Royal Arch Crown Crest:** Aggiunto un arco superiore dorato imperiale `👑 SUPREME COMMANDER 👑` (`.cf-commander-crest-banner`) su tutte le carte comandante.
+  - **Gilded Frame & Aura Pulsante:** Bordo oro a triplo spessore (`#ffd32a`) con animazione CSS `commander-legendary-pulse` che emana una lucentezza leggendaria sul campo e nel Deckbuilder.
+  - **Evidenziazione Leader Attivo (`active-leader`):** Il Comandante correntemente assegnato al grimorio ha un doppio contorno oro/bianco brillante.
+  - **Pillola di Tipo e Basamento Statistiche Dedicati:** Badge `👑 COMMANDER` dorato ad altissima visibilità e basamento statistiche (`⚔️ ATT / 🩸 PV`) dorato con icone runiche.
+  - **Floating Hover Preview Sincronizzato:** Anche l'anteprima in sovraimpressione acquisisce istantaneamente lo stile imperiale `is-commander`.
+- **L'Autobuilder e la creazione mazzi costruiscono ora mazzi da esattamente 40 carte** (non più 30):
   - `defaultBaseDeck` portato da 30 a **40 carte standard perfettamente bilanciate** (4 Altari, 16 Unità Costo 1, 12 Unità Costo 2, 8 Sortilegi/Reazioni neutrali Set Alpha).
   - `ensureDeckStandardCards` configurato per riempire rigorosamente fino a **40 carte** (e non fermarsi a 30).
   - `autoCompleteDeck` ottimizzato con calcolo delle quote per raggiungere esattamente **40 carte** conformi e sinergiche con la fazione del Comandante.
@@ -31,23 +38,17 @@
 
 ---
 
-## 2. DETTAGLIO AUTOBUILDER A 40 CARTE
-1. **Algoritmo Quote e Sinergie:**
-   - 4 Altari territoriali (priorità a quelli di fazione).
-   - 10 Unità Presidio Early Game (Costo 0-1).
-   - 13 Unità Spina Dorsale Mid-Range (Costo 2).
-   - 7 Unità Finitori Pesanti e Colossi (Costo 3+).
-   - 6 Sortilegi e Reazioni di Controllo/Rimozione.
-   - Completamento delle posizioni residue con pesatura dinamica per fazione e archetipi.
-2. **Fallback di Garanzia Assoluta:**
-   - Verifica di sicurezza finale che garantisce `deck.cards.length === 40` in ogni condizione.
-3. **Pulsante Svuota (`🗑️ Svuota`):**
-   - Integrato nel footer della tray per consentire all'utente di azzerare il mazzo e rieseguire l'autobuilder in qualsiasi momento.
+## 2. DETTAGLIO GRAFICA CARTE COMANDANTE
+1. **Regal Header Arch:** Banda aurea sagomata `👑 SUPREME COMMANDER 👑` sopra il titolo della carta.
+2. **Cornice Dorata & Legendary Aura:** Bordo quadruplo dorato con pulsazione di luminosità dinamica.
+3. **Plinth Crest Statistiche:** Riquadro dorato ad alto contrasto per i valori di combattimento (`⚔️ ATT / 🩸 PV`).
+4. **Distinzione Fazione Coerente:** La fazione del comandante rimane evidente sia nell'art che nel type banner coordinato.
 
 ---
 
 ## 3. INTEGRITÀ E SINCRONIZZAZIONE CODICE
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (878.918 byte ciascuno).
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (886.072 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Test Suite Autobuilder:** 100% PASS su tutti i 10 Comandanti (`node scratch/test_autobuilder.js`).
+- **Verifica Visiva:** Ispezione effettuata nel browser con screenshot archiviato `commander_selection_view_1791640635822.png`.
