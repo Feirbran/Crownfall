@@ -108,7 +108,14 @@
     - Linea di basso sawtooth scolpita con filtro risonante che pompa ritmicamente ad ogni ottavo per creare autentica tensione da scontro campale (linee dedicate per ciascuna delle 8 arene).
   - **Stoccate di Accordi d'Attacco & Fanfare d'Avanzata:**
     - Accordi d'impatto ad attacco immediato (brass/strings) ogni misura e riff tematici improvvisati ad ogni ciclo.
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.024.170 byte ciascuno).
+- **Nuovo:** **Regola Reroll Imprese Giornaliere: 1 Solo Cambio a Scelta per Giorno (Anti-Abuso):**
+  - **1 Cambio Giornaliero a Scelta (`userState.quests.rerollsRemaining = 1`):**
+    - Il giocatore può scegliere esattamente quale delle 4 missioni giornaliere sostituire (tasto `🔄 Cambia` sulla singola carta desiderata).
+    - Una volta effettuato il cambio, il contatore giornaliero si esaurisce (0/1) e tutti i tasti delle altre missioni mostrano lo stato `🔒 Usato` disabilitato, impedendo rotazioni infinite.
+    - Ricarica automatica a 1/1 ogni giorno a mezzanotte alla nuova rotazione.
+  - **Rimozione Refresh Infinito dal Modale:**
+    - Rimosso il tasto di debug "Nuove Giornaliere" dall'intestazione del modale; introdotta la pill dinamica di stato (`quest-reroll-status-pill`) che mostra in tempo reale la disponibilità del cambio giornaliero (`🔄 1 Cambio Disponibile` / `🔒 Cambio Usato (0/1)`).
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.027.462 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).

@@ -3369,16 +3369,45 @@
       border: 1px solid rgba(255, 255, 255, 0.14);
       color: #a4b0be;
       border-radius: 6px;
-      padding: 2px 7px;
+      padding: 3px 8px;
       font-size: 0.68rem;
       cursor: pointer;
       transition: all 0.2s ease;
       font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
-    .btn-quest-reroll:hover {
-      background: rgba(212, 175, 55, 0.15);
+    .btn-quest-reroll:hover:not(:disabled) {
+      background: rgba(212, 175, 55, 0.18);
       border-color: var(--gold-primary);
       color: var(--gold-primary);
+      transform: translateY(-1px);
+    }
+    .btn-quest-reroll:disabled {
+      opacity: 0.40;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.25);
+    }
+    .quest-reroll-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(46, 204, 113, 0.12);
+      border: 1px solid rgba(46, 204, 113, 0.45);
+      color: #2ecc71;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 4px 10px;
+      border-radius: 12px;
+      letter-spacing: 0.3px;
+    }
+    .quest-reroll-pill.exhausted {
+      background: rgba(255, 255, 255, 0.04);
+      border-color: rgba(255, 255, 255, 0.14);
+      color: var(--text-muted);
     }
     .quests-catalog-pill {
       background: rgba(212, 175, 55, 0.12);
@@ -9532,8 +9561,8 @@
             <span class="bmh-subtitle" id="mq-header-subtitle">Completa gli obiettivi del reame per guadagnare Oro ed espandere il tuo Grimorio</span>
           </div>
         </div>
-        <div style="display:flex; gap:8px;">
-          <button class="btn" style="padding:4px 10px; font-size:0.75rem; border-color:var(--border-gold); color:var(--gold-primary);" onclick="resetDailyQuests(true)" title="Rigenera missioni per testing">🔄 Nuove Giornaliere</button>
+        <div style="display:flex; align-items:center; gap:8px;">
+          <span id="quest-reroll-status-pill" class="quest-reroll-pill" title="1 cambio missione disponibile per oggi">🔄 Cambio: 1/1</span>
           <button class="btn-close-modal" onclick="closeQuestsModal()">Chiudi ✖</button>
         </div>
       </div>
@@ -10607,12 +10636,16 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         userState.quests = {
           lastDailyDate: today,
           daily: pickDailyQuests(CROWNFALL_QUEST_POOL, today),
-          milestones: JSON.parse(JSON.stringify(DEFAULT_MILESTONES))
+          milestones: JSON.parse(JSON.stringify(DEFAULT_MILESTONES)),
+          rerollsRemaining: 1
         };
       } else {
         // Rotazione automatica a mezzanotte
         if (userState.quests.lastDailyDate !== today) {
           resetDailyQuests(false);
+        }
+        if (typeof userState.quests.rerollsRemaining !== 'number') {
+          userState.quests.rerollsRemaining = 1;
         }
         // Assicura che le pietre miliari siano aggiornate
         if (!Array.isArray(userState.quests.milestones) || userState.quests.milestones.length < DEFAULT_MILESTONES.length) {
@@ -10636,21 +10669,37 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if (!userState.quests) userState.quests = {};
       userState.quests.lastDailyDate = today;
       userState.quests.daily = pickDailyQuests(CROWNFALL_QUEST_POOL, seed);
+      userState.quests.rerollsRemaining = 1; // Ricarica esattamente 1 cambio giornaliero a scelta
       if (typeof saveCloudState === 'function') saveCloudState();
       updateQuestsNavBadge();
       renderQuestsModal();
       renderHomeQuestsSummary();
       if (force) {
         const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
-        showToast(isEn ? "🔄 Daily Quests refreshed from the Realm Catalog (255 Quests)!" : "🔄 Nuove 4 Imprese estratte dal Catalogo di Veridia (255 Imprese)!");
+        showToast(isEn ? "🔄 Daily Quests refreshed! 1 swap available." : "🔄 Nuove 4 Imprese estratte! 1 cambio giornaliero disponibile.");
       }
     }
 
-    // REROLL DI UNA SINGOLA IMPRESA GIORNALIERA (QoL Playtester)
+    // REROLL DI UNA SINGOLA IMPRESA GIORNALIERA A SCELTA (1 solo cambio al giorno)
     function rerollSingleDailyQuest(questId) {
       if (!userState || !userState.quests || !Array.isArray(userState.quests.daily)) return;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+
+      if (typeof userState.quests.rerollsRemaining !== 'number') {
+        userState.quests.rerollsRemaining = 1;
+      }
+
+      if (userState.quests.rerollsRemaining <= 0) {
+        return showToast(isEn ? "⚠️ Daily swap limit reached (1/1 used for today). Returns tomorrow!" : "⚠️ Hai già utilizzato il tuo cambio giornaliero per oggi (1/1). Ritorna domani a mezzanotte!");
+      }
+
       const idx = userState.quests.daily.findIndex(q => q.id === questId);
       if (idx === -1) return;
+
+      const targetQ = userState.quests.daily[idx];
+      if (targetQ.claimed || (targetQ.progress || 0) >= targetQ.target) {
+        return showToast(isEn ? "Cannot swap a completed or claimed quest." : "Non puoi cambiare un'impresa già completata o riscossa.");
+      }
 
       const currentIds = new Set(userState.quests.daily.map(q => q.id));
       const candidates = CROWNFALL_QUEST_POOL.filter(q => !currentIds.has(q.id));
@@ -10673,13 +10722,15 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         claimed: false
       };
 
+      // Consuma l'unico cambio giornaliero a disposizione
+      userState.quests.rerollsRemaining = 0;
+
       if (typeof saveCloudState === 'function') saveCloudState();
       updateQuestsNavBadge();
       renderQuestsModal();
       renderHomeQuestsSummary();
 
-      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
-      showToast(isEn ? "🔄 Quest swapped with a new objective!" : "🔄 Impresa sostituita con un nuovo obiettivo!");
+      showToast(isEn ? "🔄 Quest swapped! Daily swap consumed (0/1 remaining today)." : "🔄 Impresa sostituita! Cambio giornaliero utilizzato (0/1 rimanenti per oggi).");
     }
 
     function trackQuestProgress(actionType, amount = 1) {
@@ -10799,6 +10850,20 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if (tabDaily) tabDaily.textContent = isEn ? `📅 DAILY QUESTS (${dailyCount})` : `📅 IMPRESE GIORNALIERE (${dailyCount})`;
       if (tabMs) tabMs.textContent = isEn ? `🏆 MILESTONES OF VERIDIA (${msCount})` : `🏆 PIETRE MILIARI DI VERIDIA (${msCount})`;
 
+      const rerollRemaining = (typeof userState.quests.rerollsRemaining === 'number') ? userState.quests.rerollsRemaining : 1;
+      const hasReroll = (rerollRemaining > 0);
+      const rerollPill = document.getElementById('quest-reroll-status-pill');
+      if (rerollPill) {
+        if (currentQuestsTab === 'daily') {
+          rerollPill.style.display = 'inline-flex';
+          rerollPill.className = 'quest-reroll-pill ' + (hasReroll ? '' : 'exhausted');
+          rerollPill.textContent = hasReroll ? (isEn ? '🔄 1 Swap Available' : '🔄 1 Cambio Disponibile') : (isEn ? '🔒 Swap Used (0/1)' : '🔒 Cambio Usato (0/1)');
+          rerollPill.title = hasReroll ? (isEn ? 'You can swap 1 daily quest today' : 'Puoi sostituire 1 sola impresa a tua scelta oggi') : (isEn ? 'Daily swap already used for today. Resets at midnight!' : 'Cambio giornaliero già utilizzato per oggi. Ritorna a mezzanotte!');
+        } else {
+          rerollPill.style.display = 'none';
+        }
+      }
+
       if (quests.length === 0) {
         listEl.innerHTML = `<div style="text-align:center; padding:30px; color:var(--text-muted);">${isEn ? 'No quests available.' : 'Nessuna impresa disponibile.'}</div>`;
         return;
@@ -10825,9 +10890,13 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
                 </div>
                 <div style="display:flex; align-items:center; gap:8px;">
                   <span class="qc-reward-badge">${q.rewardGold ? `+${q.rewardGold} 🪙` : ''}${q.rewardPack ? ' + 📦 Box' : ''}</span>
-                  ${(currentQuestsTab === 'daily' && !isClaimed && !isReady) ? `
-                    <button class="btn-quest-reroll" onclick="rerollSingleDailyQuest('${q.id}')" title="${isEn ? 'Swap quest' : 'Cambia impresa'}">🔄</button>
-                  ` : ''}
+                  ${(currentQuestsTab === 'daily' && !isClaimed && !isReady) ? (
+                    hasReroll ? `
+                      <button class="btn-quest-reroll" onclick="rerollSingleDailyQuest('${q.id}')" title="${isEn ? 'Swap this quest (1 daily swap available)' : 'Sostituisci questa impresa (1 cambio a scelta per oggi)'}">🔄 ${isEn ? 'Swap' : 'Cambia'}</button>
+                    ` : `
+                      <button class="btn-quest-reroll" disabled title="${isEn ? 'Daily swap already used today (0/1)' : 'Cambio giornaliero già utilizzato per oggi (0/1)'}">🔒 ${isEn ? 'Used' : 'Usato'}</button>
+                    `
+                  ) : ''}
                 </div>
               </div>
               <div class="qc-desc">${desc}</div>
