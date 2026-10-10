@@ -155,3 +155,11 @@
      - **Animazione "TENAGLIA / FLANK!":** Evidenziazione visiva drammatica dell'accerchiamento con badge galleggiante ed effetto energetico sulle due pedine alleate.
      - **Aura Mistica Rito Supremo:** Effetto aureola/scarica energetica attorno al Comandante quando scatena il Rito d'Arma.
    - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1.5 - 2 ore.
+6. **Plancia Dinamica & Terreni Tattici Interattivi (Cimiteri di Morbida, Vortici, Voragini, Magma):**
+   - **Obiettivo:** Trasformare le 64 caselle della scacchiera in un campo di battaglia vivente con overlay a più livelli visivi (`battleState.terrains`):
+     - 🪦 **Cimiteri & Tombe di Morbida:** Quando muoiono unità alleate sotto la guida di Morbida, sulla casella compare un overlay tematico con lapide gotica in rilievo e nebbia spettrale verde/viola. I nemici che transitano subiscono 1 danno e Morbida può consumare il cimitero con il Rito per scatenare 3 danni diretti.
+     - 🕳️ **Voragini Abissali & Fenditure:** Fenditure tridimensionali nel pavimento della scacchiera con fumo nero e profondità visiva per le caselle distrutte da Spaccatura Terrestre.
+     - 🌀 **Vortici Tellurici & Faglie Gravitazionali:** Gorghi rotanti animati in CSS che visualizzano il risucchio e il rallentamento per le abilità di Kaelen e Vespera.
+     - 🔥 **Pozze di Magma & Braci Ardenti:** Venature incandescenti che pulsano ad intervalli sulle caselle devastate dal fuoco.
+     - ⚜️ **Suolo Consacrato & Leyline Radiosi:** Fasci di luce dorata e rune celestiali che scaturiscono attorno agli Altari alleati protetti.
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~2 - 2.5 ore.
