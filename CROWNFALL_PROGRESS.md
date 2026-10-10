@@ -134,3 +134,18 @@
 3. **Gestione, Generazione e Implementazione Codici di Accesso Closed Alpha:**
    - **Obiettivo:** Sistema di chiavi di invito per playtester (`CROWN-ALPHA-XXXX-YYYY` o `VERIDIA-XXXX-YYYY`) gestite tramite tabella relazionale PostgreSQL 17 / Supabase (`public.alpha_access_keys`) con fallback locale. Supporto codici monouso e multi-uso, generatore batch integrato nella dashboard Admin (`👑 Admin`) e verifica obbligatoria in fase di registrazione con bonus di benvenuto per i tester.
    - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1.5 - 2 ore.
+4. **Deckbuilder Riorganizzato & Professionale (Divisione Tripartita: Miniature, Altari, Magie):**
+   - **Obiettivo:** Riorganizzare la colonna del mazzo attivo in 3 categorie distinte con intestazioni, contatori dedicati e ordinamento per costo Mana crescente:
+     - ⚔️ **Miniature & Truppe** (con conteggio dedicato es. `18`)
+     - ⛩️ **Altari Ancestrali** (con conteggio dedicato es. `10`)
+     - ✨ **Sortilegi & Incantesimi** (con conteggio dedicato es. `12`)
+     - **Barra di Ripartizione Visiva:** Barra segmentata in cima al mazzo con percentuali cromatiche (Rosso Truppe / Ciano Altari / Viola Incantesimi) per capire al volo il bilanciamento strategico.
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1 - 1.5 ore.
+5. **Combattimenti Dinamici & "Effetto WOW" (Feedback Visivo, Screen Shake, Floating Numbers & Flanking Visual):**
+   - **Obiettivo:** Portare il combattimento tattico a un livello visivo memorabile che catturi i giocatori:
+     - **Floating Combat Text Animato:** Numeri di danno fluttuanti con fisica parabolica (`-4 PV` cremisi, `+3 PV` verde smeraldo, `🛡️ -1 ARMATURA` metallo).
+     - **Screen Shake Dinamico:** Micro-scossa calibrata sui colpi pesanti, crollo degli altari e decapitazione dei Comandanti.
+     - **Effetto Fendente & Slash Scenografico:** Animazioni di taglio e impatto all'attacco.
+     - **Animazione "TENAGLIA / FLANK!":** Evidenziazione visiva drammatica dell'accerchiamento con badge galleggiante ed effetto energetico sulle due pedine alleate.
+     - **Aura Mistica Rito Supremo:** Effetto aureola/scarica energetica attorno al Comandante quando scatena il Rito d'Arma.
+   - **Fattibilità:** 100% Fattibile | **Stima Tempi:** ~1.5 - 2 ore.
