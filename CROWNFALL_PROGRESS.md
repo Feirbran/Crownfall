@@ -6,26 +6,29 @@
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
-- **Nuovo:** **Sistema di Imprese del Condottiero (Quests Giornaliere & Pietre Miliari) & Ribilanciamento Economia:**
-  - **Motore Imprese Completo (`DEFAULT_QUESTS`, `trackQuestProgress`, `claimQuestReward`):**
-    - **4 Imprese Giornaliere con Rotazione e Reset Automatico:**
-      1. ⚔️ *Battesimo della Spada:* Gioca 2 partite nel Reame (vs IA o P2P) -> **+150 🪙**
-      2. 👑 *Corona Trionfante:* Conquista la vittoria in 1 battaglia tattica -> **+200 🪙**
-      3. 🩸 *Sangue del Condottiero:* Scatena 2 Riti d'Arma Supremi in combattimento -> **+150 🪙**
-      4. 💬 *La Voce dell'Araldo:* Invia 1 Feedback / Segnalazione Alpha -> **+250 🪙** *(Incentivo diretto ai playtester)*
-    - **3 Pietre Miliari di Veridia a Lungo Termine:**
-      1. 🛡️ *Comandante Emerito:* Conquista 5 vittorie complessive -> **+500 🪙**
-      2. 🏛️ *Architetto del Reame:* Schiera 10 Altari tattici sul campo -> **+350 🪙**
-      3. ⚔️ *Duellante Senza Confini:* Gioca 3 sfide multigiocatore P2P -> **+1 Box d'Espansione Gratuito (Premio Epico)**
-    - Reset giornaliero automatico con persistenza cloud Supabase (`profiles.collection._quests`) e `localStorage`.
-    - Pulsante dedicato di re-roll manuale per playtester ("🔄 Nuove Giornaliere").
-  - **Integrazione UI & HUD Imprese:**
-    - Badge numerato dinamico ad impulsi nella barra di navigazione superiore (`#nav-quests-btn .nav-quests-badge`).
-    - Widget compatto e interattivo nella schermata Home (`.home-quests-widget`) con stato e progressi in tempo reale.
-    - Modale Dark Fantasy personalizzato (`#quests-modal`) con schede Giornaliere / Pietre Miliari, animazione barre di avanzamento, bottone di riscatto e feedback sonoro arpa/oro (`SoundEngine.gold()` / `SoundEngine.rite()`).
-  - **Ribilanciamento Economico per i Playtester:**
-    - Costo del Box d'Espansione aggiornato da **100 🪙** a **250 🪙** su tutta la UI (Home, Mercato Box, JS logic, Localizzazione IT/EN).
-    - L'oro guadagnato dalle Imprese (fino a 750 🪙 al giorno) premia l'attività costante del giocatore senza saturare immediatamente la collezione di carte.
+- **Nuovo:** **Sistema di Imprese del Condottiero (Catalogo di 255 Imprese Uniche, Rotazione Giornaliera & Reroll Playtester):**
+  - **Catalogo di 255 Imprese di Veridia (`generateCrownfallQuestPool`):**
+    - **7 Categorie Tattiche & Lore Distinte:**
+      1. ⚔️ *Gloria della Guerra & Sfide del Reame (42 Imprese):* Partite giocate, vittorie vs IA, vittorie duelli P2P, vittorie rapide in 8 turni (*Trionfo Lampo*), vittorie incontaminate (*Vittoria Incontaminata*, PV cmd >= 15) e rimonte al cardiopalma (*Rimonta Disperata*, PV cmd <= 8).
+      2. 👑 *Maestria dei 10 Comandanti (60 Imprese):* 6 imprese per ciascun condottiero (Aurelius, Valeria, Malakor, Vespera, Vulkan, Ignis, Selene, Morvath, Zephyr, Lyra) per partite, vittorie e attivazione dei rispettivi Riti d'Arma Supremi.
+      3. 🌲 *Devozione alle 6 Fazioni (60 Imprese):* 10 imprese per ciascuna gemma/fazione (Smeraldo, Rubino, Zaffiro, Ametista, Ambra, Ossidiana) per carte giocate, unità schierate, incantesimi lanciati, altari eretti, titani evocati e vittorie tematiche.
+      4. 📐 *Strategia della Griglia Tattica (50 Imprese):* Manovre a tenaglia con bonus Accerchiamento (Flank), abbattimento unità nemiche, frantumazione altari nemici, breccia nelle barricate e ostacoli, presidio e danni da controffensiva, assorbimento danni tramite armature, ripristino PV (cure) e movimento truppe per caselle.
+      5. ✨ *Grimori, Altari & Titani (42 Imprese):* Sortilegi arcani, presidi dei leyline, riti d'arma, risveglio dei colossi titanici (costo 5+) e avanguardie rapide (costo 1-2).
+      6. 🏛️ *I Viaggiatori delle 8 Arene (24 Imprese):* Combattimenti e trionfi ambientati in ciascuno degli 8 reami (*Santuario del Crepuscolo*, *Forgia delle Ceneri*, *Cripta del Silenzio*, *Abisso delle Maree*, *Bastione di Ferro*, *Rupi del Sangue*, *Bosco delle Ombre*, *Apice dell'Astrolabio*).
+      7. 💬 *Community Alpha, Mercato & Deckbuilding (30 Imprese):* Feedback e note per i dev, sbustamento Skirmish Box, modifica mazzi nel Deckbuilder e creazione mazzi con l'Auto-Builder.
+  - **Motore di Rotazione Giornaliera Bilanciata a 4 Slot (`pickDailyQuests`):**
+    - Selezione deterministica basata su data (oppure casuale con reroll) che garantisce sempre 4 imprese variegate: 1 x Partita/Vittoria, 1 x Combattimento/Griglia, 1 x Comandante/Fazione, 1 x Grimorio/Arena/Community.
+    - Sistema di rarità a 4 livelli visivi: `COMUNE` (grigio), `NON COMUNE` (ciano), `RARA` (oro) e `LEGGENDARIA` (viola ametista animato).
+    - Tasto rapido di reroll per singola impresa (`[🔄 Cambia]`) nel modale per consentire ai tester di sostituire obiettivi non desiderati.
+  - **10 Pietre Miliari di Veridia a Lungo Termine (`DEFAULT_MILESTONES`):**
+    - Traguardi permanenti per 5/15 vittorie, 10 altari, 10 riti, 15 incantesimi, 3 duelli P2P, 10 flank, 25 uccisioni, 5 box e 3 feedback alpha con ricompense fino a 750 🪙 e Box d'Espansione Gratuiti.
+  - **Integrazione Totale di 10 Hook nel Gameplay:**
+    - `executeMoveAction`, `executeAttackAction` (attacco, danno, flank, assorbimento armatura, controffensiva), `handlePieceDefeated` (uccisione unità, distruzione altari/muri), `executeDeployAction` (unità, titani, costo basso, fazioni), `executeSpellAction` (incantesimi e fazioni), `executeRiteAction`, `finalizeMatchRecord`, `finishDeckBuilding`, `autoCompleteDeck`, `submitUserFeedback`, `buyExpansion1Pack`.
+  - **UI Gotica & Dark Fantasy Raffinata:**
+    - Modale Dark Fantasy con riquadro icona da 52px (`.qc-icon-wrap`), badge di rarità, barra di avanzamento aurea e pulsanti di riscatto dorati animati (`.qc-btn-claim`).
+    - Widget compatto nella schermata Home e contatore numerato dinamico ad impulsi nella barra superiore.
+  - **Ribilanciamento Economia:**
+    - Costo del Box d'Espansione impostato a **250 🪙** in tutta l'applicazione per dare un peso strategico all'oro guadagnato dalle Imprese.
 - **8 Scenari & Arene Tematiche di Battaglia con Plancia Dinamica e Motore Musicale Duale:**
   - **8 Arene Panoramic Fantasy con Frazioni e Lore di Veridia (`assets/arenas/`):**
     1. ⚜️ **Santuario del Crepuscolo (`dusk`):** Rovine gotiche e nebbia lunare di Veridia, spesse volte in pietra e bracieri ardenti (`assets/arenas/arena_dusk.jpg`).
@@ -85,9 +88,9 @@
 ---
 
 ## 2. INTEGRITÀ E SINCRONIZZAZIONE CODICE
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (990.055 byte ciascuno).
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.020.145 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
-- **Validazione Motore Imprese:** 100% PASS (`node scratch/test_quests_engine.js`).
+- **Validazione Catalogo 255 Imprese:** 100% PASS (`node scratch/test_full_quest_rotation_system.js`).
 - **Integrità Repository:** Asset in `assets/arenas/` verificati e caricati.
