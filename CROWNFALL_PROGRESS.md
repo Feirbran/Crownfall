@@ -1,12 +1,23 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-10 18:40 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-10 19:40 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
-- **Nuovo:** **Integrazione GitHub Issues, Feedback Lifecycle Management & Telemetria Alpha:**
+- **Nuovo:** **Artwork Sfondo Battaglia 'Dusk Sanctuary' & Overhaul Architettura Audio WebAudio:**
+  - **Fondale Scenografico Santuario Gotico al Crepuscolo (`assets/battle_bg_dusk_arena.jpg`):**
+    - Dipinto fantasy dark ad alta definizione con santuario in pietra ancestrale a strapiombo su una vallata di conifere immersa nella nebbia crepuscolare, arcate gotiche, bracieri ardenti e luna calante.
+    - Sostituito il gradiente nero minimale con rendering a tutta ampiezza (`cover`) e vignettatura perimetrale d'atmosfera che non affatica la vista e fa risaltare la plancia.
+  - **Scacchiera Tattica Scolpita con Fregi Aurei (`#chessboard`):**
+    - Cornice in ossidiana da `14px` con fregi reali `⚜` dorati ai 4 vertici, doppio bordo in pietra e contrasto visivo tra lastre di pietra di luna (Moonstone) e basalto scuro.
+  - **Risoluzione Bug Ricorsione Audio & Architettura Unificata WebAudio:**
+    - Identificato e risolto il `RangeError: Maximum call stack size exceeded` generato dal ciclo ricorsivo tra `unlockCrownfallAudio` e `CrownfallMusic.start()`.
+    - Unificato il gestore `AudioContext` globale in `getCrownfallAudioContext()` condiviso in sinergia tra `SoundEngine` e `CrownfallMusic`.
+    - Calibrazione dei volumi: ricalibrati i guadagni acustici a livelli caldi, pieni e chiaramente udibili (MasterGain a `0.40`, Pad a `0.18`, Drone a `0.18`, Liuto a `0.22`, Tamburo a `0.32`).
+    - Aggancio automatico dell'avvio audio all'inizio della battaglia (`startBattle` e `startBattleP2P`) oltre che su qualsiasi interazione utente.
+- **Integrazione GitHub Issues, Feedback Lifecycle Management & Telemetria Alpha:**
   - **Bridge 1-Click GitHub Issues (`buildGitHubIssueUrl`):**
     - Integrazione diretta con la repository [`Feirbran/Crownfall`](https://github.com/Feirbran/Crownfall) senza bisogno di token o permessi OAuth per i giocatori.
     - Assegnazione automatica del prefisso del titolo e delle etichette (*labels*):

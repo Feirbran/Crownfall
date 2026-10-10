@@ -3007,12 +3007,7 @@
        ============================================================================= */
     #pane-battle {
       height: 100%;
-      background: #06070a;
-      background-image:
-        radial-gradient(ellipse at 15% 25%, rgba(20, 52, 94, 0.28) 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 25%, rgba(72, 22, 28, 0.26) 0%, transparent 55%),
-        radial-gradient(circle at 50% 50%, rgba(24, 30, 44, 0.45) 0%, rgba(6, 7, 10, 0.96) 78%),
-        radial-gradient(circle at 50% 100%, rgba(14, 18, 30, 0.6) 0%, transparent 60%);
+      background: #06070a url('assets/battle_bg_dusk_arena.jpg') no-repeat center center / cover;
       position: relative;
       overflow: hidden;
     }
@@ -3020,7 +3015,7 @@
       content: '';
       position: absolute;
       inset: 0;
-      background: radial-gradient(circle at 50% 50%, transparent 45%, rgba(3, 4, 6, 0.65) 100%);
+      background: radial-gradient(circle at 50% 50%, rgba(6, 9, 16, 0.28) 0%, rgba(3, 4, 7, 0.76) 100%);
       pointer-events: none;
       z-index: 1;
     }
@@ -3147,18 +3142,36 @@
       display: grid;
       grid-template-columns: repeat(8, 1fr);
       grid-template-rows: repeat(8, 1fr);
-      gap: 2px;
-      padding: 4px;
-      border: 8px solid #1a202d;
-      border-radius: 12px;
+      gap: 3px;
+      padding: 8px;
+      border: 12px solid #141724;
+      border-radius: 14px;
       position: relative;
       box-shadow: 
-        0 28px 75px rgba(0,0,0,0.98),
-        0 0 35px rgba(212, 175, 55, 0.16),
-        inset 0 0 25px rgba(0,0,0,0.95);
-      background: #0d1017;
-      outline: 2px solid rgba(212, 175, 55, 0.4);
-      outline-offset: -3px;
+        0 30px 90px rgba(0,0,0,0.98),
+        0 0 50px rgba(0,0,0,0.92),
+        0 0 35px rgba(212, 175, 55, 0.35),
+        inset 0 0 30px rgba(0,0,0,0.95);
+      background: #090c13;
+      outline: 2px solid rgba(212, 175, 55, 0.65);
+      outline-offset: -5px;
+    }
+    .chessboard-container::before, .chessboard-container::after {
+      content: '⚜';
+      position: absolute;
+      font-size: 1.15rem;
+      color: rgba(212, 175, 55, 0.75);
+      text-shadow: 0 0 8px rgba(212, 175, 55, 0.85);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .chessboard-container::before {
+      top: -11px;
+      left: -9px;
+    }
+    .chessboard-container::after {
+      bottom: -11px;
+      right: -9px;
     }
     .square {
       position: relative;
@@ -3176,9 +3189,9 @@
       bottom: 2px;
       right: 3px;
       font-family: 'Cinzel', serif;
-      font-size: 0.52rem;
+      font-size: 0.54rem;
       font-weight: 800;
-      color: rgba(212, 175, 55, 0.22);
+      color: rgba(212, 175, 55, 0.35);
       pointer-events: none;
       user-select: none;
       letter-spacing: 0.5px;
@@ -3186,17 +3199,19 @@
       transition: color 0.2s ease;
     }
     .square:hover::after {
-      color: rgba(212, 175, 55, 0.65);
+      color: rgba(212, 175, 55, 0.85);
     }
     /* Weathered Moonstone / Granite slab */
     .square.light {
-      background: linear-gradient(135deg, #272e40 0%, #1c2230 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), inset 0 0 8px rgba(0,0,0,0.45);
+      background: linear-gradient(135deg, #2c3447 0%, #1e2433 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.12), inset 0 0 10px rgba(0,0,0,0.5);
+      border: 1px solid rgba(255, 255, 255, 0.05);
     }
     /* Obsidian / Basalt slab */
     .square.dark {
-      background: linear-gradient(135deg, #131722 0%, #0a0d14 100%);
-      box-shadow: inset 0 1px 0 rgba(255,255,255,0.02), inset 0 0 10px rgba(0,0,0,0.8);
+      background: linear-gradient(135deg, #131722 0%, #080a10 100%);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.03), inset 0 0 12px rgba(0,0,0,0.85);
+      border: 1px solid rgba(0, 0, 0, 0.35);
     }
     .square:hover {
       box-shadow: inset 0 0 14px rgba(229, 185, 88, 0.35);
@@ -9130,29 +9145,64 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
        SOUND ENGINE (PROCEDURAL WEB AUDIO API - ZERO NETWORK DEPENDENCIES)
        ========================================================================== */
     /* ==========================================================================
-       TACTICAL SOUND FX ENGINE (PHYSICS-SYNTHESIZED HIGH IMPACT SFX)
+       UNIFIED CROWNFALL AUDIO ARCHITECTURE (SHARED WEBAUDIO CONTEXT & AUTO-RESUME)
+       ========================================================================== */
+    let _sharedCrownfallAudioCtx = null;
+    function getCrownfallAudioContext() {
+      if (!_sharedCrownfallAudioCtx && typeof window !== 'undefined') {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          _sharedCrownfallAudioCtx = new AudioCtx();
+        }
+      }
+      return _sharedCrownfallAudioCtx;
+    }
+
+    let _unlockingAudio = false;
+    function unlockCrownfallAudio() {
+      if (_unlockingAudio) return;
+      _unlockingAudio = true;
+      const ctx = getCrownfallAudioContext();
+      if (!ctx) { _unlockingAudio = false; return; }
+      if (ctx.state === 'suspended') {
+        ctx.resume().then(() => {
+          _unlockingAudio = false;
+          if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled() && !CrownfallMusic.isPlaying()) {
+            CrownfallMusic.start();
+          }
+        }).catch(() => { _unlockingAudio = false; });
+      } else {
+        _unlockingAudio = false;
+        if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled() && !CrownfallMusic.isPlaying()) {
+          CrownfallMusic.start();
+        }
+      }
+    }
+
+    // Auto-sblocco audio su qualsiasi primo input utente
+    if (typeof window !== 'undefined') {
+      ['click', 'mousedown', 'keydown', 'touchstart'].forEach(evtName => {
+        window.addEventListener(evtName, () => {
+          unlockCrownfallAudio();
+        }, { passive: true });
+      });
+    }
+
+    /* ==========================================================================
+       TACTICAL SOUND FX ENGINE (AUDIBLE & SATISFYING HIGH IMPACT SFX)
        ========================================================================== */
     const SoundEngine = (function() {
-      let ctx = null;
       let isMuted = localStorage.getItem('crownfall_sound_muted') === 'true';
 
       function initCtx() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) ctx = new AudioCtx();
+        const c = getCrownfallAudioContext();
+        if (c && c.state === 'suspended') {
+          c.resume().catch(() => {});
         }
-        if (ctx && ctx.state === 'suspended') {
-          ctx.resume();
-        }
-        return ctx;
+        return c;
       }
 
-      if (typeof window !== 'undefined') {
-        window.addEventListener('click', () => { initCtx(); }, { once: true });
-        window.addEventListener('keydown', () => { initCtx(); }, { once: true });
-      }
-
-      function playTone(freq, duration, type = 'sine', gainVal = 0.15) {
+      function playTone(freq, duration, type = 'sine', gainVal = 0.28) {
         if (isMuted) return;
         try {
           const c = initCtx();
@@ -9176,7 +9226,10 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           isMuted = !isMuted;
           localStorage.setItem('crownfall_sound_muted', isMuted);
           this.updateUi();
-          if (!isMuted) this.play('click');
+          if (!isMuted) {
+            unlockCrownfallAudio();
+            this.play('stone_move');
+          }
           return !isMuted;
         },
         updateUi() {
@@ -9199,188 +9252,149 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
             const t = c.currentTime;
 
             if (soundName === 'card_hover') {
-              // Delicato fruscio carta (rumore bianco filtrato passa-alto molto lieve)
-              const bufferSize = c.sampleRate * 0.035;
-              const buffer = c.createBuffer(1, bufferSize, c.sampleRate);
-              const data = buffer.getChannelData(0);
-              for (let i = 0; i < bufferSize; i++) data[i] = Math.random() * 2 - 1;
-              const noise = c.createBufferSource();
-              noise.buffer = buffer;
-              const filter = c.createBiquadFilter();
-              filter.type = 'highpass';
-              filter.frequency.setValueAtTime(1400, t);
+              const osc = c.createOscillator();
               const gain = c.createGain();
-              gain.gain.setValueAtTime(0.035, t);
-              gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.035);
-              noise.connect(filter);
-              filter.connect(gain);
+              osc.type = 'triangle';
+              osc.frequency.setValueAtTime(320, t);
+              osc.frequency.linearRampToValueAtTime(380, t + 0.04);
+              gain.gain.setValueAtTime(0.08, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.045);
+              osc.connect(gain);
               gain.connect(c.destination);
-              noise.start(t);
+              osc.start(t);
+              osc.stop(t + 0.05);
             } else if (soundName === 'card_select') {
-              // Scatto tattile carta sollevata
               const osc = c.createOscillator();
               const gain = c.createGain();
               osc.type = 'triangle';
-              osc.frequency.setValueAtTime(420, t);
-              osc.frequency.exponentialRampToValueAtTime(540, t + 0.05);
-              gain.gain.setValueAtTime(0.14, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.06);
+              osc.frequency.setValueAtTime(440, t);
+              osc.frequency.exponentialRampToValueAtTime(620, t + 0.06);
+              gain.gain.setValueAtTime(0.24, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.07);
               osc.connect(gain);
               gain.connect(c.destination);
               osc.start(t);
-              osc.stop(t + 0.07);
+              osc.stop(t + 0.08);
             } else if (soundName === 'stone_move') {
-              // Scorrimento e assestamento del pezzo sulla pietra
-              const osc = c.createOscillator();
+              // Rintocco e sfregamento minerale della miniatura sulla pietra
+              const osc1 = c.createOscillator();
+              const osc2 = c.createOscillator();
               const gain = c.createGain();
-              osc.type = 'triangle';
-              osc.frequency.setValueAtTime(110, t);
-              osc.frequency.exponentialRampToValueAtTime(52, t + 0.16);
-              gain.gain.setValueAtTime(0.22, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.17);
-              osc.connect(gain);
+              osc1.type = 'triangle';
+              osc2.type = 'sine';
+              osc1.frequency.setValueAtTime(140, t);
+              osc1.frequency.exponentialRampToValueAtTime(65, t + 0.18);
+              osc2.frequency.setValueAtTime(220, t);
+              osc2.frequency.exponentialRampToValueAtTime(80, t + 0.14);
+              gain.gain.setValueAtTime(0.32, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.19);
+              osc1.connect(gain);
+              osc2.connect(gain);
               gain.connect(c.destination);
-              osc.start(t);
-              osc.stop(t + 0.18);
+              osc1.start(t);
+              osc2.start(t);
+              osc1.stop(t + 0.2);
+              osc2.stop(t + 0.2);
             } else if (soundName === 'card' || soundName === 'deploy') {
-              // Schieramento / piazzamento con rimbombo e anello magico
+              // Schieramento / piazzamento con rimbombo e campana arcana
               const osc1 = c.createOscillator();
               const osc2 = c.createOscillator();
               const gain = c.createGain();
               osc1.type = 'sine';
-              osc1.frequency.setValueAtTime(120, t);
-              osc1.frequency.exponentialRampToValueAtTime(36, t + 0.22);
               osc2.type = 'triangle';
-              osc2.frequency.setValueAtTime(330, t);
-              osc2.frequency.exponentialRampToValueAtTime(165, t + 0.18);
-              gain.gain.setValueAtTime(0.26, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
+              osc1.frequency.setValueAtTime(90, t);
+              osc1.frequency.exponentialRampToValueAtTime(45, t + 0.28);
+              osc2.frequency.setValueAtTime(320, t);
+              osc2.frequency.exponentialRampToValueAtTime(180, t + 0.25);
+              gain.gain.setValueAtTime(0.35, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.3);
               osc1.connect(gain);
               osc2.connect(gain);
               gain.connect(c.destination);
               osc1.start(t);
               osc2.start(t);
-              osc1.stop(t + 0.25);
-              osc2.stop(t + 0.25);
+              osc1.stop(t + 0.32);
+              osc2.stop(t + 0.32);
             } else if (soundName === 'attack' || soundName === 'clash') {
-              // Scontro all'arma bianca (fendente metallico e impatto)
-              const osc1 = c.createOscillator();
-              const osc2 = c.createOscillator();
-              const gain = c.createGain();
-              osc1.type = 'sawtooth';
-              osc1.frequency.setValueAtTime(880, t);
-              osc1.frequency.exponentialRampToValueAtTime(140, t + 0.15);
-              osc2.type = 'sawtooth';
-              osc2.frequency.setValueAtTime(1250, t);
-              osc2.frequency.exponentialRampToValueAtTime(220, t + 0.14);
-              gain.gain.setValueAtTime(0.25, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
-              osc1.connect(gain);
-              osc2.connect(gain);
-              gain.connect(c.destination);
-              osc1.start(t);
-              osc2.start(t);
-              osc1.stop(t + 0.17);
-              osc2.stop(t + 0.17);
-            } else if (soundName === 'damage') {
-              // Colpo pesante subito (crunch)
+              // Fendente metallico risonante con impatto
               const osc = c.createOscillator();
               const gain = c.createGain();
               osc.type = 'sawtooth';
-              osc.frequency.setValueAtTime(160, t);
-              osc.frequency.exponentialRampToValueAtTime(35, t + 0.2);
-              gain.gain.setValueAtTime(0.28, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.22);
+              osc.frequency.setValueAtTime(420, t);
+              osc.frequency.exponentialRampToValueAtTime(85, t + 0.22);
+              gain.gain.setValueAtTime(0.32, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.24);
               osc.connect(gain);
               gain.connect(c.destination);
               osc.start(t);
-              osc.stop(t + 0.23);
-            } else if (soundName === 'shield') {
-              // Rintocco cristallino barriera / scudo
-              [587.33, 880.00, 1174.66].forEach((f, idx) => {
-                const osc = c.createOscillator();
-                const gain = c.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(f, t);
-                gain.gain.setValueAtTime(0.18 / (idx + 1), t);
-                gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.4);
-                osc.connect(gain);
-                gain.connect(c.destination);
-                osc.start(t);
-                osc.stop(t + 0.42);
-              });
-            } else if (soundName === 'spell') {
-              // Vortice arcano scintillante
-              [440, 554.37, 659.25, 880, 1108.73].forEach((f, idx) => {
-                const osc = c.createOscillator();
-                const gain = c.createGain();
-                osc.type = 'sine';
-                const noteT = t + idx * 0.045;
-                osc.frequency.setValueAtTime(f, noteT);
-                gain.gain.setValueAtTime(0.14, noteT);
-                gain.gain.exponentialRampToValueAtTime(0.0001, noteT + 0.48);
-                osc.connect(gain);
-                gain.connect(c.destination);
-                osc.start(noteT);
-                osc.stop(noteT + 0.5);
-              });
+              osc.stop(t + 0.25);
             } else if (soundName === 'altar') {
-              // Monolite ancestrale che canalizza mana
+              // Monolite ancestrale: sub-bass profondo
               const osc = c.createOscillator();
               const gain = c.createGain();
               osc.type = 'sine';
-              osc.frequency.setValueAtTime(150, t);
-              osc.frequency.exponentialRampToValueAtTime(38, t + 0.38);
-              gain.gain.setValueAtTime(0.35, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+              osc.frequency.setValueAtTime(60, t);
+              osc.frequency.exponentialRampToValueAtTime(35, t + 0.45);
+              gain.gain.setValueAtTime(0.38, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
               osc.connect(gain);
               gain.connect(c.destination);
               osc.start(t);
-              osc.stop(t + 0.42);
-            } else if (soundName === 'rite') {
-              // Ruggito del Rito d'Armi (corno di guerra e impulso del sangue)
-              const osc1 = c.createOscillator();
-              const osc2 = c.createOscillator();
-              const gain = c.createGain();
-              osc1.type = 'sawtooth';
-              osc1.frequency.setValueAtTime(95, t);
-              osc1.frequency.exponentialRampToValueAtTime(260, t + 0.32);
-              osc2.type = 'sine';
-              osc2.frequency.setValueAtTime(65, t);
-              osc2.frequency.exponentialRampToValueAtTime(130, t + 0.35);
-              gain.gain.setValueAtTime(0.3, t);
-              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
-              osc1.connect(gain);
-              osc2.connect(gain);
-              gain.connect(c.destination);
-              osc1.start(t);
-              osc2.start(t);
-              osc1.stop(t + 0.42);
-              osc2.stop(t + 0.42);
-            } else if (soundName === 'turn') {
-              // Scatto meccanico dell'astrolabio e campana di bronzo
-              [220, 293.66, 440].forEach((f, idx) => {
+              osc.stop(t + 0.5);
+            } else if (soundName === 'spell') {
+              // Cascata arcana scintillante (4 note ascendenti)
+              [330, 440, 550, 660].forEach((freq, idx) => {
                 const osc = c.createOscillator();
                 const gain = c.createGain();
-                osc.type = 'triangle';
-                osc.frequency.setValueAtTime(f, t);
-                gain.gain.setValueAtTime(0.16 / (idx + 1), t);
-                gain.gain.exponentialRampToValueAtTime(0.001, t + 0.4);
+                osc.type = 'sine';
+                const noteT = t + idx * 0.05;
+                osc.frequency.setValueAtTime(freq, noteT);
+                gain.gain.setValueAtTime(0.24, noteT);
+                gain.gain.exponentialRampToValueAtTime(0.001, noteT + 0.25);
                 osc.connect(gain);
                 gain.connect(c.destination);
-                osc.start(t);
-                osc.stop(t + 0.42);
+                osc.start(noteT);
+                osc.stop(noteT + 0.26);
               });
+            } else if (soundName === 'damage') {
+              // Schianto da impatto con sub-basso
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'square';
+              osc.frequency.setValueAtTime(95, t);
+              osc.frequency.exponentialRampToValueAtTime(32, t + 0.18);
+              gain.gain.setValueAtTime(0.28, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.2);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.22);
+            } else if (soundName === 'turn') {
+              // Scatto astrolabio e campana di bronzo
+              playTone(520, 0.09, 'sine', 0.25);
+              setTimeout(() => playTone(680, 0.25, 'triangle', 0.22), 60);
+            } else if (soundName === 'rite') {
+              // Corno da guerra del Comandante Supremo
+              const osc = c.createOscillator();
+              const gain = c.createGain();
+              osc.type = 'sawtooth';
+              osc.frequency.setValueAtTime(110, t);
+              osc.frequency.linearRampToValueAtTime(165, t + 0.35);
+              osc.frequency.linearRampToValueAtTime(130, t + 0.6);
+              gain.gain.setValueAtTime(0.35, t);
+              gain.gain.exponentialRampToValueAtTime(0.001, t + 0.65);
+              osc.connect(gain);
+              gain.connect(c.destination);
+              osc.start(t);
+              osc.stop(t + 0.68);
             } else if (soundName === 'pack_open') {
-              // Apertura scrigno celestiale
-              const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 783.99];
-              notes.forEach((f, i) => {
+              [261.63, 329.63, 392.00, 523.25].forEach((f, i) => {
                 const osc = c.createOscillator();
                 const gain = c.createGain();
                 osc.type = 'triangle';
-                const startT = t + i * 0.06;
+                const startT = t + i * 0.07;
                 osc.frequency.setValueAtTime(f, startT);
-                gain.gain.setValueAtTime(0.16, startT);
+                gain.gain.setValueAtTime(0.24, startT);
                 gain.gain.exponentialRampToValueAtTime(0.0001, startT + 0.55);
                 osc.connect(gain);
                 gain.connect(c.destination);
@@ -9395,7 +9409,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
                 osc.type = 'triangle';
                 const startT = t + i * 0.12;
                 osc.frequency.setValueAtTime(f, startT);
-                gain.gain.setValueAtTime(0.2, startT);
+                gain.gain.setValueAtTime(0.30, startT);
                 gain.gain.exponentialRampToValueAtTime(0.0001, startT + 0.85);
                 osc.connect(gain);
                 gain.connect(c.destination);
@@ -9409,7 +9423,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
                 osc.type = 'sawtooth';
                 const startT = t + i * 0.2;
                 osc.frequency.setValueAtTime(f, startT);
-                gain.gain.setValueAtTime(0.18, startT);
+                gain.gain.setValueAtTime(0.26, startT);
                 gain.gain.exponentialRampToValueAtTime(0.0001, startT + 1.2);
                 osc.connect(gain);
                 gain.connect(c.destination);
@@ -9417,7 +9431,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
                 osc.stop(startT + 1.25);
               });
             } else if (soundName === 'click') {
-              playTone(650, 0.035, 'triangle', 0.08);
+              playTone(650, 0.04, 'triangle', 0.18);
             }
           } catch(e) {}
         }
@@ -9426,10 +9440,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
     /* ==========================================================================
        PROCEDURAL DARK FANTASY AMBIENT MUSIC ENGINE (SYNTHESIZED LIVE IN WEB AUDIO)
-       Zero Network Overhead • D Dorian Cathedral Choir & Lute Arpeggios • Battle War Drums
+       Clear, Majestic & Resonant Cathedral Pad, Lute Arpeggios & War Drums
        ========================================================================== */
     const CrownfallMusic = (function() {
-      let ctx = null;
       let masterGain = null;
       let isPlaying = false;
       let isEnabled = localStorage.getItem('crownfall_music_enabled') !== 'false';
@@ -9440,54 +9453,51 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       let drumTimer = null;
       let activeNodes = [];
 
-      // Sequenza progressioni accordi Cattedrale Gotica (in Re Minore / Dorico)
+      // Accordi Cattedrale in Re Minore Dorico (caldi ed eterei)
       const CHORDS = [
         [146.83, 174.61, 220.00, 293.66], // Re Minore (D3, F3, A3, D4)
         [116.54, 146.83, 174.61, 233.08], // Si Bemolle Maggiore (Bb2, D3, F3, Bb3)
         [98.00, 146.83, 196.00, 233.08],  // Sol Minore (G2, D3, G3, Bb3)
-        [110.00, 164.81, 220.00, 261.63]  // La Sospeso / La Minore (A2, E3, A3, C4)
+        [110.00, 164.81, 220.00, 261.63]  // La Sospeso (A2, E3, A3, C4)
       ];
 
-      // Scala Dorica Medievale per pizzichi di liuto / arpa acustica
       const LUTE_SCALE = [220.00, 261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 523.25, 587.33];
 
-      function initCtx() {
-        if (!ctx) {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            ctx = new AudioCtx();
-            masterGain = ctx.createGain();
-            masterGain.gain.setValueAtTime(0.14, ctx.currentTime);
-            masterGain.connect(ctx.destination);
-          }
+      function ensureMaster() {
+        const c = getCrownfallAudioContext();
+        if (!c) return null;
+        if (!masterGain) {
+          masterGain = c.createGain();
+          masterGain.gain.setValueAtTime(0.40, c.currentTime);
+          masterGain.connect(c.destination);
         }
-        if (ctx && ctx.state === 'suspended') {
-          ctx.resume();
-        }
-        return ctx;
+        return masterGain;
       }
 
       function playDrone() {
-        if (!ctx || !isPlaying) return;
+        const c = getCrownfallAudioContext();
+        if (!c || !isPlaying) return;
         try {
-          const t = ctx.currentTime;
-          // Pedale di basso profondo (73.42 Hz = D2 e 110 Hz = A2)
+          const mg = ensureMaster();
+          if (!mg) return;
+          const t = c.currentTime;
+
           [73.42, 110.00].forEach((freq, idx) => {
-            const osc = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
+            const osc = c.createOscillator();
+            const filter = c.createBiquadFilter();
+            const gain = c.createGain();
 
             osc.type = idx === 0 ? 'triangle' : 'sine';
             osc.frequency.setValueAtTime(freq, t);
 
             filter.type = 'lowpass';
-            filter.frequency.setValueAtTime(160, t);
+            filter.frequency.setValueAtTime(180, t);
 
-            gain.gain.setValueAtTime(0.06 / (idx + 1), t);
+            gain.gain.setValueAtTime(0.18 / (idx + 1), t);
 
             osc.connect(filter);
             filter.connect(gain);
-            gain.connect(masterGain);
+            gain.connect(mg);
 
             osc.start(t);
             activeNodes.push(osc);
@@ -9496,17 +9506,20 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
 
       function playPadChord() {
-        if (!ctx || !isPlaying) return;
+        const c = getCrownfallAudioContext();
+        if (!c || !isPlaying) return;
         try {
-          const t = ctx.currentTime;
+          const mg = ensureMaster();
+          if (!mg) return;
+          const t = c.currentTime;
           const chord = CHORDS[chordIndex % CHORDS.length];
           chordIndex++;
-          const duration = 7.5;
+          const duration = 7.0;
 
           chord.forEach((freq, i) => {
-            const osc = ctx.createOscillator();
-            const filter = ctx.createBiquadFilter();
-            const gain = ctx.createGain();
+            const osc = c.createOscillator();
+            const filter = c.createBiquadFilter();
+            const gain = c.createGain();
 
             osc.type = i % 2 === 0 ? 'triangle' : 'sawtooth';
             osc.frequency.setValueAtTime(freq + (Math.random() * 0.4 - 0.2), t);
@@ -9515,15 +9528,15 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
             filter.frequency.setValueAtTime(freq * 1.5, t);
             filter.Q.setValueAtTime(2.2, t);
 
-            // Attacco etereo lento (2.5s) e rilascio morbido
-            gain.gain.setValueAtTime(0.0001, t);
-            gain.gain.linearRampToValueAtTime(0.035, t + 2.5);
-            gain.gain.setValueAtTime(0.035, t + duration - 2.5);
-            gain.gain.exponentialRampToValueAtTime(0.0001, t + duration);
+            // Attacco sonoro ben calibrato ed avvolgente
+            gain.gain.setValueAtTime(0.001, t);
+            gain.gain.linearRampToValueAtTime(0.18, t + 2.0);
+            gain.gain.setValueAtTime(0.18, t + duration - 2.0);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + duration);
 
             osc.connect(filter);
             filter.connect(gain);
-            gain.connect(masterGain);
+            gain.connect(mg);
 
             osc.start(t);
             osc.stop(t + duration);
@@ -9532,26 +9545,29 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
 
       function playLutePluck() {
-        if (!ctx || !isPlaying) return;
+        const c = getCrownfallAudioContext();
+        if (!c || !isPlaying) return;
         try {
-          const t = ctx.currentTime;
+          const mg = ensureMaster();
+          if (!mg) return;
+          const t = c.currentTime;
           const freq = LUTE_SCALE[Math.floor(Math.random() * LUTE_SCALE.length)];
-          const osc = ctx.createOscillator();
-          const filter = ctx.createBiquadFilter();
-          const gain = ctx.createGain();
+          const osc = c.createOscillator();
+          const filter = c.createBiquadFilter();
+          const gain = c.createGain();
 
           osc.type = 'triangle';
           osc.frequency.setValueAtTime(freq, t);
 
           filter.type = 'lowpass';
-          filter.frequency.setValueAtTime(freq * 2.8, t);
+          filter.frequency.setValueAtTime(freq * 3.2, t);
 
-          gain.gain.setValueAtTime(0.065, t);
+          gain.gain.setValueAtTime(0.22, t);
           gain.gain.exponentialRampToValueAtTime(0.0001, t + 1.6);
 
           osc.connect(filter);
           filter.connect(gain);
-          gain.connect(masterGain);
+          gain.connect(mg);
 
           osc.start(t);
           osc.stop(t + 1.7);
@@ -9559,21 +9575,24 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
 
       function playWarDrum() {
-        if (!ctx || !isPlaying || mode !== 'battle') return;
+        const c = getCrownfallAudioContext();
+        if (!c || !isPlaying || mode !== 'battle') return;
         try {
-          const t = ctx.currentTime;
-          const osc = ctx.createOscillator();
-          const gain = ctx.createGain();
+          const mg = ensureMaster();
+          if (!mg) return;
+          const t = c.currentTime;
+          const osc = c.createOscillator();
+          const gain = c.createGain();
 
           osc.type = 'sine';
-          osc.frequency.setValueAtTime(85, t);
-          osc.frequency.exponentialRampToValueAtTime(28, t + 0.38);
+          osc.frequency.setValueAtTime(95, t);
+          osc.frequency.exponentialRampToValueAtTime(32, t + 0.38);
 
-          gain.gain.setValueAtTime(0.12, t);
+          gain.gain.setValueAtTime(0.32, t);
           gain.gain.exponentialRampToValueAtTime(0.0001, t + 0.42);
 
           osc.connect(gain);
-          gain.connect(masterGain);
+          gain.connect(mg);
 
           osc.start(t);
           osc.stop(t + 0.45);
@@ -9581,7 +9600,6 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
 
       return {
-        initCtx,
         isEnabled() {
           return isEnabled;
         },
@@ -9590,25 +9608,32 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         },
         start() {
           if (isPlaying) return;
-          initCtx();
-          if (!ctx) return;
+          const c = getCrownfallAudioContext();
+          if (!c) return;
           isPlaying = true;
 
-          playDrone();
-          playPadChord();
-          chordTimer = setInterval(playPadChord, 7000);
+          if (c.state === 'suspended') {
+            c.resume().then(() => {
+              if (isPlaying) {
+                playDrone();
+                playPadChord();
+              }
+            }).catch(() => {});
+          } else {
+            playDrone();
+            playPadChord();
+          }
 
-          // Pluck del liuto a intervalli casuali
+          chordTimer = setInterval(playPadChord, 6800);
+
           function scheduleNextLute() {
             if (!isPlaying) return;
             playLutePluck();
-            luteTimer = setTimeout(scheduleNextLute, 2400 + Math.random() * 2600);
+            luteTimer = setTimeout(scheduleNextLute, 2200 + Math.random() * 2500);
           }
           scheduleNextLute();
 
-          // Battito tamburo di guerra in modalità battaglia
           drumTimer = setInterval(playWarDrum, 2400);
-
           this.updateUi();
         },
         stop() {
@@ -9626,8 +9651,10 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         toggle() {
           isEnabled = !isEnabled;
           localStorage.setItem('crownfall_music_enabled', isEnabled);
+          unlockCrownfallAudio();
           if (isEnabled) {
             this.start();
+            SoundEngine.play('pack_open');
           } else {
             this.stop();
           }
@@ -9636,9 +9663,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         },
         setMode(newMode) {
           mode = newMode;
-          if (masterGain && ctx) {
-            // Volume leggermente più concentrato e intenso in battaglia
-            masterGain.gain.setValueAtTime(mode === 'battle' ? 0.16 : 0.13, ctx.currentTime);
+          const c = getCrownfallAudioContext();
+          if (masterGain && c) {
+            masterGain.gain.setValueAtTime(mode === 'battle' ? 0.45 : 0.38, c.currentTime);
           }
         },
         updateUi() {
@@ -9663,16 +9690,6 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
     function toggleMusic() {
       CrownfallMusic.toggle();
-    }
-
-    // Auto-avvio fluido al primo tocco / clic dell'utente
-    if (typeof window !== 'undefined') {
-      window.addEventListener('click', () => {
-        SoundEngine.initCtx();
-        if (CrownfallMusic.isEnabled() && !CrownfallMusic.isPlaying()) {
-          CrownfallMusic.start();
-        }
-      }, { once: true });
     }
 
 
@@ -16405,6 +16422,11 @@ ${diagSection}
     }
 
     function startBattle(mode) {
+      unlockCrownfallAudio();
+      if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled()) {
+        CrownfallMusic.start();
+        CrownfallMusic.setMode('battle');
+      }
       if (mode === 'p2p') {
         return hostMultiplayer();
       }
@@ -16489,6 +16511,11 @@ ${diagSection}
     }
 
     function startBattleP2P(hostData, guestData, role) {
+      unlockCrownfallAudio();
+      if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled()) {
+        CrownfallMusic.start();
+        CrownfallMusic.setMode('battle');
+      }
       untrackLobbyRoom();
       isP2P = true;
       myP2PRole = role;
