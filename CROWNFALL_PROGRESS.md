@@ -1,12 +1,37 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-10 17:12 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-10 18:40 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
-- **Nuovo:** **Motore Musicale Procedurale Dark Fantasy & Effetti Sonori Tattici (Web Audio API):**
+- **Nuovo:** **Integrazione GitHub Issues, Feedback Lifecycle Management & Telemetria Alpha:**
+  - **Bridge 1-Click GitHub Issues (`buildGitHubIssueUrl`):**
+    - Integrazione diretta con la repository [`Feirbran/Crownfall`](https://github.com/Feirbran/Crownfall) senza bisogno di token o permessi OAuth per i giocatori.
+    - Assegnazione automatica del prefisso del titolo e delle etichette (*labels*):
+      - 🐛 Bug Report $\rightarrow$ `[BUG]`, labels: `bug`, `alpha-feedback`.
+      - ⚖️ Bilanciamento Carte $\rightarrow$ `[BALANCE]`, labels: `card-balance`, `gameplay`, `alpha-feedback`.
+      - 🎨 Visual & UI/UX $\rightarrow$ `[UI/UX]`, labels: `ui-visual`, `enhancement`, `alpha-feedback`.
+      - 💡 Idee & Suggerimenti $\rightarrow$ `[IDEA]`, labels: `enhancement`, `suggestion`, `alpha-feedback`.
+      - ⭐ Generale $\rightarrow$ `[FEEDBACK]`, labels: `alpha-feedback`.
+    - Generazione automatica di corpo Markdown completo e strutturato: metadati tester, valutazione a stelle, descrizione e telemetria diagnostica (dispositivo, risoluzione, lingua, stato di gioco, turno, duellanti, ultimi log di combattimento in tag `<details>`).
+  - **Esperienza Utente nel Modal di Segnalazione (`#modal-feedback-form`):**
+    - Checkbox contestuale `🐙 Apri contemporaneamente come Issue su GitHub` (auto-selezionata per Bug, Balance e UI).
+    - Pulsante `🐙 Anteprima Issue ↗` per aprire e consultare la bozza su GitHub prima ancora dell'invio.
+  - **Pannello di Gestione Feedback & Lifecycle (`#admin-view-feedbacks`):**
+    - **Macchina a Stati del Feedback:** supporto per stati `nuovo` 🟡 (Nuovo/Da gestire), `in_progress` 🔵 (In lavorazione/In fix), `completed` 🟢 (Completato/Risolto), `ko` 🔴 (KO/Respinto).
+    - **Filtri Combinati:** filtro simultaneo per Categoria e Stato nel dashboard.
+    - **Barra Statistiche Dinamica:** pillole interattive cliccabili (`Totale`, `Nuovi`, `In Progress`, `Risolti`, `KO`) che filtrano la visualizzazione al volo.
+    - **Note di Sviluppo Persistenti:** campo `📝 Note Dev` per annotare spiegazioni del fix, commit di riferimento o test eseguiti.
+    - **Pulsante `🐙 Crea Issue GitHub ↗` & `🔗 Collega #`:** apertura immediata dell'issue con passaggio automatico a `in_progress`, o associazione a una issue GitHub esistente con badge persistente `🐙 Issue #N ↗`.
+    - **Azioni di Manutenzione:** pulsante di eliminazione sicura `🗑️` e aggiornamento forzato `🔄 Aggiorna`.
+  - **Infrastruttura Database PostgreSQL 17 (Supabase):**
+    - Tabella `public.feedbacks` estesa con colonne `status`, `admin_notes`, `github_issue_url`, `github_issue_number`, `updated_at`.
+    - Sincronizzazione automatica e fallback trasparente in `localStorage.crownfall_feedbacks`.
+  - **Documentazione Tecnica Dedicata:**
+    - Creato il documento [**`docs/07_flusso_feedback_alpha_e_github_issues.md`**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/07_flusso_feedback_alpha_e_github_issues.md) con diagrammi di flusso, mapping tassonomico, schema SQL e guida operativa per lo sviluppatore.
+- **Motore Musicale Procedurale Dark Fantasy & Effetti Sonori Tattici (Web Audio API):**
   - **Procedural Ambient Dark Fantasy Music (`CrownfallMusic`):**
     - Sintetizzatore procedurale in tempo reale basato su Web Audio API a **zero dipendenze esterne** e **zero consumo di rete**, funzionante al 100% offline.
     - *Pedale di Basso Fondamentale (D2/A1):* drone cupo e caldo a frequenze sub-basse filtrate a 140Hz con oscillazione volumetrica LFO cattedrale.

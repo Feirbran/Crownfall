@@ -18,6 +18,8 @@ La documentazione è suddivisa in 6 macro-moduli tecnici tematici:
 | [**04. Aree Sensibili e Base per i Test**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/04_aree_sensibili_e_base_per_i_test.md) | Matrice del Rischio & Test Suite Blueprint | Catalogo rigoroso dei test case (combattimento, posizionamento, inneschi, rete) e blueprint per harness di test automatici (Vitest/Node). |
 | [**05. Scelte Tecniche: Framework e Game Engine**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/05_scelte_tecniche_framework_e_game_engine.md) | Valutazione Framework Web & Game Engine | Analisi comparativa (DOM vs Canvas/WebGL vs Native): React/Svelte vs PixiJS/Phaser vs Godot 4/Unity; scorecard di migrazione e disaccoppiamento headless. |
 | [**06. Scelte Architetturali ed Evoluzione Infrastrutturale**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/06_scelte_architetturali_e_infrastrutturali.md) | Modularizzazione & Server Autorevole | Disaccoppiamento a package (`@crownfall/core`), transizione verso server autorevole con state deltas, schema database PostgreSQL e pipeline tabletop. |
+| [**07. Flusso Feedback Alpha & GitHub Issues**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/07_flusso_feedback_alpha_e_github_issues.md) | Feedback Lifecycle & Tracciamento GitHub | Flusso di telemetria, template markdown per GitHub issues, stati di lavorazione e persistenza relazionale PostgreSQL 17. |
+
 
 ---
 
