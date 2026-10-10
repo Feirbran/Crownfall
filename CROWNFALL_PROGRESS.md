@@ -113,9 +113,15 @@
     - Il giocatore può scegliere esattamente quale delle 4 missioni giornaliere sostituire (tasto `🔄 Cambia` sulla singola carta desiderata).
     - Una volta effettuato il cambio, il contatore giornaliero si esaurisce (0/1) e tutti i tasti delle altre missioni mostrano lo stato `🔒 Usato` disabilitato, impedendo rotazioni infinite.
     - Ricarica automatica a 1/1 ogni giorno a mezzanotte alla nuova rotazione.
-  - **Rimozione Refresh Infinito dal Modale:**
-    - Rimosso il tasto di debug "Nuove Giornaliere" dall'intestazione del modale; introdotta la pill dinamica di stato (`quest-reroll-status-pill`) che mostra in tempo reale la disponibilità del cambio giornaliero (`🔄 1 Cambio Disponibile` / `🔒 Cambio Usato (0/1)`).
-- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.027.462 byte ciascuno).
+  - **Nuovo:** **Standardizzazione Sigle Compatte delle Rarità (C, NC, R, L, M):**
+  - Sostituite le etichette per esteso con le sigle minimali standard da TCG in tutta l'applicazione (carte, deckbuilder, modale imprese, anteprime e log):
+    - *Comune* $\to$ **C**
+    - *Non Comune* $\to$ **NC**
+    - *Rara* $\to$ **R**
+    - *Leggendaria* $\to$ **L**
+    - *Mitica* $\to$ **M**
+  - Badge `.quest-rarity-badge` e `.rarity-badge` ottimizzati con larghezza minima calibrata e centratura perfetta per un look pulito e compatto.
+- **Parità Byte-for-Byte:** `index.html` e `crownfall.html` sono **100% identici** (1.027.404 byte ciascuno).
 - **Validazione Sintassi JS:** 0 errori, passata al 100% (`node scratch/verify_parity_syntax.js`).
 - **Validazione Regole di Gioco:** 100% PASS su tutti i moduli (`node scratch/verify_all_card_rules.js`).
 - **Validazione i18n e Feedback:** 100% PASS (`node scratch/test_i18n_and_feedback_full.js`).
