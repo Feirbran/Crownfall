@@ -2381,44 +2381,362 @@
     .arena-step-banner { display: flex; align-items: center; justify-content: space-between; background: linear-gradient(90deg, rgba(201, 155, 66, 0.2) 0%, transparent 80%); padding: 8px 14px; border-left: 3px solid var(--gold-primary); border-radius: 2px; font-size: 0.82rem; font-weight: 700; }
     .arena-cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; align-content: start; }
 
-    /* CARD DESIGN CON RARITA' */
-    .mtg-card {
-      width: 170px; height: 245px; background: #111319; border-radius: 8px; border: 2px solid #33384c; display: flex; flex-direction: column; position: relative; cursor: pointer; transition: transform 0.18s, border-color 0.18s, box-shadow 0.18s; overflow: hidden; box-shadow: 0 8px 20px rgba(0,0,0,0.7);
+    /* =============================================================================
+       CROWNFALL — LASTRA RUNICA GOTICA (AAA DARK FANTASY RELIC LAYER)
+       ============================================================================= */
+    @keyframes relic-runic-pulse {
+      0%, 100% { filter: drop-shadow(0 0 4px rgba(212, 175, 55, 0.4)); border-color: rgba(212, 175, 55, 0.65); }
+      50% { filter: drop-shadow(0 0 14px rgba(212, 175, 55, 0.9)); border-color: rgba(255, 230, 120, 0.95); }
     }
-    .mtg-card:hover { transform: translateY(-4px) scale(1.02); z-index: 10; }
-    .mtg-card.rarity-common { border-color: var(--rarity-common); }
-    .mtg-card.rarity-uncommon { border-color: var(--rarity-uncommon); box-shadow: 0 0 10px rgba(0, 210, 211, 0.2); }
-    .mtg-card.rarity-rare { border-color: var(--rarity-rare); box-shadow: 0 0 12px rgba(255, 211, 42, 0.3); }
-    .mtg-card.rarity-mythic { border-color: var(--rarity-mythic); box-shadow: 0 0 14px rgba(165, 94, 234, 0.4); }
-    .mtg-card.rarity-legendary { border-color: var(--rarity-legendary); box-shadow: 0 0 16px rgba(255, 159, 26, 0.45); }
-
-    .mtg-card.locked { filter: grayscale(100%) opacity(0.4); cursor: not-allowed; }
-    .mtg-card.locked::before {
-      content: '🔒 BLOCCATO (Set β)'; position: absolute; inset: 0; background: rgba(0,0,0,0.8); color: #fff; font-size: 0.72rem; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 20; text-align: center; padding: 10px;
+    @keyframes relic-ember-glow {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.92), 0 0 10px rgba(231, 76, 60, 0.35); }
+      50% { box-shadow: 0 12px 34px rgba(0,0,0,0.96), 0 0 20px rgba(231, 76, 60, 0.7); }
+    }
+    @keyframes relic-abyss-pulse {
+      0%, 100% { box-shadow: 0 10px 28px rgba(0,0,0,0.92), 0 0 10px rgba(0, 206, 201, 0.35); }
+      50% { box-shadow: 0 12px 34px rgba(0,0,0,0.96), 0 0 20px rgba(0, 206, 201, 0.7); }
     }
 
-    .mtg-card-header { background: linear-gradient(180deg, #2b3042 0%, #1a1c26 100%); border-bottom: 1px solid #3d435d; padding: 4px 6px; display: flex; align-items: center; justify-content: space-between; height: 26px; flex-shrink: 0; }
-    .mtg-card-title { font-size: 0.72rem; font-weight: 800; color: #f1f2f6; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 95px; }
+    /* Sleek Gothic Relic Tablet */
+    .cf-relic-card, .mtg-card {
+      width: 174px;
+      height: 254px;
+      background: #0a0c12;
+      border-radius: 16px 16px 6px 6px;
+      border: 2px solid #283042;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      cursor: pointer;
+      transition: transform 0.22s cubic-bezier(0.18, 0.89, 0.32, 1.25), border-color 0.2s ease, box-shadow 0.2s ease;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.88), inset 0 1px 0 rgba(255,255,255,0.15), inset 0 0 0 1px rgba(0,0,0,0.6);
+      user-select: none;
+    }
+    .cf-relic-card:hover, .mtg-card:hover {
+      transform: translateY(-8px) scale(1.03);
+      z-index: 25;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 22px rgba(212, 175, 55, 0.5);
+    }
 
-    .mtg-cost-pips-wrap { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
-    .mtg-cost-pip { min-width: 19px; height: 19px; padding: 0 4px; border-radius: 10px; background: #0984e3; border: 1px solid #74b9ff; color: #fff; font-size: 0.65rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; line-height: 1; box-sizing: border-box; flex-shrink: 0; }
-    .mtg-cost-pip.mana { background: #0984e3; border-color: #74b9ff; }
-    .mtg-cost-pip.blood { background: #8b0000; border-color: #ff4d4d; color: #fff; font-size: 0.6rem; padding: 0 4px; }
-    .mtg-cost-pip.gold { background: #b8860b; border-color: #ffd700; color: #000; }
+    /* Faction Card Rim Materials */
+    .cf-relic-card.faction-ferro, .mtg-card.faction-ferro {
+      background: linear-gradient(175deg, #151c27 0%, #090c12 100%);
+      border-color: #3b4e6b;
+    }
+    .cf-relic-card.faction-ferro:hover, .mtg-card.faction-ferro:hover {
+      border-color: #7290ba;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(114, 144, 186, 0.5);
+    }
 
-    .mtg-card-art { height: 90px; background: #080a0f; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; border-bottom: 1px solid #2d3248; flex-shrink: 0; font-size: 2.2rem; }
-    .mtg-type-banner { background: linear-gradient(180deg, #242938 0%, #161822 100%); border-bottom: 1px solid #2e344a; padding: 2px 6px; font-size: 0.6rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; flex-shrink: 0; display: flex; justify-content: space-between; align-items: center; }
-    .rarity-badge { font-size: 0.58rem; font-weight: 900; padding: 1px 4px; border-radius: 3px; text-transform: uppercase; }
-    .rarity-badge.common { background: rgba(164, 176, 190, 0.2); color: var(--rarity-common); border: 1px solid var(--rarity-common); }
-    .rarity-badge.uncommon { background: rgba(0, 210, 211, 0.2); color: var(--rarity-uncommon); border: 1px solid var(--rarity-uncommon); }
-    .rarity-badge.rare { background: rgba(255, 211, 42, 0.2); color: var(--rarity-rare); border: 1px solid var(--rarity-rare); }
-    .rarity-badge.mythic { background: rgba(165, 94, 234, 0.2); color: var(--rarity-mythic); border: 1px solid var(--rarity-mythic); }
-    .rarity-badge.legendary { background: rgba(255, 159, 26, 0.2); color: var(--rarity-legendary); border: 1px solid var(--rarity-legendary); }
+    .cf-relic-card.faction-ceneri, .mtg-card.faction-ceneri {
+      background: linear-gradient(175deg, #220e0e 0%, #0b0404 100%);
+      border-color: #5c1f1f;
+    }
+    .cf-relic-card.faction-ceneri:hover, .mtg-card.faction-ceneri:hover {
+      border-color: #d63031;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(214, 48, 49, 0.6);
+    }
 
-    .mtg-text-box { flex: 1; padding: 5px 6px 18px 6px; background: #0b0d12; font-size: 0.62rem; color: #c2c8de; line-height: 1.25; overflow-y: auto; position: relative; }
-    .mtg-text-box em, .hcp-desc em, .reminder-text { font-style: italic; color: #9bb1cf; font-weight: normal; }
-    .mtg-set-badge { position: absolute; bottom: 4px; left: 4px; font-family: 'Cinzel', serif; font-size: 0.72rem; font-weight: 900; color: var(--gold-primary); background: rgba(10, 13, 20, 0.9); border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 4px; padding: 1px 5px; line-height: 1; text-transform: none; box-shadow: 0 2px 5px rgba(0,0,0,0.6); z-index: 5; pointer-events: none; }
-    .mtg-pt-box { position: absolute; bottom: 4px; right: 4px; background: #161924; border: 1px solid var(--gold-primary); border-radius: 4px; padding: 1px 6px; font-size: 0.68rem; font-weight: 900; color: #fff; z-index: 5; }
+    .cf-relic-card.faction-marea, .mtg-card.faction-marea {
+      background: linear-gradient(175deg, #071722 0%, #02090e 100%);
+      border-color: #17485e;
+    }
+    .cf-relic-card.faction-marea:hover, .mtg-card.faction-marea:hover {
+      border-color: #00cec9;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(0, 206, 201, 0.6);
+    }
+
+    .cf-relic-card.faction-silenzio, .mtg-card.faction-silenzio {
+      background: linear-gradient(175deg, #181610 0%, #080705 100%);
+      border-color: #4f472e;
+    }
+    .cf-relic-card.faction-silenzio:hover, .mtg-card.faction-silenzio:hover {
+      border-color: #e5b958;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(229, 185, 88, 0.6);
+    }
+
+    .cf-relic-card.faction-forgia, .mtg-card.faction-forgia {
+      background: linear-gradient(175deg, #22130a 0%, #0c0502 100%);
+      border-color: #5c3011;
+    }
+    .cf-relic-card.faction-forgia:hover, .mtg-card.faction-forgia:hover {
+      border-color: #e67e22;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(230, 126, 34, 0.6);
+    }
+
+    .cf-relic-card.faction-neutral, .mtg-card.faction-neutral {
+      background: linear-gradient(175deg, #14151b 0%, #07080a 100%);
+      border-color: #383a48;
+    }
+    .cf-relic-card.faction-neutral:hover, .mtg-card.faction-neutral:hover {
+      border-color: #9aa5b5;
+      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 18px rgba(154, 165, 181, 0.45);
+    }
+
+    /* Rarity Outer Aura */
+    .cf-relic-card.rarity-common, .mtg-card.rarity-common { }
+    .cf-relic-card.rarity-uncommon, .mtg-card.rarity-uncommon { border-color: #00d2d3; box-shadow: 0 8px 24px rgba(0,0,0,0.88), 0 0 12px rgba(0, 210, 211, 0.3); }
+    .cf-relic-card.rarity-rare, .mtg-card.rarity-rare { border-color: #ffd32a; animation: relic-runic-pulse 4s infinite ease-in-out; }
+    .cf-relic-card.rarity-mythic, .mtg-card.rarity-mythic { border-color: #ff5e57; animation: relic-ember-glow 3.5s infinite ease-in-out; }
+    .cf-relic-card.rarity-legendary, .mtg-card.rarity-legendary { border-color: #ffa801; animation: relic-runic-pulse 3s infinite ease-in-out; }
+
+    .cf-relic-card.locked, .mtg-card.locked { filter: grayscale(100%) opacity(0.35); cursor: not-allowed; }
+    .cf-relic-card.locked::before, .mtg-card.locked::before {
+      content: '🔒 SIGILLATO (Set β)'; position: absolute; inset: 0; background: rgba(0,0,0,0.85); color: #fff; font-size: 0.72rem; font-weight: 900; display: flex; align-items: center; justify-content: center; z-index: 20; text-align: center; padding: 10px;
+    }
+
+    /* Sculpted Top Header & Title Bar */
+    .cf-relic-header, .mtg-card-header {
+      background: linear-gradient(180deg, rgba(28,34,48,0.95) 0%, rgba(13,16,24,0.98) 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      padding: 4px 7px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 27px;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.2);
+    }
+    .cf-relic-title, .mtg-card-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.73rem;
+      font-weight: 800;
+      color: #fff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 102px;
+      text-shadow: 1px 1px 3px #000, 0 0 6px rgba(0,0,0,0.9);
+      letter-spacing: 0.3px;
+    }
+
+    /* 3D Runic Keystone Sockets (Mana / Blood / Gold) */
+    .cf-relic-keystone-wrap, .mtg-cost-pips-wrap { display: flex; align-items: center; gap: 3px; flex-shrink: 0; }
+    .cf-relic-rune-pip, .mtg-cost-pip {
+      min-width: 19px;
+      height: 19px;
+      padding: 0 4px;
+      border-radius: 5px;
+      transform: rotate(45deg);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      flex-shrink: 0;
+      box-shadow: inset 0 1px 2px rgba(255,255,255,0.7), 0 2px 5px rgba(0,0,0,0.85);
+      border: 1.2px solid rgba(255,255,255,0.8);
+      margin: 0 2px;
+    }
+    .cf-relic-rune-pip > span, .mtg-cost-pip > span, .cf-relic-rune-val {
+      transform: rotate(-45deg);
+      color: #fff;
+      font-size: 0.68rem;
+      font-weight: 900;
+      line-height: 1;
+      text-shadow: 0 1px 2px rgba(0,0,0,0.9);
+      display: inline-block;
+    }
+    .cf-relic-rune-pip.mana, .mtg-cost-pip.mana {
+      background: radial-gradient(circle at 30% 30%, #74b9ff 0%, #0984e3 65%, #054c82 100%);
+      border-color: #81ecec;
+    }
+    .cf-relic-rune-pip.blood, .mtg-cost-pip.blood {
+      background: radial-gradient(circle at 30% 30%, #ff7675 0%, #d63031 65%, #631212 100%);
+      border-color: #fab1a0;
+    }
+    .cf-relic-rune-pip.gold, .mtg-cost-pip.gold {
+      background: radial-gradient(circle at 30% 30%, #ffeaa7 0%, #fdcb6e 60%, #b7791f 100%);
+      border-color: #ffd32a;
+    }
+
+    /* Heroic Art Window (Expansive & Immersive ~120px) */
+    .cf-relic-art, .mtg-card-art {
+      height: 118px;
+      background: #040508;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-bottom: 1.5px solid rgba(0,0,0,0.8);
+      flex-shrink: 0;
+      box-shadow: inset 0 0 14px rgba(0,0,0,0.95);
+    }
+    .cf-relic-art-img, .mtg-card-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+      transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .cf-relic-card:hover .cf-relic-art-img, .mtg-card:hover .mtg-card-art-img {
+      transform: scale(1.07);
+    }
+    .cf-relic-art-bevel, .mtg-art-inner-bevel {
+      position: absolute;
+      inset: 0;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.9), inset 0 0 0 1px rgba(255,255,255,0.08);
+      pointer-events: none;
+      z-index: 2;
+    }
+    /* Alpha Art Placeholder Watermark & Badge */
+    .cf-art-placeholder-watermark {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-16deg);
+      font-family: 'Cinzel', serif, sans-serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 2.4px;
+      color: rgba(255, 255, 255, 0.22);
+      text-shadow: 0 0 6px rgba(0, 0, 0, 0.9), 0 1px 2px rgba(0, 0, 0, 0.95);
+      pointer-events: none;
+      z-index: 2;
+      white-space: nowrap;
+      text-transform: uppercase;
+      border-top: 1px dashed rgba(255, 255, 255, 0.22);
+      border-bottom: 1px dashed rgba(255, 255, 255, 0.22);
+      padding: 1px 12px;
+      user-select: none;
+    }
+    .cf-art-placeholder-badge {
+      position: absolute;
+      bottom: 4px;
+      right: 5px;
+      background: rgba(14, 18, 28, 0.86);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      color: #ffbe76;
+      border: 1px solid rgba(255, 190, 118, 0.45);
+      font-family: 'Cinzel', serif, sans-serif;
+      font-size: 0.48rem;
+      font-weight: 800;
+      letter-spacing: 0.6px;
+      padding: 1px 5px;
+      border-radius: 3px;
+      text-transform: uppercase;
+      pointer-events: none;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      gap: 3.5px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+      user-select: none;
+    }
+    .cf-art-placeholder-badge .ph-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: #ff7675;
+      display: inline-block;
+      box-shadow: 0 0 4px #ff7675;
+    }
+    .hand-thumb-ph-tag {
+      position: absolute;
+      bottom: 1px;
+      right: 2px;
+      font-size: 0.42rem;
+      background: rgba(0, 0, 0, 0.85);
+      color: #ffbe76;
+      padding: 0 3px;
+      border-radius: 2px;
+      line-height: 1.1;
+      font-weight: 800;
+      pointer-events: none;
+      border: 0.5px solid rgba(255, 190, 118, 0.4);
+    }
+
+    /* Slender Type Ribbon with Rarity Facet */
+    .cf-relic-type-banner, .mtg-type-banner {
+      background: linear-gradient(180deg, #1c212f 0%, #0e111a 100%);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+      padding: 2px 7px;
+      font-size: 0.58rem;
+      font-weight: 800;
+      color: #95a5a6;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      flex-shrink: 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Obsidian Rules Tablet & Watermark */
+    .cf-relic-rules, .mtg-text-box {
+      flex: 1;
+      padding: 4px 7px 18px 7px;
+      background: radial-gradient(circle at 50% 30%, rgba(16, 20, 28, 0.98), rgba(6, 8, 12, 0.99));
+      font-size: 0.62rem;
+      color: #d1d8e0;
+      line-height: 1.25;
+      overflow-y: auto;
+      position: relative;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.92);
+    }
+    .cf-relic-rules em, .mtg-text-box em, .hcp-desc em, .reminder-text { font-style: italic; color: #a5b1c2; font-weight: normal; }
+    .cf-relic-watermark, .mtg-watermark-svg {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 58px;
+      height: 58px;
+      opacity: 0.08;
+      pointer-events: none;
+      z-index: 0;
+      color: #ffffff;
+    }
+    .cf-relic-rules > *:not(.cf-relic-watermark):not(.mtg-watermark-svg),
+    .mtg-text-box > *:not(.cf-relic-watermark):not(.mtg-watermark-svg) {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Sculpted Combat Plinth [ ⚔️ ATK | 🛡️ HP ] */
+    .cf-relic-plinth, .mtg-pt-box {
+      position: absolute;
+      bottom: 4px;
+      right: 5px;
+      background: linear-gradient(180deg, #222938 0%, #0e1118 100%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 4px;
+      padding: 1px 6px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.72rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.5px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.9), inset 0 1px 1px rgba(255,255,255,0.35);
+      z-index: 5;
+      line-height: 1.2;
+    }
+    .cf-relic-set-seal, .mtg-set-badge {
+      position: absolute;
+      bottom: 4px;
+      left: 5px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.65rem;
+      font-weight: 900;
+      color: #838da1;
+      z-index: 5;
+    }
+    .cf-relic-aura-seal, .mtg-holo-stamp {
+      position: absolute;
+      bottom: 4px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 12px;
+      height: 8px;
+      border-radius: 3px;
+      background: linear-gradient(135deg, rgba(255,255,255,0.85) 0%, rgba(212,175,55,0.9) 50%, rgba(0,210,211,0.85) 100%);
+      border: 1px solid rgba(255,255,255,0.6);
+      box-shadow: 0 1px 3px rgba(0,0,0,0.8);
+      z-index: 5;
+    }
 
     .arena-deck-tray { background: #0b0d12; border-left: 1px solid var(--border-frame); display: flex; flex-direction: column; overflow: hidden; height: 100%; }
     .tray-header { background: var(--bg-card); border-bottom: 1px solid var(--border-frame); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; flex-shrink: 0; }
@@ -2951,7 +3269,7 @@
       gap: 10px;
     }
 
-    .lobby-comm-glyph {
+          (getCardArtUrl(c) ? '<div class="lobby-comm-art-frame"><img src="' + getCardArtUrl(c) + '" alt="' + (c.name || '') + '" class="lobby-comm-art-img" /></div>' : '<span class="lobby-comm-glyph">' + (c.glyph || '🛡️') + '</span>') +
       font-size: 1.8rem;
       line-height: 1;
       filter: drop-shadow(0 0 8px rgba(229, 185, 88, 0.4));
@@ -3405,8 +3723,7 @@
     }
 
     .battle-hand-bar { height: 110px; background: #06070a; border-top: 2px solid var(--border-frame); display: flex; align-items: center; gap: 10px; padding: 6px 16px; overflow-x: auto; flex-shrink: 0; }
-    .hand-card { min-width: 90px; width: 90px; height: 94px; background: var(--bg-card); border: 1px solid var(--border-frame); border-radius: 6px; padding: 6px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; flex-shrink: 0; }
-    .hand-card.selected { border-color: var(--mana-cyan); }
+    /* .hand-card styled with Gothic Relic layer */
 
     /* LOG DI BATTAGLIA */
     #battle-log-drawer {
@@ -3504,20 +3821,198 @@
       transform: scale(1.02);
     }
 
-    /* HOVER PREVIEW */
+    /* =============================================================================
+       HOVER CARD PREVIEW — GRAND CATHEDRAL RELIC INSPECTOR
+       ============================================================================= */
     #hover-card-preview {
-      position: fixed; width: 240px; height: 350px; background: #111319; border: 3px solid var(--gold-primary); border-radius: 10px; box-shadow: 0 16px 36px rgba(0,0,0,0.95); display: none; flex-direction: column; overflow: hidden; z-index: 9990; pointer-events: none;
+      position: fixed;
+      width: 270px;
+      height: 395px;
+      background: #080a10;
+      border: 2.5px solid var(--gold-primary);
+      border-radius: 20px 20px 8px 8px;
+      box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(212, 175, 55, 0.45);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      z-index: 9990;
+      pointer-events: none;
+      user-select: none;
     }
     #hover-card-preview.active { display: flex; }
-    .hcp-header { background: linear-gradient(180deg, #2b3042 0%, #1a1c26 100%); padding: 6px 10px; border-bottom: 2px solid #3d435c; display: flex; justify-content: space-between; align-items: center; }
-    .hcp-title { font-size: 0.85rem; font-weight: 900; color: #fff; }
-    .hcp-cost { min-width: 22px; height: 22px; padding: 0 5px; border-radius: 11px; background: #0984e3; border: 1px solid #74b9ff; color: #fff; font-size: 0.75rem; font-weight: 900; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; }
-    .hcp-footer { display: flex; justify-content: space-between; align-items: center; padding: 4px 8px 6px 8px; margin-top: auto; background: #0b0d12; border-top: 1px solid #232738; }
-    .hcp-set-badge { font-family: 'Cinzel', serif; font-size: 0.85rem; font-weight: 900; color: var(--gold-primary); background: #161924; border: 1px solid rgba(212, 175, 55, 0.45); border-radius: 4px; padding: 2px 8px; line-height: 1; text-transform: none; }
-    .hcp-art { height: 130px; background: #08090d; display: flex; align-items: center; justify-content: center; border-bottom: 2px solid #2d3248; font-size: 3rem; }
-    .hcp-type { background: #1d212f; padding: 4px 10px; font-size: 0.65rem; font-weight: 800; color: var(--gold-primary); text-transform: uppercase; border-bottom: 1px solid #2d3248; display: flex; justify-content: space-between; align-items: center; }
-    .hcp-desc { flex: 1; padding: 8px 10px; font-size: 0.74rem; color: #cfd4e8; line-height: 1.35; background: #0f1118; overflow-y: auto; white-space: pre-line; }
-    .hcp-pt { background: #1c2232; border: 1px solid var(--gold-primary); border-radius: 4px; align-self: flex-end; margin: 0 8px 8px 0; padding: 2px 7px; font-size: 0.8rem; font-weight: 900; color: #fff; }
+
+    #hover-card-preview.faction-ferro { border-color: #6c88b0; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(108, 136, 176, 0.5); }
+    #hover-card-preview.faction-ceneri { border-color: #c0392b; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(192, 57, 43, 0.55); }
+    #hover-card-preview.faction-marea { border-color: #00cec9; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(0, 206, 201, 0.55); }
+    #hover-card-preview.faction-silenzio { border-color: #e5b958; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(229, 185, 88, 0.55); }
+    #hover-card-preview.faction-forgia { border-color: #e67e22; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 28px rgba(230, 126, 34, 0.55); }
+    #hover-card-preview.faction-neutral { border-color: #a4b0be; box-shadow: 0 24px 54px rgba(0,0,0,0.97), 0 0 22px rgba(164, 176, 190, 0.45); }
+
+    .hcp-header {
+      background: linear-gradient(180deg, #252d3d 0%, #11151f 100%);
+      padding: 6px 10px;
+      border-bottom: 1.5px solid rgba(255,255,255,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.25);
+    }
+    .hcp-title {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: #fff;
+      text-shadow: 1px 1px 2px #000, 0 0 8px rgba(0,0,0,0.9);
+      letter-spacing: 0.4px;
+    }
+    .hcp-cost {
+      min-width: 21px;
+      height: 21px;
+      padding: 0 4px;
+      border-radius: 5px;
+      transform: rotate(45deg);
+      background: #0984e3;
+      border: 1px solid #74b9ff;
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      box-sizing: border-box;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.6);
+    }
+    .hcp-cost > span { transform: rotate(-45deg); display: inline-block; }
+    .hcp-art {
+      height: 160px;
+      background: #030406;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-bottom: 2px solid rgba(0,0,0,0.8);
+      position: relative;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: inset 0 0 16px rgba(0,0,0,0.95);
+    }
+    .hcp-art img.cf-relic-art-img, .hcp-art img.mtg-card-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .hcp-type {
+      background: linear-gradient(180deg, #191e2b 0%, #0e1118 100%);
+      padding: 3px 10px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      color: var(--gold-primary);
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      border-bottom: 1.5px solid rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .hcp-desc {
+      flex: 1;
+      padding: 7px 10px;
+      font-size: 0.74rem;
+      color: #cfd4e8;
+      line-height: 1.35;
+      background: radial-gradient(circle at 50% 50%, rgba(16, 20, 28, 0.98), rgba(6, 8, 12, 0.99));
+      overflow-y: auto;
+      white-space: pre-line;
+      position: relative;
+      box-shadow: inset 0 0 12px rgba(0,0,0,0.9);
+    }
+    .hcp-desc-inner { position: relative; z-index: 1; }
+    .hcp-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 4px 10px;
+      margin-top: auto;
+      background: #080a0e;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      position: relative;
+    }
+    .hcp-set-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: var(--gold-primary);
+      background: #141822;
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      border-radius: 4px;
+      padding: 2px 7px;
+      line-height: 1;
+      text-transform: none;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.7);
+    }
+    .hcp-pt {
+      background: linear-gradient(180deg, #222938 0%, #0e1118 100%);
+      border: 1.5px solid var(--gold-primary);
+      border-radius: 5px;
+      padding: 2px 9px;
+      font-family: 'Cinzel', serif;
+      font-size: 0.85rem;
+      font-weight: 900;
+      color: #fff;
+      letter-spacing: 0.8px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.9), inset 0 1px 2px rgba(255,255,255,0.4);
+    }
+    .lobby-comm-art-frame {
+      width: 48px;
+      height: 48px;
+      border-radius: 10px 10px 5px 5px;
+      border: 1.5px solid var(--gold-primary);
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.8), inset 0 0 6px rgba(0,0,0,0.8);
+      flex-shrink: 0;
+    }
+    .lobby-comm-art-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .hand-card-art-thumb {
+      width: 100%;
+      height: 40px;
+      border-radius: 6px 6px 3px 3px;
+      border: 1px solid rgba(255,255,255,0.12);
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #080a10;
+      box-shadow: inset 0 0 6px rgba(0,0,0,0.8);
+      margin: 2px 0;
+    }
+    .hand-card-art-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 25%;
+      display: block;
+    }
+    .hand-card-art-thumb .thumb-glyph {
+      font-size: 1.35rem;
+      line-height: 1;
+    }
+    .hand-card {
+      border-radius: 12px 12px 4px 4px !important;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.15) !important;
+      transition: transform 0.2s cubic-bezier(0.18, 0.89, 0.32, 1.25), box-shadow 0.2s ease !important;
+    }
+    .hand-card:hover {
+      transform: translateY(-10px) scale(1.05) !important;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.95), 0 0 16px rgba(212, 175, 55, 0.4) !important;
+    }
 
     /* === CARD SUMMON OVERLAY === */
     #card-summon-overlay {
@@ -5484,7 +5979,7 @@
       <span class="user-pill" id="nav-user-label"></span>
       <span class="cloud-pill" id="nav-cloud-status" style="display: none; font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-gold); background: rgba(229,185,88,0.1); color: var(--gold-primary); cursor: pointer; font-weight: 700;" onclick="testDBConnection()" title="Clicca per testare la connessione al Database">☁️ Sincronizzato</span>
       <span class="admin-pill" id="nav-admin-badge" style="display: none; font-size: 0.72rem; padding: 4px 8px; border-radius: 4px; border: 1px solid var(--border-gold); background: rgba(229,185,88,0.2); color: var(--gold-primary); font-weight: 800;">👑 ADMIN</span>
-      <button class="btn-nav" id="btn-nav-feedback" onclick="openFeedbackModal()" title="Invia Feedback / Submit Beta Feedback" style="border-color: #2ecc71; color: #2ecc71; font-weight: 700;">💬 Feedback</button>
+      <button class="btn-nav" id="btn-nav-feedback" onclick="openFeedbackModal()" title="Invia Feedback / Submit Alpha Feedback" style="border-color: #2ecc71; color: #2ecc71; font-weight: 700;">💬 Feedback</button>
       <button class="btn-nav" id="btn-nav-lang" onclick="toggleLanguage()" title="Cambia Lingua / Switch Language" style="font-weight: 800; border-color: var(--border-gold); color: var(--gold-primary);">🇬🇧 EN</button>
       <button class="btn-nav" id="btn-nav-admin-history" onclick="handleAdminDashboardClick()" title="Pannello Amministratore: Storico e Metadati Account">👑 Admin: Storico</button>
       <button class="btn-nav" id="btn-nav-lore" onclick="showPaneDirect('lore')">Lore</button>
@@ -7676,21 +8171,23 @@
   </main>
 
   <!-- FLOATING CARD PREVIEW -->
+  <!-- FLOATING CARD PREVIEW (GOTHIC RELIC STONE) -->
   <div id="hover-card-preview">
     <div class="hcp-header">
       <span class="hcp-title" id="hcp-title">Nome Carta</span>
-      <div id="hcp-cost-wrap" class="mtg-cost-pips-wrap">
-        <span class="hcp-cost" id="hcp-cost">0</span>
+      <div id="hcp-cost-wrap" class="cf-relic-keystone-wrap mtg-cost-pips-wrap">
+        <span class="hcp-cost" id="hcp-cost"><span>0</span></span>
       </div>
     </div>
-    <div class="hcp-art" id="hcp-art">⚔️</div>
+    <div class="hcp-art" id="hcp-art"></div>
     <div class="hcp-type" id="hcp-type">
-      <span id="hcp-type-text">TRUPPA</span>
+      <span id="hcp-type-text">MINIATURA</span>
       <span class="rarity-badge common" id="hcp-rarity-badge">COMUNE</span>
     </div>
     <div class="hcp-desc" id="hcp-desc">Descrizione regole.</div>
     <div class="hcp-footer">
       <div class="hcp-set-badge" id="hcp-set-badge">α</div>
+      <div class="cf-relic-aura-seal mtg-holo-stamp" id="hcp-holo-stamp" style="display:none;" title="Crownfall Relic Seal"></div>
       <div class="hcp-pt" id="hcp-pt" style="margin: 0; align-self: center;">0/0</div>
     </div>
   </div>
@@ -8067,14 +8564,14 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     </div>
   </div>
 
-  <!-- MODAL FEEDBACK BETA TESTER (REDDIT & COMMUNITY) -->
+  <!-- MODAL FEEDBACK ALPHA TESTER (REDDIT & COMMUNITY) -->
   <div id="modal-feedback-form" class="battle-modal-backdrop" style="z-index: 96000;" onclick="if(event.target===this) closeFeedbackModal()">
     <div class="battle-modal-window" style="max-width: 620px; width: 95%;">
       <div class="battle-modal-header">
         <div class="bmh-title-wrap">
           <span class="bmh-icon">💬</span>
           <div>
-            <h3 class="bmh-title" id="fb-modal-title">INVIA FEEDBACK BETA</h3>
+            <h3 class="bmh-title" id="fb-modal-title">INVIA FEEDBACK ALPHA</h3>
             <span class="bmh-subtitle" id="fb-modal-subtitle">I tuoi commenti e segnalazioni guidano lo sviluppo di Crownfall!</span>
           </div>
         </div>
@@ -8469,7 +8966,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         type_commander: "CAMPIONE",
 
         // Feedback Modal
-        feedback_title: "INVIA FEEDBACK BETA",
+        feedback_title: "INVIA FEEDBACK ALPHA",
         feedback_subtitle: "I tuoi commenti e segnalazioni guidano lo sviluppo di Crownfall!",
         feedback_cat_lbl: "Categoria Segnalazione:",
         feedback_cat_bug: "🐛 Segnalazione Bug",
@@ -8586,7 +9083,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         type_commander: "CHAMPION",
 
         // Feedback Modal
-        feedback_title: "SUBMIT BETA FEEDBACK",
+        feedback_title: "SUBMIT ALPHA FEEDBACK",
         feedback_subtitle: "Your comments and bug reports directly shape the future of Crownfall!",
         feedback_cat_lbl: "Report Category:",
         feedback_cat_bug: "🐛 Bug Report",
@@ -8735,7 +9232,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
       // --- Navigation Bar ---
       const navFeedback = document.getElementById('btn-nav-feedback');
-      if (navFeedback) navFeedback.textContent = isEn ? '💬 Beta Feedback' : '💬 Feedback Beta';
+      if (navFeedback) navFeedback.textContent = isEn ? '💬 Alpha Feedback' : '💬 Feedback Alpha';
       const navLang = document.getElementById('btn-nav-lang');
       if (navLang) {
         navLang.textContent = isEn ? '🇬🇧 EN' : '🇮🇹 IT';
@@ -9056,7 +9553,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
       // --- Feedback Modal ---
       const fbTitle = document.getElementById('fb-modal-title');
-      if (fbTitle) fbTitle.textContent = isEn ? 'SUBMIT BETA FEEDBACK' : 'INVIA FEEDBACK BETA';
+      if (fbTitle) fbTitle.textContent = isEn ? 'SUBMIT ALPHA FEEDBACK' : 'INVIA FEEDBACK ALPHA';
       const fbSub = document.getElementById('fb-modal-subtitle');
       if (fbSub) fbSub.textContent = isEn ? 'Your comments and bug reports directly shape the future of Crownfall!' : 'I tuoi commenti e segnalazioni guidano lo sviluppo di Crownfall!';
       const fbLblCat = document.getElementById('fb-lbl-category');
@@ -9249,7 +9746,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
       const titleInp = document.getElementById('fb-input-title');
       const contactInp = document.getElementById('fb-input-contact');
-      const title = (titleInp && titleInp.value.trim()) ? titleInp.value.trim() : (currentFeedbackCategory.toUpperCase() + ' - Beta Feedback');
+      const title = (titleInp && titleInp.value.trim()) ? titleInp.value.trim() : (currentFeedbackCategory.toUpperCase() + ' - Alpha Feedback');
       const contact = contactInp ? contactInp.value.trim() : '';
 
       if (contact) {
@@ -9522,7 +10019,14 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       const glyphEl = document.getElementById('cpb-glyph');
       const titleEl = document.getElementById('cpb-title');
       const typeEl = document.getElementById('cpb-type');
-      if (glyphEl) glyphEl.textContent = card.glyph || '⚔️';
+      const artUrl = getCardArtUrl(card);
+      if (glyphEl) {
+        if (artUrl) {
+          glyphEl.innerHTML = `<img src="${artUrl}" alt="" style="width:36px; height:36px; border-radius:6px; object-fit:cover; border:1px solid var(--gold-primary); display:block;" />`;
+        } else {
+          glyphEl.textContent = card.glyph || '⚔️';
+        }
+      }
       if (titleEl) titleEl.textContent = getCardDisplayName(card) || 'Card';
       if (typeEl) {
         const typeLabels = isEn ? {
@@ -9890,19 +10394,414 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       CARDS_DB[key] = card;
     });
 
-    // Helper per renderizzare pips di costo (Mana blu + Sangue rosso)
+    // =============================================================================
+    // CROWNFALL CARD ARTWORK & RUNIC RELIC GRAPHICAL ENGINE
+    // =============================================================================
+    const CARD_ART_MAP = {
+      // 5 Founding Set Alpha Commanders
+      'valeria': 'assets/cards/valeria.jpg',
+      'Valeria': 'assets/cards/valeria.jpg',
+      'malakor': 'assets/cards/malakor.jpg',
+      'Malakor': 'assets/cards/malakor.jpg',
+      'vespera': 'assets/cards/vespera.jpg',
+      'Vespera': 'assets/cards/vespera.jpg',
+      'aurelius': 'assets/cards/aurelius.jpg',
+      'Aurelius': 'assets/cards/aurelius.jpg',
+      'vulkan': 'assets/cards/vulkan.jpg',
+      'Vulkan': 'assets/cards/vulkan.jpg',
+
+      // Unique Generated Card Artworks from Local GPU Engine (Set Alpha)
+      'Baluardo di Granito Vivente': 'assets/cards/baluardo_di_granito_vivente.jpg',
+      'Altare della Fortezza': 'assets/cards/altare_della_fortezza.jpg',
+      'Torretta di Ferro Fuso': 'assets/cards/torretta_di_ferro_fuso.jpg',
+      'Fossa dei Picchieri': 'assets/cards/fossa_dei_picchieri.jpg',
+      'Contrafforte di Trincea': 'assets/cards/contrafforte_di_trincea.jpg',
+      'Fante Corazzato': 'assets/cards/fante_corazzato.jpg',
+      'Fante con Scudo a Torre': 'assets/cards/fante_con_scudo_a_torre.jpg',
+      'Recluta con Brocchiero': 'assets/cards/recluta_con_brocchiero.jpg',
+      'Sentinella del Bastione': 'assets/cards/sentinella_del_bastione.jpg',
+      'Picchiere di Presidio': 'assets/cards/picchiere_di_presidio.jpg',
+      'Guardia alla Porta': 'assets/cards/guardia_alla_porta.jpg',
+      'Balestriere della Guardia': 'assets/cards/balestriere_della_guardia.jpg',
+      'Picchiere della Guardia': 'assets/cards/picchiere_della_guardia.jpg',
+      'Alabardiere da Trincea': 'assets/cards/alabardiere_da_trincea.jpg',
+      'Fante Corazzato Veterano': 'assets/cards/fante_corazzato_veterano.jpg',
+      'Guardia Giurata di Ferro': 'assets/cards/guardia_giurata_di_ferro.jpg',
+      'Genio Ferriere': 'assets/cards/genio_ferriere.jpg',
+      'Cavaliere Corazzato': 'assets/cards/cavaliere_corazzato.jpg',
+      'Lanciere da Breccia': 'assets/cards/lanciere_da_breccia.jpg',
+      'Scudiero d\'Ossidiana': 'assets/cards/scudiero_d_ossidiana.jpg',
+      'Campione del Bastione': 'assets/cards/campione_del_bastione.jpg',
+      'Mastro d\'Armi di Ferro': 'assets/cards/mastro_d_armi_di_ferro.jpg',
+      'Ariete da Breccia': 'assets/cards/ariete_da_breccia.jpg',
+      'Ariete Spaccagranito': 'assets/cards/ariete_spaccagranito.jpg',
+      'Balista Corazzata': 'assets/cards/balista_corazzata.jpg',
+      'Carro di Trincea': 'assets/cards/carro_di_trincea.jpg',
+      'Titano della Porta': 'assets/cards/titano_della_porta.jpg',
+      'Comando di Trincea': 'assets/cards/comando_di_trincea.jpg',
+      'Manto d\'Ossidiana': 'assets/cards/manto_d_ossidiana.jpg',
+      'Formazione a Testuggine': 'assets/cards/formazione_a_testuggine.jpg',
+      'Carica d\'Acciaio': 'assets/cards/carica_d_acciaio.jpg',
+      'Rinforzo dei Plinti': 'assets/cards/rinforzo_dei_plinti.jpg',
+      'Sfondamento di Linea': 'assets/cards/sfondamento_di_linea.jpg',
+      'Frantumare la Corazza': 'assets/cards/frantumare_la_corazza.jpg',
+      'Scudo d\'Ossidiana': 'assets/cards/scudo_d_ossidiana.jpg',
+      'Interdizione di Bastione': 'assets/cards/interdizione_di_bastione.jpg',
+      'Muro d\'Acciaio': 'assets/cards/muro_d_acciaio.jpg',
+      'Ritorsione dello Scudo': 'assets/cards/ritorsione_dello_scudo.jpg',
+      'Sepolcro delle Ceneri Calde': 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
+      'Altare del Sepolcro': 'assets/cards/altare_del_sepolcro.jpg',
+      'Pira dell\'Anima': 'assets/cards/pira_dell_anima.jpg',
+      'Cripta dei Condannati': 'assets/cards/cripta_dei_condannati.jpg',
+      'Focolare delle Braci Spente': 'assets/cards/focolare_delle_braci_spente.jpg',
+      'Guscio Esplosivo': 'assets/cards/guscio_esplosivo.jpg',
+      'Kamikaze di Braci': 'assets/cards/kamikaze_di_braci.jpg',
+      'Spirito Vagante': 'assets/cards/spirito_vagante.jpg',
+      'Cane delle Fosse': 'assets/cards/cane_delle_fosse.jpg',
+      'Carogna Rianimata': 'assets/cards/carogna_rianimata.jpg',
+      'Verme Sepolcrale': 'assets/cards/verme_sepolcrale.jpg',
+      'Ghoul Dissotterrato': 'assets/cards/ghoul_dissotterrato.jpg',
+      'Ombra delle Fosse': 'assets/cards/ombra_delle_fosse.jpg',
+      'Banshee delle Ceneri': 'assets/cards/banshee_delle_ceneri.jpg',
+      'Masticatore di Ossa': 'assets/cards/masticatore_di_ossa.jpg',
+      'Sacerdote del Rogo': 'assets/cards/sacerdote_del_rogo.jpg',
+      'Spettro Vorace': 'assets/cards/spettro_vorace.jpg',
+      'Urlatore delle Catacombe': 'assets/cards/urlatore_delle_catacombe.jpg',
+      'Flagellatore di Braci': 'assets/cards/flagellatore_di_braci.jpg',
+      'Rianimatore Sepolcrale': 'assets/cards/rianimatore_sepolcrale.jpg',
+      'Cavaliere del Sudario': 'assets/cards/cavaliere_del_sudario.jpg',
+      'Necromante Minore': 'assets/cards/necromante_minore.jpg',
+      'Necro-Abominio': 'assets/cards/necro_abominio.jpg',
+      'Colosso di Cadaveri': 'assets/cards/colosso_di_cadaveri.jpg',
+      'Drago delle Fosse': 'assets/cards/drago_delle_fosse.jpg',
+      'Banshee Regina': 'assets/cards/banshee_regina.jpg',
+      'Guerriero Eterno': 'assets/cards/guerriero_eterno.jpg',
+      'Offerta Funebre': 'assets/cards/offerta_funebre.jpg',
+      'Offerta d\'Ossa': 'assets/cards/offerta_d_ossa.jpg',
+      'Marea Sepolcrale': 'assets/cards/marea_sepolcrale.jpg',
+      'Esplosione Spettrale': 'assets/cards/esplosione_spettrale.jpg',
+      'Salasso di Massa': 'assets/cards/salasso_di_massa.jpg',
+      'Patto della Pira': 'assets/cards/patto_della_pira.jpg',
+      'Catene di Braci': 'assets/cards/catene_di_braci.jpg',
+      'Rianimazione Veloce': 'assets/cards/rianimazione_veloce.jpg',
+      'Festino Macabro': 'assets/cards/festino_macabro.jpg',
+      'Scudo di Brace': 'assets/cards/scudo_di_brace.jpg',
+      'Riflesso di Carne': 'assets/cards/riflesso_di_carne.jpg',
+      'Altare della Fornace Eterna': 'assets/cards/altare_della_fornace_eterna.jpg',
+      'Fornace della Tempra Eterna': 'assets/cards/fornace_della_tempra_eterna.jpg',
+      'Blocco di Scorie Incandescenti': 'assets/cards/blocco_di_scorie_incandescenti.jpg',
+      'Torre dei Fumi': 'assets/cards/torre_dei_fumi.jpg',
+      'Incudine Ancestrale': 'assets/cards/incudine_ancestrale.jpg',
+      'Rottame Semovente': 'assets/cards/rottame_semovente.jpg',
+      'Costrutto di Scorie': 'assets/cards/costrutto_di_scorie.jpg',
+      'Ragno Meccanico': 'assets/cards/ragno_meccanico.jpg',
+      'Servo di Bronzo': 'assets/cards/servo_di_bronzo.jpg',
+      'Puntone Semovente': 'assets/cards/puntone_semovente.jpg',
+      'Minatore Meccanico': 'assets/cards/minatore_meccanico.jpg',
+      'Fonditore di Piastre': 'assets/cards/fonditore_di_piastre.jpg',
+      'Martellatore Meccanico': 'assets/cards/martellatore_meccanico.jpg',
+      'Automa Rivettato': 'assets/cards/automa_rivettato.jpg',
+      'Balestriere a Vapore': 'assets/cards/balestriere_a_vapore.jpg',
+      'Trivellatore di Rovina': 'assets/cards/trivellatore_di_rovina.jpg',
+      'Centauro Meccanico': 'assets/cards/centauro_meccanico.jpg',
+      'Colatore di Ghisa': 'assets/cards/colatore_di_ghisa.jpg',
+      'Automa Sentinella': 'assets/cards/automa_sentinella.jpg',
+      'Demolitore Pneumatico': 'assets/cards/demolitore_pneumatico.jpg',
+      'Forgiatore di Scaglie': 'assets/cards/forgiatore_di_scaglie.jpg',
+      'Saldatore di Rame': 'assets/cards/saldatore_di_rame.jpg',
+      'Colosso di Scorie': 'assets/cards/colosso_di_scorie.jpg',
+      'Fornace Semovente': 'assets/cards/fornace_semovente.jpg',
+      'Golem di Bronzo Antico': 'assets/cards/golem_di_bronzo_antico.jpg',
+      'Cannone a Vapore': 'assets/cards/cannone_a_vapore.jpg',
+      'Golia Meccanico': 'assets/cards/golia_meccanico.jpg',
+      'Fusione d\'Emergenza': 'assets/cards/fusione_d_emergenza.jpg',
+      'Fonderia da Campo': 'assets/cards/fonderia_da_campo.jpg',
+      'Ignizione Primordiale': 'assets/cards/ignizione_primordiale.jpg',
+      'Sovraccarico Termico': 'assets/cards/sovraccarico_termico.jpg',
+      'Riciclo Metalli': 'assets/cards/riciclo_metalli.jpg',
+      'Saldata d\'Urgenza': 'assets/cards/saldata_d_urgenza.jpg',
+      'Gettata di Ghisa': 'assets/cards/gettata_di_ghisa.jpg',
+      'Forgiatura Istantanea': 'assets/cards/forgiatura_istantanea.jpg',
+      'Tempra d\'Acciaio': 'assets/cards/tempra_d_acciaio.jpg',
+      'Raffreddamento Istantaneo': 'assets/cards/raffreddamento_istantaneo.jpg',
+      'Detonazione di Scorie': 'assets/cards/detonazione_di_scorie.jpg',
+      'Fugace Condotto Astrale': 'assets/cards/fugace_condotto_astrale.jpg',
+      'Altare del Vuoto Astrale': 'assets/cards/altare_del_vuoto_astrale.jpg',
+      'Vortice Tellurico': 'assets/cards/vortice_tellurico.jpg',
+      'Prisma Stellare': 'assets/cards/prisma_stellare.jpg',
+      'Pozzo di Gravità': 'assets/cards/pozzo_di_gravita.jpg',
+      'Sonda di Singolarità': 'assets/cards/sonda_di_singolarita.jpg',
+      'Scivolatore Astrale': 'assets/cards/scivolatore_astrale.jpg',
+      'Vedetta di Nebulosa': 'assets/cards/vedetta_di_nebulosa.jpg',
+      'Larva Eterea': 'assets/cards/larva_eterea.jpg',
+      'Devia-Frecce Astrale': 'assets/cards/devia_frecce_astrale.jpg',
+      'Riflesso di Marea': 'assets/cards/riflesso_di_marea.jpg',
+      'Tessitore di Vortici': 'assets/cards/tessitore_di_vortici.jpg',
+      'Tessitore d\'Ombre': 'assets/cards/tessitore_d_ombre.jpg',
+      'Corsaro delle Onde': 'assets/cards/corsaro_delle_onde.jpg',
+      'Mistico di Vespera': 'assets/cards/mistico_di_vespera.jpg',
+      'Sferzatore Gravitazionale': 'assets/cards/sferzatore_gravitazionale.jpg',
+      'Pungolatore Stellare': 'assets/cards/pungolatore_stellare.jpg',
+      'Danzatore dei Flussi': 'assets/cards/danzatore_dei_flussi.jpg',
+      'Arcanista di Flusso': 'assets/cards/arcanista_di_flusso.jpg',
+      'Medusa del Vuoto': 'assets/cards/medusa_del_vuoto.jpg',
+      'Nocchiero Celeste': 'assets/cards/nocchiero_celeste.jpg',
+      'Scudiero di Corallo': 'assets/cards/scudiero_di_corallo.jpg',
+      'Sentinella dell\'Eclissi': 'assets/cards/sentinella_dell_eclissi.jpg',
+      'Catapulta a Trazione': 'assets/cards/catapulta_a_trazione.jpg',
+      'Kraken di Nebulosa': 'assets/cards/kraken_di_nebulosa.jpg',
+      'Leviatano dei Vuoti': 'assets/cards/leviatano_dei_vuoti.jpg',
+      'Colosso d\'Ossidiana Fluida': 'assets/cards/colosso_d_ossidiana_fluida.jpg',
+      'Singolarità Tascabile': 'assets/cards/singolarita_tascabile.jpg',
+      'Pressione di Marea': 'assets/cards/pressione_di_marea.jpg',
+      'Deviazione Astrale': 'assets/cards/deviazione_astrale.jpg',
+      'Collasso di Marea': 'assets/cards/collasso_di_marea.jpg',
+      'Spostamento di Fase': 'assets/cards/spostamento_di_fase.jpg',
+      'Salto di Quanta': 'assets/cards/salto_di_quanta.jpg',
+      'Frattura Spazio-Temporale': 'assets/cards/frattura_spazio_temporale.jpg',
+      'Ritorno all\'Origine': 'assets/cards/ritorno_all_origine.jpg',
+      'Marea Crescente': 'assets/cards/marea_crescente.jpg',
+      'Bolla di Vuoto': 'assets/cards/bolla_di_vuoto.jpg',
+      'Barriera di Risonanza': 'assets/cards/barriera_di_risonanza.jpg',
+      'Monolito Giurato di Tassa': 'assets/cards/monolito_giurato_di_tassa.jpg',
+      'Altare della Decima': 'assets/cards/altare_della_decima.jpg',
+      'Sigillo di Marmo Bianco': 'assets/cards/sigillo_di_marmo_bianco.jpg',
+      'Pulpito della Regola': 'assets/cards/pulpito_della_regola.jpg',
+      'Obelisco dell\'Indulto': 'assets/cards/obelisco_dell_indulto.jpg',
+      'Censore Minore': 'assets/cards/censore_minore.jpg',
+      'Monaco del Voto': 'assets/cards/monaco_del_voto.jpg',
+      'Novizio della Regola': 'assets/cards/novizio_della_regola.jpg',
+      'Scriba Inquisitore': 'assets/cards/scriba_inquisitore.jpg',
+      'Sentinella Silente': 'assets/cards/sentinella_silente.jpg',
+      'Portatore del Canone': 'assets/cards/portatore_del_canone.jpg',
+      'Arbitro di Pegni': 'assets/cards/arbitro_di_pegni.jpg',
+      'Inquisitore di Pegni': 'assets/cards/inquisitore_di_pegni.jpg',
+      'Monaco Censore': 'assets/cards/monaco_censore.jpg',
+      'Custode delle Leggi': 'assets/cards/custode_delle_leggi.jpg',
+      'Giudice di Prima Istanza': 'assets/cards/giudice_di_prima_istanza.jpg',
+      'Epuratore di Mana': 'assets/cards/epuratore_di_mana.jpg',
+      'Penitente Incatenato': 'assets/cards/penitente_incatenato.jpg',
+      'Guardiano della Decima': 'assets/cards/guardiano_della_decima.jpg',
+      'Paladino del Silenzio': 'assets/cards/paladino_del_silenzio.jpg',
+      'Cerusico Giurato': 'assets/cards/cerusico_giurato.jpg',
+      'Dogmatico di Ferro': 'assets/cards/dogmatico_di_ferro.jpg',
+      'Esecutore della Decima': 'assets/cards/esecutore_della_decima.jpg',
+      'Giustiziere Senza Volto': 'assets/cards/giustiziere_senza_volto.jpg',
+      'Archivista Supremo': 'assets/cards/archivista_supremo.jpg',
+      'Colosso dell\'Interdizione': 'assets/cards/colosso_dell_interdizione.jpg',
+      'Avatar del Giuramento': 'assets/cards/avatar_del_giuramento.jpg',
+      'Editto di Quarantena': 'assets/cards/editto_di_quarantena.jpg',
+      'Editto di Confisca': 'assets/cards/editto_di_confisca.jpg',
+      'Sigillo di Confisca': 'assets/cards/sigillo_di_confisca.jpg',
+      'Interdizione di Legge': 'assets/cards/interdizione_di_legge.jpg',
+      'Manto del Giudizio': 'assets/cards/manto_del_giudizio.jpg',
+      'Tassa Imperiale': 'assets/cards/tassa_imperiale.jpg',
+      'Anatema del Silenzio': 'assets/cards/anatema_del_silenzio.jpg',
+      'Confisca Forzata': 'assets/cards/confisca_forzata.jpg',
+      'Sentenza Inappellabile': 'assets/cards/sentenza_inappellabile.jpg',
+      'Veto Inquisitorio': 'assets/cards/veto_inquisitorio.jpg',
+      'Giudizio Immediato': 'assets/cards/giudizio_immediato.jpg',
+      'Altare': 'assets/cards/altare.jpg',
+      'Vena Tettorica Instabile': 'assets/cards/vena_tettorica_instabile.jpg',
+      'Altare del Patto di Sangue': 'assets/cards/altare_del_patto_di_sangue.jpg',
+      'Il Cuore della Griglia': 'assets/cards/il_cuore_della_griglia.jpg',
+      'Monolito dell\'Eclissi Totale': 'assets/cards/monolito_dell_eclissi_totale.jpg',
+      'Monolito di Basalto': 'assets/cards/monolito_di_basalto.jpg',
+      'Pilastro delle Terre Aride': 'assets/cards/pilastro_delle_terre_aride.jpg',
+      'Sorgente Primordiale': 'assets/cards/sorgente_primordiale.jpg',
+      'Altare dell\'Assedio': 'assets/cards/altare_dell_assedio.jpg',
+      'Tomba Anonima': 'assets/cards/tomba_anonima.jpg',
+      'Recluta di Leva': 'assets/cards/recluta_di_leva.jpg',
+      'Scudiero Rovinato': 'assets/cards/scudiero_rovinato.jpg',
+      'Ladro di Tombe': 'assets/cards/ladro_di_tombe.jpg',
+      'Segugio Randagio': 'assets/cards/segugio_randagio.jpg',
+      'Sentinella delle Mura': 'assets/cards/sentinella_delle_mura.jpg',
+      'Schermagliatore Randagio': 'assets/cards/schermagliatore_randagio.jpg',
+      'Mastino da Guerra': 'assets/cards/mastino_da_guerra.jpg',
+      'Tagliagole': 'assets/cards/tagliagole.jpg',
+      'Disertore Reclutato': 'assets/cards/disertore_reclutato.jpg',
+      'Cacciatore di Ratti': 'assets/cards/cacciatore_di_ratti.jpg',
+      'Strillone delle Strade': 'assets/cards/strillone_delle_strade.jpg',
+      'Esploratore Cieco': 'assets/cards/esploratore_cieco.jpg',
+      'Minatore Randagio': 'assets/cards/minatore_randagio.jpg',
+      'Guerriero Tribale': 'assets/cards/guerriero_tribale.jpg',
+      'Cane da Pastore': 'assets/cards/cane_da_pastore.jpg',
+      'Picchiere della Plebe': 'assets/cards/picchiere_della_plebe.jpg',
+      'Ragazzo di Trincea': 'assets/cards/ragazzo_di_trincea.jpg',
+      'Sentinella di Campagna': 'assets/cards/sentinella_di_campagna.jpg',
+      'Mercenario a Giornata': 'assets/cards/mercenario_a_giornata.jpg',
+      'Guida delle Paludi': 'assets/cards/guida_delle_paludi.jpg',
+      'Mercenario Veterano': 'assets/cards/mercenario_veterano.jpg',
+      'Giavellottiere Cieco': 'assets/cards/giavellottiere_cieco.jpg',
+      'Arciere Cieco': 'assets/cards/arciere_cieco.jpg',
+      'Esploratore delle Cripte': 'assets/cards/esploratore_delle_cripte.jpg',
+      'Picchiere Mercenario': 'assets/cards/picchiere_mercenario.jpg',
+      'Esploratore a Cavallo': 'assets/cards/esploratore_a_cavallo.jpg',
+      'Monaco Mendicante': 'assets/cards/monaco_mendicante.jpg',
+      'Alchimista Dissidente': 'assets/cards/alchimista_dissidente.jpg',
+      'Baluardo di Rovina': 'assets/cards/baluardo_di_rovina.jpg',
+      'Balestriere d\'Élite': 'assets/cards/balestriere_d_elite.jpg',
+      'Spadaccino Errante': 'assets/cards/spadaccino_errante.jpg',
+      'Lanciere a Cavallo': 'assets/cards/lanciere_a_cavallo.jpg',
+      'Custode del Tempio': 'assets/cards/custode_del_tempio.jpg',
+      'Duellante di Rovina': 'assets/cards/duellante_di_rovina.jpg',
+      'Carrettiere da Trincea': 'assets/cards/carrettiere_da_trincea.jpg',
+      'Assassino di Tombe': 'assets/cards/assassino_di_tombe.jpg',
+      'Automa Disertore': 'assets/cards/automa_disertore.jpg',
+      'Balestriere a Cavallo': 'assets/cards/balestriere_a_cavallo.jpg',
+      'Medico di Guerra': 'assets/cards/medico_di_guerra.jpg',
+      'Bracconiere': 'assets/cards/bracconiere.jpg',
+      'Ufficiale di Ventura': 'assets/cards/ufficiale_di_ventura.jpg',
+      'Spadaccino con Stocco': 'assets/cards/spadaccino_con_stocco.jpg',
+      'Tagliagole Esperto': 'assets/cards/tagliagole_esperto.jpg',
+      'Guardiano delle Porte': 'assets/cards/guardiano_delle_porte.jpg',
+      'Cavaliere Solitario': 'assets/cards/cavaliere_solitario.jpg',
+      'Fanatico di Pietra': 'assets/cards/fanatico_di_pietra.jpg',
+      'Mago di Trincea': 'assets/cards/mago_di_trincea.jpg',
+      'Geniere Dissidente': 'assets/cards/geniere_dissidente.jpg',
+      'Ladro di Bestiame': 'assets/cards/ladro_di_bestiame.jpg',
+      'Veterano Sfregiato': 'assets/cards/veterano_sfregiato.jpg',
+      'Schermagliatore con Rete': 'assets/cards/schermagliatore_con_rete.jpg',
+      'Arciere Scelto': 'assets/cards/arciere_scelto.jpg',
+      'Cavalcagrifi': 'assets/cards/cavalcagrifi.jpg',
+      'Lottatore delle Fosse': 'assets/cards/lottatore_delle_fosse.jpg',
+      'Chierico Errante': 'assets/cards/chierico_errante.jpg',
+      'Golia di Rifiuti': 'assets/cards/golia_di_rifiuti.jpg',
+      'Cavaliere Senz\'Armi': 'assets/cards/cavaliere_senz_armi.jpg',
+      'Guardiano dell\'Archivio': 'assets/cards/guardiano_dell_archivio.jpg',
+      'Balista da Campo': 'assets/cards/balista_da_campo.jpg',
+      'Veterano di Mille Assedi': 'assets/cards/veterano_di_mille_assedi.jpg',
+      'Juggernaut di Rifiuti': 'assets/cards/juggernaut_di_rifiuti.jpg',
+      'Colosso di Rame': 'assets/cards/colosso_di_rame.jpg',
+      'Titano di Basalto': 'assets/cards/titano_di_basalto.jpg',
+      'Gigante delle Rocce': 'assets/cards/gigante_delle_rocce.jpg',
+      'Mangiatore di Uomini': 'assets/cards/mangiatore_di_uomini.jpg',
+      'Catapulta a Molla': 'assets/cards/catapulta_a_molla.jpg',
+      'Behemoth Corazzato': 'assets/cards/behemoth_corazzato.jpg',
+      'Rinoceronte d\'Assedio': 'assets/cards/rinoceronte_d_assedio.jpg',
+      'Manticora Selvatica': 'assets/cards/manticora_selvatica.jpg',
+      'Condottiero Senza Corona': 'assets/cards/condottiero_senza_corona.jpg',
+      'Frantumare la Pietra': 'assets/cards/frantumare_la_pietra.jpg',
+      'Marcia Forzata': 'assets/cards/marcia_forzata.jpg',
+      'Carica Sfondante': 'assets/cards/carica_sfondante.jpg',
+      'Salasso Crudele': 'assets/cards/salasso_crudele.jpg',
+      'Barricata Improvvisata': 'assets/cards/barricata_improvvisata.jpg',
+      'Sguardo del Monolito': 'assets/cards/sguardo_del_monolito.jpg',
+      'Pozza di Sangue': 'assets/cards/pozza_di_sangue.jpg',
+      'Genio del Geniere': 'assets/cards/genio_del_geniere.jpg',
+      'Rito di Comunione': 'assets/cards/rito_di_comunione.jpg',
+      'Furia dei Relitti': 'assets/cards/furia_dei_relitti.jpg',
+      'Spaccatura Terrestre': 'assets/cards/spaccatura_terrestre.jpg',
+      'Fendenti Incrociati': 'assets/cards/fendenti_incrociati.jpg',
+      'Giuramento Ancestrale': 'assets/cards/giuramento_ancestrale.jpg',
+      'Contro-Urto': 'assets/cards/contro_urto.jpg',
+      'Tagliola da Campo': 'assets/cards/tagliola_da_campo.jpg',
+      'Passo Falso': 'assets/cards/passo_falso.jpg',
+      'Rinvigorire': 'assets/cards/rinvigorire.jpg',
+      'Saccheggio Rapido': 'assets/cards/saccheggio_rapido.jpg',
+      'Nebbia di Guerra': 'assets/cards/nebbia_di_guerra.jpg',
+      'Provocazione': 'assets/cards/provocazione.jpg',
+    };
+
+    function getCardArtUrl(card) {
+      if (!card) return null;
+      if (card.art) return card.art;
+      if (card.id && CARD_ART_MAP[card.id]) return CARD_ART_MAP[card.id];
+      if (card.name && CARD_ART_MAP[card.name]) return CARD_ART_MAP[card.name];
+      if (card.key && CARD_ART_MAP[card.key]) return CARD_ART_MAP[card.key];
+      if (card.id && typeof card.id === 'string' && CARD_ART_MAP[card.id.toLowerCase()]) return CARD_ART_MAP[card.id.toLowerCase()];
+      if (card.name && typeof card.name === 'string' && CARD_ART_MAP[card.name.toLowerCase()]) return CARD_ART_MAP[card.name.toLowerCase()];
+      const f = String(card.faction || '').toLowerCase();
+      const type = String(card.type || '').toLowerCase();
+      const name = String(card.name || card.id || '').toLowerCase();
+      
+      if (name.includes('balista') || name.includes('ariete') || name.includes('catapult') || name.includes('ram')) return 'assets/cards/ballista_siege.jpg';
+      if (name.includes('titano') || name.includes('colosso') || name.includes('titan')) return 'assets/cards/gate_titan.jpg';
+      if (name.includes('balestrier') || name.includes('arciere') || name.includes('crossbow') || name.includes('sniper')) return 'assets/cards/crossbow_sniper.jpg';
+      if (name.includes('cavaliere') || name.includes('campione') || name.includes('knight') || name.includes('champion')) return 'assets/cards/cavalry_knight.jpg';
+      if (name.includes('ghoul') || name.includes('sepolcr') || name.includes('rianimatore') || name.includes('fossa')) return 'assets/cards/ghoul_crypt.jpg';
+      if (name.includes('scheletr') || name.includes('legione') || name.includes('ossa') || name.includes('skeleton')) return 'assets/cards/skeleton_horde.jpg';
+      if (name.includes('cultist') || name.includes('eretico') || name.includes('fiamma') || name.includes('pira') || name.includes('sangue')) return 'assets/cards/pyro_cultist.jpg';
+      if (name.includes('vortic') || name.includes('gravit') || name.includes('tessitore') || name.includes('vortex')) return 'assets/cards/vortex_weaver.jpg';
+      if (name.includes('sirena') || name.includes('strega') || name.includes('ninfa') || name.includes('siren') || name.includes('witch')) return 'assets/cards/abyssal_siren.jpg';
+      if (name.includes('kraken') || name.includes('leviatano') || name.includes('leviathan')) return 'assets/cards/abyssal_kraken.jpg';
+      if (name.includes('paladino') || name.includes('aureo') || name.includes('giustiziere') || name.includes('paladin')) return 'assets/cards/golden_paladin.jpg';
+      if (name.includes('monolito') || name.includes('decima') || name.includes('sigillo') || name.includes('monolith')) return 'assets/cards/tithe_monolith.jpg';
+      if (name.includes('martellatore') || name.includes('incudine') || name.includes('hammer')) return 'assets/cards/mechanical_hammerer.jpg';
+      if (name.includes('automa') || name.includes('costrutto') || name.includes('fornace') || name.includes('automaton')) return 'assets/cards/furnace_automaton.jpg';
+      if (name.includes('golem')) return 'assets/cards/magma_golem.jpg';
+      if (name.includes('patto di sangue') || name.includes('blood pact')) return 'assets/cards/blood_altar.jpg';
+
+      if (type === 'altar' || name.includes('altar') || name.includes('santuario') || name.includes('monolit') || name.includes('baluardo') || name.includes('crypt') || name.includes('pyre')) {
+        return 'assets/cards/ancient_altar.jpg';
+      }
+      if (f === 'ferro' || f === 'iron') return 'assets/cards/iron_footman.jpg';
+      if (f === 'ceneri' || f === 'ashes') return 'assets/cards/cinder_strike.jpg';
+      if (f === 'marea' || f === 'tide') return 'assets/cards/abyssal_siren.jpg';
+      if (f === 'silenzio' || f === 'silence') return 'assets/cards/silent_inquisitor.jpg';
+      if (f === 'forgia' || f === 'forge') return 'assets/cards/furnace_automaton.jpg';
+      if (f === 'neutral') return 'assets/cards/shadow_assassin.jpg';
+      return 'assets/cards/shadow_assassin.jpg';
+    }
+
+    function getCardWatermarkSvg(faction) {
+      const f = String(faction || '').toLowerCase();
+      if (f === 'ferro' || f === 'iron') {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M50 8 L82 18 V52 C82 72 50 92 50 92 C50 92 18 72 18 52 V18 Z M50 22 V78 M30 38 H70" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+      } else if (f === 'ceneri' || f === 'ashes') {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M50 12 C32 12 22 26 22 44 C22 58 30 68 36 72 V84 H64 V72 C70 68 78 58 78 44 C78 26 68 12 50 12 Z M36 46 A 6 6 0 1 0 36 45.9 M64 46 A 6 6 0 1 0 64 45.9 M44 68 H56" fill="none" stroke="currentColor" stroke-width="4"/></svg>`;
+      } else if (f === 'marea' || f === 'tide') {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M50 15 A 35 35 0 1 0 85 50 A 25 25 0 1 0 60 75 A 15 15 0 1 0 45 60 A 5 5 0 1 0 50 55" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>`;
+      } else if (f === 'silenzio' || f === 'silence') {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M50 10 V88 M20 28 H80 M20 28 L10 55 H30 Z M80 28 L70 55 H90 Z M42 88 H58" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+      } else if (f === 'forgia' || f === 'forge') {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M15 32 H85 L76 52 H66 V72 L76 86 H24 L34 72 V52 H24 Z M50 14 L62 26 L50 38" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+      } else {
+        return `<svg viewBox="0 0 100 100" class="cf-relic-watermark mtg-watermark-svg"><path d="M18 72 L26 30 L42 50 L50 22 L58 50 L74 30 L82 72 Z M18 78 H82" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/></svg>`;
+      }
+    }
+
+    function renderCardArtHtml(card, options = {}) {
+      const artUrl = getCardArtUrl(card);
+      const faction = (card && card.faction) ? String(card.faction).toLowerCase() : 'neutral';
+      const glyph = (card && card.glyph) ? card.glyph : '⚔️';
+      const extraOverlay = options.extraOverlay || '';
+      const heightStyle = options.height ? `style="height:${options.height};"` : '';
+
+      if (artUrl) {
+        return `
+          <div class="cf-relic-art mtg-card-art has-img" ${heightStyle}>
+            <img class="cf-relic-art-img mtg-card-art-img" src="${artUrl}" alt="${(card && card.name) || ''}" loading="lazy" />
+            <div class="cf-relic-art-bevel mtg-art-inner-bevel"></div>
+            <div class="cf-art-placeholder-watermark">PLACEHOLDER</div>
+            <div class="cf-art-placeholder-badge"><span class="ph-dot"></span>ALPHA PLACEHOLDER</div>
+            ${extraOverlay}
+          </div>
+        `;
+      }
+
+      return `
+        <div class="cf-relic-art mtg-card-art procedural faction-${faction}" ${heightStyle}>
+          <div class="cf-relic-medallion mtg-art-medallion">
+            <span class="cf-relic-glyph mtg-medallion-glyph">${glyph}</span>
+          </div>
+          <div class="cf-relic-art-bevel mtg-art-inner-bevel"></div>
+          ${extraOverlay}
+        </div>
+      `;
+    }
+
+    // Helper per renderizzare pips di costo (Keystone Runic Sockets: Mana blu + Sangue rosso)
     function getCardCostPipsHtml(card) {
       let html = '';
       if (card.cost > 0 || (!card.bloodCost && card.cost === 0)) {
-        html += `<span class="mtg-cost-pip mana">${card.cost !== undefined ? card.cost : 0}</span>`;
+        html += `<span class="cf-relic-rune-pip mtg-cost-pip mana"><span>${card.cost !== undefined ? card.cost : 0}</span></span>`;
       }
       if (card.bloodCost && card.bloodCost > 0) {
-        html += `<span class="mtg-cost-pip blood">${card.bloodCost}🩸</span>`;
+        html += `<span class="cf-relic-rune-pip mtg-cost-pip blood"><span>${card.bloodCost}🩸</span></span>`;
       }
-      return `<div class="mtg-cost-pips-wrap">${html}</div>`;
+      return `<div class="cf-relic-keystone-wrap mtg-cost-pips-wrap">${html}</div>`;
     }
-
-
 
     const LEGACY_CARDS_MAP = {
       'altar_iron': 'Altare',
@@ -10560,23 +11459,29 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if(!el) return;
       const displayName = getCardDisplayName(card);
       document.getElementById('hcp-title').textContent = displayName;
+
+      const faction = (card && card.faction) ? String(card.faction).toLowerCase() : 'neutral';
+      el.className = `cf-relic-stone mtg-frame faction-${faction} rarity-${card.rarity || 'common'}`;
       
       const costWrap = document.getElementById('hcp-cost-wrap');
       if (costWrap) {
         costWrap.innerHTML = '';
         if (card.riteDesc && !card.cost && !card.bloodCost) {
-          costWrap.innerHTML = '<span class="mtg-cost-pip gold" style="min-width:22px; height:22px;">👑</span>';
+          costWrap.innerHTML = '<span class="cf-relic-rune-pip mtg-cost-pip gold" style="min-width:22px; height:22px;"><span>👑</span></span>';
         } else {
           if (card.cost > 0 || (!card.bloodCost && card.cost === 0)) {
-            costWrap.innerHTML += `<span class="mtg-cost-pip mana" style="min-width:22px; height:22px; font-size:0.75rem;">${card.cost !== undefined ? card.cost : 0}</span>`;
+            costWrap.innerHTML += `<span class="cf-relic-rune-pip mtg-cost-pip mana" style="min-width:22px; height:22px;"><span style="font-size:0.75rem;">${card.cost !== undefined ? card.cost : 0}</span></span>`;
           }
           if (card.bloodCost && card.bloodCost > 0) {
-            costWrap.innerHTML += `<span class="mtg-cost-pip blood" style="min-width:25px; height:22px; font-size:0.7rem;">${card.bloodCost}🩸</span>`;
+            costWrap.innerHTML += `<span class="cf-relic-rune-pip mtg-cost-pip blood" style="min-width:24px; height:22px;"><span style="font-size:0.7rem;">${card.bloodCost}🩸</span></span>`;
           }
         }
       }
 
-      document.getElementById('hcp-art').textContent = card.glyph || '⚔️';
+      const artEl = document.getElementById('hcp-art');
+      if (artEl) {
+        artEl.innerHTML = renderCardArtHtml(card, { height: '160px' });
+      }
       
       const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       const typeLabels = isEn ? {
@@ -10601,15 +11506,19 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       rb.textContent = rarityStr.toUpperCase();
       
       const displayDesc = getCardDisplayDesc(card);
-      if (isComm) {
-        document.getElementById('hcp-desc').innerHTML = formatCommanderDesc(card);
-      } else {
-        document.getElementById('hcp-desc').innerHTML = formatCardDesc(displayDesc);
-      }
+      const watermark = getCardWatermarkSvg(card.faction);
+      const formattedDesc = isComm ? formatCommanderDesc(card) : formatCardDesc(displayDesc);
+      document.getElementById('hcp-desc').innerHTML = `${watermark}<div class="hcp-desc-inner">${formattedDesc}</div>`;
 
       const setBadge = document.getElementById('hcp-set-badge');
       if (setBadge) {
         setBadge.textContent = card.set || 'α';
+      }
+
+      const holoStamp = document.getElementById('hcp-holo-stamp');
+      if (holoStamp) {
+        const showHolo = isComm || ['rare', 'mythic', 'legendary'].includes(r);
+        holoStamp.style.display = showHolo ? 'block' : 'none';
       }
       
       const pt = document.getElementById('hcp-pt');
@@ -10621,7 +11530,6 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           pt.style.display = 'block';
           pt.textContent = `${card.att ? card.att + '/' : ''}${card.hp || 5} PV`;
         } else {
-          // Sortilegi e Reazioni non possiedono PV o ATT
           pt.style.display = 'none';
         }
       }
@@ -11585,16 +12493,22 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
           const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
           const commDisplayName = getCardDisplayName(comm);
+          const commFaction = (comm.faction || 'neutral').toLowerCase();
+          cardEl.className = `cf-relic-card mtg-card faction-${commFaction} rarity-${r} ${isUnlocked ? '' : 'locked'}`;
           cardEl.innerHTML = `
-            <div class="mtg-card-header"><span class="mtg-card-title" title="${commDisplayName}">${commDisplayName}</span><span class="mtg-cost-pip gold">👑</span></div>
-            <div class="mtg-card-art"><div class="mtg-card-art-glyph">${comm.glyph}</div></div>
-            <div class="mtg-type-banner">
+            <div class="cf-relic-header mtg-card-header"><span class="cf-relic-title mtg-card-title" title="${commDisplayName}">${commDisplayName}</span><span class="cf-relic-rune-pip mtg-cost-pip gold"><span>👑</span></span></div>
+            ${renderCardArtHtml(comm)}
+            <div class="cf-relic-type-banner mtg-type-banner">
               <span>${isEn ? 'CHAMPION' : 'CAMPIONE'}</span>
               <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || 'LEGENDARY') : RARITY_NAMES[r]}</span>
             </div>
-            <div class="mtg-text-box">${formatCommanderDesc(comm)}</div>
-            <div class="mtg-set-badge">${comm.set || 'α'}</div>
-            <div class="mtg-pt-box">${comm.att}/${comm.hp}</div>
+            <div class="cf-relic-rules mtg-text-box">
+              ${getCardWatermarkSvg(comm.faction)}
+              <div>${formatCommanderDesc(comm)}</div>
+            </div>
+            <div class="cf-relic-set-seal mtg-set-badge">${comm.set || 'α'}</div>
+            <div class="cf-relic-aura-seal mtg-holo-stamp" title="Crownfall Relic Seal"></div>
+            <div class="cf-relic-plinth mtg-pt-box">${comm.att}/${comm.hp}</div>
           `;
           grid.appendChild(cardEl);
         });
@@ -11684,12 +12598,20 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
             ? `<div class="mtg-pt-box">${card.att}/${card.hp}</div>`
             : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} ${isEn ? 'HP' : 'PV'}</div>` : '');
 
+          const cardFaction = (card.faction || 'neutral').toLowerCase();
+          cardEl.className = `cf-relic-card mtg-card faction-${cardFaction} rarity-${r} ${isUnlocked ? '' : 'locked'}`;
+          const maxOverlay = isMaxedOut ? '<div style="position:absolute;top:3px;right:4px;font-size:0.6rem;background:rgba(0,0,0,0.85);color:#ff7675;padding:1px 5px;border-radius:3px;z-index:4;border:1px solid #ff7675;font-weight:900;">4/4 MAX</div>' : '';
+          const showHolo = ['rare', 'mythic', 'legendary'].includes(r);
           cardEl.innerHTML = `
-            <div class="mtg-card-header"><span class="mtg-card-title" title="${displayName}">${displayName}</span>${getCardCostPipsHtml(card)}</div>
-            <div class="mtg-card-art">${card.glyph} ${isMaxedOut ? '<div style="position:absolute;top:2px;right:4px;font-size:0.6rem;background:#000;color:#ff7675;padding:1px 4px;border-radius:3px;z-index:4;">4/4 MAX</div>' : ''}</div>
-            <div class="mtg-type-banner"><span>${typeLabel}</span><span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span></div>
-            <div class="mtg-text-box">${formatCardDesc(displayDesc)}</div>
-            <div class="mtg-set-badge">${card.set || 'α'}</div>
+            <div class="cf-relic-header mtg-card-header"><span class="cf-relic-title mtg-card-title" title="${displayName}">${displayName}</span>${getCardCostPipsHtml(card)}</div>
+            ${renderCardArtHtml(card, { extraOverlay: maxOverlay })}
+            <div class="cf-relic-type-banner mtg-type-banner"><span>${typeLabel}</span><span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span></div>
+            <div class="cf-relic-rules mtg-text-box">
+              ${getCardWatermarkSvg(card.faction)}
+              <div>${formatCardDesc(displayDesc)}</div>
+            </div>
+            <div class="cf-relic-set-seal mtg-set-badge">${card.set || 'α'}</div>
+            ${showHolo ? '<div class="cf-relic-aura-seal mtg-holo-stamp" title="Crownfall Relic Seal"></div>' : ''}
             ${ptBoxHtml}
           `;
           grid.appendChild(cardEl);
@@ -12282,22 +13204,28 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         cEl.onmousemove = (e) => updateHoverCardPos(e);
         cEl.onmouseleave = () => hideHoverCard();
         const wonCommDisplayName = getCardDisplayName(wonComm);
+        const commFaction = (wonComm.faction || 'neutral').toLowerCase();
+        cEl.className = `cf-relic-card mtg-card faction-${commFaction} rarity-${r}`;
         cEl.innerHTML = `
           <div style="background: rgba(229,185,88,0.25); color: var(--gold-primary); font-size: 0.6rem; font-weight: 900; padding: 2px; text-align: center; border-bottom: 1px solid var(--border-gold);">
             ${isEn ? '👑 COMMANDER UNLOCKED' : '👑 COMANDANTE SBLOCCATO'}
           </div>
-          <div class="mtg-card-header">
-            <span class="mtg-card-title" title="${wonCommDisplayName}">${wonCommDisplayName}</span>
-            <span class="mtg-cost-pip gold">👑</span>
+          <div class="cf-relic-header mtg-card-header">
+            <span class="cf-relic-title mtg-card-title" title="${wonCommDisplayName}">${wonCommDisplayName}</span>
+            <span class="cf-relic-rune-pip mtg-cost-pip gold"><span>👑</span></span>
           </div>
-          <div class="mtg-card-art"><div class="mtg-card-art-glyph">${wonComm.glyph}</div></div>
-          <div class="mtg-type-banner">
+          ${renderCardArtHtml(wonComm)}
+          <div class="cf-relic-type-banner mtg-type-banner">
             <span>${isEn ? 'CHAMPION' : 'CAMPIONE'}</span>
             <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || 'LEGENDARY') : RARITY_NAMES[r]}</span>
           </div>
-          <div class="mtg-text-box">${formatCommanderDesc(wonComm)}</div>
-          <div class="mtg-set-badge">${wonComm.set || 'β'}</div>
-          <div class="mtg-pt-box">${wonComm.att}/${wonComm.hp}</div>
+          <div class="cf-relic-rules mtg-text-box">
+            ${getCardWatermarkSvg(wonComm.faction)}
+            <div>${formatCommanderDesc(wonComm)}</div>
+          </div>
+          <div class="cf-relic-set-seal mtg-set-badge">${wonComm.set || 'β'}</div>
+          <div class="cf-relic-aura-seal mtg-holo-stamp" title="Crownfall Relic Seal"></div>
+          <div class="cf-relic-plinth mtg-pt-box">${wonComm.att}/${wonComm.hp}</div>
         `;
         gridEl.appendChild(cEl);
       }
@@ -12324,21 +13252,28 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           ? `<div class="mtg-pt-box">${card.att}/${card.hp}</div>`
           : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} ${isEn ? 'HP' : 'PV'}</div>` : '');
 
+        const cardFaction = (card.faction || 'neutral').toLowerCase();
+        cardEl.className = `cf-relic-card mtg-card faction-${cardFaction} rarity-${r}`;
+        const showHolo = ['rare', 'mythic', 'legendary'].includes(r);
         cardEl.innerHTML = `
           <div style="background: rgba(0,0,0,0.6); color: var(--gold-primary); font-size: 0.6rem; font-weight: 800; padding: 2px; text-align: center; border-bottom: 1px solid var(--border-frame);">
             ${item.slotName}
           </div>
-          <div class="mtg-card-header">
-            <span class="mtg-card-title" title="${displayName}">${displayName}</span>
+          <div class="cf-relic-header mtg-card-header">
+            <span class="cf-relic-title mtg-card-title" title="${displayName}">${displayName}</span>
             ${getCardCostPipsHtml(card)}
           </div>
-          <div class="mtg-card-art"><div class="mtg-card-art-glyph">${card.glyph}</div></div>
-          <div class="mtg-type-banner">
+          ${renderCardArtHtml(card)}
+          <div class="cf-relic-type-banner mtg-type-banner">
             <span>${typeLabel}</span>
             <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span>
           </div>
-          <div class="mtg-text-box">${formatCardDesc(displayDesc)}</div>
-          <div class="mtg-set-badge">${card.set || 'α'}</div>
+          <div class="cf-relic-rules mtg-text-box">
+            ${getCardWatermarkSvg(card.faction)}
+            <div>${formatCardDesc(displayDesc)}</div>
+          </div>
+          <div class="cf-relic-set-seal mtg-set-badge">${card.set || 'α'}</div>
+          ${showHolo ? '<div class="cf-relic-aura-seal mtg-holo-stamp" title="Crownfall Relic Seal"></div>' : ''}
           ${ptBox}
         `;
         gridEl.appendChild(cardEl);
@@ -14821,17 +15756,21 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
           ? `<span style="font-size:0.65rem; color:#fff; font-weight:800;">${c.att}/${c.hp}</span>`
           : (c.type === 'altar' ? `<span style="font-size:0.62rem; color:var(--mana-cyan); font-weight:800;">${c.hp} PV</span>` : '');
 
-        const glyphHtml = `<span style="font-size:1.55rem; align-self:center; line-height:1; margin: 2px 0;">${c.glyph || '⚔️'}</span>`;
+        const artUrl = getCardArtUrl(c);
+        const artThumbHtml = artUrl
+          ? `<div class="hand-card-art-thumb" style="position:relative;"><img src="${artUrl}" alt="" loading="lazy" /><span class="hand-thumb-ph-tag">PH</span></div>`
+          : `<div class="hand-card-art-thumb procedural faction-${(c.faction || 'neutral').toLowerCase()}"><span class="thumb-glyph">${c.glyph || '⚔️'}</span></div>`;
         const ptBadgeHtml = c.type === 'unit'
-          ? `<span style="font-size:0.7rem; color:#fff; font-weight:900; background:rgba(0,0,0,0.6); padding:1px 4px; border-radius:3px; border:1px solid rgba(255,255,255,0.25);">⚔️${c.att} ❤️${c.hp}</span>`
-          : (c.type === 'altar' ? `<span style="font-size:0.65rem; color:var(--mana-cyan); font-weight:900; background:rgba(0,0,0,0.6); padding:1px 4px; border-radius:3px; border:1px solid rgba(0,229,255,0.3);">🏛️ ${c.hp} PV</span>` : '');
+          ? `<span style="font-size:0.7rem; color:#fff; font-weight:900; background:rgba(0,0,0,0.7); padding:1px 4px; border-radius:3px; border:1px solid rgba(255,255,255,0.25);">${c.att}/${c.hp}</span>`
+          : (c.type === 'altar' ? `<span style="font-size:0.65rem; color:var(--mana-cyan); font-weight:900; background:rgba(0,0,0,0.7); padding:1px 4px; border-radius:3px; border:1px solid rgba(0,229,255,0.3);">${c.hp} PV</span>` : '');
 
+        cardEl.className = `hand-card faction-${(c.faction || 'neutral').toLowerCase()} ${battleState.selectedHandIndex === i ? 'selected' : ''}`;
         cardEl.innerHTML = `
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <div style="font-size:0.78rem; font-weight:900;">${costHtml}</div>
             <span class="rarity-badge ${r}" style="font-size:0.52rem; padding:1px 4px; font-weight:800;">${(RARITY_NAMES[r] || 'COM').slice(0,3)}</span>
           </div>
-          ${glyphHtml}
+          ${artThumbHtml}
           <div style="font-size:0.72rem; font-weight:800; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; text-align:center;" title="${getCardDisplayName(c)}">${getCardDisplayName(c)}</div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-top:auto;">
             <span style="font-family:'Cinzel',serif; font-size:0.72rem; font-weight:900; color:var(--gold-primary); text-transform:none;">${c.set || 'α'}</span>

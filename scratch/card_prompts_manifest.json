@@ -1,0 +1,2612 @@
+{
+  "Baluardo di Granito Vivente": {
+    "faction": "Ferro",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. 8 PV. Massiccio *(immune a spinte e urti)*: immune a spinte. Copertura: -2 danni fisici adiacenti.",
+    "filename": "baluardo_di_granito_vivente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of living granite bulwark wall with ancient carved stone warrior faces, fortified castle battlements, dark clouds, grimdark fantasy art, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "living granite bulwark wall with ancient carved stone warrior faces, fortified castle battlements, dark clouds, grimdark fantasy art"
+  },
+  "Altare della Fortezza": {
+    "faction": "Ferro",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Alleati adiacenti infliggono +1 danno extra durante il contrattacco.",
+    "filename": "altare_della_fortezza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of stone fortress altar surrounded by heavy iron tower shields, war banners, torchlight, gothic castle courtyard, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "stone fortress altar surrounded by heavy iron tower shields, war banners, torchlight, gothic castle courtyard"
+  },
+  "Torretta di Ferro Fuso": {
+    "faction": "Ferro",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Contrattacca a distanza 2 se un alleato adiacente subisce attacchi ortogonali.",
+    "filename": "torretta_di_ferro_fuso.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy iron turret cannon on castle walls spitting burning molten lava and sparks, dark fantasy battle, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy iron turret cannon on castle walls spitting burning molten lava and sparks, dark fantasy battle"
+  },
+  "Fossa dei Picchieri": {
+    "faction": "Ferro",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Nemici che muovono adiacenti a questa struttura subiscono 1 danno immediato.",
+    "filename": "fossa_dei_picchieri.jpg",
+    "prompt": "masterwork dark fantasy oil painting of defensive trench pit with armored medieval soldiers raising long steel-tipped pikes in the rain, grimdark warfare, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "defensive trench pit with armored medieval soldiers raising long steel-tipped pikes in the rain, grimdark warfare"
+  },
+  "Contrafforte di Trincea": {
+    "faction": "Ferro",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Assorbe 1 danno subito da un alleato adiacente trasferendolo su di sé.",
+    "filename": "contrafforte_di_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of spiked heavy wooden and iron trench barricade fortification, mud battlefield, battlefield smoke, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "spiked heavy wooden and iron trench barricade fortification, mud battlefield, battlefield smoke"
+  },
+  "Fante Corazzato": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Armatura: riduce di -1 ogni danno fisico subito (minimo 1).",
+    "filename": "fante_corazzato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of veteran medieval footman in blackened steel plate armor holding a notched broadsword and heater shield, muddy battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "veteran medieval footman in blackened steel plate armor holding a notched broadsword and heater shield, muddy battlefield"
+  },
+  "Fante con Scudo a Torre": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Interposizione *(i tiri a distanza nemici contro alleati adiacenti deviano su questa unità)*: i tiri a distanza nemici contro alleati adiacenti deviano su di lui.",
+    "filename": "fante_con_scudo_a_torre.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy citadel guardian carrying an immense spiked iron tower shield that covers his entire body, fortress wall, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy citadel guardian carrying an immense spiked iron tower shield that covers his entire body, fortress wall"
+  },
+  "Recluta con Brocchiero": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Ha 1 armatura temporanea solo nel primo round in cui subisce un attacco.",
+    "filename": "recluta_con_brocchiero.jpg",
+    "prompt": "masterwork dark fantasy oil painting of young nervous medieval recruit soldier, iron pot helmet and dirty tunic, holding a small round steel buckler and dagger, rain, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "young nervous medieval recruit soldier, iron pot helmet and dirty tunic, holding a small round steel buckler and dagger, rain"
+  },
+  "Sentinella del Bastione": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Presidio *(non compie attacchi attivi; contrattacca solo se ingaggiata in mischia)*: non attacca attivamente; contrattacca a 2 ATT solo se colpita in mischia.",
+    "filename": "sentinella_del_bastione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of citadel sentinel standing guard atop rainy stone ramparts holding a long halberd, banners flapping in storm, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "citadel sentinel standing guard atop rainy stone ramparts holding a long halberd, banners flapping in storm"
+  },
+  "Picchiere di Presidio": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)*: attacca a 2 caselle senza contrattacco; muove solo avanti o indietro.",
+    "filename": "picchiere_di_presidio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of garrison pikeman in steel breastplate holding a massive fifteen foot long pike, stone fortress gateway, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "garrison pikeman in steel breastplate holding a massive fifteen foot long pike, stone fortress gateway"
+  },
+  "Guardia alla Porta": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "I nemici non possono attraversare le caselle ortogonalmente adiacenti a lui.",
+    "filename": "guardia_alla_porta.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal heavy gate guard in engraved steel plate armor blocking an iron portcullis castle entrance, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal heavy gate guard in engraved steel plate armor blocking an iron portcullis castle entrance"
+  },
+  "Balestriere della Guardia": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Tiro Coperto: Gittata 2 senza contrattacco; non contrattacca in mischia.",
+    "filename": "balestriere_della_guardia.jpg",
+    "prompt": "masterwork dark fantasy oil painting of elite fortress marksman in visor helmet aiming a heavy mechanical repeater crossbow from castle ramparts, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "elite fortress marksman in visor helmet aiming a heavy mechanical repeater crossbow from castle ramparts"
+  },
+  "Picchiere della Guardia": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)*: colpisce a 2 caselle in linea retta senza subire contrattacco difensivo.",
+    "filename": "picchiere_della_guardia.jpg",
+    "prompt": "masterwork dark fantasy oil painting of elite royal guard pikeman in ornate polished iron plate armor and velvet cloak holding a decorative polearm, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "elite royal guard pikeman in ornate polished iron plate armor and velvet cloak holding a decorative polearm"
+  },
+  "Alabardiere da Trincea": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)* & Flanking *(infligge danni bonus se il bersaglio è ingaggiato anche da un altro alleato)*: infligge 3 danni anziché 2 se attacca con Aggiramento.",
+    "filename": "alabardiere_da_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mud-stained trench soldier wielding a wicked curved halberd poleaxe in foggy trenches, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mud-stained trench soldier wielding a wicked curved halberd poleaxe in foggy trenches"
+  },
+  "Fante Corazzato Veterano": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Muro di Scudi: alleati e Altari adiacenti sono immuni a danni da impatto contro ostacoli.",
+    "filename": "fante_corazzato_veterano.jpg",
+    "prompt": "masterwork dark fantasy oil painting of scarred veteran warrior in heavy battered plate armor with crossed war axes, victorious battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "scarred veteran warrior in heavy battered plate armor with crossed war axes, victorious battlefield"
+  },
+  "Guardia Giurata di Ferro": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Ottiene +1 ATT se si trova a 2 o meno passi dal Comandante alleato.",
+    "filename": "guardia_giurata_di_ferro.jpg",
+    "prompt": "masterwork dark fantasy oil painting of iron sworn champion knight with heavy greatsword, horned helm, standing vigilant before castle gates, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "iron sworn champion knight with heavy greatsword, horned helm, standing vigilant before castle gates"
+  },
+  "Genio Ferriere": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "[1⚡]: ripara 2 PV a una struttura o Altare adiacente.",
+    "filename": "genio_ferriere.jpg",
+    "prompt": "masterwork dark fantasy oil painting of military combat engineer blacksmith in leather apron and iron gauntlets repairing a stone catapult with a sledgehammer, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "military combat engineer blacksmith in leather apron and iron gauntlets repairing a stone catapult with a sledgehammer"
+  },
+  "Cavaliere Corazzato": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: salta ostacoli; se atterra adiacente a un nemico lo spinge di 1 casella.",
+    "filename": "cavaliere_corazzato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of armored knight on a barded warhorse galloping into battle with a heavy steel lance, dramatic sunset, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "armored knight on a barded warhorse galloping into battle with a heavy steel lance, dramatic sunset"
+  },
+  "Lanciere da Breccia": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)* & Gittata 2 ortogonale: attacca a distanza senza contrattacco.",
+    "filename": "lanciere_da_breccia.jpg",
+    "prompt": "masterwork dark fantasy oil painting of agile vanguard spearman in lightweight plate armor leaping over rubble into an enemy breach, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "agile vanguard spearman in lightweight plate armor leaping over rubble into an enemy breach"
+  },
+  "Scudiero d'Ossidiana": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Assorbe la metà del danno inflitto al Comandante se gli è adiacente.",
+    "filename": "scudiero_d_ossidiana.jpg",
+    "prompt": "masterwork dark fantasy oil painting of young squire in black iron armor carrying a glossy obsidian glass shield and knight arming sword, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "young squire in black iron armor carrying a glossy obsidian glass shield and knight arming sword"
+  },
+  "Campione del Bastione": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Contrattacca a 4 ATT se i suoi PV scendono a 2 o meno.",
+    "filename": "campione_del_bastione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of towering berserker champion in spiked armor raising a massive two-handed warhammer in defiance, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "towering berserker champion in spiked armor raising a massive two-handed warhammer in defiance"
+  },
+  "Mastro d'Armi di Ferro": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Le truppe alleate adiacenti con armatura infliggono +1 danno in mischia.",
+    "filename": "mastro_d_armi_di_ferro.jpg",
+    "prompt": "masterwork dark fantasy oil painting of master-at-arms weapon master in duel stance holding a rapier and parrying dagger, surrounded by sword racks, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "master-at-arms weapon master in duel stance holding a rapier and parrying dagger, surrounded by sword racks"
+  },
+  "Ariete da Breccia": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Sfondamento *(infligge danni massicci ad Altari e Muri nemici)*: 6 danni ad Altari e muri. Respinge i pezzi (+2 danni se urtano).",
+    "filename": "ariete_da_breccia.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive wheeled iron battering ram with a snarling ram head cap crashing into fortress gates, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive wheeled iron battering ram with a snarling ram head cap crashing into fortress gates"
+  },
+  "Ariete Spaccagranito": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Frattura: distruggendo un Altare crea una Voragine permanente impassabile.",
+    "filename": "ariete_spaccagranito.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy siege machine with iron drill smashing into ancient stone fortifications, dust and sparks flying, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy siege machine with iron drill smashing into ancient stone fortifications, dust and sparks flying"
+  },
+  "Balista Corazzata": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 3: tiro in linea retta senza contrattacco; infligge 4 danni a strutture.",
+    "filename": "balista_corazzata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of huge blackened steel siege ballista machine firing a massive glowing runic bolt across a stormy battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "huge blackened steel siege ballista machine firing a massive glowing runic bolt across a stormy battlefield"
+  },
+  "Carro di Trincea": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Copertura Mobile: le caselle retrostanti sono protette contro tiri a distanza.",
+    "filename": "carro_di_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of armored spiked war wagon with firing slits and iron wheels rolling through trenches, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "armored spiked war wagon with firing slits and iron wheels rolling through trenches"
+  },
+  "Titano della Porta": {
+    "faction": "Ferro",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Inespugnabile: immune a spinte e sortilegi diretti. Blocca il transito nemico attorno a sé.",
+    "filename": "titano_della_porta.jpg",
+    "prompt": "masterwork dark fantasy oil painting of monolithic armored iron giant warrior with executioner blade defending a towering gothic fortress gateway under red moon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "monolithic armored iron giant warrior with executioner blade defending a towering gothic fortress gateway under red moon"
+  },
+  "Comando di Trincea": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Comandante e alleati adiacenti ad Altari azzerano i danni a distanza per 1 round.",
+    "filename": "comando_di_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of medieval commander officer in ornate armor pointing sword forward across war map on battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "medieval commander officer in ornate armor pointing sword forward across war map on battlefield"
+  },
+  "Manto d'Ossidiana": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "2 alleati diventano immuni a spinte, trascinamenti e danni urto fino al prossimo turno.",
+    "filename": "manto_d_ossidiana.jpg",
+    "prompt": "masterwork dark fantasy oil painting of protective cloak woven from black volcanic glass shards glowing with dark defensive magic, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "protective cloak woven from black volcanic glass shards glowing with dark defensive magic"
+  },
+  "Formazione a Testuggine": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Alleati adiacenti tra loro ottengono +1 armatura; non possono muovere in questo turno.",
+    "filename": "formazione_a_testuggine.jpg",
+    "prompt": "masterwork dark fantasy oil painting of phalanx of armored knights interlocking large rectangular iron shields into a testudo tortoise shell, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "phalanx of armored knights interlocking large rectangular iron shields into a testudo tortoise shell"
+  },
+  "Carica d'Acciaio": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Un'unità con armatura muove di 1 casella extra a costo 0 Azioni e spinge ostacoli.",
+    "filename": "carica_d_acciaio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cavalry line of heavy iron knights charging in unison across foggy plains with lowered lances, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cavalry line of heavy iron knights charging in unison across foggy plains with lowered lances"
+  },
+  "Rinforzo dei Plinti": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Ripristina 3 PV a un Altare alleato o conferisce 3 PV temporanei a una struttura.",
+    "filename": "rinforzo_dei_plinti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy iron brackets and steel bolts reinforcing stone fortifications under siege, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy iron brackets and steel bolts reinforcing stone fortifications under siege"
+  },
+  "Sfondamento di Linea": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Il prossimo attacco alleato ignora coperture difensive e spinge indietro il difensore.",
+    "filename": "sfondamento_di_linea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy shock trooper breaking through an enemy line with a giant spiked shield bash, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy shock trooper breaking through an enemy line with a giant spiked shield bash"
+  },
+  "Frantumare la Corazza": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Rimuove permanentemente armature e scudi passivi da un nemico entro 3 passi.",
+    "filename": "frantumare_la_corazza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of warhammer smashing into steel breastplate, metal fragments shattering with kinetic force, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "warhammer smashing into steel breastplate, metal fragments shattering with kinetic force"
+  },
+  "Scudo d'Ossidiana": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Cura 3 PV al Comandante e conferisce Scudo Totale contro il prossimo colpo subito.",
+    "filename": "scudo_d_ossidiana.jpg",
+    "prompt": "masterwork dark fantasy oil painting of magical translucent black obsidian buckler shield deflecting a fiery magical blast, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "magical translucent black obsidian buckler shield deflecting a fiery magical blast"
+  },
+  "Interdizione di Bastione": {
+    "faction": "Ferro",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "I nemici non possono attraversare una specifica riga con movimenti lineari nel prossimo round.",
+    "filename": "interdizione_di_bastione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of magical barrier of floating iron spikes and steel chains blocking a castle corridor, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "magical barrier of floating iron spikes and steel chains blocking a castle corridor"
+  },
+  "Muro d'Acciaio": {
+    "faction": "Ferro",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: azzera completamente il danno di un attacco a distanza nemico.",
+    "filename": "muro_d_acciaio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of impenetrable defensive wall of stacked interlocking iron pavise shields in the mud, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "impenetrable defensive wall of stacked interlocking iron pavise shields in the mud"
+  },
+  "Ritorsione dello Scudo": {
+    "faction": "Ferro",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione su attacco mischia: riduce il danno di 2 e infligge 2 danni all'attaccante.",
+    "filename": "ritorsione_dello_scudo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of shield bash counterattack deflecting an enemy blade with blinding metallic sparks, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "shield bash counterattack deflecting an enemy blade with blinding metallic sparks"
+  },
+  "Sepolcro delle Ceneri Calde": {
+    "faction": "Ceneri",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Se distrutto, genera +2 Segnalini Sangue per te anziché zero.",
+    "filename": "sepolcro_delle_ceneri_calde.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ancient stone tomb sepulcher surrounded by glowing red ash, smoking coals and ember embers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ancient stone tomb sepulcher surrounded by glowing red ash, smoking coals and ember embers"
+  },
+  "Altare del Sepolcro": {
+    "faction": "Ceneri",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Quando un alleato muore adiacente a questo Altare, incassi +1 Sangue extra.",
+    "filename": "altare_del_sepolcro.jpg",
+    "prompt": "masterwork dark fantasy oil painting of decayed gothic crypt altar surrounded by human skulls, bone carvings and flickering black tallow candles, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "decayed gothic crypt altar surrounded by human skulls, bone carvings and flickering black tallow candles"
+  },
+  "Pira dell'Anima": {
+    "faction": "Ceneri",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Sacrificando volontariamente questa struttura ottieni 3 Sangue immediati.",
+    "filename": "pira_dell_anima.jpg",
+    "prompt": "masterwork dark fantasy oil painting of towering bonfire pyre of souls with ghostly blue and orange flames swirling into the dark night sky, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "towering bonfire pyre of souls with ghostly blue and orange flames swirling into the dark night sky"
+  },
+  "Cripta dei Condannati": {
+    "faction": "Ceneri",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Consente di schierare truppe a costo 1 Mana adiacenti ad essa.",
+    "filename": "cripta_dei_condannati.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dungeon crypt with rusted iron cages hanging from vaulted ceilings containing chained skeletons, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dungeon crypt with rusted iron cages hanging from vaulted ceilings containing chained skeletons"
+  },
+  "Focolare delle Braci Spente": {
+    "faction": "Ceneri",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Quando un'unità muore entro 2 caselle, infligge 1 danno al nemico più vicino.",
+    "filename": "focolare_delle_braci_spente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cold stone hearth covered in dead gray ash with a few dying orange embers in a ruined dungeon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cold stone hearth covered in dead gray ash with a few dying orange embers in a ruined dungeon"
+  },
+  "Guscio Esplosivo": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Detonazione: alla morte infligge 2 danni a tutte le 4 caselle ortogonali adiacenti.",
+    "filename": "guscio_esplosivo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cracked molten clay urn bomb leaking burning sulfur and sizzling black embers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cracked molten clay urn bomb leaking burning sulfur and sizzling black embers"
+  },
+  "Kamikaze di Braci": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Scoppio Frontale: alla morte infligge 3 danni alla casella esattamente frontale.",
+    "filename": "kamikaze_di_braci.jpg",
+    "prompt": "masterwork dark fantasy oil painting of crazed ash cultist charging forward while consumed by blazing magical flames and black smoke, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "crazed ash cultist charging forward while consumed by blazing magical flames and black smoke"
+  },
+  "Spirito Vagante": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* (Diagonale): entra, muove lungo le diagonali e attacca subito.",
+    "filename": "spirito_vagante.jpg",
+    "prompt": "masterwork dark fantasy oil painting of weeping translucent ghostly specter floating through misty graveyard headstones at night, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "weeping translucent ghostly specter floating through misty graveyard headstones at night"
+  },
+  "Cane delle Fosse": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Sciame: ottiene +1 ATT se attacca assieme a un altro Cane delle Fosse.",
+    "filename": "cane_delle_fosse.jpg",
+    "prompt": "masterwork dark fantasy oil painting of skinless monstrous war hound with exposed teeth and glowing red eyes in a muddy pit of bones, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "skinless monstrous war hound with exposed teeth and glowing red eyes in a muddy pit of bones"
+  },
+  "Carogna Rianimata": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Se distrutta da un attacco a distanza, non fornisce Sangue all'uccisore.",
+    "filename": "carogna_rianimata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of stitched together corpse zombie crawling out of shallow muddy grave under full moon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "stitched together corpse zombie crawling out of shallow muddy grave under full moon"
+  },
+  "Verme Sepolcrale": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Alla morte genera 1 Sangue extra per il controllore.",
+    "filename": "verme_sepolcrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant pale necrotic worm with rings of razor sharp teeth burrowing through human bones, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant pale necrotic worm with rings of razor sharp teeth burrowing through human bones"
+  },
+  "Ghoul Dissotterrato": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* & Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: salta ostacoli e attacca subito nel turno di ingresso.",
+    "filename": "ghoul_dissotterrato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of feral undead ghoul with glowing red eyes clawing out of mossy tomb in foggy ancient cemetery, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "feral undead ghoul with glowing red eyes clawing out of mossy tomb in foggy ancient cemetery"
+  },
+  "Ombra delle Fosse": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Imboscata: ottiene Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* se entra dove è morta un'unità in questo round.",
+    "filename": "ombra_delle_fosse.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hooded shadow wraith emerging silently from pitch black darkness with smokey wisps, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hooded shadow wraith emerging silently from pitch black darkness with smokey wisps"
+  },
+  "Banshee delle Ceneri": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2 diagonale: spara a 2 caselle diagonali ignorando armature fisiche.",
+    "filename": "banshee_delle_ceneri.jpg",
+    "prompt": "masterwork dark fantasy oil painting of screaming ghostly ash banshee with hollow glowing eyes and tattered spectral burial shroud, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "screaming ghostly ash banshee with hollow glowing eyes and tattered spectral burial shroud"
+  },
+  "Masticatore di Ossa": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "[1⚡]: distrugge un alleato con 1 PV per ripristinare interamente la propria salute.",
+    "filename": "masticatore_di_ossa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hulking undead brute beast crushing large bone skeletons in its jaws in dark catacombs, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hulking undead brute beast crushing large bone skeletons in its jaws in dark catacombs"
+  },
+  "Sacerdote del Rogo": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Quando lanci un sortilegio che spende Sangue, infligge 1 danno al Comandante nemico.",
+    "filename": "sacerdote_del_rogo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of fanatic pyre priest in burnt robes swinging a blazing chain censer filled with coals, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "fanatic pyre priest in burnt robes swinging a blazing chain censer filled with coals"
+  },
+  "Spettro Vorace": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Passo Etereo: attraversa unità amiche e nemiche durante il movimento.",
+    "filename": "spettro_vorace.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ravenous shadowy phantom spirit devouring floating blue wisps of life essence, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ravenous shadowy phantom spirit devouring floating blue wisps of life essence"
+  },
+  "Urlatore delle Catacombe": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gittata 2: quando colpisce un nemico, gli impedisce di contrattaccare per il turno.",
+    "filename": "urlatore_delle_catacombe.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tormented skeletal screamer with gaping dislocated jaw echoing in vaulted stone tomb, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tormented skeletal screamer with gaping dislocated jaw echoing in vaulted stone tomb"
+  },
+  "Flagellatore di Braci": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Spine di cenere: infligge 1 danno riflesso a chiunque lo colpisca in mischia.",
+    "filename": "flagellatore_di_braci.jpg",
+    "prompt": "masterwork dark fantasy oil painting of scarred religious zealot whipping himself with a glowing molten chain whip in ruined temple, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "scarred religious zealot whipping himself with a glowing molten chain whip in ruined temple"
+  },
+  "Rianimatore Sepolcrale": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "[1 Azione + 2 Sangue]: schiera un Guscio Esplosivo su una casella libera adiacente.",
+    "filename": "rianimatore_sepolcrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dark hooded necromancer raising glowing skeletal hands from grave dirt with necromantic magic, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dark hooded necromancer raising glowing skeletal hands from grave dirt with necromantic magic"
+  },
+  "Cavaliere del Sudario": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: ottiene +1 ATT se attacca bersagli che hanno già subito danni nel round.",
+    "filename": "cavaliere_del_sudario.jpg",
+    "prompt": "masterwork dark fantasy oil painting of death knight draped in tattered burial shroud riding a skeletal zombie warhorse, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "death knight draped in tattered burial shroud riding a skeletal zombie warhorse"
+  },
+  "Necromante Minore": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: se distrugge un pezzo nemico, incassi +1 Sangue addizionale.",
+    "filename": "necromante_minore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of apprentice dark wizard holding a grimoire inscribed with glowing crimson blood runes, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "apprentice dark wizard holding a grimoire inscribed with glowing crimson blood runes"
+  },
+  "Necro-Abominio": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Banchetto: recupera 2 PV ogni volta che distrugge un pezzo nemico in combattimento.",
+    "filename": "necro_abominio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hulking stitched flesh golem abomination with iron bolts and multiple decaying limbs, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hulking stitched flesh golem abomination with iron bolts and multiple decaying limbs"
+  },
+  "Colosso di Cadaveri": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Alla morte genera 2 Carogne Rianimate nelle caselle adiacenti libere.",
+    "filename": "colosso_di_cadaveri.jpg",
+    "prompt": "masterwork dark fantasy oil painting of towering necrotic colossus titan composed of thousands of fused skeletons and bones, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "towering necrotic colossus titan composed of thousands of fused skeletons and bones"
+  },
+  "Drago delle Fosse": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Soffio di Cenere: Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*; attacca a distanza 2 colpendo anche le caselle adiacenti al bersaglio.",
+    "filename": "drago_delle_fosse.jpg",
+    "prompt": "masterwork dark fantasy oil painting of skeletal zombie dragon perched on a mountain of skulls breathing black smoke and embers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "skeletal zombie dragon perched on a mountain of skulls breathing black smoke and embers"
+  },
+  "Banshee Regina": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 2 diagonale: sottrae 1 Sangue all'avversario ogni volta che danneggia un pezzo.",
+    "filename": "banshee_regina.jpg",
+    "prompt": "masterwork dark fantasy oil painting of spectral queen banshee wearing an ornate gothic crown floating above a foggy necropolis, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "spectral queen banshee wearing an ornate gothic crown floating above a foggy necropolis"
+  },
+  "Guerriero Eterno": {
+    "faction": "Ceneri",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "La prima volta che muore ritorna in gioco con 2 PV sulla casella di partenza.",
+    "filename": "guerriero_eterno.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cursed immortal skeleton knight in ancient rusted armor with glowing crimson eyes in socket, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cursed immortal skeleton knight in ancient rusted armor with glowing crimson eyes in socket"
+  },
+  "Offerta Funebre": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Sacrifica una tua truppa a costo 1 per incassare 3 Segnalini Sangue e pescare 1 carta.",
+    "filename": "offerta_funebre.jpg",
+    "prompt": "masterwork dark fantasy oil painting of funeral sacrifice altar with burning incense, wilted black roses and sacrificial dagger, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "funeral sacrifice altar with burning incense, wilted black roses and sacrificial dagger"
+  },
+  "Offerta d'Ossa": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Sacrifica una truppa per pescare 2 carte e incassare 2 Segnalini Sangue.",
+    "filename": "offerta_d_ossa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of pile of bleached human skulls and ribcages arranged in ritual circle on stone floor, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "pile of bleached human skulls and ribcages arranged in ritual circle on stone floor"
+  },
+  "Marea Sepolcrale": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Rianima 2 truppe a costo 1-2 dal Cimitero adiacenti al Comandante o ad Altari.",
+    "filename": "marea_sepolcrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of surge of ghostly spectral green and orange flames rolling across a ruined battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "surge of ghostly spectral green and orange flames rolling across a ruined battlefield"
+  },
+  "Esplosione Spettrale": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Fai detonare un tuo Guscio o Carogna infliggendo 3 danni ad area ortogonale.",
+    "filename": "esplosione_spettrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blast of explosive necrotic magic shattering stone walls with ghostly skull apparitions, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blast of explosive necrotic magic shattering stone walls with ghostly skull apparitions"
+  },
+  "Salasso di Massa": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Tutte le unità in campo con salute inferiore a 3 PV subiscono 1 danno immediato.",
+    "filename": "salasso_di_massa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of crimson tentacles of blood magic siphoning life energy from fallen soldiers into a glowing orb, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "crimson tentacles of blood magic siphoning life energy from fallen soldiers into a glowing orb"
+  },
+  "Patto della Pira": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Subisci 2 danni al Comandante per ottenere 3 Sangue e 1 Azione extra in questo turno.",
+    "filename": "patto_della_pira.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dark blood pact document sealed in melted wax and burning ember sigils, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dark blood pact document sealed in melted wax and burning ember sigils"
+  },
+  "Catene di Braci": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Immobilizza un pezzo nemico per 1 round; subisce 1 danno se tenta di attaccare.",
+    "filename": "catene_di_braci.jpg",
+    "prompt": "masterwork dark fantasy oil painting of red hot chains of forged embers wrapping and binding an armored enemy warrior, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "red hot chains of forged embers wrapping and binding an armored enemy warrior"
+  },
+  "Rianimazione Veloce": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Rimetti in gioco una truppa a costo 1 morta in questo round conferendole Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)*.",
+    "filename": "rianimazione_veloce.jpg",
+    "prompt": "masterwork dark fantasy oil painting of skeletal warrior bursting violently upward out of cracked cobblestones, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "skeletal warrior bursting violently upward out of cracked cobblestones"
+  },
+  "Festino Macabro": {
+    "faction": "Ceneri",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Distruggi tutti i tuoi pezzi a costo 1: cura il tuo Comandante di 3 PV per ciascuno.",
+    "filename": "festino_macabro.jpg",
+    "prompt": "masterwork dark fantasy oil painting of pack of ghouls feeding on fallen armor in misty cemetery ruins, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "pack of ghouls feeding on fallen armor in misty cemetery ruins"
+  },
+  "Scudo di Brace": {
+    "faction": "Ceneri",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: alla morte di un alleato, infligge 2 danni immediati all'uccisore.",
+    "filename": "scudo_di_brace.jpg",
+    "prompt": "masterwork dark fantasy oil painting of defensive barrier of spinning burning coals and hot embers deflecting arrows, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "defensive barrier of spinning burning coals and hot embers deflecting arrows"
+  },
+  "Riflesso di Carne": {
+    "faction": "Ceneri",
+    "type": "reaction",
+    "rarity": "R",
+    "desc": "Reazione: quando subisci danno, trasferisci 3 danni su una truppa nemica.",
+    "filename": "riflesso_di_carne.jpg",
+    "prompt": "masterwork dark fantasy oil painting of grotesque fleshy mirror double mimicking an attacker in dark stone dungeon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "grotesque fleshy mirror double mimicking an attacker in dark stone dungeon"
+  },
+  "Altare della Fornace Eterna": {
+    "faction": "Forgia",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Quando subisce danno senza cadere, infligge 1 danno a tutte le unità adiacenti.",
+    "filename": "altare_della_fornace_eterna.jpg",
+    "prompt": "masterwork dark fantasy oil painting of volcanic forge altar carved into red hot magma rock with streams of liquid lava, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "volcanic forge altar carved into red hot magma rock with streams of liquid lava"
+  },
+  "Fornace della Tempra Eterna": {
+    "faction": "Forgia",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Gli automi alleati che stazionano adiacenti all'Altare ottengono permanentemente +1 ATT.",
+    "filename": "fornace_della_tempra_eterna.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive industrial blast furnace with glowing orange fire and molten steel pouring out, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive industrial blast furnace with glowing orange fire and molten steel pouring out"
+  },
+  "Blocco di Scorie Incandescenti": {
+    "faction": "Forgia",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Può essere consumato come azione gratuita per ottenere 1 Mana immediato.",
+    "filename": "blocco_di_scorie_incandescenti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of monolithic cube of glowing molten slag radiating intense heat and smoke, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "monolithic cube of glowing molten slag radiating intense heat and smoke"
+  },
+  "Torre dei Fumi": {
+    "faction": "Forgia",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Fumo denso: le unità entro 1 casella non possono essere bersagliate a distanza.",
+    "filename": "torre_dei_fumi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tall gothic industrial smokestack tower belching black soot and copper fumes into orange sky, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tall gothic industrial smokestack tower belching black soot and copper fumes into orange sky"
+  },
+  "Incudine Ancestrale": {
+    "faction": "Forgia",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Se distrutta conferisce +2 ATT a tutti gli automi alleati sul campo.",
+    "filename": "incudine_ancestrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal ancient iron anvil covered in glowing dwarven runes with a heavy hammer beside it, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal ancient iron anvil covered in glowing dwarven runes with a heavy hammer beside it"
+  },
+  "Rottame Semovente": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Macerie: alla morte lascia un Blocco di Scorie (0 ATT / 2 PV) sulla casella.",
+    "filename": "rottame_semovente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of scrap metal automaton creature cobbled together from rusted cogs, chains and jagged iron plates, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "scrap metal automaton creature cobbled together from rusted cogs, chains and jagged iron plates"
+  },
+  "Costrutto di Scorie": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Recupero termico: lascia materiale di scarto per le abilità della Forgia.",
+    "filename": "costrutto_di_scorie.jpg",
+    "prompt": "masterwork dark fantasy oil painting of four-legged elemental construct made of cooling black volcanic rock and glowing orange magma, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "four-legged elemental construct made of cooling black volcanic rock and glowing orange magma"
+  },
+  "Ragno Meccanico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* (Omnidirezionale): muove in ogni direzione e attacca subito.",
+    "filename": "ragno_meccanico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of brass clockwork spider automaton with multi-lens glowing eyes and razor gear legs, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "brass clockwork spider automaton with multi-lens glowing eyes and razor gear legs"
+  },
+  "Servo di Bronzo": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Riparatore: ripristina 1 PV a un automa alleato adiacente a inizio turno.",
+    "filename": "servo_di_bronzo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of polished bronze servant automaton carrying a tray of glowing red coals in stone workshop, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "polished bronze servant automaton carrying a tray of glowing red coals in stone workshop"
+  },
+  "Puntone Semovente": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Presidio *(non compie attacchi attivi; contrattacca solo se ingaggiata in mischia)*: blocca linee; contrattacca con 2 ATT se caricato frontalmente.",
+    "filename": "puntone_semovente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy pneumatic piston leg automaton stomping down on iron foundry floor, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy pneumatic piston leg automaton stomping down on iron foundry floor"
+  },
+  "Minatore Meccanico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "[1⚡]: distrugge un muro adiacente per generare +1 Mana temporaneo.",
+    "filename": "minatore_meccanico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of clockwork mining automaton with spinning drill hands excavating glowing orange crystals, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "clockwork mining automaton with spinning drill hands excavating glowing orange crystals"
+  },
+  "Fonditore di Piastre": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "[1⚡]: infligge 2 danni a un Altare per donare +2 ATT / +1 PV a un alleato.",
+    "filename": "fonditore_di_piastre.jpg",
+    "prompt": "masterwork dark fantasy oil painting of furnace worker automaton pouring boiling orange molten metal into breastplate molds, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "furnace worker automaton pouring boiling orange molten metal into breastplate molds"
+  },
+  "Martellatore Meccanico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Battitura a caldo: quando attacca spinge il bersaglio (+2 danni se urta strutture).",
+    "filename": "martellatore_meccanico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of brass and iron automaton blacksmith swinging a giant glowing sledgehammer on an anvil, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "brass and iron automaton blacksmith swinging a giant glowing sledgehammer on an anvil"
+  },
+  "Automa Rivettato": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Armatura termica: riduce di -1 i danni subiti da attacchi fisici in mischia.",
+    "filename": "automa_rivettato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy riveted boiler plate iron soldier automaton with piston arms and iron heater shield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy riveted boiler plate iron soldier automaton with piston arms and iron heater shield"
+  },
+  "Balestriere a Vapore": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: spara a distanza 2 senza contrattacco; spinge il bersaglio di 1 casella.",
+    "filename": "balestriere_a_vapore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of steam-powered automaton archer with brass pressure gauges and mounted repeater crossbow, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "steam-powered automaton archer with brass pressure gauges and mounted repeater crossbow"
+  },
+  "Trivellatore di Rovina": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Penetrazione: ignora armature e riduzioni passive del difensore.",
+    "filename": "trivellatore_di_rovina.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive rotating mechanical drill head machine boring into burning subterranean rock, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive rotating mechanical drill head machine boring into burning subterranean rock"
+  },
+  "Centauro Meccanico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: salta ostacoli; ottiene +1 ATT se attacca nello stesso turno in cui muove.",
+    "filename": "centauro_meccanico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of steampunk centaur automaton, lower body of a brass clockwork horse, upper body iron knight, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "steampunk centaur automaton, lower body of a brass clockwork horse, upper body iron knight"
+  },
+  "Colatore di Ghisa": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: ricopre la casella colpita di metallo fuso (1 danno a chi vi sosta).",
+    "filename": "colatore_di_ghisa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy iron foundry automaton tilting a vat of boiling glowing liquid iron, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy iron foundry automaton tilting a vat of boiling glowing liquid iron"
+  },
+  "Automa Sentinella": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Riflette 1 danno da mischia verso l'attaccante ogni volta che incassa un colpo.",
+    "filename": "automa_sentinella.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tall brass clockwork sentry automaton with glowing monocle eye and spear arm standing guard, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tall brass clockwork sentry automaton with glowing monocle eye and spear arm standing guard"
+  },
+  "Demolitore Pneumatico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Infligge 5 danni contro muri, blocchi e Altari nemici.",
+    "filename": "demolitore_pneumatico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy mechanical demolisher automaton with giant pneumatic crusher fists smashing stone, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy mechanical demolisher automaton with giant pneumatic crusher fists smashing stone"
+  },
+  "Forgiatore di Scaglie": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "A inizio turno conferisce 1 Scudo temporaneo a un'unità amica adiacente.",
+    "filename": "forgiatore_di_scaglie.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blacksmith automaton welding glowing red dragon scales onto armor plate, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blacksmith automaton welding glowing red dragon scales onto armor plate"
+  },
+  "Saldatore di Rame": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Cura 2 PV a una struttura o automa alleato al costo di 1 Azione.",
+    "filename": "saldatore_di_rame.jpg",
+    "prompt": "masterwork dark fantasy oil painting of copper automaton with blazing welding torch emitting bright sparks and blue arc light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "copper automaton with blazing welding torch emitting bright sparks and blue arc light"
+  },
+  "Colosso di Scorie": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Devastazione: il danno letale inflitto in eccesso travolge il pezzo retrostante.",
+    "filename": "colosso_di_scorie.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant slag titan colossus rising from a lake of bubbling orange molten lava, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant slag titan colossus rising from a lake of bubbling orange molten lava"
+  },
+  "Fornace Semovente": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "[1⚡]: consuma un Blocco per conferire +1 ATT a tutte le truppe entro 2 caselle.",
+    "filename": "fornace_semovente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tank-like mobile iron furnace crawling on spiked caterpillar tracks with burning fire in its belly, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tank-like mobile iron furnace crawling on spiked caterpillar tracks with burning fire in its belly"
+  },
+  "Golem di Bronzo Antico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Inarrestabile: riduce tutti i danni subiti di 1. Immune a spinte e trascinamenti.",
+    "filename": "golem_di_bronzo_antico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of weathered ancient bronze colossus covered in greenish patina with a glowing furnace heart, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "weathered ancient bronze colossus covered in greenish patina with a glowing furnace heart"
+  },
+  "Cannone a Vapore": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 3: tiro d'assedio ad alto impatto. Se colpisce un Altare lo demolisce.",
+    "filename": "cannone_a_vapore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy steam-powered brass artillery cannon with copper pipes and steam clouds on iron carriage, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy steam-powered brass artillery cannon with copper pipes and steam clouds on iron carriage"
+  },
+  "Golia Meccanico": {
+    "faction": "Forgia",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Alla morte genera 2 Rottami Semoventi nelle caselle libere ortogonali.",
+    "filename": "golia_meccanico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal towering steam goliath titan standing in an underground industrial foundry, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal towering steam goliath titan standing in an underground industrial foundry"
+  },
+  "Fusione d'Emergenza": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Sacrifica un proprio Altare o Blocco per pescare 2 carte e infliggere 2 danni ad area.",
+    "filename": "fusione_d_emergenza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of emergency blast of boiling molten metal splashing over stone battlefield tiles, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "emergency blast of boiling molten metal splashing over stone battlefield tiles"
+  },
+  "Fonderia da Campo": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Converte un Muro in Blocco di Scorie e infligge 1 danno alle unità adiacenti.",
+    "filename": "fonderia_da_campo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of portable field blacksmith forge with bellows and glowing coal fire on battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "portable field blacksmith forge with bellows and glowing coal fire on battlefield"
+  },
+  "Ignizione Primordiale": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Trasforma un Altare in truppa semovente 4/5 mantenendo la produzione di Mana.",
+    "filename": "ignizione_primordiale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blazing spark igniting a massive blast of industrial fire and burning fuel, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blazing spark igniting a massive blast of industrial fire and burning fuel"
+  },
+  "Sovraccarico Termico": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Un automa ottiene +2 ATT per questo round, ma subisce 2 danni alla fine del turno.",
+    "filename": "sovraccarico_termico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of clockwork automaton glowing red hot with steam venting violently from its seams before explosion, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "clockwork automaton glowing red hot with steam venting violently from its seams before explosion"
+  },
+  "Riciclo Metalli": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Rimuovi un Blocco di Scorie per incassare immediatamente +2 Mana spendibili subito.",
+    "filename": "riciclo_metalli.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mechanical magnetic crane gathering heaps of scrap armor and broken swords, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mechanical magnetic crane gathering heaps of scrap armor and broken swords"
+  },
+  "Saldata d'Urgenza": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Ripristina 3 PV a un automa alleato o al Comandante.",
+    "filename": "saldata_d_urgenza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of sparks flying as molten metal welds a cracked iron breastplate back together, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "sparks flying as molten metal welds a cracked iron breastplate back together"
+  },
+  "Gettata di Ghisa": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Infligge 2 danni a un bersaglio e riduce il suo movimento a 0 per 1 round.",
+    "filename": "gettata_di_ghisa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of wave of liquid cast iron pouring over enemy defenses in a subterranean siege, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "wave of liquid cast iron pouring over enemy defenses in a subterranean siege"
+  },
+  "Forgiatura Istantanea": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Schiera immediatamente un automa a costo 1 o 2 dalla mano a costo 0 Azioni.",
+    "filename": "forgiatura_istantanea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of magical red hot sword being struck into shape on an anvil in a shower of sparks, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "magical red hot sword being struck into shape on an anvil in a shower of sparks"
+  },
+  "Tempra d'Acciaio": {
+    "faction": "Forgia",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Conferisce +1 armatura permanente a un automa alleato (max 2 per unità).",
+    "filename": "tempra_d_acciaio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of red hot glowing blade being plunged into a cooling water trough with rising steam, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "red hot glowing blade being plunged into a cooling water trough with rising steam"
+  },
+  "Raffreddamento Istantaneo": {
+    "faction": "Forgia",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: quando un Altare subisce danno letale, sopravvive a 1 PV diventando Blocco.",
+    "filename": "raffreddamento_istantaneo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hissing white steam cloud cooling molten metal into brittle black slag, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hissing white steam cloud cooling molten metal into brittle black slag"
+  },
+  "Detonazione di Scorie": {
+    "faction": "Forgia",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: fai esplodere un Blocco adiacente a un attaccante nemico infliggendogli 3 danni.",
+    "filename": "detonazione_di_scorie.jpg",
+    "prompt": "masterwork dark fantasy oil painting of violent explosion of fiery slag rock and shrapnel flying in all directions, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "violent explosion of fiery slag rock and shrapnel flying in all directions"
+  },
+  "Fugace Condotto Astrale": {
+    "faction": "Marea",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Gli attacchi a distanza nemici che transitano adiacenti all'Altare vengono deviati.",
+    "filename": "fugace_condotto_astrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of shimmering celestial water conduit portal swirling with cosmic star nebulae above the ocean, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "shimmering celestial water conduit portal swirling with cosmic star nebulae above the ocean"
+  },
+  "Altare del Vuoto Astrale": {
+    "faction": "Marea",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. I nemici non possono entrare nelle 4 caselle ortogonali adiacenti muovendo in diagonale.",
+    "filename": "altare_del_vuoto_astrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of floating dark obsidian altar in cosmic deep space surrounded by glowing stardust and cyan water, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "floating dark obsidian altar in cosmic deep space surrounded by glowing stardust and cyan water"
+  },
+  "Vortice Tellurico": {
+    "faction": "Marea",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. A fine turno trascina di 1 passo verso di sé il nemico più vicino entro 3 caselle.",
+    "filename": "vortice_tellurico.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive oceanic whirlpool spiraling down into a glowing blue abyss with stormy waves, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive oceanic whirlpool spiraling down into a glowing blue abyss with stormy waves"
+  },
+  "Prisma Stellare": {
+    "faction": "Marea",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Estende di +1 la gittata dei tiri a distanza delle unità amiche adiacenti.",
+    "filename": "prisma_stellare.jpg",
+    "prompt": "masterwork dark fantasy oil painting of floating star crystal prism refracting beams of cosmic turquoise and indigo light across sea water, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "floating star crystal prism refracting beams of cosmic turquoise and indigo light across sea water"
+  },
+  "Pozzo di Gravità": {
+    "faction": "Marea",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Le truppe nemiche che tentano di allontanarsi da esso pagano +1 Azione di movimento.",
+    "filename": "pozzo_di_gravita.jpg",
+    "prompt": "masterwork dark fantasy oil painting of deep sea gravity well vortex sucking ocean currents into a glowing black hole in the seabed, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "deep sea gravity well vortex sucking ocean currents into a glowing black hole in the seabed"
+  },
+  "Sonda di Singolarità": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Campo repulsivo: devia i nemici che entrano nelle caselle ortogonalmente adiacenti.",
+    "filename": "sonda_di_singolarita.jpg",
+    "prompt": "masterwork dark fantasy oil painting of floating spherical void probe drone with a glowing cyan optical eye and magnetic rings, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "floating spherical void probe drone with a glowing cyan optical eye and magnetic rings"
+  },
+  "Scivolatore Astrale": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Passo etereo: attraversa le caselle occupate da miniature alleate durante il movimento.",
+    "filename": "scivolatore_astrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of celestial manta ray creature gliding through cosmic night sky and starry ocean waters, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "celestial manta ray creature gliding through cosmic night sky and starry ocean waters"
+  },
+  "Vedetta di Nebulosa": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gittata 2 diagonale: tiro rapido senza contrattacco lungo diagonali libere.",
+    "filename": "vedetta_di_nebulosa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cloaked stargazer scout standing on sea cliffs gazing at a swirling purple and blue nebula, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cloaked stargazer scout standing on sea cliffs gazing at a swirling purple and blue nebula"
+  },
+  "Larva Eterea": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)*: scatta di 2 passi diagonali e attacca subito nel turno di ingresso.",
+    "filename": "larva_eterea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of bioluminescent glowing turquoise void larva with translucent tentacles floating in deep dark sea, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "bioluminescent glowing turquoise void larva with translucent tentacles floating in deep dark sea"
+  },
+  "Devia-Frecce Astrale": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Immune a danni a distanza; contrattacca solo a bersagli che la colpiscono in mischia.",
+    "filename": "devia_frecce_astrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of aquatic sorceress deflecting arrows with a swirling gravitational blue water barrier, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "aquatic sorceress deflecting arrows with a swirling gravitational blue water barrier"
+  },
+  "Riflesso di Marea": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Scambia di posizione con un alleato adiacente quando viene ingaggiato.",
+    "filename": "riflesso_di_marea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of liquid water mirror clone reflecting a starry night sky and cosmic constellations, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "liquid water mirror clone reflecting a starry night sky and cosmic constellations"
+  },
+  "Tessitore di Vortici": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2 diagonale: colpisce a distanza 2 e trascina il bersaglio di 1 casella verso di sé.",
+    "filename": "tessitore_di_vortici.jpg",
+    "prompt": "masterwork dark fantasy oil painting of eldritch sea sorcerer weaving spinning spirals of glowing turquoise water in dark ocean waves, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "eldritch sea sorcerer weaving spinning spirals of glowing turquoise water in dark ocean waves"
+  },
+  "Tessitore d'Ombre": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Tiro sfasante: se colpisce inverte la posizione del bersaglio con una casella libera.",
+    "filename": "tessitore_d_ombre.jpg",
+    "prompt": "masterwork dark fantasy oil painting of deep-sea void weaver creating dark matter webs in the deep ocean abyss, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "deep-sea void weaver creating dark matter webs in the deep ocean abyss"
+  },
+  "Corsaro delle Onde": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Spostamento rapido: può scattare fino a 2 caselle diagonali prima di colpire.",
+    "filename": "corsaro_delle_onde.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rugged pirate corsair with tricorn hat and glowing cutlass standing on storm-tossed ship, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rugged pirate corsair with tricorn hat and glowing cutlass standing on storm-tossed ship"
+  },
+  "Mistico di Vespera": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Ogni volta che trascina o sposta un nemico, gli infligge 1 danno da distorsione.",
+    "filename": "mistico_di_vespera.jpg",
+    "prompt": "masterwork dark fantasy oil painting of chanting oceanic cult mystic in flowing seaweed robes holding a nautilus shell staff, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "chanting oceanic cult mystic in flowing seaweed robes holding a nautilus shell staff"
+  },
+  "Sferzatore Gravitazionale": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Spinge indietro di 2 caselle qualsiasi bersaglio che colpisce a distanza.",
+    "filename": "sferzatore_gravitazionale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of eldritch aquatic beast with long barbed gravity tentacles lashing dark waters, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "eldritch aquatic beast with long barbed gravity tentacles lashing dark waters"
+  },
+  "Pungolatore Stellare": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: salta ostacoli; ignora riduzioni di danno e coperture.",
+    "filename": "pungolatore_stellare.jpg",
+    "prompt": "masterwork dark fantasy oil painting of deep-sea scorpion beast with iridescent shell and glowing stinger, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "deep-sea scorpion beast with iridescent shell and glowing stinger"
+  },
+  "Danzatore dei Flussi": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Schiva il primo attacco in mischia subito in ciascun round scambiandosi di casella.",
+    "filename": "danzatore_dei_flussi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of graceful sea nymph dancer performing an acrobatic leap over bioluminescent waves, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "graceful sea nymph dancer performing an acrobatic leap over bioluminescent waves"
+  },
+  "Arcanista di Flusso": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 3 diagonale: tira a lunga distanza lungo assi diagonali liberi senza contrattacco.",
+    "filename": "arcanista_di_flusso.jpg",
+    "prompt": "masterwork dark fantasy oil painting of void water mage channeling twin currents of turquoise magical energy, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "void water mage channeling twin currents of turquoise magical energy"
+  },
+  "Medusa del Vuoto": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Stordimento: chi la colpisce in mischia non può muovere nel suo turno successivo.",
+    "filename": "medusa_del_vuoto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant glowing purple and cyan void jellyfish drifting through deep cosmic space, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant glowing purple and cyan void jellyfish drifting through deep cosmic space"
+  },
+  "Nocchiero Celeste": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "[1⚡]: teletrasporta un alleato adiacente su una casella libera entro 2 passi.",
+    "filename": "nocchiero_celeste.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cloaked celestial ferryman steering a dark gondola across starry cosmic river, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cloaked celestial ferryman steering a dark gondola across starry cosmic river"
+  },
+  "Scudiero di Corallo": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Ottiene +1 armatura se posizionato su una casella adiacente a un Altare.",
+    "filename": "scudiero_di_corallo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of young warrior in living pink and turquoise coral plate armor with a shell shield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "young warrior in living pink and turquoise coral plate armor with a shell shield"
+  },
+  "Sentinella dell'Eclissi": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Freno: nemici che muovono adiacenti a lei spendono entrambe le loro 2 Azioni.",
+    "filename": "sentinella_dell_eclissi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of armored eclipse guardian with dark moon helm standing before black solar eclipse, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "armored eclipse guardian with dark moon helm standing before black solar eclipse"
+  },
+  "Catapulta a Trazione": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 4 diagonale: scaglia proiettili a distanza 4; raddoppia i danni contro Altari.",
+    "filename": "catapulta_a_trazione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hydraulic sea catapult firing coral boulders across a stormy ocean reef, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hydraulic sea catapult firing coral boulders across a stormy ocean reef"
+  },
+  "Kraken di Nebulosa": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Trascina tutti i nemici entro raggio 2 verso di sé quando sferra un attacco.",
+    "filename": "kraken_di_nebulosa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of monstrous cosmic star kraken with glowing starry tentacles wrapped around celestial rocks, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "monstrous cosmic star kraken with glowing starry tentacles wrapped around celestial rocks"
+  },
+  "Leviatano dei Vuoti": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Occupa 1 casella ma proietta aura d'impatto: nemici adiacenti pagano +1 Mana per agire.",
+    "filename": "leviatano_dei_vuoti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal black void sea serpent surfacing from the abyssal ocean trenches, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal black void sea serpent surfacing from the abyssal ocean trenches"
+  },
+  "Colosso d'Ossidiana Fluida": {
+    "faction": "Marea",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Immune a danni da collisione; si sposta di 1 casella gratis se colpito da sortilegi.",
+    "filename": "colosso_d_ossidiana_fluida.jpg",
+    "prompt": "masterwork dark fantasy oil painting of fluid molten black obsidian living colossus dripping dark liquid glass, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "fluid molten black obsidian living colossus dripping dark liquid glass"
+  },
+  "Singolarità Tascabile": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Trascina una truppa nemica di 2 caselle in linea retta verso il Comandante.",
+    "filename": "singolarita_tascabile.jpg",
+    "prompt": "masterwork dark fantasy oil painting of miniature black hole orb hovering between the palms of a cosmic mage with light bending, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "miniature black hole orb hovering between the palms of a cosmic mage with light bending"
+  },
+  "Pressione di Marea": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Trascina 2 unità nemiche qualsiasi di 1 casella verso l'asse centrale della scacchiera.",
+    "filename": "pressione_di_marea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of crushing oceanic pressure wave crushing stone ruins under heavy ocean depths, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "crushing oceanic pressure wave crushing stone ruins under heavy ocean depths"
+  },
+  "Deviazione Astrale": {
+    "faction": "Marea",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: quando un nemico dichiara una mossa verso di te, devia la destinazione di 1 asse.",
+    "filename": "deviazione_astrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cosmic portal bending an incoming magical projectile off course into a starry vortex, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cosmic portal bending an incoming magical projectile off course into a starry vortex"
+  },
+  "Collasso di Marea": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Nemici entro 2 passi da un proprio Altare subiscono 2 danni e vengono respinti.",
+    "filename": "collasso_di_marea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive tsunami tidal wave collapsing over a sunken temple under starry skies, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive tsunami tidal wave collapsing over a sunken temple under starry skies"
+  },
+  "Spostamento di Fase": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Scambia istantaneamente di posizione 2 miniature amiche sulla plancia.",
+    "filename": "spostamento_di_fase.jpg",
+    "prompt": "masterwork dark fantasy oil painting of warrior phasing into translucent blue stardust to dodge an attack, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "warrior phasing into translucent blue stardust to dodge an attack"
+  },
+  "Salto di Quanta": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Teletrasporta un'unità amica su una qualsiasi casella adiacente a un proprio Altare.",
+    "filename": "salto_di_quanta.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mage teleporting across space with a flash of cyan light and geometric energy lines, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mage teleporting across space with a flash of cyan light and geometric energy lines"
+  },
+  "Frattura Spazio-Temporale": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Rimuove dal gioco un'unità per 1 intero round; riappare al round dopo nella stessa casella.",
+    "filename": "frattura_spazio_temporale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cracked glass fracture in space revealing a starry cosmic void behind reality, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cracked glass fracture in space revealing a starry cosmic void behind reality"
+  },
+  "Ritorno all'Origine": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Rimanda una miniatura nemica non-Comandante sulla sua riga di partenza (riga 8).",
+    "filename": "ritorno_all_origine.jpg",
+    "prompt": "masterwork dark fantasy oil painting of time reversal spiral drawing dispersed water droplets back into a glowing orb, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "time reversal spiral drawing dispersed water droplets back into a glowing orb"
+  },
+  "Marea Crescente": {
+    "faction": "Marea",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Tutte le unità che muovono in diagonale ottengono +1 passo di movimento in questo round.",
+    "filename": "marea_crescente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of surging ocean tide rising rapidly against dark cliff rocks under full moon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "surging ocean tide rising rapidly against dark cliff rocks under full moon"
+  },
+  "Bolla di Vuoto": {
+    "faction": "Marea",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: annulla un attacco contro un alleato e lo sposta di 1 casella diagonale.",
+    "filename": "bolla_di_vuoto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of protective spherical forcefield of shimmering blue vacuum protecting a diver, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "protective spherical forcefield of shimmering blue vacuum protecting a diver"
+  },
+  "Barriera di Risonanza": {
+    "faction": "Marea",
+    "type": "reaction",
+    "rarity": "R",
+    "desc": "Reazione: respinge l'attaccante di 3 caselle in linea retta (+2 danni se urta ostacoli).",
+    "filename": "barriera_di_risonanza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rippling harmonic soundwave barrier deflecting waves of magical energy, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rippling harmonic soundwave barrier deflecting waves of magical energy"
+  },
+  "Monolito Giurato di Tassa": {
+    "faction": "Silenzio",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Sanzione: se distrutto dal nemico, l'avversario perde 1 Azione nel suo turno successivo.",
+    "filename": "monolito_giurato_di_tassa.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tall white marble obelisk bound in heavy polished gold chains standing in cathedral square, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tall white marble obelisk bound in heavy polished gold chains standing in cathedral square"
+  },
+  "Altare della Decima": {
+    "faction": "Silenzio",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Anatema: se distrutto dal nemico, l'avversario perde 2 Mana a turno per 2 round.",
+    "filename": "altare_della_decima.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ornate white stone altar with golden scales of justice and open ironbound tithe chests, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ornate white stone altar with golden scales of justice and open ironbound tithe chests"
+  },
+  "Sigillo di Marmo Bianco": {
+    "faction": "Silenzio",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Finché è integro, l'avversario non può lanciare più di 1 sortilegio a turno.",
+    "filename": "sigillo_di_marmo_bianco.jpg",
+    "prompt": "masterwork dark fantasy oil painting of circular white marble floor seal engraved with holy Latin scripture glowing with pale light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "circular white marble floor seal engraved with holy Latin scripture glowing with pale light"
+  },
+  "Pulpito della Regola": {
+    "faction": "Silenzio",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. I nemici che sostano entro 2 caselle da questo Altare non generano Sangue se muoiono.",
+    "filename": "pulpito_della_regola.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tall carved stone cathedral pulpit with hooded inquisitor preaching strict religious doctrine, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tall carved stone cathedral pulpit with hooded inquisitor preaching strict religious doctrine"
+  },
+  "Obelisco dell'Indulto": {
+    "faction": "Silenzio",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Se sacrificato, rimuove tutte le alterazioni e penalità dalle tue unità.",
+    "filename": "obelisco_dell_indulto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of slender holy marble obelisk inscribed with golden letters glowing with radiant sunlight, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "slender holy marble obelisk inscribed with golden letters glowing with radiant sunlight"
+  },
+  "Censore Minore": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Silenziatore: rimuove passive, armature e abilità speciali ai nemici adiacenti.",
+    "filename": "censore_minore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of austere young monk in white vestments reading a parchment ledger of church confessions, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "austere young monk in white vestments reading a parchment ledger of church confessions"
+  },
+  "Monaco del Voto": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Voto di fermezza: le unità nemiche adiacenti non possono ricevere aumenti di ATT o cure.",
+    "filename": "monaco_del_voto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of humble barefoot monk kneeling in prayer on cold stone flags with hands bound in rope, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "humble barefoot monk kneeling in prayer on cold stone flags with hands bound in rope"
+  },
+  "Novizio della Regola": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Contrattacca sempre a 2 ATT se il nemico attaccante possiede più di 2 Sangue.",
+    "filename": "novizio_della_regola.jpg",
+    "prompt": "masterwork dark fantasy oil painting of young monastery novice carrying a heavy ironbound theological tome through cloister arches, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "young monastery novice carrying a heavy ironbound theological tome through cloister arches"
+  },
+  "Scriba Inquisitore": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Quando muore fa scartare 1 carta casuale dalla mano dell'avversario.",
+    "filename": "scriba_inquisitore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blindfolded monk scribe in dark vestments copying sacred holy edicts with a golden quill, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blindfolded monk scribe in dark vestments copying sacred holy edicts with a golden quill"
+  },
+  "Sentinella Silente": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Presidio *(non compie attacchi attivi; contrattacca solo se ingaggiata in mischia)*: blocca linee; contrattacca con 2 ATT solo se caricata direttamente.",
+    "filename": "sentinella_silente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of masked silent knight standing frozen at cathedral doors with a polished halberd, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "masked silent knight standing frozen at cathedral doors with a polished halberd"
+  },
+  "Portatore del Canone": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gli alleati adiacenti non possono essere presi a bersaglio da magie nemiche a costo 1.",
+    "filename": "portatore_del_canone.jpg",
+    "prompt": "masterwork dark fantasy oil painting of monk bearing an ornate golden reliquary chest on wooden poles through torchlit cathedral, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "monk bearing an ornate golden reliquary chest on wooden poles through torchlit cathedral"
+  },
+  "Arbitro di Pegni": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Tassa di rappresaglia: se subisce danno sottrae 1 Sangue all'avversario.",
+    "filename": "arbitro_di_pegni.jpg",
+    "prompt": "masterwork dark fantasy oil painting of stern inquisitorial magistrate in black and gold robes holding a balance scale of justice, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "stern inquisitorial magistrate in black and gold robes holding a balance scale of justice"
+  },
+  "Inquisitore di Pegni": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Tassa di Sangue: quando contrattacca con successo in mischia ruba 1 Sangue al nemico.",
+    "filename": "inquisitore_di_pegni.jpg",
+    "prompt": "masterwork dark fantasy oil painting of severe inquisitor in leather coat and broad brim hat holding a silver rod of office, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "severe inquisitor in leather coat and broad brim hat holding a silver rod of office"
+  },
+  "Monaco Censore": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Le truppe nemiche adiacenti pagano +1 Azione per muoversi via dalla sua casella.",
+    "filename": "monaco_censore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of harsh inquisitor monk burning blasphemous parchment scrolls in a holy bronze brazier, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "harsh inquisitor monk burning blasphemous parchment scrolls in a holy bronze brazier"
+  },
+  "Custode delle Leggi": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Immune a sortilegi diretti; trasferisce la sua immunità alle strutture adiacenti.",
+    "filename": "custode_delle_leggi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ancient bearded archivist monk standing before towering cathedral library bookshelves, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ancient bearded archivist monk standing before towering cathedral library bookshelves"
+  },
+  "Giudice di Prima Istanza": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Infligge 4 danni a pezzi nemici che non hanno ancora contrattaccato in questo round.",
+    "filename": "giudice_di_prima_istanza.jpg",
+    "prompt": "masterwork dark fantasy oil painting of severe church judge in ornate robes seated on high marble bench striking stone gavel, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "severe church judge in ornate robes seated on high marble bench striking stone gavel"
+  },
+  "Epuratore di Mana": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: colpisce a distanza riducendo di 1 il Mana del nemico per il round successivo.",
+    "filename": "epuratore_di_mana.jpg",
+    "prompt": "masterwork dark fantasy oil painting of inquisitor mage hunter wielding glowing silver holy chains to nullify magical energy, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "inquisitor mage hunter wielding glowing silver holy chains to nullify magical energy"
+  },
+  "Penitente Incatenato": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Non può muoversi a meno che il controllore non spenda 1 Sangue oltre all'Azione.",
+    "filename": "penitente_incatenato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of flagellant penitent dragging heavy iron shackles and spiked chains along cobblestones, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "flagellant penitent dragging heavy iron shackles and spiked chains along cobblestones"
+  },
+  "Guardiano della Decima": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: atterra sottraendo 1 Sangue al giocatore avversario se adiacente a un nemico.",
+    "filename": "guardiano_della_decima.jpg",
+    "prompt": "masterwork dark fantasy oil painting of armored paladin in heavy white and gold plate armor guarding cathedral treasure vault, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "armored paladin in heavy white and gold plate armor guarding cathedral treasure vault"
+  },
+  "Paladino del Silenzio": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Armatura: -1 danno; non può essere scavalcato da movimenti a Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*.",
+    "filename": "paladino_del_silenzio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of imposing paladin in gold filigree armor with closed visor and greatsword in holy temple, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "imposing paladin in gold filigree armor with closed visor and greatsword in holy temple"
+  },
+  "Cerusico Giurato": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "[1⚡]: cura 2 PV al Comandante o a un'unità amica spendendo 1 Sangue.",
+    "filename": "cerusico_giurato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of plague doctor inquisitor wearing bird beak leather mask holding surgical holy tools, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "plague doctor inquisitor wearing bird beak leather mask holding surgical holy tools"
+  },
+  "Dogmatico di Ferro": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Scatta di 2 caselle ortogonali per colpire nemici che hanno accumulato Sangue.",
+    "filename": "dogmatico_di_ferro.jpg",
+    "prompt": "masterwork dark fantasy oil painting of fanatic inquisitor warrior with iron mask and heavy warhammer engraved with scripture, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "fanatic inquisitor warrior with iron mask and heavy warhammer engraved with scripture"
+  },
+  "Esecutore della Decima": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Sentenza: Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*. Infligge 5 danni se il bersaglio ha già agito nel turno.",
+    "filename": "esecutore_della_decima.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hooded executioner in black hood leaning on a massive executioner battle axe, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hooded executioner in black hood leaning on a massive executioner battle axe"
+  },
+  "Giustiziere Senza Volto": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Castigo puro: Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*; i suoi attacchi ignorano armature fisiche e coperture.",
+    "filename": "giustiziere_senza_volto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of faceless assassin inquisitor in smooth mirror silver mask holding twin silver daggers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "faceless assassin inquisitor in smooth mirror silver mask holding twin silver daggers"
+  },
+  "Archivista Supremo": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 2: blocca il lancio di sortilegi nemici entro 3 caselle attorno a sé.",
+    "filename": "archivista_supremo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of grand high archivist seated in massive scriptorium surrounded by floating holy scrolls, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "grand high archivist seated in massive scriptorium surrounded by floating holy scrolls"
+  },
+  "Colosso dell'Interdizione": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Tassa suprema: finché è in vita, l'avversario deve spendere 1 Mana extra per ogni attacco.",
+    "filename": "colosso_dell_interdizione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of monolithic carved marble and gold statue construct holding giant stone commandments, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "monolithic carved marble and gold statue construct holding giant stone commandments"
+  },
+  "Avatar del Giuramento": {
+    "faction": "Silenzio",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Se distrutto, sigilla tutte le abilità attive del pezzo uccisore per il resto del match.",
+    "filename": "avatar_del_giuramento.jpg",
+    "prompt": "masterwork dark fantasy oil painting of radiant divine angel manifestation in glowing gold armor with six wings of pure light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "radiant divine angel manifestation in glowing gold armor with six wings of pure light"
+  },
+  "Editto di Quarantena": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Sigilla un'area 2x2 per 1 round: nessuna unità può entrarvi o attaccare attraverso.",
+    "filename": "editto_di_quarantena.jpg",
+    "prompt": "masterwork dark fantasy oil painting of formal papal parchment edict with red wax seal nailed to weathered wooden city gates, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "formal papal parchment edict with red wax seal nailed to weathered wooden city gates"
+  },
+  "Editto di Confisca": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Sottrae 1 Mana dalla riserva iniziale dell'avversario nel suo turno successivo.",
+    "filename": "editto_di_confisca.jpg",
+    "prompt": "masterwork dark fantasy oil painting of inquisitorial soldiers seizing treasure chests from a noble chamber under official edict, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "inquisitorial soldiers seizing treasure chests from a noble chamber under official edict"
+  },
+  "Sigillo di Confisca": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Sottrae 2 Sangue al nemico (infligge 2 danni al Comandante se a secco).",
+    "filename": "sigillo_di_confisca.jpg",
+    "prompt": "masterwork dark fantasy oil painting of magical glowing golden wax seal stamping shut an iron lock on a dungeon door, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "magical glowing golden wax seal stamping shut an iron lock on a dungeon door"
+  },
+  "Interdizione di Legge": {
+    "faction": "Silenzio",
+    "type": "reaction",
+    "rarity": "R",
+    "desc": "Reazione: annulla e dissipa completamente un sortilegio nemico appena lanciato.",
+    "filename": "interdizione_di_legge.jpg",
+    "prompt": "masterwork dark fantasy oil painting of divine golden runes floating in air blocking an archway with blinding holy light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "divine golden runes floating in air blocking an archway with blinding holy light"
+  },
+  "Manto del Giudizio": {
+    "faction": "Silenzio",
+    "type": "reaction",
+    "rarity": "R",
+    "desc": "Reazione su attacco a Comandante: nega il danno e sottrae 1 Azione al turno nemico.",
+    "filename": "manto_del_giudizio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ceremonial heavy white cloak embroidered with golden eyes and scales of justice, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ceremonial heavy white cloak embroidered with golden eyes and scales of justice"
+  },
+  "Tassa Imperiale": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "L'avversario deve pagare 1 Sangue per ogni unità che muove nel suo prossimo turno.",
+    "filename": "tassa_imperiale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of stacks of gold coins being counted into an iron chest by a hooded church tax collector, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "stacks of gold coins being counted into an iron chest by a hooded church tax collector"
+  },
+  "Anatema del Silenzio": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Rimuove permanentemente il testo di abilità di un'unità nemica non-Comandante.",
+    "filename": "anatema_del_silenzio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of silencing magical curse placing a glowing golden gag over a sorcerer mouth, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "silencing magical curse placing a glowing golden gag over a sorcerer mouth"
+  },
+  "Confisca Forzata": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Distrugge un Altare nemico se l'avversario controlla più Altari di te.",
+    "filename": "confisca_forzata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of inquisitors confiscating magical artifacts and golden chalices in candlelit hall, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "inquisitors confiscating magical artifacts and golden chalices in candlelit hall"
+  },
+  "Sentenza Inappellabile": {
+    "faction": "Silenzio",
+    "type": "spell",
+    "rarity": "R",
+    "desc": "Distrugge istantaneamente una truppa nemica che ha sferrato un attacco in questo round.",
+    "filename": "sentenza_inappellabile.jpg",
+    "prompt": "masterwork dark fantasy oil painting of grand inquisitor pointing accusatory finger forward in condemnation, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "grand inquisitor pointing accusatory finger forward in condemnation"
+  },
+  "Veto Inquisitorio": {
+    "faction": "Silenzio",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: nega l'attivazione di un Rito d'Armi o abilità [1⚡] nemica.",
+    "filename": "veto_inquisitorio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of holy clerical symbol glowing blindingly to cancel an opponent spell, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "holy clerical symbol glowing blindingly to cancel an opponent spell"
+  },
+  "Giudizio Immediato": {
+    "faction": "Silenzio",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: quando un nemico muove adiacente al Comandante, subisce 2 danni immediati.",
+    "filename": "giudizio_immediato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ray of pure blinding white divine lightning striking down from cathedral skylight, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ray of pure blinding white divine lightning striking down from cathedral skylight"
+  },
+  "Altare": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana/turno. Struttura solida impassabile. Copertura: -1 danno fisico adiacenti.",
+    "filename": "altare.jpg",
+    "prompt": "masterwork dark fantasy oil painting of simple ancient cracked stone altar with weathered pagan carvings in wild grass, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "simple ancient cracked stone altar with weathered pagan carvings in wild grass"
+  },
+  "Vena Tettorica Instabile": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+2 Mana/turno! Fragile (4 PV): se distrutto infligge 2 danni al Comandante alleato.",
+    "filename": "vena_tettorica_instabile.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cracked volcanic earth with glowing veins of molten geothermal energy, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cracked volcanic earth with glowing veins of molten geothermal energy"
+  },
+  "Altare del Patto di Sangue": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+2 Mana/turno! Subisci 1 danno a inizio turno se incassi il secondo Mana.",
+    "filename": "altare_del_patto_di_sangue.jpg",
+    "prompt": "masterwork dark fantasy oil painting of gothic black obsidian altar drenched in glowing red blood runes, sacrificial skulls, dark crimson aura, eldritch candles, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "gothic black obsidian altar drenched in glowing red blood runes, sacrificial skulls, dark crimson aura, eldritch candles"
+  },
+  "Il Cuore della Griglia": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "M",
+    "desc": "Mitico: +2 Mana e +1 Sangue. Solo caselle centrali. Se sconfitto si converte al nemico!",
+    "filename": "il_cuore_della_griglia.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mythic glowing amber cosmic keystone hovering over ancient stone chessboard tiles with golden leylines, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mythic glowing amber cosmic keystone hovering over ancient stone chessboard tiles with golden leylines"
+  },
+  "Monolito dell'Eclissi Totale": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "M",
+    "desc": "+1 Mana. Tutti i sortilegi nemici costano +1 Mana addizionale finché è integro.",
+    "filename": "monolito_dell_eclissi_totale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of black obsidian monolith under a total solar eclipse with a blinding white corona ring, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "black obsidian monolith under a total solar eclipse with a blinding white corona ring"
+  },
+  "Monolito di Basalto": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "R",
+    "desc": "+1 Mana. Immune a sortilegi diretti nemici (non bersagliabile da Frantumare).",
+    "filename": "monolito_di_basalto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ancient hexagonal basalt pillar monolith standing in misty prehistoric highlands, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ancient hexagonal basalt pillar monolith standing in misty prehistoric highlands"
+  },
+  "Pilastro delle Terre Aride": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Fornisce copertura a 360 gradi alle unità amiche adiacenti.",
+    "filename": "pilastro_delle_terre_aride.jpg",
+    "prompt": "masterwork dark fantasy oil painting of weathered desert stone pillar obelisk standing in cracked dry arid canyon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "weathered desert stone pillar obelisk standing in cracked dry arid canyon"
+  },
+  "Sorgente Primordiale": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Rigenera 1 PV a inizio turno all'unità amica con meno salute adiacente.",
+    "filename": "sorgente_primordiale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of glowing primordial freshwater spring bubbling from mossy crystal rocks in ancient cavern, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "glowing primordial freshwater spring bubbling from mossy crystal rocks in ancient cavern"
+  },
+  "Altare dell'Assedio": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "U",
+    "desc": "+1 Mana. Le truppe con tiro a distanza adiacenti ottengono +1 danno contro Altari.",
+    "filename": "altare_dell_assedio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of wooden siege altar decorated with iron armor plates and flaming war torches, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "wooden siege altar decorated with iron armor plates and flaming war torches"
+  },
+  "Tomba Anonima": {
+    "faction": "Neutral",
+    "type": "altar",
+    "rarity": "C",
+    "desc": "+1 Mana. Genera 1 Segnalino Sangue per chiunque la demolisca per primo.",
+    "filename": "tomba_anonima.jpg",
+    "prompt": "masterwork dark fantasy oil painting of solitary unmarked stone grave with a rusted iron sword thrust into the dirt under weeping willow, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "solitary unmarked stone grave with a rusted iron sword thrust into the dirt under weeping willow"
+  },
+  "Recluta di Leva": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Fanteria economica per occupare le caselle chiave iniziali.",
+    "filename": "recluta_di_leva.jpg",
+    "prompt": "masterwork dark fantasy oil painting of peasant conscript recruit holding a wooden pitchfork and crude iron knife in muddy camp, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "peasant conscript recruit holding a wooden pitchfork and crude iron knife in muddy camp"
+  },
+  "Scudiero Rovinato": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Presidio *(non compie attacchi attivi; contrattacca solo se ingaggiata in mischia)*: non attacca attivamente; contrattacca solo se colpito.",
+    "filename": "scudiero_rovinato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of disgraced squire in tarnished rusted armor carrying a dented steel buckler, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "disgraced squire in tarnished rusted armor carrying a dented steel buckler"
+  },
+  "Ladro di Tombe": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Passo Diagonale: muove e attacca solo lungo le diagonali libere.",
+    "filename": "ladro_di_tombe.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tomb robber prying open a stone sarcophagus lid with an iron crowbar by lantern light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tomb robber prying open a stone sarcophagus lid with an iron crowbar by lantern light"
+  },
+  "Segugio Randagio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)*: muove fino a 2 caselle ortogonali e attacca subito.",
+    "filename": "segugio_randagio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of lean feral stray hound dog with scarred snout prowling muddy dark alleyway, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "lean feral stray hound dog with scarred snout prowling muddy dark alleyway"
+  },
+  "Sentinella delle Mura": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Presidio *(non compie attacchi attivi; contrattacca solo se ingaggiata in mischia)*: contrattacca a 2 ATT solo se ingaggiata in mischia.",
+    "filename": "sentinella_delle_mura.jpg",
+    "prompt": "masterwork dark fantasy oil painting of castle wall sentry in padded gambeson blowing an iron horn to sound the alarm, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "castle wall sentry in padded gambeson blowing an iron horn to sound the alarm"
+  },
+  "Schermagliatore Randagio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Unità multi-asse: muove di 1 casella in qualsiasi direzione.",
+    "filename": "schermagliatore_randagio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of light skirmisher soldier in boiled leather armor throwing a barbed javelin, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "light skirmisher soldier in boiled leather armor throwing a barbed javelin"
+  },
+  "Mastino da Guerra": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Cacciatore rapido: muove fino a 2 caselle con Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)*.",
+    "filename": "mastino_da_guerra.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ferocious armored war mastiff dog with spiked leather collar barking aggressively, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ferocious armored war mastiff dog with spiked leather collar barking aggressively"
+  },
+  "Tagliagole": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Colpo letale: ignora armature nel primo turno di ingaggio.",
+    "filename": "tagliagole.jpg",
+    "prompt": "masterwork dark fantasy oil painting of sinister cutthroat thief with bandaged face holding a curved serrated dagger in shadows, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "sinister cutthroat thief with bandaged face holding a curved serrated dagger in shadows"
+  },
+  "Disertore Reclutato": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Muove di 1 casella gratis all'inizio della partita.",
+    "filename": "disertore_reclutato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of runaway deserter soldier in ragged uniform hiding behind a wooden barrel with an axe, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "runaway deserter soldier in ragged uniform hiding behind a wooden barrel with an axe"
+  },
+  "Cacciatore di Ratti": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Ottiene +1 ATT se attacca unità con salute pari o inferiore a 2 PV.",
+    "filename": "cacciatore_di_ratti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of grimy sewer rat-catcher holding a wooden cage with glowing-eyed giant rats and a club, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "grimy sewer rat-catcher holding a wooden cage with glowing-eyed giant rats and a club"
+  },
+  "Strillone delle Strade": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Alla morte rivela le prime 2 carte del mazzo nemico.",
+    "filename": "strillone_delle_strade.jpg",
+    "prompt": "masterwork dark fantasy oil painting of scruffy medieval street urchin crier holding up news parchment in crowded square, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "scruffy medieval street urchin crier holding up news parchment in crowded square"
+  },
+  "Esploratore Cieco": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Muove solo in diagonale; ignora la debolezza da schieramento.",
+    "filename": "esploratore_cieco.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blindfolded scout ranger holding a gnarled walking staff listening intently in foggy forest, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blindfolded scout ranger holding a gnarled walking staff listening intently in foggy forest"
+  },
+  "Minatore Randagio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Infligge 3 danni contro strutture e barriere solide.",
+    "filename": "minatore_randagio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of sooty underground miner holding an iron pickaxe and smoky oil lantern in mine shaft, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "sooty underground miner holding an iron pickaxe and smoky oil lantern in mine shaft"
+  },
+  "Guerriero Tribale": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "+1 ATT durante il contrattacco se combatte adiacente a un alleato.",
+    "filename": "guerriero_tribale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tribal warrior in animal hides with bone necklace holding a stone-tipped spear, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tribal warrior in animal hides with bone necklace holding a stone-tipped spear"
+  },
+  "Cane da Pastore": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Può saltare sopra una pedina alleata durante il movimento.",
+    "filename": "cane_da_pastore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rugged shaggy shepherd dog guarding a mountain sheep flock against howling wolves, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rugged shaggy shepherd dog guarding a mountain sheep flock against howling wolves"
+  },
+  "Picchiere della Plebe": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)*: attacca a 2 caselle in linea retta senza contrattacco.",
+    "filename": "picchiere_della_plebe.jpg",
+    "prompt": "masterwork dark fantasy oil painting of angry peasant militia pikeman holding a makeshift spear with red ribbon, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "angry peasant militia pikeman holding a makeshift spear with red ribbon"
+  },
+  "Ragazzo di Trincea": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Può scambiare posizione con una struttura adiacente a costo 1 Azione.",
+    "filename": "ragazzo_di_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of young trench runner boy dodging explosions through a muddy trench carrying dispatch pouch, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "young trench runner boy dodging explosions through a muddy trench carrying dispatch pouch"
+  },
+  "Sentinella di Campagna": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Subisce -1 danno se posizionata nella propria metà campo.",
+    "filename": "sentinella_di_campagna.jpg",
+    "prompt": "masterwork dark fantasy oil painting of countryside watchman in woolen coat standing guard at wooden fence at sunrise, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "countryside watchman in woolen coat standing guard at wooden fence at sunrise"
+  },
+  "Mercenario a Giornata": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Costo economico ma non può contrattaccare se attaccato.",
+    "filename": "mercenario_a_giornata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hired day laborer mercenary leaning on a heavy club outside a tavern, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hired day laborer mercenary leaning on a heavy club outside a tavern"
+  },
+  "Guida delle Paludi": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Immune a Voragini e terreni dannosi sulla scacchiera.",
+    "filename": "guida_delle_paludi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of hooded swamp guide pushing a wooden punt boat through murky cypress marsh with a pole, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "hooded swamp guide pushing a wooden punt boat through murky cypress marsh with a pole"
+  },
+  "Mercenario Veterano": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "+1 ATT addizionale (3 ATT effettivi) durante il contrattacco.",
+    "filename": "mercenario_veterano.jpg",
+    "prompt": "masterwork dark fantasy oil painting of grizzled veteran mercenary smoking a clay pipe holding a scarred two-handed sword, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "grizzled veteran mercenary smoking a clay pipe holding a scarred two-handed sword"
+  },
+  "Giavellottiere Cieco": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gittata 2 ortogonale: attacca a 2 caselle senza subire contrattacco.",
+    "filename": "giavellottiere_cieco.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blind javelin thrower in linen bandages poised to hurl a barbed spear by sound, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blind javelin thrower in linen bandages poised to hurl a barbed spear by sound"
+  },
+  "Arciere Cieco": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gittata 2 ortogonale: tiro a distanza lungo assi liberi.",
+    "filename": "arciere_cieco.jpg",
+    "prompt": "masterwork dark fantasy oil painting of blind zen archer drawing an ancient yew bow with closed eyes in bamboo grove, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "blind zen archer drawing an ancient yew bow with closed eyes in bamboo grove"
+  },
+  "Esploratore delle Cripte": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: salta ostacoli, truppe e Altari come il cavallo.",
+    "filename": "esploratore_delle_cripte.jpg",
+    "prompt": "masterwork dark fantasy oil painting of tomb explorer creeping through a spiderwebbed stone ossuary with a bronze torch, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "tomb explorer creeping through a spiderwebbed stone ossuary with a bronze torch"
+  },
+  "Picchiere Mercenario": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)*: attacca a 2 caselle ortogonali senza contrattacco.",
+    "filename": "picchiere_mercenario.jpg",
+    "prompt": "masterwork dark fantasy oil painting of professional landsknecht mercenary pikeman in colorful slashed doublet holding long pike, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "professional landsknecht mercenary pikeman in colorful slashed doublet holding long pike"
+  },
+  "Esploratore a Cavallo": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo scacchistico a L: scavalca pezzi, ostacoli e Altari.",
+    "filename": "esploratore_a_cavallo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mounted cavalry scout on a lean horse looking through spyglass over hill ridge, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mounted cavalry scout on a lean horse looking through spyglass over hill ridge"
+  },
+  "Monaco Mendicante": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Elemosina: fa pescare 1 carta al controllore quando viene distrutto.",
+    "filename": "monaco_mendicante.jpg",
+    "prompt": "masterwork dark fantasy oil painting of beggar monk in patched brown burlap cowl holding a wooden begging bowl, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "beggar monk in patched brown burlap cowl holding a wooden begging bowl"
+  },
+  "Alchimista Dissidente": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Pozza tossica: alla morte avvelena la propria casella per 2 turni.",
+    "filename": "alchimista_dissidente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rebel alchemist in leather apron holding bubbling glass flask of volatile green liquid, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rebel alchemist in leather apron holding bubbling glass flask of volatile green liquid"
+  },
+  "Baluardo di Rovina": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Ancorato al suolo: immune a spinte, trascinamenti e danni da urto.",
+    "filename": "baluardo_di_rovina.jpg",
+    "prompt": "masterwork dark fantasy oil painting of crumbling barricade made of smashed statues and broken wooden beams under siege, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "crumbling barricade made of smashed statues and broken wooden beams under siege"
+  },
+  "Balestriere d'Élite": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Mira Fissa (Gittata 3): colpisce fino a 3 caselle ortogonali libere senza contrattacco.",
+    "filename": "balestriere_d_elite.jpg",
+    "prompt": "masterwork dark fantasy oil painting of elite royal crossbow sniper in gilded black armor with scope mounted on heavy crossbow, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "elite royal crossbow sniper in gilded black armor with scope mounted on heavy crossbow"
+  },
+  "Spadaccino Errante": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Duellante: infligge 4 danni se il bersaglio non ha alleati adiacenti.",
+    "filename": "spadaccino_errante.jpg",
+    "prompt": "masterwork dark fantasy oil painting of traveling master swordsman in dueling stance on muddy crossroads at sunrise, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "traveling master swordsman in dueling stance on muddy crossroads at sunrise"
+  },
+  "Lanciere a Cavallo": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Carica d'Allungo *(può colpire a 2 caselle in linea retta senza subire contrattacco)*: Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)* e Gittata ortogonale 2 senza contrattacco.",
+    "filename": "lanciere_a_cavallo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of horse lancer galloping with pennant spear couched in charge position, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "horse lancer galloping with pennant spear couched in charge position"
+  },
+  "Custode del Tempio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Baluardo mobile: alleati e Altari adiacenti subiscono -1 danno da attacchi.",
+    "filename": "custode_del_tempio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of temple guardian warrior in ceremonial bronze lamellar armor holding a ceremonial halberd, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "temple guardian warrior in ceremonial bronze lamellar armor holding a ceremonial halberd"
+  },
+  "Duellante di Rovina": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Maestro di Flanking *(infligge danni bonus se il bersaglio è ingaggiato anche da un altro alleato)*: +2 danni se attacca con Aggiramento Tattico.",
+    "filename": "duellante_di_rovina.jpg",
+    "prompt": "masterwork dark fantasy oil painting of arrogant duelist in slashed velvet doublet thrusting with an ornate steel rapier, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "arrogant duelist in slashed velvet doublet thrusting with an ornate steel rapier"
+  },
+  "Carrettiere da Trincea": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Scorta protetta: quando muove traina un alleato adiacente nella casella liberata.",
+    "filename": "carrettiere_da_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of burly mule cart driver whipping heavy oxen pulling a supply wagon through deep mud, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "burly mule cart driver whipping heavy oxen pulling a supply wagon through deep mud"
+  },
+  "Assassino di Tombe": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Colpo invisibile: se attacca in diagonale, il bersaglio non contrattacca mai.",
+    "filename": "assassino_di_tombe.jpg",
+    "prompt": "masterwork dark fantasy oil painting of catacomb assassin crouching atop an open stone coffin with twin curved daggers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "catacomb assassin crouching atop an open stone coffin with twin curved daggers"
+  },
+  "Automa Disertore": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Scudo arcano: annulla automaticamente il primo sortilegio nemico subito.",
+    "filename": "automa_disertore.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rogue clockwork automaton with broken control collar wandering free in overgrown forest, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rogue clockwork automaton with broken control collar wandering free in overgrown forest"
+  },
+  "Balestriere a Cavallo": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)* & Gittata 2: salta ostacoli e tira a distanza ortogonale.",
+    "filename": "balestriere_a_cavallo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mounted horse crossbowman firing a hand crossbow while galloping sideways, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mounted horse crossbowman firing a hand crossbow while galloping sideways"
+  },
+  "Medico di Guerra": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "[1⚡]: cura 2 PV a un alleato adiacente.",
+    "filename": "medico_di_guerra.jpg",
+    "prompt": "masterwork dark fantasy oil painting of battlefield field surgeon in bloodstained apron holding bone saw and bandages, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "battlefield field surgeon in bloodstained apron holding bone saw and bandages"
+  },
+  "Bracconiere": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Gittata 2: ottiene +1 ATT contro bestie o segugi.",
+    "filename": "bracconiere.jpg",
+    "prompt": "masterwork dark fantasy oil painting of stealthy forest poacher carrying a dead stag over shoulders with a silent hunting bow, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "stealthy forest poacher carrying a dead stag over shoulders with a silent hunting bow"
+  },
+  "Ufficiale di Ventura": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Le reclute e unità a costo 1 adiacenti ottengono +1 ATT.",
+    "filename": "ufficiale_di_ventura.jpg",
+    "prompt": "masterwork dark fantasy oil painting of condottiero mercenary captain in flamboyant feathered hat pointing marshals baton, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "condottiero mercenary captain in flamboyant feathered hat pointing marshals baton"
+  },
+  "Spadaccino con Stocco": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* (lineare): scatta di 2 caselle in linea retta per attaccare.",
+    "filename": "spadaccino_con_stocco.jpg",
+    "prompt": "masterwork dark fantasy oil painting of graceful swordsman in dueling stance extending a long narrow rapier blade, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "graceful swordsman in dueling stance extending a long narrow rapier blade"
+  },
+  "Tagliagole Esperto": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Infligge 5 danni se attacca alle spalle di un'unità già ingaggiata.",
+    "filename": "tagliagole_esperto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of master cutthroat assassin slipping behind an enemy guard with razor garrote wire, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "master cutthroat assassin slipping behind an enemy guard with razor garrote wire"
+  },
+  "Guardiano delle Porte": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Immobilizza per 1 turno il primo nemico che muove adiacente a lui.",
+    "filename": "guardiano_delle_porte.jpg",
+    "prompt": "masterwork dark fantasy oil painting of imposing stone fortress gatekeeper in heavy scale mail with giant iron ring of keys, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "imposing stone fortress gatekeeper in heavy scale mail with giant iron ring of keys"
+  },
+  "Cavaliere Solitario": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*: ottiene +1 ATT se non ha alleati entro 2 caselle.",
+    "filename": "cavaliere_solitario.jpg",
+    "prompt": "masterwork dark fantasy oil painting of lone knight in crestless rusted iron armor riding a weary horse across barren wasteland, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "lone knight in crestless rusted iron armor riding a weary horse across barren wasteland"
+  },
+  "Fanatico di Pietra": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Immune a veleni e Voragini; non può essere spinto.",
+    "filename": "fanatico_di_pietra.jpg",
+    "prompt": "masterwork dark fantasy oil painting of crazed religious cultist carrying a heavy carved stone idol on his bleeding back, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "crazed religious cultist carrying a heavy carved stone idol on his bleeding back"
+  },
+  "Mago di Trincea": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: il suo colpo infligge danno magico che ignora armature.",
+    "filename": "mago_di_trincea.jpg",
+    "prompt": "masterwork dark fantasy oil painting of battle mage in mud-stained trench coat casting electric sparks from iron gauntlets, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "battle mage in mud-stained trench coat casting electric sparks from iron gauntlets"
+  },
+  "Geniere Dissidente": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "[1⚡]: piazza una mina su una casella libera (2 danni a chi vi passa).",
+    "filename": "geniere_dissidente.jpg",
+    "prompt": "masterwork dark fantasy oil painting of rebel combat sapper planting barrels of black gunpowder under bridge arches with fuse, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "rebel combat sapper planting barrels of black gunpowder under bridge arches with fuse"
+  },
+  "Ladro di Bestiame": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Ruba 1 Sangue all'avversario se distrugge una bestia o segugio.",
+    "filename": "ladro_di_bestiame.jpg",
+    "prompt": "masterwork dark fantasy oil painting of night cattle rustler leading stolen armored oxen through mountain pass, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "night cattle rustler leading stolen armored oxen through mountain pass"
+  },
+  "Veterano Sfregiato": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Contrattacca sempre, anche se il colpo subito è letale.",
+    "filename": "veterano_sfregiato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavily scarred veteran gladiator with one blinded eye holding a jagged short sword, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavily scarred veteran gladiator with one blinded eye holding a jagged short sword"
+  },
+  "Schermagliatore con Rete": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 2: intrappola il bersaglio impedendogli di muoversi per 1 round.",
+    "filename": "schermagliatore_con_rete.jpg",
+    "prompt": "masterwork dark fantasy oil painting of gladiator retiary fighter holding a weighted barbed net and sharp trident, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "gladiator retiary fighter holding a weighted barbed net and sharp trident"
+  },
+  "Arciere Scelto": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 3 ortogonale libera senza subire contrattacco.",
+    "filename": "arciere_scelto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of master longbow marksman pulling a 150-pound warbow to his ear aiming at castle wall, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "master longbow marksman pulling a 150-pound warbow to his ear aiming at castle wall"
+  },
+  "Cavalcagrifi": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Slancio *(può muoversi e attaccare nello stesso turno in cui entra in gioco)* & Volo *(scavalca pedine e ostacoli)*: scavalca ostacoli muovendo di 2 passi diagonali.",
+    "filename": "cavalcagrifi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of griffin rider knight soaring through storm clouds on a majestic feathered griffin, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "griffin rider knight soaring through storm clouds on a majestic feathered griffin"
+  },
+  "Lottatore delle Fosse": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Spinge indietro di 1 casella qualsiasi bersaglio che colpisce in mischia.",
+    "filename": "lottatore_delle_fosse.jpg",
+    "prompt": "masterwork dark fantasy oil painting of muscular bare-knuckle pit brawler in iron spiked cestus gauntlets fighting in arena, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "muscular bare-knuckle pit brawler in iron spiked cestus gauntlets fighting in arena"
+  },
+  "Chierico Errante": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Quando muore cura 3 PV al Comandante alleato.",
+    "filename": "chierico_errante.jpg",
+    "prompt": "masterwork dark fantasy oil painting of traveling wandering cleric in holy robes curing a wounded soldier with warm golden light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "traveling wandering cleric in holy robes curing a wounded soldier with warm golden light"
+  },
+  "Golia di Rifiuti": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Frantumatore: danni raddoppiati (6 danni base) contro Altari e strutture.",
+    "filename": "golia_di_rifiuti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of towering junk golem monster cobbled together from discarded swords, wagon wheels and rusted shields, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "towering junk golem monster cobbled together from discarded swords, wagon wheels and rusted shields"
+  },
+  "Cavaliere Senz'Armi": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Fendente d'Urto: Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)*; infligge 1 danno ad area ai nemici all'atterraggio.",
+    "filename": "cavaliere_senz_armi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of unarmed disarmed knight grappling an opponent to the ground with armored fists, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "unarmed disarmed knight grappling an opponent to the ground with armored fists"
+  },
+  "Guardiano dell'Archivio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Tassa: nemici adiacenti pagano +1 Mana per attivare abilità con Azioni.",
+    "filename": "guardiano_dell_archivio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant stone gargoyle sentinel guarding an ancient gothic library entrance, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant stone gargoyle sentinel guarding an ancient gothic library entrance"
+  },
+  "Balista da Campo": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Gittata 3 ortogonale libera senza subire contrattacco difensivo.",
+    "filename": "balista_da_campo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mobile wooden field ballista on wheels operated by two soldiers on hillside, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mobile wooden field ballista on wheels operated by two soldiers on hillside"
+  },
+  "Veterano di Mille Assedi": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Contrattacco letale: infligge +2 ATT addizionali (5 ATT) in contrattacco.",
+    "filename": "veterano_di_mille_assedi.jpg",
+    "prompt": "masterwork dark fantasy oil painting of ancient siege veteran with peg leg inspecting a giant trebuchet throwing mechanism, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "ancient siege veteran with peg leg inspecting a giant trebuchet throwing mechanism"
+  },
+  "Juggernaut di Rifiuti": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Travolgere *(spinge indietro il difensore e occupa la sua casella)*: spinge indietro il pezzo colpito e occupa la sua casella.",
+    "filename": "juggernaut_di_rifiuti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive armored trash juggernaut behemoth rolling on crushing iron scrap rollers, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive armored trash juggernaut behemoth rolling on crushing iron scrap rollers"
+  },
+  "Colosso di Rame": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Monolito vivente: genera anche +1 Mana a inizio turno finché è in vita.",
+    "filename": "colosso_di_rame.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant polished copper colossus walking across glowing geothermal sulfur valley, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant polished copper colossus walking across glowing geothermal sulfur valley"
+  },
+  "Titano di Basalto": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "M",
+    "desc": "Inamovibile *(immune a spinte, urti e Voragini)*: demolisce muri al passaggio; immune a spinte e voragini.",
+    "filename": "titano_di_basalto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal walking cliff titan made of interlocking black basalt hexagonal rock pillars, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal walking cliff titan made of interlocking black basalt hexagonal rock pillars"
+  },
+  "Gigante delle Rocce": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Spazza via: quando colpisce in mischia danneggia anche le caselle ai fianchi.",
+    "filename": "gigante_delle_rocce.jpg",
+    "prompt": "masterwork dark fantasy oil painting of mountain stone giant hurling a massive granite boulder down onto enemy army, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "mountain stone giant hurling a massive granite boulder down onto enemy army"
+  },
+  "Mangiatore di Uomini": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "C",
+    "desc": "Forza bruta: attacca con 4 ATT ma subisce +1 danno da attacchi a distanza.",
+    "filename": "mangiatore_di_uomini.jpg",
+    "prompt": "masterwork dark fantasy oil painting of cannibal ogre brute in bone armor gnawing on an armored knight helmet in a cave, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "cannibal ogre brute in bone armor gnawing on an armored knight helmet in a cave"
+  },
+  "Catapulta a Molla": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Gittata 3: infligge 4 danni a strutture e barriere.",
+    "filename": "catapulta_a_molla.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy torsion spring catapult launching fiery pitch barrels into castle walls, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy torsion spring catapult launching fiery pitch barrels into castle walls"
+  },
+  "Behemoth Corazzato": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Armatura pesante: riduce di -1 ogni danno subito da qualsiasi fonte.",
+    "filename": "behemoth_corazzato.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive armored war beast creature covered in spiked iron plates and siege turrets, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive armored war beast creature covered in spiked iron plates and siege turrets"
+  },
+  "Rinoceronte d'Assedio": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "U",
+    "desc": "Carica: infligge +2 danni se muove di 2 caselle prima di attaccare.",
+    "filename": "rinoceronte_d_assedio.jpg",
+    "prompt": "masterwork dark fantasy oil painting of colossal armored war rhinoceros with a steel-capped horn smashing through wooden fortress gates, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "colossal armored war rhinoceros with a steel-capped horn smashing through wooden fortress gates"
+  },
+  "Manticora Selvatica": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Balzo a L *(muove e salta oltre pedine e ostacoli con traiettoria a L)* e spina velenosa a distanza 2 ortogonale senza contrattacco.",
+    "filename": "manticora_selvatica.jpg",
+    "prompt": "masterwork dark fantasy oil painting of wild mythological manticore monster with lion body, bat wings and stinging scorpion tail, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "wild mythological manticore monster with lion body, bat wings and stinging scorpion tail"
+  },
+  "Condottiero Senza Corona": {
+    "faction": "Neutral",
+    "type": "unit",
+    "rarity": "R",
+    "desc": "Tutti gli alleati entro 2 caselle ottengono +1 ATT.",
+    "filename": "condottiero_senza_corona.jpg",
+    "prompt": "masterwork dark fantasy oil painting of legendary mercenary warlord in majestic blackened armor looking over conquered kingdom, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "legendary mercenary warlord in majestic blackened armor looking over conquered kingdom"
+  },
+  "Frantumare la Pietra": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Distrugge istantaneamente 1 Altare o Muro nemico entro 4 caselle dal Comandante.",
+    "filename": "frantumare_la_pietra.jpg",
+    "prompt": "masterwork dark fantasy oil painting of heavy magical sledgehammer blow shattering an ancient stone monolith into rubble, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "heavy magical sledgehammer blow shattering an ancient stone monolith into rubble"
+  },
+  "Marcia Forzata": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Muove 1 truppa alleata di 1 casella ortogonale extra a costo 0 Azioni.",
+    "filename": "marcia_forzata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of exhausted column of medieval infantry marching through freezing rain and wind at night, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "exhausted column of medieval infantry marching through freezing rain and wind at night"
+  },
+  "Carica Sfondante": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Muove un'unità di 1 passo extra e le conferisce +1 ATT sul prossimo attacco.",
+    "filename": "carica_sfondante.jpg",
+    "prompt": "masterwork dark fantasy oil painting of devastating cavalry shock charge trampling through defensive spear wall, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "devastating cavalry shock charge trampling through defensive spear wall"
+  },
+  "Salasso Crudele": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "3 danni diretti a un'unità ferita o a costo <= 2 entro 3 caselle.",
+    "filename": "salasso_crudele.jpg",
+    "prompt": "masterwork dark fantasy oil painting of sinister bloodletting ritual with dark crimson magical leeches draining lifeforce, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "sinister bloodletting ritual with dark crimson magical leeches draining lifeforce"
+  },
+  "Barricata Improvvisata": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Evoca un Muro di Detriti solido (0 ATT / 3 PV) su una casella libera entro 3 passi.",
+    "filename": "barricata_improvvisata.jpg",
+    "prompt": "masterwork dark fantasy oil painting of improvised urban street barricade built of overturned carriages, furniture and barrels, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "improvised urban street barricade built of overturned carriages, furniture and barrels"
+  },
+  "Sguardo del Monolito": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Blocca completamente movimento e attacchi di un nemico fino al prossimo turno.",
+    "filename": "sguardo_del_monolito.jpg",
+    "prompt": "masterwork dark fantasy oil painting of giant glowing magical eye carved into a stone monolith projecting a scanning beam of red light, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "giant glowing magical eye carved into a stone monolith projecting a scanning beam of red light"
+  },
+  "Pozza di Sangue": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Incanta una casella: chiunque vi transiti conferisce 2 Sangue al controllore.",
+    "filename": "pozza_di_sangue.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dark crimson pool of blood on ancient stone floor with floating skulls and ripples, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dark crimson pool of blood on ancient stone floor with floating skulls and ripples"
+  },
+  "Genio del Geniere": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Ripristina 3 PV a un Altare o Muro alleato entro 3 passi dal Comandante.",
+    "filename": "genio_del_geniere.jpg",
+    "prompt": "masterwork dark fantasy oil painting of brilliant military engineer drafting complex fortress siege blueprints on glowing parchment, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "brilliant military engineer drafting complex fortress siege blueprints on glowing parchment"
+  },
+  "Rito di Comunione": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Pesca 2 carte (3 carte se il tuo Comandante ha meno di 10 PV rimasti).",
+    "filename": "rito_di_comunione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of circle of hooded cultists holding hands around glowing magical rune circle, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "circle of hooded cultists holding hands around glowing magical rune circle"
+  },
+  "Furia dei Relitti": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Danni diretti pari alle unità morte in questo round a una truppa entro 3 passi.",
+    "filename": "furia_dei_relitti.jpg",
+    "prompt": "masterwork dark fantasy oil painting of berserker charging through battlefield wielding a broken ship mast as a club, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "berserker charging through battlefield wielding a broken ship mast as a club"
+  },
+  "Spaccatura Terrestre": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Crea una Voragine permanente e impassabile su una casella libera entro 3 passi.",
+    "filename": "spaccatura_terrestre.jpg",
+    "prompt": "masterwork dark fantasy oil painting of massive earthquake fissure opening in the ground with dust and rocks tumbling, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "massive earthquake fissure opening in the ground with dust and rocks tumbling"
+  },
+  "Fendenti Incrociati": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Per questo turno, tutti gli attacchi con Flanking *(infligge danni bonus se il bersaglio è ingaggiato anche da un altro alleato)* infliggono +2 danni extra.",
+    "filename": "fendenti_incrociati.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dual wield swordsman executing an X-shaped cross slash with glowing twin blades, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dual wield swordsman executing an X-shaped cross slash with glowing twin blades"
+  },
+  "Giuramento Ancestrale": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "M",
+    "desc": "Pesca 3 carte dal Grimorio e rigenera 4 PV al tuo Comandante.",
+    "filename": "giuramento_ancestrale.jpg",
+    "prompt": "masterwork dark fantasy oil painting of knight kneeling touching blade to ancestral tombstone under storm clouds, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "knight kneeling touching blade to ancestral tombstone under storm clouds"
+  },
+  "Contro-Urto": {
+    "faction": "Neutral",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione su attacco mischia: riduce di 2 il danno e respinge l'attaccante (+2 danni urto).",
+    "filename": "contro_urto.jpg",
+    "prompt": "masterwork dark fantasy oil painting of shield deflect slamming an attacker backward with heavy kinetic shockwave, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "shield deflect slamming an attacker backward with heavy kinetic shockwave"
+  },
+  "Tagliola da Campo": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Piazza una trappola invisibile: il primo nemico che vi entra subisce 2 danni e si ferma.",
+    "filename": "tagliola_da_campo.jpg",
+    "prompt": "masterwork dark fantasy oil painting of large mechanical steel trap springing shut with forceful metal snap, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "large mechanical steel trap springing shut with forceful metal snap"
+  },
+  "Passo Falso": {
+    "faction": "Neutral",
+    "type": "reaction",
+    "rarity": "U",
+    "desc": "Reazione: quando un nemico dichiara una mossa, riduci il suo movimento a 0 per il round.",
+    "filename": "passo_falso.jpg",
+    "prompt": "masterwork dark fantasy oil painting of enemy soldier stumbling off balance as ground gives way beneath his boot, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "enemy soldier stumbling off balance as ground gives way beneath his boot"
+  },
+  "Rinvigorire": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Un'unità alleata che ha già agito in questo round può muovere di 1 casella extra.",
+    "filename": "rinvigorire.jpg",
+    "prompt": "masterwork dark fantasy oil painting of glowing golden healing light repairing wounds and revitalizing a tired warrior, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "glowing golden healing light repairing wounds and revitalizing a tired warrior"
+  },
+  "Saccheggio Rapido": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Se hai distrutto una struttura nemica in questo round, incassi +2 Mana immediati.",
+    "filename": "saccheggio_rapido.jpg",
+    "prompt": "masterwork dark fantasy oil painting of raider hastily gathering jewels and gold chalices into a leather sack, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "raider hastily gathering jewels and gold chalices into a leather sack"
+  },
+  "Nebbia di Guerra": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "U",
+    "desc": "Tutti gli attacchi a distanza sono impediti per 1 intero round di gioco.",
+    "filename": "nebbia_di_guerra.jpg",
+    "prompt": "masterwork dark fantasy oil painting of dense impenetrable mystical white fog rolling across empty battlefield, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "dense impenetrable mystical white fog rolling across empty battlefield"
+  },
+  "Provocazione": {
+    "faction": "Neutral",
+    "type": "spell",
+    "rarity": "C",
+    "desc": "Costringe una truppa nemica entro 2 caselle ad attaccare l'alleato bersaglio nel suo turno.",
+    "filename": "provocazione.jpg",
+    "prompt": "masterwork dark fantasy oil painting of armored warrior banging sword against iron shield taunting enemy to attack, highly detailed, dramatic atmospheric cinematic lighting, epic fantasy art",
+    "vivid_description": "armored warrior banging sword against iron shield taunting enemy to attack"
+  }
+}
