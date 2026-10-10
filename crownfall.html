@@ -2366,7 +2366,7 @@
 
     /* DECKBUILDER */
     #pane-deck { height: 100%; background: radial-gradient(circle at 40% 30%, #151926 0%, var(--bg-dark) 90%); overflow: hidden; }
-    .arena-filter-bar { height: 50px; background: #0d0f16; border-bottom: 1px solid var(--border-frame); display: flex; align-items: center; justify-content: space-between; padding: 0 16px; gap: 12px; flex-shrink: 0; }
+    .arena-filter-bar { min-height: 50px; height: auto; background: #0d0f16; border-bottom: 1px solid var(--border-frame); display: flex; align-items: center; justify-content: space-between; padding: 6px 16px; gap: 10px; flex-shrink: 0; flex-wrap: wrap; }
     .arena-filter-group { display: flex; align-items: center; gap: 6px; }
     .arena-search-input { background: var(--bg-dark); border: 1px solid var(--border-frame); color: #fff; padding: 6px 12px; border-radius: 14px; font-size: 0.8rem; width: 150px; outline: none; }
     .mana-pip-filter { width: 26px; height: 26px; border-radius: 50%; background: var(--bg-surface); border: 1px solid var(--border-frame); color: var(--text-main); font-size: 0.75rem; font-weight: bold; display: flex; align-items: center; justify-content: center; cursor: pointer; }
@@ -2419,67 +2419,181 @@
       box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 22px rgba(212, 175, 55, 0.5);
     }
 
-    /* Faction Card Rim Materials */
+    /* Faction Card Rim Materials & Distinct Color Identities */
     .cf-relic-card.faction-ferro, .mtg-card.faction-ferro {
       background: linear-gradient(175deg, #151c27 0%, #090c12 100%);
-      border-color: #3b4e6b;
+      border-color: #4a69bd !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(114, 144, 186, 0.25);
+    }
+    .cf-relic-card.faction-ferro .cf-relic-header, .mtg-card.faction-ferro .cf-relic-header {
+      background: linear-gradient(180deg, rgba(28, 48, 80, 0.96) 0%, rgba(13, 22, 38, 0.98) 100%);
+      border-top: 2px solid #54a0ff;
     }
     .cf-relic-card.faction-ferro:hover, .mtg-card.faction-ferro:hover {
-      border-color: #7290ba;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(114, 144, 186, 0.5);
+      border-color: #70a1ff !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 24px rgba(84, 160, 255, 0.55);
     }
 
     .cf-relic-card.faction-ceneri, .mtg-card.faction-ceneri {
-      background: linear-gradient(175deg, #220e0e 0%, #0b0404 100%);
-      border-color: #5c1f1f;
+      background: linear-gradient(175deg, #240e0e 0%, #0c0404 100%);
+      border-color: #c0392b !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(235, 77, 75, 0.25);
+    }
+    .cf-relic-card.faction-ceneri .cf-relic-header, .mtg-card.faction-ceneri .cf-relic-header {
+      background: linear-gradient(180deg, rgba(72, 20, 20, 0.96) 0%, rgba(28, 8, 8, 0.98) 100%);
+      border-top: 2px solid #ff6b6b;
     }
     .cf-relic-card.faction-ceneri:hover, .mtg-card.faction-ceneri:hover {
-      border-color: #d63031;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(214, 48, 49, 0.6);
+      border-color: #ff6b6b !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 24px rgba(255, 107, 107, 0.55);
     }
 
     .cf-relic-card.faction-marea, .mtg-card.faction-marea {
-      background: linear-gradient(175deg, #071722 0%, #02090e 100%);
-      border-color: #17485e;
+      background: linear-gradient(175deg, #071926 0%, #020a10 100%);
+      border-color: #0abde3 !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(0, 206, 201, 0.25);
+    }
+    .cf-relic-card.faction-marea .cf-relic-header, .mtg-card.faction-marea .cf-relic-header {
+      background: linear-gradient(180deg, rgba(10, 52, 72, 0.96) 0%, rgba(4, 22, 32, 0.98) 100%);
+      border-top: 2px solid #48dbfb;
     }
     .cf-relic-card.faction-marea:hover, .mtg-card.faction-marea:hover {
-      border-color: #00cec9;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(0, 206, 201, 0.6);
+      border-color: #48dbfb !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 24px rgba(72, 219, 251, 0.55);
     }
 
     .cf-relic-card.faction-silenzio, .mtg-card.faction-silenzio {
-      background: linear-gradient(175deg, #181610 0%, #080705 100%);
-      border-color: #4f472e;
+      background: linear-gradient(175deg, #1c1810 0%, #090805 100%);
+      border-color: #f1c40f !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(254, 211, 48, 0.25);
+    }
+    .cf-relic-card.faction-silenzio .cf-relic-header, .mtg-card.faction-silenzio .cf-relic-header {
+      background: linear-gradient(180deg, rgba(62, 52, 20, 0.96) 0%, rgba(26, 22, 8, 0.98) 100%);
+      border-top: 2px solid #fed330;
     }
     .cf-relic-card.faction-silenzio:hover, .mtg-card.faction-silenzio:hover {
-      border-color: #e5b958;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(229, 185, 88, 0.6);
+      border-color: #fed330 !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 24px rgba(254, 211, 48, 0.55);
     }
 
     .cf-relic-card.faction-forgia, .mtg-card.faction-forgia {
-      background: linear-gradient(175deg, #22130a 0%, #0c0502 100%);
-      border-color: #5c3011;
+      background: linear-gradient(175deg, #26140a 0%, #0e0602 100%);
+      border-color: #e67e22 !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(255, 159, 67, 0.25);
+    }
+    .cf-relic-card.faction-forgia .cf-relic-header, .mtg-card.faction-forgia .cf-relic-header {
+      background: linear-gradient(180deg, rgba(74, 36, 14, 0.96) 0%, rgba(30, 14, 5, 0.98) 100%);
+      border-top: 2px solid #ff9f43;
     }
     .cf-relic-card.faction-forgia:hover, .mtg-card.faction-forgia:hover {
-      border-color: #e67e22;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 22px rgba(230, 126, 34, 0.6);
+      border-color: #ff9f43 !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 24px rgba(255, 159, 67, 0.55);
     }
 
     .cf-relic-card.faction-neutral, .mtg-card.faction-neutral {
-      background: linear-gradient(175deg, #14151b 0%, #07080a 100%);
-      border-color: #383a48;
+      background: linear-gradient(175deg, #15171e 0%, #08090d 100%);
+      border-color: #636e72 !important;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.92), inset 0 0 0 1px rgba(164, 176, 190, 0.2);
+    }
+    .cf-relic-card.faction-neutral .cf-relic-header, .mtg-card.faction-neutral .cf-relic-header {
+      background: linear-gradient(180deg, rgba(38, 42, 52, 0.96) 0%, rgba(18, 20, 26, 0.98) 100%);
+      border-top: 2px solid #a4b0be;
     }
     .cf-relic-card.faction-neutral:hover, .mtg-card.faction-neutral:hover {
-      border-color: #9aa5b5;
-      box-shadow: 0 16px 36px rgba(0,0,0,0.96), 0 0 18px rgba(154, 165, 181, 0.45);
+      border-color: #a4b0be !important;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.96), 0 0 20px rgba(164, 176, 190, 0.45);
+    }
+
+    /* Faction Tag Badge in Type Banner */
+    .cf-card-faction-badge {
+      font-size: 0.52rem;
+      font-weight: 900;
+      padding: 1px 4px;
+      border-radius: 3px;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      flex-shrink: 0;
+    }
+    .cf-card-faction-badge.faction-ferro { background: rgba(74, 105, 189, 0.28); color: #70a1ff; border: 1px solid rgba(84, 160, 255, 0.5); }
+    .cf-card-faction-badge.faction-ceneri { background: rgba(192, 57, 43, 0.28); color: #ff6b6b; border: 1px solid rgba(255, 107, 107, 0.5); }
+    .cf-card-faction-badge.faction-forgia { background: rgba(230, 126, 34, 0.28); color: #ff9f43; border: 1px solid rgba(255, 159, 67, 0.5); }
+    .cf-card-faction-badge.faction-marea { background: rgba(10, 189, 227, 0.28); color: #48dbfb; border: 1px solid rgba(72, 219, 251, 0.5); }
+    .cf-card-faction-badge.faction-silenzio { background: rgba(241, 196, 15, 0.28); color: #fed330; border: 1px solid rgba(254, 211, 48, 0.5); }
+    .cf-card-faction-badge.faction-neutral { background: rgba(99, 110, 114, 0.28); color: #dfe4ea; border: 1px solid rgba(164, 176, 190, 0.4); }
+
+    /* Faction Pill Filter Buttons */
+    .faction-pill-btn {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-frame);
+      color: var(--text-muted);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.72rem;
+      cursor: pointer;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      transition: all 0.2s ease;
+    }
+    .faction-pill-btn:hover {
+      color: #fff;
+      border-color: rgba(255,255,255,0.3);
+    }
+    .faction-pill-btn.active {
+      color: #fff;
+    }
+    .faction-pill-btn#filter-faction-all.active {
+      background: #2b334a;
+      border-color: var(--gold-primary);
+      color: var(--gold-primary);
+    }
+    .faction-pill-btn.faction-pill-ferro.active {
+      background: rgba(74, 105, 189, 0.35);
+      border-color: #54a0ff;
+      color: #70a1ff;
+      box-shadow: 0 0 10px rgba(84, 160, 255, 0.4);
+    }
+    .faction-pill-btn.faction-pill-ceneri.active {
+      background: rgba(192, 57, 43, 0.35);
+      border-color: #ff6b6b;
+      color: #ff6b6b;
+      box-shadow: 0 0 10px rgba(255, 107, 107, 0.4);
+    }
+    .faction-pill-btn.faction-pill-forgia.active {
+      background: rgba(230, 126, 34, 0.35);
+      border-color: #ff9f43;
+      color: #ff9f43;
+      box-shadow: 0 0 10px rgba(255, 159, 67, 0.4);
+    }
+    .faction-pill-btn.faction-pill-marea.active {
+      background: rgba(10, 189, 227, 0.35);
+      border-color: #48dbfb;
+      color: #48dbfb;
+      box-shadow: 0 0 10px rgba(72, 219, 251, 0.4);
+    }
+    .faction-pill-btn.faction-pill-silenzio.active {
+      background: rgba(241, 196, 15, 0.35);
+      border-color: #fed330;
+      color: #fed330;
+      box-shadow: 0 0 10px rgba(254, 211, 48, 0.4);
+    }
+    .faction-pill-btn.faction-pill-neutral.active {
+      background: rgba(99, 110, 114, 0.35);
+      border-color: #dfe4ea;
+      color: #dfe4ea;
+      box-shadow: 0 0 10px rgba(223, 228, 234, 0.3);
     }
 
     /* Rarity Outer Aura */
     .cf-relic-card.rarity-common, .mtg-card.rarity-common { }
-    .cf-relic-card.rarity-uncommon, .mtg-card.rarity-uncommon { border-color: #00d2d3; box-shadow: 0 8px 24px rgba(0,0,0,0.88), 0 0 12px rgba(0, 210, 211, 0.3); }
-    .cf-relic-card.rarity-rare, .mtg-card.rarity-rare { border-color: #ffd32a; animation: relic-runic-pulse 4s infinite ease-in-out; }
-    .cf-relic-card.rarity-mythic, .mtg-card.rarity-mythic { border-color: #ff5e57; animation: relic-ember-glow 3.5s infinite ease-in-out; }
-    .cf-relic-card.rarity-legendary, .mtg-card.rarity-legendary { border-color: #ffa801; animation: relic-runic-pulse 3s infinite ease-in-out; }
+    .cf-relic-card.rarity-uncommon, .mtg-card.rarity-uncommon { box-shadow: 0 8px 24px rgba(0,0,0,0.88), 0 0 12px rgba(0, 210, 211, 0.35); }
+    .cf-relic-card.rarity-rare, .mtg-card.rarity-rare { box-shadow: 0 10px 30px rgba(0,0,0,0.92), 0 0 16px rgba(255, 211, 42, 0.45); animation: relic-runic-pulse 4s infinite ease-in-out; }
+    .cf-relic-card.rarity-mythic, .mtg-card.rarity-mythic { box-shadow: 0 12px 34px rgba(0,0,0,0.95), 0 0 20px rgba(255, 94, 87, 0.55); animation: relic-ember-glow 3.5s infinite ease-in-out; }
+    .cf-relic-card.rarity-legendary, .mtg-card.rarity-legendary { box-shadow: 0 12px 34px rgba(0,0,0,0.95), 0 0 20px rgba(255, 168, 1, 0.55); animation: relic-runic-pulse 3s infinite ease-in-out; }
 
     .cf-relic-card.locked, .mtg-card.locked { filter: grayscale(100%) opacity(0.35); cursor: not-allowed; }
     .cf-relic-card.locked::before, .mtg-card.locked::before {
@@ -7819,6 +7933,16 @@
           <div class="type-pill-btn set-pill-btn" id="filter-set-beta" onclick="setSetFilter('β')">Set β</div>
         </div>
 
+        <div class="arena-filter-group" id="arena-faction-filter-group" style="display:flex; gap:4px; flex-wrap:wrap;">
+          <div class="faction-pill-btn active" id="filter-faction-all" onclick="setFactionFilter('all')" title="Tutte le Fazioni">Tutte le Fazioni</div>
+          <div class="faction-pill-btn faction-pill-ferro" id="filter-faction-ferro" onclick="setFactionFilter('Ferro')" title="Bastione di Ferro">🛡️ Ferro</div>
+          <div class="faction-pill-btn faction-pill-ceneri" id="filter-faction-ceneri" onclick="setFactionFilter('Ceneri')" title="Ceneri del Giudizio">💀 Ceneri</div>
+          <div class="faction-pill-btn faction-pill-forgia" id="filter-faction-forgia" onclick="setFactionFilter('Forgia')" title="Forgia del Magma">🌋 Forgia</div>
+          <div class="faction-pill-btn faction-pill-marea" id="filter-faction-marea" onclick="setFactionFilter('Marea')" title="Marea Abissale">🌊 Marea</div>
+          <div class="faction-pill-btn faction-pill-silenzio" id="filter-faction-silenzio" onclick="setFactionFilter('Silenzio')" title="Ordine del Silenzio">⚖️ Silenzio</div>
+          <div class="faction-pill-btn faction-pill-neutral" id="filter-faction-neutral" onclick="setFactionFilter('Neutral')" title="Neutrale">⚔️ Neutrali</div>
+        </div>
+
         <div class="arena-filter-group">
           <select id="arena-deck-selector" onchange="switchDeck(this.value)" style="padding: 4px 8px; font-size: 0.75rem; background: var(--bg-dark); color: #fff; border: 1px solid var(--border-frame); border-radius: 4px;"></select>
           <button class="btn" style="padding: 4px 8px;" onclick="promptCreateDeck()">+ Nuovo</button>
@@ -7911,7 +8035,8 @@
           <div class="tray-cards-stack" id="tray-cards-stack"></div>
 
           <div class="tray-footer-actions">
-            <button class="btn btn-gold" style="padding: 6px; font-weight: 800;" onclick="autoCompleteDeck()" title="Riempi strategicamente il grimorio fino a 40 carte con carte conformi e sinergiche">✨ Autocompleta (40 Carte)</button>
+            <button class="btn btn-gold" style="padding: 6px; font-weight: 800;" onclick="autoCompleteDeck()" title="Costruisci o completa strategicamente il grimorio fino a 40 carte conformi e sinergiche">✨ Autocompleta (40 Carte)</button>
+            <button class="btn btn-tray-minus" style="padding: 6px 10px; font-weight: 700; border-radius: 4px; border: 1px solid var(--border-frame);" onclick="clearCurrentDeck()" title="Svuota tutte le carte dal grimorio">🗑️ Svuota</button>
             <button class="btn-arena-done" onclick="finishDeckBuilding()">SALVA MAZZO</button>
           </div>
         </aside>
@@ -9446,7 +9571,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if (archTitle) archTitle.textContent = isEn ? '🎯 Synergies & Archetypes' : '🎯 Sinergie & Archetipi';
 
       const btnAutoComplete = document.querySelector('.tray-footer-actions button.btn-gold');
-      if (btnAutoComplete) btnAutoComplete.textContent = isEn ? '✨ Auto-Complete (40 Cards)' : '✨ Autocompleta (40 Carte)';
+      if (btnAutoComplete) btnAutoComplete.textContent = isEn ? '✨ Auto-Build (40 Cards)' : '✨ Autocompleta (40 Carte)';
+      const btnClearDeck = document.querySelector('.tray-footer-actions button.btn-tray-minus');
+      if (btnClearDeck) btnClearDeck.textContent = isEn ? '🗑️ Clear' : '🗑️ Svuota';
       const btnSaveDeck = document.querySelector('.tray-footer-actions button.btn-arena-done');
       if (btnSaveDeck) btnSaveDeck.textContent = isEn ? 'SAVE DECK' : 'SALVA MAZZO';
 
@@ -10842,27 +10969,28 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       'Recluta di Leva', 'Recluta di Leva', 'Recluta di Leva', 'Recluta di Leva',
       'Scudiero Rovinato', 'Scudiero Rovinato', 'Scudiero Rovinato', 'Scudiero Rovinato',
       'Segugio Randagio', 'Segugio Randagio', 'Segugio Randagio', 'Segugio Randagio',
+      'Sentinella delle Mura', 'Sentinella delle Mura', 'Sentinella delle Mura', 'Sentinella delle Mura',
       'Mercenario Veterano', 'Mercenario Veterano', 'Mercenario Veterano', 'Mercenario Veterano',
-      'Giavellottiere Cieco', 'Giavellottiere Cieco', 'Giavellottiere Cieco',
-      'Esploratore delle Cripte', 'Esploratore delle Cripte', 'Esploratore delle Cripte',
-      'Frantumare la Pietra', 'Frantumare la Pietra',
-      'Marcia Forzata', 'Marcia Forzata'
+      'Giavellottiere Cieco', 'Giavellottiere Cieco', 'Giavellottiere Cieco', 'Giavellottiere Cieco',
+      'Esploratore delle Cripte', 'Esploratore delle Cripte', 'Esploratore delle Cripte', 'Esploratore delle Cripte',
+      'Frantumare la Pietra', 'Frantumare la Pietra', 'Frantumare la Pietra', 'Frantumare la Pietra',
+      'Marcia Forzata', 'Marcia Forzata', 'Marcia Forzata', 'Marcia Forzata'
     ];
 
     function ensureDeckStandardCards(deck) {
       if (!deck || !Array.isArray(deck.cards)) return [...defaultBaseDeck];
-      // Formato Standard: minimo 30 carte, massimo 40 carte
-      if (deck.cards.length >= 30 && deck.cards.length <= 40) return [...deck.cards];
-      if (deck.cards.length > 40) return deck.cards.slice(0, 40);
+      // Formato Standard: minimo 30 carte, massimo 40 carte (riempimento fino a 40)
+      if (deck.cards.length >= 40) return deck.cards.slice(0, 40);
       const cards = [...deck.cards];
       for (const c of defaultBaseDeck) {
-        if (cards.length >= 30) break;
+        if (cards.length >= 40) break;
         const count = cards.filter(x => x === c).length;
         if (count < 4) cards.push(c);
       }
       return cards;
     }
     const ensureDeck30Cards = ensureDeckStandardCards;
+    const ensureDeck40Cards = ensureDeckStandardCards;
 
     // --- UTILITY: SHUFFLE CASUALE UNIFORME (FISHER-YATES / KNUTH CON ENTROPIA CRITTOGRAFICA) ---
     function shuffleDeck(deck) {
@@ -10920,7 +11048,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     let authMode = 'login';
     let battleLogs = [];
     let battleState = null;
-    let deckFilters = { mana: 'all', type: 'all', set: 'all', search: '', mode: 'cards' };
+    let deckFilters = { mana: 'all', type: 'all', set: 'all', search: '', mode: 'cards', faction: 'all', scope: 'deck' };
 
     function translateLog(msg) {
       if (!msg || typeof msg !== 'string') return msg;
@@ -11079,7 +11207,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       state.collection = (state.collection && typeof state.collection === 'object') ? state.collection : {};
       state.decks = (state.decks && typeof state.decks === 'object') ? state.decks : {};
       state.activeDeckName = state.activeDeckName || 'Mazzo Base';
-      if (!state.decks['Mazzo Base'] || !Array.isArray(state.decks['Mazzo Base'].cards) || state.decks['Mazzo Base'].cards.length < 30) {
+      if (!state.decks['Mazzo Base'] || !Array.isArray(state.decks['Mazzo Base'].cards) || state.decks['Mazzo Base'].cards.length < 40) {
         state.decks['Mazzo Base'] = { commanderId: 'valeria', cards: [...defaultBaseDeck] };
       }
       Object.keys(CARDS_DB).forEach(id => {
@@ -11497,7 +11625,11 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       };
       const isComm = !!card.riteDesc;
       const typeStr = isComm ? (isEn ? 'CHAMPION' : 'CAMPIONE') : (typeLabels[card.type] || (card.type || '').toUpperCase());
-      document.getElementById('hcp-type-text').textContent = typeStr;
+      const fIconsHcp = { ferro: '🛡️', ceneri: '💀', forgia: '🌋', marea: '🌊', silenzio: '⚖️', neutral: '⚔️' };
+      const fNamesHcp = isEn ? { ferro: 'Iron', ceneri: 'Ashes', forgia: 'Forge', marea: 'Tide', silenzio: 'Silence', neutral: 'Neutral' } : { ferro: 'Ferro', ceneri: 'Ceneri', forgia: 'Forgia', marea: 'Marea', silenzio: 'Silenzio', neutral: 'Neutrale' };
+      const fIconHcp = fIconsHcp[faction] || '⚔️';
+      const fLabelHcp = fNamesHcp[faction] || faction;
+      document.getElementById('hcp-type-text').innerHTML = `<span class="cf-card-faction-badge faction-${faction}">${fIconHcp} ${fLabelHcp}</span> <span style="margin-left:4px;">${typeStr}</span>`;
       
       const rb = document.getElementById('hcp-rarity-badge');
       const r = card.rarity || 'common';
@@ -11616,6 +11748,29 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       const targetId = 'filter-set-' + (val === 'α' ? 'alpha' : (val === 'β' ? 'beta' : 'all'));
       const target = document.getElementById(targetId);
       if (target) target.classList.add('active');
+      renderDeckBuilder();
+    }
+
+    function setFactionFilter(val) {
+      deckFilters.faction = val;
+      if (val !== 'all') {
+        deckFilters.scope = 'all';
+      }
+      document.querySelectorAll('.faction-pill-btn').forEach(el => el.classList.remove('active'));
+      const targetId = 'filter-faction-' + val.toLowerCase();
+      const target = document.getElementById(targetId);
+      if (target) target.classList.add('active');
+      renderDeckBuilder();
+    }
+
+    function setCollectionScope(scope) {
+      deckFilters.scope = scope;
+      if (scope === 'deck') {
+        deckFilters.faction = 'all';
+        document.querySelectorAll('.faction-pill-btn').forEach(el => el.classList.remove('active'));
+        const target = document.getElementById('filter-faction-all');
+        if (target) target.classList.add('active');
+      }
       renderDeckBuilder();
     }
 
@@ -12534,22 +12689,40 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         const fName = factionNames[commFaction] || commFaction;
         const commName = getCardDisplayName(comm);
 
+        const isFullScope = (deckFilters.scope === 'all');
         document.getElementById('arena-step-banner').innerHTML = `
           <div style="display: flex; justify-content: space-between; align-items: center; width: 100%; flex-wrap: wrap; gap: 8px;">
             <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
               <span>${isEn ? 'Commander:' : 'Comandante:'} <strong>${commName}</strong> (${comm.glyph} ${isEn ? 'HP' : 'PV'}: ${comm.hp}, ${isEn ? 'ATK' : 'ATT'}: ${comm.att})</span>
               <span style="background: rgba(212, 175, 55, 0.15); border: 1px solid var(--border-gold); padding: 2px 8px; border-radius: 4px; font-size: 0.72rem; font-weight: 800; color: var(--gold-primary);">
-                ${isEn ? 'Faction:' : 'Fazione:'} ${fName.toUpperCase()} + ${isEn ? 'NEUTRAL ⚔️' : 'NEUTRALE ⚔️'}
+                ${isEn ? 'Deck Faction:' : 'Fazione Mazzo:'} ${fName.toUpperCase()} + ${isEn ? 'NEUTRAL ⚔️' : 'NEUTRALE ⚔️'}
+              </span>
+              <span style="font-size: 0.72rem; color: #a4b0be; margin-left: 4px;">
+                (${isFullScope ? (isEn ? '📖 Entire Collection Mode (290 Cards)' : '📖 Modalità Tutta la Collezione (290 Carte)') : (isEn ? '🛡️ Commander Deck Pool' : '🛡️ Vista Mazzo Legale')})
               </span>
             </div>
-            <button class="btn" style="padding: 3px 10px; font-size: 0.72rem; color: var(--gold-primary); border-color: var(--border-gold);" onclick="startCommanderSelectionMode()">${isEn ? '👑 Change Commander' : '👑 Cambia Comandante'}</button>
+            <div style="display: flex; align-items: center; gap: 6px; flex-wrap: wrap;">
+              <button class="btn ${!isFullScope ? 'btn-gold' : ''}" style="padding: 3px 10px; font-size: 0.72rem; font-weight: 700;" onclick="setCollectionScope('deck')">
+                ${isEn ? '🛡️ Commander Deck Pool' : '🛡️ Carte Mazzo Legali'}
+              </button>
+              <button class="btn ${isFullScope ? 'btn-gold' : ''}" style="padding: 3px 10px; font-size: 0.72rem; font-weight: 700;" onclick="setCollectionScope('all')">
+                ${isEn ? '📖 All Collection (290)' : '📖 Tutta la Collezione (290)'}
+              </button>
+              <button class="btn" style="padding: 3px 10px; font-size: 0.72rem; color: var(--gold-primary); border-color: var(--border-gold);" onclick="startCommanderSelectionMode()">
+                ${isEn ? '👑 Change Commander' : '👑 Cambia Comandante'}
+              </button>
+            </div>
           </div>
         `;
 
         Object.values(CARDS_DB).forEach(card => {
-          // FILTRO FAZIONE RIGIDO: mostra solo carte della Fazione del Comandante + carte Neutrali
-          const isLegalFaction = (card.faction === commFaction || card.faction === 'Neutral');
-          if (!isLegalFaction) return;
+          const cardFaction = card.faction || 'Neutral';
+          const isLegalFaction = (cardFaction === commFaction || cardFaction === 'Neutral');
+          if (deckFilters.faction && deckFilters.faction !== 'all') {
+            if (cardFaction !== deckFilters.faction) return;
+          } else if (deckFilters.scope === 'deck') {
+            if (!isLegalFaction) return;
+          }
 
           if (deckFilters.type !== 'all') {
             if (deckFilters.type === 'spell') {
@@ -12580,7 +12753,12 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
           if (isUnlocked) {
             cardEl.onclick = () => {
-              if (deck.cards.length >= 40) return showToast("Grimorio al completo (massimo 40 carte per lo Standard)!");
+              if (!isLegalFaction) {
+                const fMap = { Ferro: 'Bastione di Ferro 🛡️', Ceneri: 'Ceneri del Giudizio 💀', Forgia: 'Forgia del Magma 🌋', Marea: 'Marea Abissale 🌊', Silenzio: 'Ordine del Silenzio ⚖️' };
+                const fReq = fMap[card.faction] || card.faction;
+                return showToast(isEn ? `Faction Restricted: ${card.name} belongs to ${fReq}. Change Commander to add it to your deck!` : `Fazione Riservata: ${card.name} appartiene a ${fReq}. Cambia Comandante per inserirla nel Grimorio!`);
+              }
+              if (deck.cards.length >= 40) return showToast(isEn ? "Deck full (max 40 cards)!" : "Grimorio al completo (massimo 40 carte per lo Standard)!");
               if (currentCountInDeck >= 4) return showToast(`Limite 4x raggiunto per ${card.name}!`);
               deck.cards.push(card.id);
               renderDeckBuilder();
@@ -12598,14 +12776,23 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
             ? `<div class="mtg-pt-box">${card.att}/${card.hp}</div>`
             : (card.type === 'altar' ? `<div class="mtg-pt-box">${card.hp} ${isEn ? 'HP' : 'PV'}</div>` : '');
 
-          const cardFaction = (card.faction || 'neutral').toLowerCase();
-          cardEl.className = `cf-relic-card mtg-card faction-${cardFaction} rarity-${r} ${isUnlocked ? '' : 'locked'}`;
+          const cardFactionLower = (card.faction || 'neutral').toLowerCase();
+          const fIconsGrid = { ferro: '🛡️', ceneri: '💀', forgia: '🌋', marea: '🌊', silenzio: '⚖️', neutral: '⚔️' };
+          const fNamesGrid = isEn ? { ferro: 'Iron', ceneri: 'Ashes', forgia: 'Forge', marea: 'Tide', silenzio: 'Silence', neutral: 'Neutral' } : { ferro: 'Ferro', ceneri: 'Ceneri', forgia: 'Forgia', marea: 'Marea', silenzio: 'Silenzio', neutral: 'Neutrale' };
+          const fBadgeGrid = `<span class="cf-card-faction-badge faction-${cardFactionLower}">${fIconsGrid[cardFactionLower] || '⚔️'} ${fNamesGrid[cardFactionLower] || cardFactionLower}</span>`;
+          cardEl.className = `cf-relic-card mtg-card faction-${cardFactionLower} rarity-${r} ${isUnlocked ? '' : 'locked'}`;
           const maxOverlay = isMaxedOut ? '<div style="position:absolute;top:3px;right:4px;font-size:0.6rem;background:rgba(0,0,0,0.85);color:#ff7675;padding:1px 5px;border-radius:3px;z-index:4;border:1px solid #ff7675;font-weight:900;">4/4 MAX</div>' : '';
           const showHolo = ['rare', 'mythic', 'legendary'].includes(r);
           cardEl.innerHTML = `
             <div class="cf-relic-header mtg-card-header"><span class="cf-relic-title mtg-card-title" title="${displayName}">${displayName}</span>${getCardCostPipsHtml(card)}</div>
             ${renderCardArtHtml(card, { extraOverlay: maxOverlay })}
-            <div class="cf-relic-type-banner mtg-type-banner"><span>${typeLabel}</span><span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span></div>
+            <div class="cf-relic-type-banner mtg-type-banner">
+              <span style="display:flex; align-items:center; gap:4px; overflow:hidden;">
+                ${fBadgeGrid}
+                <span style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${typeLabel}</span>
+              </span>
+              <span class="rarity-badge ${r}">${isEn ? (RARITY_NAMES_EN[r] || RARITY_NAMES[r]) : RARITY_NAMES[r]}</span>
+            </div>
             <div class="cf-relic-rules mtg-text-box">
               ${getCardWatermarkSvg(card.faction)}
               <div>${formatCardDesc(displayDesc)}</div>
@@ -12639,8 +12826,11 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       if (hasIllegal) {
         count.textContent = isEn ? `${deck.cards.length}/40 (Illegal Faction!)` : `${deck.cards.length}/40 (Fazione Errata!)`;
         count.className = 'tray-card-counter invalid';
+      } else if (deck.cards.length === 40) {
+        count.textContent = isEn ? '40/40 (Complete)' : '40/40 (Completo)';
+        count.className = 'tray-card-counter valid';
       } else {
-        count.textContent = `${deck.cards.length}/40 (min 30)`;
+        count.textContent = `${deck.cards.length}/40`;
         count.className = `tray-card-counter ${isValid ? 'valid' : 'invalid'}`;
       }
       document.getElementById('tray-comm-name').textContent = `${comm.name} (${commFaction})`;
@@ -12770,6 +12960,18 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       });
     }
 
+    function clearCurrentDeck() {
+      const deck = userState.decks[userState.activeDeckName];
+      if (!deck || !Array.isArray(deck.cards) || deck.cards.length === 0) return;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+      if (confirm(isEn ? "Are you sure you want to clear all cards from this deck?" : "Sei sicuro di voler svuotare tutte le carte da questo grimorio?")) {
+        deck.cards = [];
+        renderDeckBuilder();
+        saveCloudState();
+        showToast(isEn ? "Deck cleared!" : "Grimorio svuotato!");
+      }
+    }
+
     function removeCard(id) {
       const deck = userState.decks[userState.activeDeckName];
       const idx = deck.cards.indexOf(id);
@@ -12781,15 +12983,38 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     }
 
 
-    function autoCompleteDeck() {
+    function autoCompleteDeck(forceRebuild = false) {
       const deck = userState.decks[userState.activeDeckName];
       if (!deck) return;
       const comm = COMMANDERS[deck.commanderId] || COMMANDERS['valeria'];
       const commFaction = comm ? comm.faction : 'Neutral';
       const targetCount = 40;
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
 
-      if (deck.cards.length >= targetCount) {
-        return showToast("Il grimorio ha già raggiunto le 40 carte massime consentite!");
+      if (deck.cards.length >= targetCount && !forceRebuild) {
+        const hasIllegal = deck.cards.some(id => {
+          const c = CARDS_DB[id];
+          return c && c.faction !== commFaction && c.faction !== 'Neutral';
+        });
+        if (!hasIllegal) {
+          const confirmRebuild = confirm(isEn 
+            ? `The deck already has ${deck.cards.length} cards! Do you want to rebuild it from scratch with 40 optimal synergistic cards for ${comm.name} (${commFaction})?`
+            : `Il grimorio ha già ${deck.cards.length} carte! Vuoi ricostruirlo da zero con 40 carte sinergiche per ${comm.name} (${commFaction})?`);
+          if (!confirmRebuild) return;
+          deck.cards = [];
+        } else {
+          deck.cards = deck.cards.filter(id => {
+            const c = CARDS_DB[id];
+            return c && (c.faction === commFaction || c.faction === 'Neutral');
+          });
+        }
+      } else if (forceRebuild) {
+        deck.cards = [];
+      } else {
+        deck.cards = deck.cards.filter(id => {
+          const c = CARDS_DB[id];
+          return c && (c.faction === commFaction || c.faction === 'Neutral');
+        });
       }
 
       const getAvailableCopies = (cardId) => {
@@ -12803,7 +13028,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       // Punteggio tattico per carta in base a comandante, fazione, rarità, statistiche ed archetipi
       const scoreCard = (card) => {
         let score = 10;
-        if (card.faction === commFaction) score += 15;
+        if (card.faction === commFaction) score += 18;
         else if (card.faction === 'Neutral') score += 5;
         else return -999;
 
@@ -12826,20 +13051,20 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
         if (commFaction === 'Ferro') {
           if (desc.includes('armatura') || desc.includes('presidio') || desc.includes('muro') || desc.includes('difesa') || desc.includes('copertura') || desc.includes('scudo')) score += 8;
-          if (card.type === 'altar' && (name.includes('ferro') || name.includes('fortezza') || name.includes('pietra'))) score += 12;
+          if (card.type === 'altar' && (name.includes('ferro') || name.includes('fortezza') || name.includes('pietra') || name.includes('granito'))) score += 12;
         } else if (commFaction === 'Ceneri') {
           if (desc.includes('sangue') || desc.includes('cimitero') || desc.includes('morte') || desc.includes('sacrifica') || desc.includes('spirito')) score += 8;
           if (card.bloodCost && card.bloodCost > 0) score += 5;
-          if (card.type === 'altar' && (name.includes('sangue') || name.includes('cenere') || name.includes('ossario'))) score += 12;
+          if (card.type === 'altar' && (name.includes('sangue') || name.includes('cenere') || name.includes('ossario') || name.includes('sepolcro'))) score += 12;
         } else if (commFaction === 'Marea') {
           if (desc.includes('spinta') || desc.includes('spinge') || desc.includes('urto') || desc.includes('trascin') || desc.includes('attira') || desc.includes('marea') || desc.includes('balzo')) score += 8;
-          if (card.type === 'altar' && (name.includes('marea') || name.includes('abissi') || name.includes('vortice'))) score += 12;
+          if (card.type === 'altar' && (name.includes('marea') || name.includes('abissi') || name.includes('vortice') || name.includes('condotto'))) score += 12;
         } else if (commFaction === 'Silenzio') {
           if (desc.includes('tassa') || desc.includes('silenzio') || desc.includes('confisca') || desc.includes('scudo') || desc.includes('legge') || desc.includes('blocca')) score += 8;
-          if (card.type === 'altar' && (name.includes('silenzio') || name.includes('legge') || name.includes('giudizio'))) score += 12;
+          if (card.type === 'altar' && (name.includes('silenzio') || name.includes('legge') || name.includes('giudizio') || name.includes('decima'))) score += 12;
         } else if (commFaction === 'Forgia') {
           if (desc.includes('automa') || desc.includes('forgia') || desc.includes('scoria') || desc.includes('metallo') || desc.includes('fuoco') || desc.includes('incendio')) score += 8;
-          if (card.type === 'altar' && (name.includes('forgia') || name.includes('magma') || name.includes('fiamma'))) score += 12;
+          if (card.type === 'altar' && (name.includes('forgia') || name.includes('magma') || name.includes('fiamma') || name.includes('fornace'))) score += 12;
         }
 
         return score;
@@ -12851,7 +13076,12 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         return getAvailableCopies(c.id) > 0;
       });
 
-      eligibleCards.sort((a, b) => scoreCard(b) - scoreCard(a));
+      // Ordina per preferenza fazione comandante e sinergie
+      eligibleCards.sort((a, b) => {
+        const aFav = (a.faction === commFaction ? 100 : 0);
+        const bFav = (b.faction === commFaction ? 100 : 0);
+        return (scoreCard(b) + bFav) - (scoreCard(a) + aFav);
+      });
 
       const getCounts = (cards) => {
         let altars = 0, units1 = 0, units2 = 0, units3Plus = 0, spells = 0;
@@ -12917,7 +13147,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       }
 
       // 6. Riempi le posizioni rimanenti fino a rigorosamente 40 carte
-      for (let maxCap of [2, 4]) {
+      for (let maxCap of [2, 3, 4]) {
         while (deck.cards.length < targetCount) {
           let added = false;
           for (const card of eligibleCards) {
@@ -12935,9 +13165,18 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         }
       }
 
+      // 7. Fallback finale assoluto: se il grimorio non ha ancora 40 carte, usa defaultBaseDeck fino a 40
+      if (deck.cards.length < targetCount) {
+        for (const c of defaultBaseDeck) {
+          if (deck.cards.length >= targetCount) break;
+          const count = deck.cards.filter(x => x === c).length;
+          if (count < 4) deck.cards.push(c);
+        }
+      }
+
       renderDeckBuilder();
       saveCloudState();
-      showToast(`✨ Grimorio completato professionalmente a 40 carte con sinergie ${commFaction}!`);
+      showToast(isEn ? `✨ Deck successfully auto-built to 40 cards with ${commFaction} synergies!` : `✨ Grimorio completato professionalmente a 40 carte con sinergie ${commFaction}!`);
     }
 
 
