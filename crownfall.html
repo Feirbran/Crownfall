@@ -35,11 +35,11 @@
       box-shadow: 0 0 10px rgba(212, 175, 55, 0.5);
     }
     :root {
-      --bg-dark: #0a0b10;
-      --bg-arena: #12141c;
-      --bg-card: #141620;
-      --bg-surface: #1d2130;
-      --border-frame: #3c425c;
+      --bg-dark: #07080d;
+      --bg-arena: #0f1118;
+      --bg-card: #131622;
+      --bg-surface: #1c202e;
+      --border-frame: #343b52;
       --border-gold: #c99b42;
       --gold-primary: #e5b958;
       --gold-glow: rgba(229, 185, 88, 0.35);
@@ -47,6 +47,17 @@
       --mana-cyan: #00e5ff;
       --text-main: #edf0f8;
       --text-muted: #8b93b0;
+
+      /* DARK FANTASY GOTHIC DESIGN SYSTEM TOKENS */
+      --obsidian-deep: #050609;
+      --obsidian-surface: #0e111a;
+      --gold-ancient: #d4af37;
+      --gold-radiant: #ffd700;
+      --blood-crimson: #c0392b;
+      --mana-cobalt: #0984e3;
+      --mana-amethyst: #9b59b6;
+      --mana-emerald: #2ecc71;
+      --shadow-gothic-card: 0 8px 26px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
 
       /* COLORI RARITA */
       --rarity-common: #a4b0be;
@@ -5854,6 +5865,102 @@
     .ttc-pill.unit strong { color: #9ec5fe; }
     .ttc-pill.spell strong { color: #d8b4fe; }
 
+    /* BARRA DI RIPARTIZIONE VISIVA DEL MAZZO */
+    .deck-ratio-bar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-top: 1px;
+    }
+    .deck-ratio-bar {
+      height: 7px;
+      background: rgba(8, 10, 18, 0.9);
+      border-radius: 4px;
+      overflow: hidden;
+      display: flex;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.8);
+    }
+    .drb-segment {
+      height: 100%;
+      transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .drb-segment.drb-units {
+      background: linear-gradient(90deg, #e74c3c, #f39c12);
+    }
+    .drb-segment.drb-altars {
+      background: linear-gradient(90deg, #00cec9, #0984e3);
+    }
+    .drb-segment.drb-spells {
+      background: linear-gradient(90deg, #9b59b6, #6c5ce7);
+    }
+    .drb-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.58rem;
+      color: #8b93b0;
+      font-weight: 700;
+      padding: 0 2px;
+    }
+    .drb-labels span {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+    }
+
+    /* CATEGORIE TRIPARTITE NEL MAZZO */
+    .tray-cat-section {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      margin-bottom: 6px;
+    }
+    .tray-cat-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, rgba(20, 24, 38, 0.95), rgba(12, 14, 22, 0.75));
+      border-left: 3px solid var(--gold-primary);
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.4);
+    }
+    .tray-cat-header.cat-units {
+      border-left-color: #e74c3c;
+      color: #ff7675;
+    }
+    .tray-cat-header.cat-altars {
+      border-left-color: #00cec9;
+      color: #81ecec;
+    }
+    .tray-cat-header.cat-spells {
+      border-left-color: #a29bfe;
+      color: #d8b4fe;
+    }
+    .tray-cat-count {
+      font-size: 0.64rem;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 8px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+    .tray-cat-empty {
+      font-size: 0.62rem;
+      color: #636e72;
+      font-style: italic;
+      padding: 4px 8px;
+      text-align: center;
+      background: rgba(0,0,0,0.15);
+      border-radius: 4px;
+      border: 1px dashed rgba(255,255,255,0.05);
+    }
+
     /* MANA CURVE MINI HISTOGRAM */
     .tray-mana-curve-wrap {
       background: #11141e;
@@ -6925,6 +7032,215 @@
       80% { transform: translate(3px, -1px); }
     }
 
+    /* TIPI SPECIALI FLOATING COMBAT TEXT */
+    .floating-combat-text.cemetery {
+      color: #2ecc71;
+      font-size: 1.35rem;
+      text-shadow: 0 0 16px rgba(46, 204, 113, 0.95), 0 0 25px #a8ff78;
+    }
+    .floating-combat-text.death {
+      color: #9b59b6;
+      font-size: 1.25rem;
+      text-shadow: 0 0 15px rgba(155, 89, 182, 0.95);
+    }
+
+    /* SLASH BLADE VISUAL FX */
+    .combat-slash-fx {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 998;
+      overflow: hidden;
+    }
+    .combat-slash-fx::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -20%;
+      width: 140%;
+      height: 4px;
+      background: linear-gradient(90deg, transparent 0%, #fff 40%, #ffd32a 60%, transparent 100%);
+      box-shadow: 0 0 14px #ff4757, 0 0 22px #ffd32a;
+      transform: translateY(-50%) rotate(-45deg) scaleX(0);
+      animation: slashSliceAnim 0.38s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+    }
+    .combat-slash-fx.flank-slash::before {
+      height: 6px;
+      background: linear-gradient(90deg, transparent 0%, #fff 30%, #ff4757 70%, transparent 100%);
+      box-shadow: 0 0 20px #ff4757, 0 0 35px #ff3838;
+      animation: slashSliceAnim 0.42s cubic-bezier(0.1, 0.9, 0.2, 1) forwards;
+    }
+    @keyframes slashSliceAnim {
+      0% {
+        transform: translateY(-50%) rotate(-45deg) scaleX(0);
+        opacity: 0;
+      }
+      30% {
+        transform: translateY(-50%) rotate(-45deg) scaleX(1.1);
+        opacity: 1;
+      }
+      80% {
+        transform: translateY(-50%) rotate(-45deg) scaleX(1.3);
+        opacity: 0.9;
+      }
+      100% {
+        transform: translateY(-50%) rotate(-45deg) scaleX(1.5);
+        opacity: 0;
+      }
+    }
+
+    /* FLANKING PINCER GLOW */
+    .flank-pincer-pulse {
+      animation: flankPulseAnim 0.75s ease-out forwards;
+    }
+    @keyframes flankPulseAnim {
+      0% {
+        box-shadow: 0 0 0 rgba(255, 71, 87, 0);
+        filter: brightness(1);
+      }
+      40% {
+        box-shadow: 0 0 25px #ff4757, inset 0 0 15px #ff4757;
+        filter: brightness(1.4);
+      }
+      100% {
+        box-shadow: 0 0 0 rgba(255, 71, 87, 0);
+        filter: brightness(1);
+      }
+    }
+
+    /* SUPREME RITE BURST */
+    .rite-aura-burst {
+      animation: riteAuraBurstAnim 1.2s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
+    }
+    @keyframes riteAuraBurstAnim {
+      0% {
+        box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+        transform: scale(1);
+      }
+      30% {
+        box-shadow: 0 0 35px #ffd32a, 0 0 60px rgba(212, 175, 55, 0.9), inset 0 0 25px #ffd32a;
+        transform: scale(1.15);
+      }
+      70% {
+        box-shadow: 0 0 20px rgba(212, 175, 55, 0.7);
+        transform: scale(1.05);
+      }
+      100% {
+        box-shadow: 0 0 0 rgba(212, 175, 55, 0);
+        transform: scale(1);
+      }
+    }
+
+    /* === TERRENI DINAMICI SULLA PLANCIA (DYNAMIC TERRAINS) === */
+    .terrain-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 4px;
+    }
+
+    /* 🪦 CIMITERO & TUMULO DI MORBIDA */
+    .terrain-overlay.terrain-cemetery {
+      background: radial-gradient(circle at 50% 50%, rgba(46, 204, 113, 0.22) 0%, rgba(20, 30, 25, 0.6) 75%, transparent 100%);
+      box-shadow: inset 0 0 16px rgba(46, 204, 113, 0.5);
+      border: 1px dashed rgba(46, 204, 113, 0.6);
+    }
+    .terrain-overlay.terrain-cemetery .terrain-icon {
+      font-size: 1.55rem;
+      filter: drop-shadow(0 0 8px #2ecc71) drop-shadow(0 0 16px #27ae60);
+      opacity: 0.9;
+      animation: cemeteryMistPulse 2.8s ease-in-out infinite alternate;
+    }
+    .terrain-overlay.terrain-cemetery::after {
+      content: '';
+      position: absolute;
+      bottom: -10%;
+      left: -10%;
+      width: 120%;
+      height: 50%;
+      background: radial-gradient(ellipse at bottom, rgba(46, 204, 113, 0.35) 0%, transparent 70%);
+      animation: spectralMistFlow 3.5s ease-in-out infinite alternate;
+      pointer-events: none;
+    }
+    @keyframes cemeteryMistPulse {
+      0% { transform: scale(0.92) translateY(1px); filter: drop-shadow(0 0 6px #2ecc71); }
+      100% { transform: scale(1.08) translateY(-2px); filter: drop-shadow(0 0 16px #a8ff78); }
+    }
+    @keyframes spectralMistFlow {
+      0% { opacity: 0.3; transform: translateX(-5%); }
+      100% { opacity: 0.8; transform: translateX(5%); }
+    }
+
+    /* 🕳️ VORAGINE & SPACCATURA TERRESTRE */
+    .terrain-overlay.terrain-chasm {
+      background: radial-gradient(circle at 50% 50%, #030408 30%, rgba(10, 10, 15, 0.95) 70%, transparent 100%);
+      box-shadow: inset 0 0 25px #000, 0 0 10px rgba(0, 0, 0, 0.9);
+      border: 1px solid rgba(80, 50, 40, 0.6);
+    }
+    .terrain-overlay.terrain-chasm .terrain-icon {
+      font-size: 1.6rem;
+      filter: drop-shadow(0 0 12px #000) drop-shadow(0 0 6px rgba(180, 60, 30, 0.4));
+      animation: chasmVoidDepth 3s ease-in-out infinite alternate;
+    }
+    @keyframes chasmVoidDepth {
+      0% { transform: scale(0.95); opacity: 0.75; }
+      100% { transform: scale(1.05); opacity: 1; }
+    }
+
+    /* 🌀 VORTICE TELLURICO / GRAVITAZIONALE (KAELEN & VESPERA) */
+    .terrain-overlay.terrain-vortex {
+      background: radial-gradient(circle at 50% 50%, rgba(0, 206, 201, 0.22) 0%, rgba(9, 132, 227, 0.15) 60%, transparent 100%);
+      box-shadow: inset 0 0 20px rgba(0, 206, 201, 0.45);
+    }
+    .terrain-overlay.terrain-vortex .terrain-icon {
+      font-size: 1.65rem;
+      filter: drop-shadow(0 0 12px #00cec9) drop-shadow(0 0 20px #0984e3);
+      animation: vortexSpin 2.6s linear infinite;
+    }
+    @keyframes vortexSpin {
+      0% { transform: rotate(0deg) scale(0.95); }
+      50% { transform: rotate(180deg) scale(1.08); }
+      100% { transform: rotate(360deg) scale(0.95); }
+    }
+
+    /* 🔥 POZZA DI MAGMA & BRACI ARDENTI */
+    .terrain-overlay.terrain-magma {
+      background: radial-gradient(circle at 50% 50%, rgba(235, 77, 75, 0.35) 0%, rgba(240, 147, 43, 0.2) 65%, transparent 100%);
+      box-shadow: inset 0 0 18px rgba(235, 77, 75, 0.6);
+      border: 1px dashed rgba(240, 147, 43, 0.6);
+    }
+    .terrain-overlay.terrain-magma .terrain-icon {
+      font-size: 1.55rem;
+      filter: drop-shadow(0 0 10px #eb4d4b) drop-shadow(0 0 18px #f0932b);
+      animation: magmaPulse 1.8s ease-in-out infinite alternate;
+    }
+    @keyframes magmaPulse {
+      0% { transform: scale(0.94); filter: drop-shadow(0 0 8px #eb4d4b); }
+      100% { transform: scale(1.1); filter: drop-shadow(0 0 20px #ffbe76); }
+    }
+
+    /* ⚜️ SUOLO CONSACRATO & LEYLINE RADIOSI */
+    .terrain-overlay.terrain-consecrated {
+      background: radial-gradient(circle at 50% 50%, rgba(212, 175, 55, 0.22) 0%, rgba(241, 196, 15, 0.12) 65%, transparent 100%);
+      box-shadow: inset 0 0 18px rgba(212, 175, 55, 0.5);
+    }
+    .terrain-overlay.terrain-consecrated .terrain-icon {
+      font-size: 1.45rem;
+      filter: drop-shadow(0 0 10px var(--gold-primary)) drop-shadow(0 0 16px rgba(255, 215, 0, 0.8));
+      animation: sacredGlow 2.5s ease-in-out infinite alternate;
+    }
+
     /* CARD PLAYED FLOATING BANNER (NON-BLOCKING) */
     .card-played-banner {
       position: absolute;
@@ -7199,6 +7515,15 @@
           <div class="form-field" id="field-username" style="display: none;">
             <label>Nome Condottiero</label>
             <input type="text" id="auth-username" placeholder="Inserisci username pubblico...">
+          </div>
+
+          <div class="form-field" id="field-alpha-key" style="display: none;">
+            <div style="display: flex; justify-content: space-between; align-items: center; width: 100%;">
+              <label style="margin: 0;">Chiave Closed Alpha 🔑</label>
+              <button type="button" class="btn" style="padding: 2px 8px; font-size: 0.62rem; color: var(--gold-primary); border-color: var(--border-gold);" onclick="fillDefaultAlphaKey()">Usa Chiave Test</button>
+            </div>
+            <input type="text" id="auth-alpha-key" placeholder="es. CROWN-ALPHA-FOUNDER" style="letter-spacing: 1px; text-transform: uppercase; font-family: 'Cinzel', monospace; font-weight: 700;">
+            <div style="font-size: 0.62rem; color: #8b93b0; margin-top: 2px;">Codice playtest obbligatorio per la Closed Alpha. Sblocca 500 🪙 bonus di benvenuto!</div>
           </div>
           <div class="form-field">
             <label>Email Sigillo</label>
@@ -9070,6 +9395,20 @@
               <span class="ttc-pill spell" title="Sortilegi e Reazioni nel Mazzo"><span class="ttc-icon">✨</span> <strong id="ttc-sortilegi-count">0</strong> Magie</span>
             </div>
 
+            <!-- Barra di Ripartizione Visiva del Mazzo -->
+            <div class="deck-ratio-bar-wrap" title="Ripartizione Mazzo: Rosso Miniature / Ciano Altari / Viola Magie">
+              <div class="deck-ratio-bar" id="deck-ratio-bar">
+                <div class="drb-segment drb-units" id="drb-units" style="width: 0%;"></div>
+                <div class="drb-segment drb-altars" id="drb-altars" style="width: 0%;"></div>
+                <div class="drb-segment drb-spells" id="drb-spells" style="width: 0%;"></div>
+              </div>
+              <div class="drb-labels" id="drb-labels">
+                <span id="drb-units-pct">⚔️ 0%</span>
+                <span id="drb-altars-pct">⛩️ 0%</span>
+                <span id="drb-spells-pct">✨ 0%</span>
+              </div>
+            </div>
+
             <!-- Curva di Mana -->
             <div class="tray-mana-curve-wrap">
               <div class="tmc-header">
@@ -9609,6 +9948,9 @@
           <button class="btn" id="btn-admin-tab-feedbacks" onclick="switchAdminMainTab('feedbacks')" style="font-size:0.80rem; padding:6px 14px; font-weight:700; background:#1a1e2e;">
             💬 Feedback Tester (<span id="admin-feedbacks-badge-count">0</span>)
           </button>
+          <button class="btn" id="btn-admin-tab-keys" onclick="switchAdminMainTab('keys')" style="font-size:0.80rem; padding:6px 14px; font-weight:700; background:#1a1e2e;">
+            🔑 Chiavi Closed Alpha (<span id="admin-keys-badge-count">0</span>)
+          </button>
         </div>
         <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
           <button class="btn" style="padding:5px 10px; font-size:0.74rem; border-color:var(--border-gold); color:var(--gold-primary);" onclick="showRLSFixModal()" title="Diagnostica Supabase e soluzione rapida Row-Level Security">🩺 Diagnostica RLS</button>
@@ -9706,6 +10048,47 @@
 
         <div class="match-history-list" id="match-history-list-container">
           <!-- Generato dinamicamente da renderMatchHistoryListForUser() -->
+        </div>
+      </div>
+
+      <!-- VISTA 4: CHIAVI CLOSED ALPHA PLAYTEST -->
+      <div id="admin-view-keys" style="display:none; padding:18px;">
+        <div style="background:var(--bg-surface); border:1px solid var(--border-gold); border-radius:6px; padding:14px; margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:10px;">
+            <div>
+              <h4 style="font-family:'Cinzel',serif; color:var(--gold-primary); font-size:0.95rem; margin-bottom:3px;">✨ GENERATORE CHIAVI CLOSED ALPHA</h4>
+              <p style="font-size:0.72rem; color:#8b93b0;">Crea nuovi codici di invito per tester con bonus in oro e tracciamento utilizzi.</p>
+            </div>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <select id="gen-key-count" style="padding:5px 8px; font-size:0.75rem; background:#121522; border:1px solid var(--border-frame); color:#fff; border-radius:4px;">
+                <option value="5">5 Codici</option>
+                <option value="10">10 Codici</option>
+                <option value="25">25 Codici</option>
+                <option value="50">50 Codici</option>
+              </select>
+              <select id="gen-key-uses" style="padding:5px 8px; font-size:0.75rem; background:#121522; border:1px solid var(--border-frame); color:#fff; border-radius:4px;">
+                <option value="1">1 Uso (Monouso)</option>
+                <option value="5">5 Usi</option>
+                <option value="10">10 Usi</option>
+                <option value="-1">Illimitato</option>
+              </select>
+              <select id="gen-key-gold" style="padding:5px 8px; font-size:0.75rem; background:#121522; border:1px solid var(--border-frame); color:#fff; border-radius:4px;">
+                <option value="500">500 🪙 Bonus</option>
+                <option value="750">750 🪙 Bonus</option>
+                <option value="1000">1000 🪙 Bonus</option>
+              </select>
+              <button class="btn btn-gold" style="padding:6px 14px; font-weight:800; font-size:0.75rem;" onclick="generateBatchAlphaKeys()">✨ Genera Batch</button>
+              <button class="btn" style="padding:6px 12px; font-size:0.75rem; border-color:var(--border-frame);" onclick="exportAlphaKeysJson()">📋 Esporta JSON</button>
+            </div>
+          </div>
+        </div>
+
+        <div style="background:#141724; border:1px solid var(--border-frame); border-radius:6px; overflow:hidden;">
+          <div style="padding:10px 14px; background:#10131e; border-bottom:1px solid var(--border-frame); display:flex; justify-content:space-between; align-items:center;">
+            <span style="font-size:0.76rem; font-weight:800; font-family:'Cinzel',serif; color:#cfd4e8;">REGISTRO CHIAVI DI ACCESSO ALPHA</span>
+            <button class="btn" style="padding:3px 8px; font-size:0.68rem;" onclick="renderAdminAlphaKeysTable()">🔄 Aggiorna</button>
+          </div>
+          <div id="admin-alpha-keys-table-container" style="max-height:480px; overflow-y:auto; padding:10px;"></div>
         </div>
       </div>
 
@@ -13329,6 +13712,17 @@ ${diagSection}
       }, 350);
     }
 
+    function showAttackSlashFx(targetIdx, isFlank = false) {
+      const sq = document.querySelector('.square[data-index="' + targetIdx + '"]');
+      if (!sq) return;
+      const slash = document.createElement('div');
+      slash.className = 'combat-slash-fx ' + (isFlank ? 'flank-slash' : '');
+      sq.appendChild(slash);
+      setTimeout(() => {
+        if (slash.parentNode) slash.remove();
+      }, 420);
+    }
+
     let cpbTimeout = null;
     function showCardPlayedBanner(card) {
       const banner = document.getElementById('card-played-banner');
@@ -14356,18 +14750,29 @@ ${diagSection}
       const tLogin = document.getElementById('tab-login');
       const tReg = document.getElementById('tab-register');
       const fUser = document.getElementById('field-username');
+      const fAlpha = document.getElementById('field-alpha-key');
       const btnSubmit = document.getElementById('auth-submit-btn');
 
       if (mode === 'register') {
         tReg.classList.add('active');
         tLogin.classList.remove('active');
-        fUser.style.display = 'flex';
-        btnSubmit.textContent = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'REGISTER IN CLOUD REALM' : 'REGISTRATI E CREA GRIMORIO';
+        if (fUser) fUser.style.display = 'flex';
+        if (fAlpha) fAlpha.style.display = 'flex';
+        btnSubmit.textContent = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'REGISTER WITH ALPHA KEY' : 'REGISTRATI CON CHIAVE ALPHA';
       } else {
         tLogin.classList.add('active');
         tReg.classList.remove('active');
-        fUser.style.display = 'none';
+        if (fUser) fUser.style.display = 'none';
+        if (fAlpha) fAlpha.style.display = 'none';
         btnSubmit.textContent = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') ? 'LOGIN TO CLOUD REALM' : 'ACCEDI AL REGNO CLOUD';
+      }
+    }
+
+    function fillDefaultAlphaKey() {
+      const input = document.getElementById('auth-alpha-key');
+      if (input) {
+        input.value = 'CROWN-ALPHA-FOUNDER';
+        showToast("🔑 Chiave 'CROWN-ALPHA-FOUNDER' inserita con successo!");
       }
     }
 
@@ -14467,6 +14872,18 @@ ${diagSection}
       }
 
       if (authMode === 'register') {
+        const keyInput = (document.getElementById('auth-alpha-key')?.value || '').trim().toUpperCase();
+        if (!keyInput) {
+          return alert("🔑 CODICE CLOSED ALPHA RICHIESTO:\nPer registrarsi al playtest di Crownfall è necessario un codice di invito Closed Alpha valido.\n\nSe sei un tester, puoi inserire 'CROWN-ALPHA-FOUNDER' o cliccare su 'Usa Chiave Test'!");
+        }
+
+        const keyResult = validateAndClaimAlphaKey(keyInput, user);
+        if (!keyResult.success) {
+          return alert(`❌ CHIAVE NON VALIDA:\n${keyResult.reason}\n\nInserisci un codice valido o usa la chiave 'CROWN-ALPHA-FOUNDER'.`);
+        }
+
+        const welcomeGold = keyResult.bonusGold || 500;
+
         const { data, error } = await sbClient.auth.signUp({
           email,
           password: pass,
@@ -14485,7 +14902,8 @@ ${diagSection}
         const initialProfile = {
           id: data.user.id,
           username: user,
-          gold: 100,
+          gold: welcomeGold,
+          alpha_key: keyInput,
           collection: {},
           decks: initialDecks,
           active_deck_name: 'Mazzo Iniziale',
@@ -14499,7 +14917,7 @@ ${diagSection}
         }
 
         currentUser = { id: data.user.id, email, username: user };
-        userState = normalizeUserState({ gold: 100, collection: {}, decks: initialDecks, activeDeckName: 'Mazzo Iniziale' });
+        userState = normalizeUserState({ gold: welcomeGold, collection: {}, decks: initialDecks, activeDeckName: 'Mazzo Iniziale' });
         localStorage.setItem('crownfall_last_login_type', 'cloud');
         saveCloudState();
         onLoginSuccess(`Registrato con successo, Condottiero ${user}!`);
@@ -16158,41 +16576,125 @@ ${diagSection}
         }
       }
 
-      // 2. Popolamento lista carte con ANTEPRIMA HOVER IN SOVRAIMPRESSIONE
+      // Aggiorna Barra di Ripartizione Visiva del Mazzo
+      const totalCards = deck.cards.length;
+      const unitPct = totalCards > 0 ? Math.round((unitCount / totalCards) * 100) : 0;
+      const altarPct = totalCards > 0 ? Math.round((altarCount / totalCards) * 100) : 0;
+      const spellPct = totalCards > 0 ? Math.max(0, 100 - unitPct - altarPct) : 0;
+
+      const elDrbUnits = document.getElementById('drb-units');
+      const elDrbAltars = document.getElementById('drb-altars');
+      const elDrbSpells = document.getElementById('drb-spells');
+      if (elDrbUnits) elDrbUnits.style.width = `${unitPct}%`;
+      if (elDrbAltars) elDrbAltars.style.width = `${altarPct}%`;
+      if (elDrbSpells) elDrbSpells.style.width = `${spellPct}%`;
+
+      const elDrbUnitsPct = document.getElementById('drb-units-pct');
+      const elDrbAltarsPct = document.getElementById('drb-altars-pct');
+      const elDrbSpellsPct = document.getElementById('drb-spells-pct');
+      if (elDrbUnitsPct) elDrbUnitsPct.textContent = `⚔️ ${unitPct}% ${isEn ? 'Troops' : 'Truppe'}`;
+      if (elDrbAltarsPct) elDrbAltarsPct.textContent = `⛩️ ${altarPct}% ${isEn ? 'Altars' : 'Altari'}`;
+      if (elDrbSpellsPct) elDrbSpellsPct.textContent = `✨ ${spellPct}% ${isEn ? 'Spells' : 'Magie'}`;
+
+      // 2. Popolamento lista carte TRIPARTITA: Miniature, Altari, Magie
       const stack = document.getElementById('tray-cards-stack');
       stack.innerHTML = '';
       const grouped = {};
       deck.cards.forEach(id => grouped[id] = (grouped[id] || 0) + 1);
 
+      const categories = [
+        {
+          key: 'units',
+          title: isEn ? 'Miniatures & Troops' : 'Miniature & Truppe',
+          icon: '⚔️',
+          cssClass: 'cat-units',
+          match: (c) => c.type === 'unit',
+          items: []
+        },
+        {
+          key: 'altars',
+          title: isEn ? 'Ancestral Altars' : 'Altari Ancestrali',
+          icon: '⛩️',
+          cssClass: 'cat-altars',
+          match: (c) => c.type === 'altar',
+          items: []
+        },
+        {
+          key: 'spells',
+          title: isEn ? 'Spells & Hexes' : 'Sortilegi & Magie',
+          icon: '✨',
+          cssClass: 'cat-spells',
+          match: (c) => c.type === 'spell' || c.type === 'reaction' || (c.type !== 'unit' && c.type !== 'altar'),
+          items: []
+        }
+      ];
+
       Object.keys(grouped).forEach(id => {
-        const card = CARDS_DB[id] || { name: id, faction: 'Neutral' };
-        const isCardIllegal = card.faction !== commFaction && card.faction !== 'Neutral';
-        const row = document.createElement('div');
-        row.className = 'arena-tray-row';
-        if (isCardIllegal) {
-          row.style.background = 'rgba(199, 0, 57, 0.2)';
-          row.style.border = '1px solid #ff7675';
+        const card = CARDS_DB[id] || { name: id, faction: 'Neutral', type: 'unit' };
+        let targetCat = categories.find(cat => cat.match(card)) || categories[2];
+        targetCat.items.push({ id, card, count: grouped[id] });
+      });
+
+      // Ordinamento per ciascuna categoria: costo mana crescente, poi alfabetico
+      categories.forEach(cat => {
+        cat.items.sort((a, b) => {
+          const costA = a.card.cost !== undefined ? a.card.cost : 0;
+          const costB = b.card.cost !== undefined ? b.card.cost : 0;
+          if (costA !== costB) return costA - costB;
+          return (a.card.name || a.id).localeCompare(b.card.name || b.id);
+        });
+
+        const totalInCat = cat.items.reduce((sum, item) => sum + item.count, 0);
+
+        const secEl = document.createElement('div');
+        secEl.className = 'tray-cat-section';
+
+        const headEl = document.createElement('div');
+        headEl.className = `tray-cat-header ${cat.cssClass}`;
+        headEl.innerHTML = `
+          <span>${cat.icon} ${cat.title}</span>
+          <span class="tray-cat-count">${totalInCat}</span>
+        `;
+        secEl.appendChild(headEl);
+
+        if (cat.items.length === 0) {
+          const emptyEl = document.createElement('div');
+          emptyEl.className = 'tray-cat-empty';
+          emptyEl.textContent = isEn ? `No ${cat.title.toLowerCase()} in deck` : 'Nessuna carta presente';
+          secEl.appendChild(emptyEl);
+        } else {
+          cat.items.forEach(({ id, card, count }) => {
+            const isCardIllegal = card.faction !== commFaction && card.faction !== 'Neutral';
+            const row = document.createElement('div');
+            row.className = 'arena-tray-row';
+            if (isCardIllegal) {
+              row.style.background = 'rgba(199, 0, 57, 0.2)';
+              row.style.border = '1px solid #ff7675';
+            }
+
+            // ANTEPRIMA IN SOVRAIMPRESSIONE AL PASSAGGIO DEL MOUSE
+            row.onmouseenter = (e) => showHoverCard(card, e);
+            row.onmousemove = (e) => updateHoverCardPos(e);
+            row.onmouseleave = () => hideHoverCard();
+
+            const costDisplay = (card.bloodCost && card.bloodCost > 0)
+              ? `${card.cost ? card.cost + ' ' : ''}<span style="color:#ff7675; font-size:0.65rem;">${card.bloodCost}🩸</span>`
+              : `<span style="color:var(--mana-cyan); font-weight:800; font-size:0.7rem;">${card.cost !== undefined ? card.cost : 0}💧</span>`;
+
+            row.innerHTML = `
+              <div class="tray-row-left">
+                <span style="min-width: 24px;">${costDisplay}</span>
+                <span class="tray-qty-pill">${count}x</span>
+                <span class="tray-card-name" title="${getCardDisplayName(card)}">${getCardDisplayName(card)}</span>
+                ${isCardIllegal ? `<span style="color:#ff7675; font-size:0.6rem; font-weight:800; margin-left:4px;">[NON CONFORME]</span>` : ''}
+              </div>
+              <button class="btn-tray-minus" onclick="event.stopPropagation(); removeCard('${id}')" title="Rimuovi 1 copia">−</button>
+            `;
+            secEl.appendChild(row);
+          });
         }
 
-        // ANTEPRIMA IN SOVRAIMPRESSIONE AL PASSAGGIO DEL MOUSE
-        row.onmouseenter = (e) => showHoverCard(card, e);
-        row.onmousemove = (e) => updateHoverCardPos(e);
-        row.onmouseleave = () => hideHoverCard();
-
-        const costDisplay = (card.bloodCost && card.bloodCost > 0)
-          ? `${card.cost ? card.cost + ' ' : ''}<span style="color:#ff7675; font-size:0.65rem;">${card.bloodCost}🩸</span>`
-          : `<span style="color:var(--mana-cyan); font-weight:800; font-size:0.7rem;">${card.cost !== undefined ? card.cost : 0}💧</span>`;
-
-        row.innerHTML = `
-          <div class="tray-row-left">
-            <span style="min-width: 24px;">${costDisplay}</span>
-            <span class="tray-qty-pill">${grouped[id]}x</span>
-            <span class="tray-card-name" title="${getCardDisplayName(card)}">${getCardDisplayName(card)}</span>
-            ${isCardIllegal ? `<span style="color:#ff7675; font-size:0.6rem; font-weight:800; margin-left:4px;">[NON CONFORME]</span>` : ''}
-          </div>
-          <button class="btn-tray-minus" onclick="event.stopPropagation(); removeCard('${id}')" title="Rimuovi 1 copia">−</button>
-        `;
-        stack.appendChild(row);
+        stack.appendChild(secEl);
       });
     }
 
@@ -17237,10 +17739,22 @@ ${diagSection}
         if (viewUsers) viewUsers.style.display = 'none';
         if (viewMatches) viewMatches.style.display = 'none';
         if (viewFeedbacks) viewFeedbacks.style.display = 'block';
+        const vKeys = document.getElementById('admin-view-keys'); if (vKeys) vKeys.style.display = 'none';
         if (btnUsers) { btnUsers.className = 'btn'; btnUsers.style.background = '#1a1e2e'; }
         if (btnMatches) { btnMatches.className = 'btn'; btnMatches.style.background = '#1a1e2e'; }
         if (btnFeedbacks) { btnFeedbacks.className = 'btn btn-gold'; btnFeedbacks.style.background = ''; }
+        const bKeys = document.getElementById('btn-admin-tab-keys'); if (bKeys) { bKeys.className = 'btn'; bKeys.style.background = '#1a1e2e'; }
         renderAdminFeedbacksTable();
+      } else if (tabName === 'keys') {
+        if (viewUsers) viewUsers.style.display = 'none';
+        if (viewMatches) viewMatches.style.display = 'none';
+        if (viewFeedbacks) viewFeedbacks.style.display = 'none';
+        const vKeys = document.getElementById('admin-view-keys'); if (vKeys) vKeys.style.display = 'block';
+        if (btnUsers) { btnUsers.className = 'btn'; btnUsers.style.background = '#1a1e2e'; }
+        if (btnMatches) { btnMatches.className = 'btn'; btnMatches.style.background = '#1a1e2e'; }
+        if (btnFeedbacks) { btnFeedbacks.className = 'btn'; btnFeedbacks.style.background = '#1a1e2e'; }
+        const bKeys = document.getElementById('btn-admin-tab-keys'); if (bKeys) { bKeys.className = 'btn btn-gold'; bKeys.style.background = ''; }
+        renderAdminAlphaKeysTable();
       } else {
         if (viewUsers) viewUsers.style.display = 'none';
         if (viewMatches) viewMatches.style.display = 'block';
@@ -19044,6 +19558,22 @@ ${diagSection}
         battleState.grid[fromIdx] = null;
         piece.exhausted = true;
         battleState[player].actions--;
+
+        // Interazione Terreni Tattici Dinamici (es. Cimiteri di Morbida)
+        if (battleState.terrains && battleState.terrains[toIdx]) {
+          const terr = battleState.terrains[toIdx];
+          if (terr.type === 'cemetery' && terr.owner !== player) {
+            piece.hp -= 1;
+            addLog(`🪦 [Trappola del Tumulo] ${piece.name} calpesta il Cimitero su cella ${toIdx} e subisce 1 danno! (PV residui: ${piece.hp})`, terr.owner);
+            showFloatingCombatText(toIdx, '-1 PV', 'normal');
+            triggerScreenShake('light');
+            playSfx('damage');
+            if (piece.hp <= 0) {
+              handlePieceDefeated(toIdx, terr.owner);
+            }
+          }
+        }
+
         renderPieces();
         updateHUD();
         checkWin();
@@ -19873,6 +20403,12 @@ ${diagSection}
           }
         } else if (name === 'Spaccatura Terrestre' || name === 'Faglia Improvvisa') {
           if (!battleState.grid[targetIdx]) {
+            battleState.terrains = battleState.terrains || {};
+            battleState.terrains[targetIdx] = {
+              type: 'chasm',
+              owner: 'neutral',
+              name: 'Voragine'
+            };
             battleState.grid[targetIdx] = {
               owner: 'neutral',
               type: 'wall',
@@ -19888,6 +20424,8 @@ ${diagSection}
               exhausted: true,
               isVoragine: true
             };
+            showFloatingCombatText(targetIdx, '🕳️ VORAGINE', 'crit');
+            triggerScreenShake('heavy');
             addLog(`Spaccatura Terrestre apre una Voragine permanente su cella ${targetIdx}!`, player);
           }
         } else if (name === 'Marea di Larve') {
@@ -20277,6 +20815,27 @@ ${diagSection}
       const name = piece.name || piece.cardId || '';
       const desc = piece.desc ? piece.desc.toLowerCase() : '';
 
+      // WOW FX Caduta
+      showFloatingCombatText(idx, '💀 CADUTO', 'death');
+      if (piece.type === 'altar' || piece.type === 'commander') {
+        triggerScreenShake('heavy');
+      }
+
+      // MORBIDA AURA: I caduti alleati generano Cimiteri Spettrali sulla scacchiera!
+      const pOwnerComm = battleState[pOwner]?.commander?.id;
+      if (pOwnerComm === 'morbida' && piece.type === 'unit') {
+        battleState.terrains = battleState.terrains || {};
+        battleState.terrains[idx] = {
+          type: 'cemetery',
+          owner: pOwner,
+          name: 'Cimitero Spettrale',
+          desc: 'Cimitero di Morbida: i nemici che transitano subiscono 1 danno. Può essere consumato dal Rito.'
+        };
+        addLog(`🪦 [Tumulo di Morbida] I resti di ${name} formano un Cimitero spettrale su cella ${idx}!`, pOwner);
+        showFloatingCombatText(idx, '🪦 CIMITERO', 'cemetery');
+        playSfx('cast');
+      }
+
       // 1. INNESCHI ALLA MORTE (DEATH TRIGGERS)
       if (name === 'Guscio Esplosivo' || desc.includes('detonazione: alla morte infligge 2 danni a tutte le 4 caselle ortogonali')) {
         getOrthAdjs(idx).forEach(adj => {
@@ -20580,9 +21139,32 @@ ${diagSection}
       const defRemHp = Math.max(0, def.hp - damage);
       addLog(`[${att.name} (${player.toUpperCase()})] -> [Attacco] -> [${def.name} (${def.owner.toUpperCase()})] = [${damage} Danni Inflitti (PV residui: ${defRemHp})]`, player);
       def.hp -= damage;
+      
+      // Feedback Visivo & Effetto WOW Combattimento
+      showAttackSlashFx(to, flankingBonus > 0);
       if (damage > 0) {
         playSfx('damage');
+        showFloatingCombatText(to, `-${damage} PV`, (flankingBonus > 0 || damage >= 4) ? 'crit' : 'normal');
+        triggerScreenShake((damage >= 4 || isStructure || def.type === 'commander') ? 'heavy' : 'light');
         if (player === getMyRole()) trackQuestProgress('deal_damage', damage);
+      } else {
+        if (absorbed > 0) {
+          showFloatingCombatText(to, `🛡️ -${absorbed}`, 'shield');
+        } else {
+          showFloatingCombatText(to, '🛡️ 0', 'shield');
+        }
+      }
+
+      // Effetto visivo Tenaglia / Flanking
+      if (flankingBonus > 0) {
+        showFloatingCombatText(to, '⚔️ TENAGLIA! +2', 'crit');
+        const attEl = document.getElementById('piece-token-' + from);
+        if (attEl) {
+          attEl.classList.remove('flank-pincer-pulse');
+          void attEl.offsetWidth;
+          attEl.classList.add('flank-pincer-pulse');
+          setTimeout(() => attEl.classList.remove('flank-pincer-pulse'), 750);
+        }
       }
 
       if (att.cardId === 'colossus' || att.name === 'Colosso di Basalto') {
@@ -20597,6 +21179,8 @@ ${diagSection}
           att.hp -= expectedCounterDmg;
           const attRemHp = Math.max(0, att.hp);
           addLog(`[${def.name} (${def.owner.toUpperCase()})] -> [Contrattacco] -> [${att.name} (${att.owner.toUpperCase()})] = [${expectedCounterDmg} Danni Contrattacco (PV residui: ${attRemHp})]`, 'sys');
+          showFloatingCombatText(from, `⚔️ -${expectedCounterDmg} PV`, 'counter');
+          triggerScreenShake(expectedCounterDmg >= 3 ? 'heavy' : 'light');
           showCollisionPopup(from, '⚔️ CONTRATTACCO!', `${def.name} infligge ${expectedCounterDmg} danni`);
           if (att.hp <= 0) {
             handlePieceDefeated(from, def.owner);
@@ -20757,11 +21341,34 @@ ${diagSection}
     }
 
     function renderPieces() {
+      battleState.terrains = battleState.terrains || {};
       for (let i = 0; i < 64; i++) {
         const sq = document.querySelector('.square[data-index="' + i + '"]');
         if (!sq) continue;
         sq.innerHTML = '';
+
+        // 1. Rendering Terreno Tattico Dinamico (Cimiteri di Morbida, Voragini, Vortici, Magma, Leyline)
+        const t = battleState.terrains[i];
+        if (t) {
+          const tEl = document.createElement('div');
+          tEl.className = 'terrain-overlay terrain-' + t.type;
+          tEl.dataset.terrain = t.type;
+          let tIcon = '🪦';
+          if (t.type === 'chasm') tIcon = '🕳️';
+          else if (t.type === 'vortex') tIcon = '🌀';
+          else if (t.type === 'magma') tIcon = '🔥';
+          else if (t.type === 'consecrated') tIcon = '⚜️';
+          tEl.innerHTML = '<span class="terrain-icon">' + tIcon + '</span>';
+          sq.appendChild(tEl);
+        }
+
         const p = battleState.grid[i];
+        if (p && p.type === 'altar' && !t) {
+          const cEl = document.createElement('div');
+          cEl.className = 'terrain-overlay terrain-consecrated';
+          cEl.innerHTML = '<span class="terrain-icon">⚜️</span>';
+          sq.appendChild(cEl);
+        }
         if (p) {
           const isBoosted = hasResonantBonus(i, p);
           const el = document.createElement('div');
@@ -21997,6 +22604,16 @@ ${diagSection}
 
       battleState[player].blood -= comm.riteCost;
       addLog(`${player.toUpperCase()} scatena il Rito d'Armi di ${comm.name}!`, player);
+      
+      // WOW FX Aura Burst sul Comandante
+      showFloatingCombatText(cIdx, '⚡ RITO SUPREMO!', 'crit');
+      const commEl = document.getElementById('piece-token-' + cIdx);
+      if (commEl) {
+        commEl.classList.remove('rite-aura-burst');
+        void commEl.offsetWidth;
+        commEl.classList.add('rite-aura-burst');
+        setTimeout(() => commEl.classList.remove('rite-aura-burst'), 1200);
+      }
 
       if (comm.id === 'valeria') {
         for (let i = 0; i < 64; i++) {
@@ -22048,11 +22665,31 @@ ${diagSection}
           if (player === getMyRole()) showToast("Nessun Altare adiacente a Garek!");
         }
       } else if (comm.id === 'morbida') {
-        const oppCommIdx = battleState.grid.findIndex(p => p && p.owner === opp && p.type === 'commander');
-        if (oppCommIdx !== -1) {
-          battleState.grid[oppCommIdx].hp -= 3;
-          addLog("Morbida infligge 3 danni diretti al Comandante nemico!", player);
-          if (battleState.grid[oppCommIdx].hp <= 0) handlePieceDefeated(oppCommIdx, player);
+        battleState.terrains = battleState.terrains || {};
+        const cemeteryEntries = Object.entries(battleState.terrains).filter(([k, t]) => t && t.type === 'cemetery' && t.owner === player);
+        if (cemeteryEntries.length > 0) {
+          const [cemIdxStr] = cemeteryEntries[0];
+          const cemIdx = Number(cemIdxStr);
+          delete battleState.terrains[cemIdx];
+          showFloatingCombatText(cemIdx, '💀 CONSUMATO', 'crit');
+          triggerScreenShake('heavy');
+          playSfx('clash');
+          const oppCommIdx = battleState.grid.findIndex(p => p && p.owner === opp && p.type === 'commander');
+          if (oppCommIdx !== -1) {
+            battleState.grid[oppCommIdx].hp -= 3;
+            showFloatingCombatText(oppCommIdx, '-3 PV', 'crit');
+            addLog(`🪦 [Masticazione dei Tumuli] Morbida consuma il Cimitero su cella ${cemIdx} e infligge 3 danni diretti a ${battleState.grid[oppCommIdx].name}!`, player);
+            if (battleState.grid[oppCommIdx].hp <= 0) handlePieceDefeated(oppCommIdx, player);
+          }
+        } else {
+          const oppCommIdx = battleState.grid.findIndex(p => p && p.owner === opp && p.type === 'commander');
+          if (oppCommIdx !== -1) {
+            battleState.grid[oppCommIdx].hp -= 3;
+            showFloatingCombatText(oppCommIdx, '-3 PV', 'crit');
+            triggerScreenShake('heavy');
+            addLog("Morbida infligge 3 danni diretti al Comandante nemico!", player);
+            if (battleState.grid[oppCommIdx].hp <= 0) handlePieceDefeated(oppCommIdx, player);
+          }
         }
       } else if (comm.id === 'kaelen') {
         // Fallback per IA
@@ -22520,6 +23157,181 @@ ${diagSection}
 
         containerEl.appendChild(chip);
       });
+    }
+
+
+    /* === SISTEMA GESTIONE CHIAVI CLOSED ALPHA PLAYTEST === */
+    const DEFAULT_ALPHA_KEYS = [
+      { key: 'CROWN-ALPHA-FOUNDER', max_uses: 100, uses_count: 0, claimed_by: [], bonus_gold: 500, status: 'active', notes: 'Chiave Fondatore Pubblica Playtest' },
+      { key: 'VERIDIA-2026-PLAYTEST', max_uses: 50, uses_count: 0, claimed_by: [], bonus_gold: 500, status: 'active', notes: 'Batch Alpha Tester Veridia' },
+      { key: 'ALPHA-GOLD-TESTER', max_uses: 25, uses_count: 0, claimed_by: [], bonus_gold: 750, status: 'active', notes: 'Tester VIP Gold' },
+      { key: 'CROWNFALL-VIP-ALPHA', max_uses: 20, uses_count: 0, claimed_by: [], bonus_gold: 1000, status: 'active', notes: 'Accesso Master VIP' }
+    ];
+
+    function getAlphaKeysPool() {
+      try {
+        const stored = localStorage.getItem('crownfall_alpha_keys');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+        }
+      } catch (e) {
+        console.warn("Lettura chiavi alpha fallita, ripristino default:", e);
+      }
+      localStorage.setItem('crownfall_alpha_keys', JSON.stringify(DEFAULT_ALPHA_KEYS));
+      return [...DEFAULT_ALPHA_KEYS];
+    }
+
+    function saveAlphaKeysPool(pool) {
+      localStorage.setItem('crownfall_alpha_keys', JSON.stringify(pool));
+      updateAdminAlphaKeysBadge();
+    }
+
+    function updateAdminAlphaKeysBadge() {
+      const badge = document.getElementById('admin-keys-badge-count');
+      if (badge) {
+        const pool = getAlphaKeysPool();
+        badge.textContent = pool.length;
+      }
+    }
+
+    function validateAndClaimAlphaKey(enteredKey, username) {
+      const clean = (enteredKey || '').trim().toUpperCase();
+      const pool = getAlphaKeysPool();
+      const found = pool.find(k => k.key === clean);
+
+      if (!found) {
+        return { success: false, reason: "Il codice inserito non esiste nel registro della Closed Alpha." };
+      }
+      if (found.status === 'revoked') {
+        return { success: false, reason: "Questo codice di invito è stato revocato." };
+      }
+      if (found.max_uses !== -1 && found.uses_count >= found.max_uses) {
+        found.status = 'exhausted';
+        saveAlphaKeysPool(pool);
+        return { success: false, reason: "Questo codice di invito ha raggiunto il numero massimo di attivazioni." };
+      }
+
+      found.uses_count++;
+      if (!found.claimed_by.includes(username)) {
+        found.claimed_by.push(username);
+      }
+      if (found.max_uses !== -1 && found.uses_count >= found.max_uses) {
+        found.status = 'exhausted';
+      }
+
+      saveAlphaKeysPool(pool);
+      return { success: true, bonusGold: found.bonus_gold || 500, key: found.key };
+    }
+
+    function generateRandomAlphaCode(prefix = 'CROWN-ALPHA-') {
+      const seg1 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      const seg2 = Math.random().toString(36).substring(2, 6).toUpperCase();
+      return prefix + seg1 + '-' + seg2;
+    }
+
+    function generateBatchAlphaKeys() {
+      const count = parseInt(document.getElementById('gen-key-count')?.value || '5', 10);
+      const maxUses = parseInt(document.getElementById('gen-key-uses')?.value || '1', 10);
+      const bonusGold = parseInt(document.getElementById('gen-key-gold')?.value || '500', 10);
+
+      const pool = getAlphaKeysPool();
+      const newKeys = [];
+
+      for (let i = 0; i < count; i++) {
+        let code;
+        do {
+          code = generateRandomAlphaCode();
+        } while (pool.some(k => k.key === code));
+
+        const entry = {
+          key: code,
+          max_uses: maxUses,
+          uses_count: 0,
+          claimed_by: [],
+          bonus_gold: bonusGold,
+          status: 'active',
+          created_at: new Date().toISOString(),
+          notes: 'Batch playtest (' + new Date().toLocaleDateString() + ')'
+        };
+        pool.unshift(entry);
+        newKeys.push(code);
+      }
+
+      saveAlphaKeysPool(pool);
+      renderAdminAlphaKeysTable();
+      showToast('✨ Generati ' + count + ' nuovi codici Closed Alpha!');
+    }
+
+    function renderAdminAlphaKeysTable() {
+      const container = document.getElementById('admin-alpha-keys-table-container');
+      if (!container) return;
+      const pool = getAlphaKeysPool();
+      updateAdminAlphaKeysBadge();
+
+      if (pool.length === 0) {
+        container.innerHTML = '<div style="padding:20px; text-align:center; color:#8b93b0; font-size:0.75rem;">Nessuna chiave registrata. Generane una batch sopra!</div>';
+        return;
+      }
+
+      let html = '<table style="width:100%; border-collapse:collapse; font-size:0.73rem;">';
+      html += '<tr style="background:#0e101a; color:#8b93b0; text-align:left; border-bottom:1px solid var(--border-frame);">';
+      html += '<th style="padding:8px 10px;">Codice Chiave</th>';
+      html += '<th style="padding:8px 10px;">Usi / Limite</th>';
+      html += '<th style="padding:8px 10px;">Bonus Oro</th>';
+      html += '<th style="padding:8px 10px;">Stato</th>';
+      html += '<th style="padding:8px 10px;">Tester Claim</th>';
+      html += '<th style="padding:8px 10px; text-align:right;">Azioni</th>';
+      html += '</tr>';
+
+      pool.forEach(k => {
+        const isExhausted = (k.max_uses !== -1 && k.uses_count >= k.max_uses);
+        const statusBadge = isExhausted ? '<span style="color:#e74c3c; font-weight:800;">🔒 ESAURITA</span>' : '<span style="color:#2ecc71; font-weight:800;">✅ ATTIVA</span>';
+        const usesDisplay = k.max_uses === -1 ? k.uses_count + ' / ∞' : k.uses_count + ' / ' + k.max_uses;
+        const claimedStr = k.claimed_by && k.claimed_by.length > 0 ? k.claimed_by.join(', ') : '<span style="color:#636e72;">Nessuno</span>';
+
+        html += '<tr style="border-bottom:1px solid rgba(255,255,255,0.05);">';
+        html += '<td style="padding:8px 10px; font-family:Cinzel,monospace; font-weight:700; color:var(--gold-primary);">' + k.key + '</td>';
+        html += '<td style="padding:8px 10px;">' + usesDisplay + '</td>';
+        html += '<td style="padding:8px 10px; color:#ffd32a; font-weight:700;">' + (k.bonus_gold || 500) + ' 🪙</td>';
+        html += '<td style="padding:8px 10px;">' + statusBadge + '</td>';
+        html += '<td style="padding:8px 10px; max-width:180px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + claimedStr + '</td>';
+        html += '<td style="padding:8px 10px; text-align:right;">';
+        html += '<button class="btn" style="padding:2px 7px; font-size:0.65rem;" onclick="copyAlphaKeyToClipboard(\'" + k.key + "\')">📋 Copia</button>';
+        html += '</td>';
+        html += '</tr>';
+      });
+
+      html += '</table>';
+      container.innerHTML = html;
+    }
+
+    function copyAlphaKeyToClipboard(key) {
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(key).then(() => {
+          showToast('📋 Codice ' + key + ' copiato negli appunti!');
+        });
+      } else {
+        showToast('Chiave: ' + key);
+      }
+    }
+
+    function exportAlphaKeysJson() {
+      try {
+        const pool = getAlphaKeysPool();
+        const blob = new Blob([JSON.stringify(pool, null, 2)], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'crownfall_alpha_keys_' + new Date().toISOString().slice(0, 10) + '.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('💾 Chiavi Alpha esportate con successo!');
+      } catch (e) {
+        showToast('Errore esportazione chiavi.');
+      }
     }
 
     window.addEventListener('keydown', (e) => {
