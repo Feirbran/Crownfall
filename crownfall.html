@@ -13824,10 +13824,10 @@ ${diagSection}
     // --- 2. DATABASE DELLE CARTE & COMANDANTI ---
         // === REGISTRO COMPLETO DEI 10 COMANDANTI UFFICIALI ===
     const COMMANDERS_POOL = {
-      "Valeria": { faction: "Ferro", glyph: "🛡️", shortName: "VALERIA", hp: 42, att: 3, move: "ortho", rite: "Schianto Sismico", bloodCost: 7, desc: "Aura: Alleati e Altari adiacenti subiscono -1 danno; non scavalcabile da balzi a L. Rito (7🩸, 1⚡, max 1/turno): 2 danni ad area e respinta di 1 casella (+1 danno urto)." },
+      "Valeria": { faction: "Ferro", glyph: "🛡️", shortName: "VALERIA", hp: 39, att: 3, move: "ortho", rite: "Schianto Sismico", bloodCost: 7, desc: "Aura: Alleati e Altari adiacenti subiscono -1 danno; non scavalcabile da balzi a L. Rito (7🩸, 1⚡, max 1/turno): 2 danni ad area e respinta di 1 casella (+1 danno urto)." },
       "Garek": { faction: "Ferro", glyph: "♞", shortName: "GAREK", hp: 38, att: 3, move: "knight", rite: "Ruggito del Bastione", bloodCost: 7, desc: "Aura: Le truppe nemiche adiacenti non possono muoversi. Rito (7🩸, 1⚡, max 1/turno): Ripara 4 PV a un Altare alleato e gli conferisce 2 ATT di contrattacco." },
-      "Malakor": { faction: "Ceneri", glyph: "💀", shortName: "MALAKOR", hp: 35, att: 2, move: "omni", rite: "Vincolo di Carne", bloodCost: 8, desc: "Aura: Ottiene 2 Sangue a perdita; evoca truppe adiacenti anche ai propri Altari. Rito (8🩸, 1⚡, max 1/turno): Riflette il 50% dei danni subiti sul bersaglio per 1 round." },
-      "Morbida": { faction: "Ceneri", glyph: "🪱", shortName: "MORBIDA", hp: 32, att: 3, move: "diag", rite: "Masticazione", bloodCost: 8, desc: "Aura: I caduti alleati creano Cimiteri (1 danno ai nemici che transitano). Rito (8🩸, 1⚡, max 1/turno): Consuma un Cimitero per infliggere 3 danni diretti a vista." },
+      "Malakor": { faction: "Ceneri", glyph: "💀", shortName: "MALAKOR", hp: 38, att: 3, move: "omni", rite: "Vincolo di Carne", bloodCost: 6, desc: "Aura: Ottiene 2 Sangue a perdita; evoca truppe adiacenti anche ai propri Altari. Rito (6🩸, 1⚡, max 1/turno): Riflette il 50% dei danni subiti sul bersaglio per 1 round." },
+      "Morbida": { faction: "Ceneri", glyph: "🪱", shortName: "MORBIDA", hp: 34, att: 3, move: "diag", rite: "Masticazione", bloodCost: 7, desc: "Aura: I caduti alleati creano Cimiteri (1 danno ai nemici che transitano). Rito (7🩸, 1⚡, max 1/turno): Consuma un Cimitero per infliggere 3 danni diretti a vista." },
       "Vespera": { faction: "Marea", glyph: "🌌", shortName: "VESPERA", hp: 35, att: 2, move: "diag", rite: "Ritorno di Marea", bloodCost: 7, desc: "Aura: Trascina di 1 casella un nemico entro 3 passi a inizio turno. Rito (7🩸, 1⚡, max 1/turno): Spinge un pezzo fino a 3 caselle in linea retta (+2 danni se urta ostacoli)." },
       "Kaelen": { faction: "Marea", glyph: "🌀", shortName: "KAELEN", hp: 34, att: 2, move: "ortho2", rite: "Faglia Gravitazionale", bloodCost: 7, desc: "Aura: Respinge di 1 chi entra adiacente. Rito (7🩸, 1⚡, max 1/turno): Scambia di posizione due unità qualsiasi entro 4 passi." },
       "Aurelius": { faction: "Silenzio", glyph: "⚖️", shortName: "AURELIUS", hp: 38, att: 3, move: "ortho", rite: "Decima di Ferro", bloodCost: 8, desc: "Aura: Chi muore entro 2 caselle da lui non genera Sangue per nessuno. Rito (8🩸, 1⚡, max 1/turno): Se il nemico attacca paga 1 Mana o subisce 2 danni." },
@@ -20880,6 +20880,9 @@ ${diagSection}
 
       battleState.grid[idx] = null;
       const pOwner = piece.owner;
+      if (piece.type === 'commander') {
+        battleState[pOwner].hp = 0;
+      }
       const name = piece.name || piece.cardId || '';
       const desc = piece.desc ? piece.desc.toLowerCase() : '';
 
@@ -21222,6 +21225,9 @@ ${diagSection}
       const defRemHp = Math.max(0, def.hp - damage);
       addLog(`[${att.name} (${player.toUpperCase()})] -> [Attacco] -> [${def.name} (${def.owner.toUpperCase()})] = [${damage} Danni Inflitti (PV residui: ${defRemHp})]`, player);
       def.hp -= damage;
+      if (def.type === 'commander') {
+        battleState[def.owner].hp = Math.max(0, def.hp);
+      }
       
       // Feedback Visivo & Effetto WOW Combattimento
       showAttackSlashFx(to, flankingBonus > 0);
@@ -21344,6 +21350,9 @@ ${diagSection}
         // 5. Contrattacco & Presidio
         if (expectedCounterDmg > 0) {
           att.hp -= expectedCounterDmg;
+          if (att.type === 'commander') {
+            battleState[att.owner].hp = Math.max(0, att.hp);
+          }
           const attRemHp = Math.max(0, att.hp);
           addLog(`[${def.name} (${def.owner.toUpperCase()})] -> [Contrattacco] -> [${att.name} (${att.owner.toUpperCase()})] = [${expectedCounterDmg} Danni Contrattacco (PV residui: ${attRemHp})]`, 'sys');
           showFloatingCombatText(from, `⚔️ -${expectedCounterDmg} PV`, 'counter');
