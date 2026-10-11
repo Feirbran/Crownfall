@@ -19555,8 +19555,10 @@ ${diagSection}
 
       const bumpX = dc * 20;
       const bumpY = dr * 20;
-      pieceEl.style.setProperty('--bump-x', `${bumpX}px`);
-      pieceEl.style.setProperty('--bump-y', `${bumpY}px`);
+      if (pieceEl.style && typeof pieceEl.style.setProperty === 'function') {
+        pieceEl.style.setProperty('--bump-x', `${bumpX}px`);
+        pieceEl.style.setProperty('--bump-y', `${bumpY}px`);
+      }
 
       pieceEl.classList.remove('bump-impact');
       pieceEl.offsetHeight; // reflow
@@ -20134,7 +20136,7 @@ ${diagSection}
           const cc = commIdx !== -1 ? commIdx % 8 : 0;
           const tr = Math.floor(targetIdx / 8), tc = targetIdx % 8;
           const dist = Math.max(Math.abs(tr - cr), Math.abs(tc - cc));
-          const isImmune = (target.name === 'Monolito di Basalto' || target.cardId === 'altar_stone' || target.name === 'Cattedrale Sbarrata' || (target.desc && target.desc.includes('non bersagliabile da Frantumare')));
+          const isImmune = (target.type === 'commander' || target.type === 'unit' || target.name === 'Monolito di Basalto' || target.cardId === 'altar_stone' || target.name === 'Cattedrale Sbarrata' || (target.desc && target.desc.includes('non bersagliabile da Frantumare')));
 
           if (dist > 4) {
             addLog(`Frantumare la Pietra fallito: ${target.name} è a distanza ${dist} (portata max 4 caselle dal Comandante)!`, 'sys');
@@ -20193,18 +20195,30 @@ ${diagSection}
           battleState[player].fendentiIncrociati = true;
           addLog(`Fendenti Incrociati attivo: +2 danni extra da Flanking in questo turno!`, player);
         } else if (name === 'Offerta Funebre' && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Offerta Funebre fallita: è possibile sacrificare solo truppe o pedine alleate (non Comandante)!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           battleState[player].blood += 3;
           drawCard(player);
           addLog(`Offerta Funebre sacrifica ${target.name}: +3 Sangue e 1 carta pescata!`, player);
         } else if (name === "Offerta d'Ossa" && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Offerta d'Ossa fallita: è possibile sacrificare solo truppe o pedine alleate (non Comandante)!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           battleState[player].blood += 2;
           drawCard(player); drawCard(player);
           addLog(`Offerta d'Ossa sacrifica ${target.name}: +2 Sangue e 2 carte pescate!`, player);
         } else if (name === 'Bastione Spezzato' && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Bastione Spezzato fallito: è possibile demolire solo strutture, muri o altari alleati!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           drawCard(player); drawCard(player);
@@ -20286,6 +20300,10 @@ ${diagSection}
           addLog(`Martellata Sismica demolisce ${target.name} (-3 PV)!`, player);
           if (target.hp <= 0) handlePieceDefeated(targetIdx, player);
         } else if (name === 'Eruzione di Scorie Rapida' && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Eruzione di Scorie Rapida fallita: richiede il sacrificio di un Altare o struttura alleata!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           getAdjs(targetIdx).forEach(adj => {
@@ -20297,6 +20315,10 @@ ${diagSection}
             }
           });
         } else if ((name === "Fusione d'Emergenza" || name === 'Fusione di Emergenza') && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Fusione d'Emergenza fallita: richiede il sacrificio di un costrutto o struttura alleata!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           drawCard(player); drawCard(player);
@@ -20309,6 +20331,10 @@ ${diagSection}
           });
           addLog(`Fusione d'Emergenza fonde ${target.name} (+2 carte pescate, 2 danni attorno)!`, player);
         } else if ((name === 'Riciclo Metalli' || name === 'Riciclo Istantaneo') && target) {
+          if (target.owner !== player || target.type === 'commander') {
+            addLog(`Riciclo Metalli fallito: richiede la demolizione di un muro, struttura o altare alleato!`, player);
+            return;
+          }
           target.hp = 0;
           handlePieceDefeated(targetIdx, player);
           battleState[player].mana += 2;
