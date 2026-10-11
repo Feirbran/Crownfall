@@ -13,3 +13,10 @@ Ad ogni modifica apportata al codice o ai documenti del progetto:
 - Database: **PostgreSQL 17 (Relazionale SQL)** gestito tramite **Supabase**.
 - Schema: Tabelle relazionali `public.profiles` e `public.feedbacks` con supporto colonne `jsonb` per dati semi-strutturati (collezione carte, mazzi).
 - Fallback: Gestione localStorage offline trasparente.
+
+## 4. Creazione Automatica Issue su GitHub
+Ad ogni nuova funzionalità sviluppata o bugfix completato:
+- Creare automaticamente la relativa Issue su GitHub nel repository `Feirbran/Crownfall` tramite API GitHub REST (usando il token git memorizzato).
+- Includere titolo chiaro ed esplicativo, descrizione tecnica dettagliata del problema e della soluzione, etichette pertinenti (`bug`, `enhancement`, `UX/UI`, `graphics`, ecc.) e riferimento al commit git effettuato.
+- Fornire all'utente il link diretto alla Issue appena creata per l'organizzazione nella dashboard o board di progetto.
+
