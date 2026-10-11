@@ -5394,11 +5394,15 @@
       justify-content: center;
       padding: 16px;
       opacity: 0;
+      pointer-events: none;
       transition: opacity 0.2s ease-out;
     }
-    .battle-modal-backdrop.active {
-      display: flex;
-      opacity: 1;
+    .battle-modal-backdrop.active,
+    .battle-modal-backdrop[style*="display: flex"],
+    .battle-modal-backdrop[style*="display:flex"] {
+      display: flex !important;
+      opacity: 1 !important;
+      pointer-events: auto !important;
     }
 
     .battle-modal-window {
@@ -7684,6 +7688,9 @@
       gap: 16px;
       margin-top: 18px;
       margin-bottom: 22px;
+      position: relative;
+      z-index: 10;
+      pointer-events: auto;
     }
 
     .eng-card {
@@ -7699,6 +7706,9 @@
       flex-direction: column;
       justify-content: space-between;
       cursor: pointer;
+      user-select: none;
+      z-index: 10;
+      pointer-events: auto;
     }
     .eng-card:hover {
       transform: translateY(-3px);
@@ -9358,7 +9368,7 @@
           <div class="eng-card" onclick="openDailyLoginModal()">
             <div class="eng-card-header">
               <span class="eng-card-tag">🎁 LOGIN QUOTIDIANO</span>
-              <span class="eng-badge eng-badge-gold" id="daily-login-badge-status">RISCATTA ORA</span>
+              <span class="eng-badge eng-badge-gold" id="daily-login-badge-status" onclick="event.stopPropagation(); openDailyLoginModal()" style="cursor: pointer;">RISCATTA ORA</span>
             </div>
             <div>
               <div class="eng-card-title">
@@ -9376,7 +9386,7 @@
           <div class="eng-card" onclick="openRankedLeaderboardModal()">
             <div class="eng-card-header">
               <span class="eng-card-tag">🏆 RANKED LADDER</span>
-              <span class="eng-badge eng-badge-cyan" id="home-ranked-tier-badge">🥈 ARGENTO</span>
+              <span class="eng-badge eng-badge-cyan" id="home-ranked-tier-badge" onclick="event.stopPropagation(); openRankedLeaderboardModal()" style="cursor: pointer;">🥈 ARGENTO</span>
             </div>
             <div>
               <div class="eng-card-title">
@@ -9394,7 +9404,7 @@
           <div class="eng-card" onclick="openTacticalPuzzleModal()">
             <div class="eng-card-header">
               <span class="eng-card-tag">🧩 ENIGMA TATTICO</span>
-              <span class="eng-badge eng-badge-green" id="puzzle-badge-status">+100 🪙 DISPONIBILE</span>
+              <span class="eng-badge eng-badge-green" id="puzzle-badge-status" onclick="event.stopPropagation(); openTacticalPuzzleModal()" style="cursor: pointer;">+100 🪙 DISPONIBILE</span>
             </div>
             <div>
               <div class="eng-card-title">
@@ -18041,14 +18051,34 @@ ${diagSection}
       if (!userState.starterPackClaimed) {
         setTimeout(() => {
           const m = document.getElementById('modal-starter-kit');
-          if (m) m.style.display = 'flex';
+          if (m) {
+            m.classList.add('active');
+            m.style.display = 'flex';
+            m.style.opacity = '1';
+            m.style.pointerEvents = 'auto';
+          }
         }, 600);
+      }
+    }
+
+    function openStarterKitModal() {
+      const m = document.getElementById('modal-starter-kit');
+      if (m) {
+        m.classList.add('active');
+        m.style.display = 'flex';
+        m.style.opacity = '1';
+        m.style.pointerEvents = 'auto';
       }
     }
 
     function closeStarterKitModal() {
       const m = document.getElementById('modal-starter-kit');
-      if (m) m.style.display = 'none';
+      if (m) {
+        m.classList.remove('active');
+        m.style.display = 'none';
+        m.style.opacity = '';
+        m.style.pointerEvents = '';
+      }
     }
 
     function claimStarterKit() {
@@ -18157,13 +18187,24 @@ ${diagSection}
       }
 
       const m = document.getElementById('modal-daily-login');
-      if (m) m.style.display = 'flex';
+      if (m) {
+        m.classList.add('active');
+        m.style.display = 'flex';
+        m.style.opacity = '1';
+        m.style.pointerEvents = 'auto';
+        if (typeof playSfx === 'function') playSfx('turn');
+      }
       updateEngagementWidgets();
     }
 
     function closeDailyLoginModal() {
       const m = document.getElementById('modal-daily-login');
-      if (m) m.style.display = 'none';
+      if (m) {
+        m.classList.remove('active');
+        m.style.display = 'none';
+        m.style.opacity = '';
+        m.style.pointerEvents = '';
+      }
     }
 
     function claimDailyLoginReward() {
@@ -18274,12 +18315,23 @@ ${diagSection}
       }
 
       const m = document.getElementById('modal-ranked-leaderboard');
-      if (m) m.style.display = 'flex';
+      if (m) {
+        m.classList.add('active');
+        m.style.display = 'flex';
+        m.style.opacity = '1';
+        m.style.pointerEvents = 'auto';
+        if (typeof playSfx === 'function') playSfx('turn');
+      }
     }
 
     function closeRankedLeaderboardModal() {
       const m = document.getElementById('modal-ranked-leaderboard');
-      if (m) m.style.display = 'none';
+      if (m) {
+        m.classList.remove('active');
+        m.style.display = 'none';
+        m.style.opacity = '';
+        m.style.pointerEvents = '';
+      }
     }
 
     // 4. DAILY TACTICAL PUZZLE ENGINE
@@ -18356,12 +18408,23 @@ ${diagSection}
       }
 
       const m = document.getElementById('modal-tactical-puzzle');
-      if (m) m.style.display = 'flex';
+      if (m) {
+        m.classList.add('active');
+        m.style.display = 'flex';
+        m.style.opacity = '1';
+        m.style.pointerEvents = 'auto';
+        if (typeof playSfx === 'function') playSfx('turn');
+      }
     }
 
     function closeTacticalPuzzleModal() {
       const m = document.getElementById('modal-tactical-puzzle');
-      if (m) m.style.display = 'none';
+      if (m) {
+        m.classList.remove('active');
+        m.style.display = 'none';
+        m.style.opacity = '';
+        m.style.pointerEvents = '';
+      }
     }
 
     function startDailyTacticalPuzzle(pIdx = 0) {
@@ -18479,12 +18542,22 @@ ${diagSection}
 
     function importDeckCodePrompt() {
       const m = document.getElementById('modal-deck-code');
-      if (m) m.style.display = 'flex';
+      if (m) {
+        m.classList.add('active');
+        m.style.display = 'flex';
+        m.style.opacity = '1';
+        m.style.pointerEvents = 'auto';
+      }
     }
 
     function closeDeckCodeModal() {
       const m = document.getElementById('modal-deck-code');
-      if (m) m.style.display = 'none';
+      if (m) {
+        m.classList.remove('active');
+        m.style.display = 'none';
+        m.style.opacity = '';
+        m.style.pointerEvents = '';
+      }
     }
 
     function confirmImportDeckCode() {
