@@ -1,0 +1,93 @@
+[
+  {
+    "matchup": "Match 1: Valeria (Ferro) vs Morbida (Ceneri)",
+    "stats": {
+      "roundsPlayed": 16,
+      "turnsPlayed": 32,
+      "winner": "Finished",
+      "p1Hp": 42,
+      "p2Hp": 32,
+      "p1CommAlive": true,
+      "p2CommAlive": false,
+      "p1Blood": 4,
+      "p2Blood": 3,
+      "ritesUsed": 2,
+      "terrainsActive": 1,
+      "terrainsList": [
+        {
+          "cell": "19",
+          "type": "cemetery",
+          "name": "Cimitero Spettrale"
+        }
+      ]
+    }
+  },
+  {
+    "matchup": "Match 2: Kaelen (Marea) vs Ignis (Forgia)",
+    "stats": {
+      "roundsPlayed": 19,
+      "turnsPlayed": 38,
+      "winner": "Finished",
+      "p1Hp": 34,
+      "p2Hp": 32,
+      "p1CommAlive": false,
+      "p2CommAlive": true,
+      "p1Blood": 7,
+      "p2Blood": 3,
+      "ritesUsed": 5,
+      "terrainsActive": 0,
+      "terrainsList": []
+    }
+  },
+  {
+    "matchup": "Match 3: Garek (Ferro) vs Malakor (Ceneri)",
+    "stats": {
+      "roundsPlayed": 16,
+      "turnsPlayed": 32,
+      "winner": "Finished",
+      "p1Hp": 38,
+      "p2Hp": 35,
+      "p1CommAlive": false,
+      "p2CommAlive": true,
+      "p1Blood": 5,
+      "p2Blood": 10,
+      "ritesUsed": 3,
+      "terrainsActive": 0,
+      "terrainsList": []
+    }
+  },
+  {
+    "matchup": "Match 4: Aurelius (Silenzio) vs Vulkan (Forgia)",
+    "stats": {
+      "roundsPlayed": 20,
+      "turnsPlayed": 40,
+      "winner": "Timeout 20 rounds",
+      "p1Hp": 38,
+      "p2Hp": 36,
+      "p1CommAlive": true,
+      "p2CommAlive": true,
+      "p1Blood": 5,
+      "p2Blood": 1,
+      "ritesUsed": 5,
+      "terrainsActive": 0,
+      "terrainsList": []
+    }
+  },
+  {
+    "matchup": "Match 5: Vespera (Marea) vs Justiciar Kael (Silenzio)",
+    "stats": {
+      "roundsPlayed": 20,
+      "turnsPlayed": 40,
+      "winner": "Timeout 20 rounds",
+      "p1Hp": 35,
+      "p2Hp": 36,
+      "p1CommAlive": true,
+      "p2CommAlive": true,
+      "p1Blood": 4,
+      "p2Blood": 6,
+      "ritesUsed": 2,
+      "terrainsActive": 0,
+      "terrainsList": []
+    }
+  }
+]
