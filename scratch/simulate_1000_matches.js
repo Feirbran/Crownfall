@@ -516,6 +516,10 @@ for (let i = 0; i < matchSchedule.length; i++) {
           winner = 'p1';
         } else if (!p1CommRemaining && p2CommRemaining) {
           winner = 'p2';
+        } else if (p1CommRemaining && p2CommRemaining) {
+          if (p1CommRemaining.hp > p2CommRemaining.hp) winner = 'p1';
+          else if (p2CommRemaining.hp > p1CommRemaining.hp) winner = 'p2';
+          else winner = 'Timeout';
         }
 
         return {
