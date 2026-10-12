@@ -1,13 +1,23 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-12 19:45 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-12 20:25 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
 
-### 🔥 Sessione Corrente (Fix Persistenza Calendario Giornaliero, Header 'La caduta del monolite', Sfondo Monolite Spezzato, Imprese 2x2)
+### 🔥 Sessione Corrente (Generazione Locale AI 290 Artworks Set Beta, Fix Calendario, Header 'La caduta del monolite')
+- **🎨 Generazione Locale AI di 290 Immagini Uniche per il Set Beta (NVIDIA RTX 4060 & SDXL-Turbo):**
+  - **Architettura del Generatore Locale:** Sfruttata la GPU locale NVIDIA GeForce RTX 4060 con PyTorch CUDA (`diffusers` pipeline `stabilityai/sdxl-turbo` fp16).
+  - **Manifest dei Prompt Artistici Dedicati (`scratch/beta_prompts_manifest.json`):**
+    - Create 290 descrizioni visive uniche, dettagliate e contestualizzate per ciascuna delle 290 carte del Set Beta (Ceneri: 38, Ferro: 38, Forgia: 38, Marea: 38, Silenzio: 38, Neutral: 100).
+    - Prompt calibrati nello stile artistico ufficiale *"masterwork dark fantasy oil painting"*, con illuminazione volumetrica drammatica, fedeltà al tipo di carta (miniature, altari, magie, colossi) e al worldbuilding delle 5 fazioni.
+  - **Mapping & Sincronizzazione Universale:**
+    - Aggiornato `cards_beta.js` con il campo esplicito `art: "assets/cards/beta_<slug>.jpg"` su tutte le 290 carte.
+    - Sincronizzato `CARD_ART_MAP` sia in `index.html` che in `crownfall.html` con tutte le 290 carte (sia per nome che per slug), garantendo che ogni carta carichi direttamente il proprio artwork dedicato.
+    - Rigenerato `src/data/cardsData.js` tramite `node build_cards.cjs`.
+    - Parità byte-for-byte verificata e confermata al 100% con `node scratch/verify_parity_syntax.js`.
 - **⚡ Risoluzione Definitiva Persistenza Calendario Ricompense Giornaliere (7-Day Streak):**
   - **Diagnosi Tecnica del Guasto:** Il riscatto giornaliero non persisteva al riavvio/hard refresh perché:
     1. In `saveCloudState()`, il payload inviato a Supabase `profiles.collection` ometteva `_dailyLogin`, provocando la perdita dello stato sul Cloud.
