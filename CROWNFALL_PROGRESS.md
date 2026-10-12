@@ -7,7 +7,16 @@
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
 
-### 🔥 Sessione Corrente (Milestone Immagini Set Beta, Flavour Text 100% Unici, Header Regale & Enigmi Didattici Accademia)
+### 🔥 Sessione Corrente (Fix Blocco InfinityFree, Modularizzazione Sotto 1MB, 580 Flavour Text Unici, Header Regale & Enigmi Didattici)
+- **0. Risoluzione Blocco Hosting InfinityFree (Superamento Limite File 1MB):**
+  - **Diagnosi Tecnica del Guasto:** InfinityFree (piattaforma iFastNet) impone un limite hardware/filesystem invalicabile di **1 MB (1.048.576 byte)** per ciascun file HTML, PHP e JS. File eccedenti tale soglia vengono automaticamente rifiutati o rimossi dal filesystem, provocando un errore 404 e l'attivazione della pagina di benvenuto di default (`index2.html`). Avendo `index.html` e `crownfall.html` raggiunto la dimensione di **1.248.302 byte (~1.25 MB)**, il server cancellava il file all'upload FTP, impedendo l'avvio del gioco.
+  - **Modularizzazione Architetturale Sotto 1MB:**
+    - Estratto l'intero blocco di stile CSS in [crownfall.css](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/crownfall.css) (253 KB).
+    - Estratto il motore audio procedurale live in [crownfall_audio.js](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/crownfall_audio.js) (80 KB).
+    - Dimensione finale di `index.html` e `crownfall.html`: **914.708 byte (893 KB)**, con oltre 133 KB di margine di sicurezza rispetto al limite di 1 MB.
+    - Generato [.htaccess](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/.htaccess) con priorità `DirectoryIndex index.html index2.html`, forzatura automatica HTTPS permanente e MIME-types espliciti.
+    - Generato [index2.html](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/index2.html) con meta-redirect immediato su `index.html` per sovrascrivere definitivamente la landing page predefinita dell'hosting.
+    - Parità byte-for-byte al 100% e validità sintattica verificate con successo tramite `verify_parity_syntax.js`.
 - **1. Header Home Regale con Corona Vuota & Duel Badge:**
   - Risolto il difetto del box isolato: eliminato l'orrendo rettangolo vuoto evidenziato nello screenshot dell'utente.
   - Implementato nel `.home-header` il nuovo stemma monumentale:

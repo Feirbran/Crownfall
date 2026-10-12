@@ -1,0 +1,17 @@
+# CROWNFALL — Configurazione Apache per InfinityFree Hosting
+DirectoryIndex index.html index2.html
+
+# Forza HTTPS automatico (fondamentale per WebRTC, Clipboard & Web Audio)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Header MIME type corretti
+AddType text/css .css
+AddType application/javascript .js
+AddType image/svg+xml .svg
+AddType image/webp .webp
+AddType application/json .json
+
+# Disabilita directory listing per sicurezza
+Options -Indexes
