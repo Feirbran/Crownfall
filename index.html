@@ -6233,21 +6233,67 @@
     }
     .home-header {
       text-align: center;
-      margin-bottom: 4px;
+      margin-bottom: 8px;
+      position: relative;
+    }
+    .home-brand-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      padding: 8px 24px;
+      margin-bottom: 2px;
+    }
+    .crown-symbol-empty {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 170px;
+      height: 170px;
+      color: rgba(229, 185, 88, 0.14);
+      pointer-events: none;
+      z-index: 0;
+      filter: drop-shadow(0 0 20px rgba(229, 185, 88, 0.20));
+    }
+    .home-title-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      position: relative;
+      z-index: 1;
+      flex-wrap: wrap;
+      justify-content: center;
     }
     .home-title {
-      font-size: 2.6rem;
+      font-size: 2.7rem;
       font-weight: 900;
       letter-spacing: 5px;
       color: var(--gold-primary);
-      text-shadow: 0 4px 20px var(--gold-glow);
-      margin: 0 0 4px 0;
+      text-shadow: 0 4px 24px var(--gold-glow);
+      margin: 0;
+    }
+    .home-duel-badge {
+      font-family: 'Cinzel', serif;
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: #ffd700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 5px 14px;
+      border: 1.5px solid rgba(229, 185, 88, 0.6);
+      border-radius: 20px;
+      background: rgba(20, 24, 38, 0.75);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 0 16px rgba(229, 185, 88, 0.25);
     }
     .home-subtitle {
       color: var(--text-muted);
-      font-size: 0.88rem;
+      font-size: 0.90rem;
       margin: 0;
       letter-spacing: 0.5px;
+      position: relative;
+      z-index: 1;
     }
     .home-layout {
       display: grid;
@@ -9514,7 +9560,18 @@
       <div class="home-container">
         
         <header class="home-header">
-          <h1 class="home-title">CROWNFALL</h1>
+          <div class="home-brand-wrapper">
+            <svg viewBox="0 0 100 100" class="crown-symbol-empty" aria-hidden="true">
+              <path d="M15 72 L24 32 L42 50 L50 22 L58 50 L76 32 L85 72 Z M18 78 H82" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linejoin="round"/>
+              <circle cx="24" cy="28" r="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="50" cy="18" r="4.2" fill="none" stroke="currentColor" stroke-width="2.5"/>
+              <circle cx="76" cy="28" r="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
+            </svg>
+            <div class="home-title-row">
+              <h1 class="home-title">CROWNFALL</h1>
+              <span class="home-duel-badge">IL DUELLO DELLA CORONA</span>
+            </div>
+          </div>
           <p class="home-subtitle">Lo Skirmish Tattico di Miniature, Grimori e Altari di Veridia</p>
         </header>
 
@@ -13468,10 +13525,11 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
       // --- Home Pane ---
       const homeSub = document.querySelector('#pane-home .home-subtitle');
-      if (homeSub) homeSub.textContent = isEn ? 'Dark Fantasy Chess-TCG Arena' : 'Arena TCG Dark Fantasy';
-      
+      if (homeSub) homeSub.textContent = isEn ? 'Dark Fantasy Chess-TCG Arena' : 'Lo Skirmish Tattico di Miniature, Grimori e Altari di Veridia';
+      const duelBadge = document.querySelector('#pane-home .home-duel-badge');
+      if (duelBadge) duelBadge.textContent = isEn ? 'THE DUEL FOR THE CROWN' : 'IL DUELLO DELLA CORONA';
       const heroTitle = document.querySelector('#pane-home .hh-title');
-      if (heroTitle) heroTitle.textContent = isEn ? 'THE DUEL FOR THE CROWN' : 'IL DUELLO DELLA CORONA';
+      if (heroTitle) heroTitle.textContent = isEn ? 'Enter the Battlefield of Veridia' : 'Entra sul Campo di Battaglia di Veridia';
       const heroDesc = document.querySelector('#pane-home .hh-desc');
       if (heroDesc) heroDesc.textContent = isEn
         ? 'Deploy your army on the 8x8 Board of Judgment, channel Mana through ancient Altars and decapitate the enemy Commander.'
@@ -15104,6 +15162,588 @@ ${diagSection}
       'Ignis': 'assets/cards/ignis.jpg',
 
       // Set Beta Iconic Mythics & Bosses
+      // SET BETA COMPREHENSIVE DIVERSIFIED ART MAPPING (290 Carte)
+      "Monolito di Granito Nero": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "monolito_di_granito_nero": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "Faglia d'Ossidiana": 'assets/cards/fossa_dei_picchieri.jpg',
+      "faglia_d_ossidiana": 'assets/cards/fossa_dei_picchieri.jpg',
+      "Torre degli Arpioni": 'assets/cards/torretta_di_ferro_fuso.jpg',
+      "torre_degli_arpioni": 'assets/cards/torretta_di_ferro_fuso.jpg',
+      "Muro di Piastre Fuso": 'assets/cards/contrafforte_di_trincea.jpg',
+      "muro_di_piastre_fuso": 'assets/cards/contrafforte_di_trincea.jpg',
+      "Redotta del Cavaliere": 'assets/cards/altare_della_fortezza.jpg',
+      "redotta_del_cavaliere": 'assets/cards/altare_della_fortezza.jpg',
+      "Picconiere di Faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "picconiere_di_faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "Guardia di Magma": 'assets/cards/recluta_con_brocchiero.jpg',
+      "guardia_di_magma": 'assets/cards/recluta_con_brocchiero.jpg',
+      "Scudiero Pesante": 'assets/cards/sentinella_del_bastione.jpg',
+      "scudiero_pesante": 'assets/cards/sentinella_del_bastione.jpg',
+      "Geniere da Breccia": 'assets/cards/iron_footman.jpg',
+      "geniere_da_breccia": 'assets/cards/iron_footman.jpg',
+      "Balestriere di Trincea": 'assets/cards/altare_della_fortezza.jpg',
+      "balestriere_di_trincea": 'assets/cards/altare_della_fortezza.jpg',
+      "Sentinella Rinforzata": 'assets/cards/fante_con_scudo_a_torre.jpg',
+      "sentinella_rinforzata": 'assets/cards/fante_con_scudo_a_torre.jpg',
+      "Spezzatore di Garek": 'assets/cards/cavaliere_corazzato.jpg',
+      "spezzatore_di_garek": 'assets/cards/cavaliere_corazzato.jpg',
+      "Picchiere d'Ossidiana": 'assets/cards/balista_corazzata.jpg',
+      "picchiere_d_ossidiana": 'assets/cards/balista_corazzata.jpg',
+      "Cavaliere Corazzato di Garek": 'assets/cards/campione_del_bastione.jpg',
+      "cavaliere_corazzato_di_garek": 'assets/cards/campione_del_bastione.jpg',
+      "Martellatore Pesante": 'assets/cards/picchiere_della_guardia.jpg',
+      "martellatore_pesante": 'assets/cards/picchiere_della_guardia.jpg',
+      "Custode della Frattura": 'assets/cards/guardia_alla_porta.jpg',
+      "custode_della_frattura": 'assets/cards/guardia_alla_porta.jpg',
+      "Balestriere a Doppia Corda": 'assets/cards/balista_corazzata.jpg',
+      "balestriere_a_doppia_corda": 'assets/cards/balista_corazzata.jpg',
+      "Veterano della Voragine": 'assets/cards/sentinella_del_bastione.jpg',
+      "veterano_della_voragine": 'assets/cards/sentinella_del_bastione.jpg',
+      "Alabardiere Pesante": 'assets/cards/crossbow_sniper.jpg',
+      "alabardiere_pesante": 'assets/cards/crossbow_sniper.jpg',
+      "Geniere da Fortezza": 'assets/cards/fante_corazzato.jpg',
+      "geniere_da_fortezza": 'assets/cards/fante_corazzato.jpg',
+      "Scudiero della Faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "scudiero_della_faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "Campione Spezzatore": 'assets/cards/fante_corazzato_veterano.jpg',
+      "campione_spezzatore": 'assets/cards/fante_corazzato_veterano.jpg',
+      "Golia di Ossidiana": 'assets/cards/golia_di_ossidiana.jpg',
+      "golia_di_ossidiana": 'assets/cards/golia_di_ossidiana.jpg',
+      "Ariete Cataclismatico": 'assets/cards/guardia_giurata_di_ferro.jpg',
+      "ariete_cataclismatico": 'assets/cards/guardia_giurata_di_ferro.jpg',
+      "Balista Pesante da Fortezza": 'assets/cards/balestriere_della_guardia.jpg',
+      "balista_pesante_da_fortezza": 'assets/cards/balestriere_della_guardia.jpg',
+      "Carro Corazzato da Breccia": 'assets/cards/picchiere_della_guardia.jpg',
+      "carro_corazzato_da_breccia": 'assets/cards/picchiere_della_guardia.jpg',
+      "Mastodonte d'Acciaio": 'assets/cards/mastodonte_d_acciaio.jpg',
+      "mastodonte_d_acciaio": 'assets/cards/mastodonte_d_acciaio.jpg',
+      "Faglia Improvvisa": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "faglia_improvvisa": 'assets/cards/baluardo_di_granito_vivente.jpg',
+      "Impatto Tettonico": 'assets/cards/comando_di_trincea.jpg',
+      "impatto_tettonico": 'assets/cards/comando_di_trincea.jpg',
+      "Salasso di Piastre": 'assets/cards/sfondamento_di_linea.jpg',
+      "salasso_di_piastre": 'assets/cards/sfondamento_di_linea.jpg',
+      "Riparazione di Garek": 'assets/cards/frantumare_la_corazza.jpg',
+      "riparazione_di_garek": 'assets/cards/frantumare_la_corazza.jpg',
+      "Muraglia di Scudi": 'assets/cards/muro_d_acciaio.jpg',
+      "muraglia_di_scudi": 'assets/cards/muro_d_acciaio.jpg',
+      "Carica Inarrestabile": 'assets/cards/ritorsione_dello_scudo.jpg',
+      "carica_inarrestabile": 'assets/cards/ritorsione_dello_scudo.jpg',
+      "Bastione Spezzato": 'assets/cards/carica_d_acciaio.jpg',
+      "bastione_spezzato": 'assets/cards/carica_d_acciaio.jpg',
+      "Ruggito d'Ossidiana": 'assets/cards/manto_d_ossidiana.jpg',
+      "ruggito_d_ossidiana": 'assets/cards/manto_d_ossidiana.jpg',
+      "Pietrificazione": 'assets/cards/formazione_a_testuggine.jpg',
+      "pietrificazione": 'assets/cards/formazione_a_testuggine.jpg',
+      "Contro-Sfondamento": 'assets/cards/comando_di_trincea.jpg',
+      "contro_sfondamento": 'assets/cards/comando_di_trincea.jpg',
+      "Scudo Fratturato": 'assets/cards/sfondamento_di_linea.jpg',
+      "scudo_fratturato": 'assets/cards/sfondamento_di_linea.jpg',
+      "Cimitero Putrescente": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
+      "cimitero_putrescente": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
+      "Nido della Nutrice": 'assets/cards/pira_dell_anima.jpg',
+      "nido_della_nutrice": 'assets/cards/pira_dell_anima.jpg',
+      "Calderone di Pece": 'assets/cards/cripta_dei_condannati.jpg',
+      "calderone_di_pece": 'assets/cards/cripta_dei_condannati.jpg',
+      "Altare dei Vermi": 'assets/cards/focolare_delle_braci_spente.jpg',
+      "altare_dei_vermi": 'assets/cards/focolare_delle_braci_spente.jpg',
+      "Tumulo d'Ossa": 'assets/cards/altare_del_sepolcro.jpg',
+      "tumulo_d_ossa": 'assets/cards/altare_del_sepolcro.jpg',
+      "Larvone Infetto": 'assets/cards/masticatore_di_ossa.jpg',
+      "larvone_infetto": 'assets/cards/masticatore_di_ossa.jpg',
+      "Parassita Sepolcrale": 'assets/cards/guerriero_eterno.jpg',
+      "parassita_sepolcrale": 'assets/cards/guerriero_eterno.jpg',
+      "Sciame di Tarme": 'assets/cards/flagellatore_di_braci.jpg',
+      "sciame_di_tarme": 'assets/cards/flagellatore_di_braci.jpg',
+      "Scheletro di Trincea": 'assets/cards/focolare_delle_braci_spente.jpg',
+      "scheletro_di_trincea": 'assets/cards/focolare_delle_braci_spente.jpg',
+      "Cane Infetto": 'assets/cards/guscio_esplosivo.jpg',
+      "cane_infetto": 'assets/cards/guscio_esplosivo.jpg',
+      "Guscio di Morbida": 'assets/cards/ghoul_dissotterrato.jpg',
+      "guscio_di_morbida": 'assets/cards/ghoul_dissotterrato.jpg',
+      "Nutrice di Morbida": 'assets/cards/ghoul_crypt.jpg',
+      "nutrice_di_morbida": 'assets/cards/ghoul_crypt.jpg',
+      "Ghoul Vorace": 'assets/cards/cavalry_knight.jpg',
+      "ghoul_vorace": 'assets/cards/cavalry_knight.jpg',
+      "Inquisitore delle Ceneri": 'assets/cards/ballista_siege.jpg',
+      "inquisitore_delle_ceneri": 'assets/cards/ballista_siege.jpg',
+      "Mangiatore di Carogne": 'assets/cards/cane_delle_fosse.jpg',
+      "mangiatore_di_carogne": 'assets/cards/cane_delle_fosse.jpg',
+      "Banshee Urlante": 'assets/cards/balestriere_della_guardia.jpg',
+      "banshee_urlante": 'assets/cards/balestriere_della_guardia.jpg',
+      "Sacerdotessa della Piaga": 'assets/cards/balista_corazzata.jpg',
+      "sacerdotessa_della_piaga": 'assets/cards/balista_corazzata.jpg',
+      "Spettro Putrido": 'assets/cards/cavaliere_corazzato.jpg',
+      "spettro_putrido": 'assets/cards/cavaliere_corazzato.jpg',
+      "Necro-Geniere": 'assets/cards/flagellatore_di_braci.jpg',
+      "necro_geniere": 'assets/cards/flagellatore_di_braci.jpg',
+      "Biacco delle Fosse": 'assets/cards/kamikaze_di_braci.jpg',
+      "biacco_delle_fosse": 'assets/cards/kamikaze_di_braci.jpg',
+      "Cavaliere Putrefatto": 'assets/cards/cavaliere_corazzato.jpg',
+      "cavaliere_putrefatto": 'assets/cards/cavaliere_corazzato.jpg',
+      "Guerriero di Morbida": 'assets/cards/ghoul_dissotterrato.jpg',
+      "guerriero_di_morbida": 'assets/cards/ghoul_dissotterrato.jpg',
+      "Verme Behemoth": 'assets/cards/verme_behemoth.jpg',
+      "verme_behemoth": 'assets/cards/verme_behemoth.jpg',
+      "Abominio Putrescente": 'assets/cards/abominio_putrescente.jpg',
+      "abominio_putrescente": 'assets/cards/abominio_putrescente.jpg',
+      "Banshee Madre": 'assets/cards/crossbow_sniper.jpg',
+      "banshee_madre": 'assets/cards/crossbow_sniper.jpg',
+      "Carro Funebre": 'assets/cards/carogna_rianimata.jpg',
+      "carro_funebre": 'assets/cards/carogna_rianimata.jpg',
+      "Colosso di Ceneri": 'assets/cards/verme_behemoth.jpg',
+      "colosso_di_ceneri": 'assets/cards/verme_behemoth.jpg',
+      "Infestazione di Vermi": 'assets/cards/salasso_di_massa.jpg',
+      "infestazione_di_vermi": 'assets/cards/salasso_di_massa.jpg',
+      "Masticazione Rapida": 'assets/cards/patto_della_pira.jpg',
+      "masticazione_rapida": 'assets/cards/patto_della_pira.jpg',
+      "Rianimazione Putrescente": 'assets/cards/catene_di_braci.jpg',
+      "rianimazione_putrescente": 'assets/cards/catene_di_braci.jpg',
+      "Nube di Larve": 'assets/cards/rianimazione_veloce.jpg',
+      "nube_di_larve": 'assets/cards/rianimazione_veloce.jpg',
+      "Contagio": 'assets/cards/festino_macabro.jpg',
+      "contagio": 'assets/cards/festino_macabro.jpg',
+      "Patto Sepolcrale": 'assets/cards/scudo_di_brace.jpg',
+      "patto_sepolcrale": 'assets/cards/scudo_di_brace.jpg',
+      "Scoppio di Braciere": 'assets/cards/cinder_strike.jpg',
+      "scoppio_di_braciere": 'assets/cards/cinder_strike.jpg',
+      "Marea di Larve": 'assets/cards/offerta_funebre.jpg',
+      "marea_di_larve": 'assets/cards/offerta_funebre.jpg',
+      "Carne Putrida": 'assets/cards/offerta_d_ossa.jpg',
+      "carne_putrida": 'assets/cards/offerta_d_ossa.jpg',
+      "Ritorsione Putrescente": 'assets/cards/marea_sepolcrale.jpg',
+      "ritorsione_putrescente": 'assets/cards/marea_sepolcrale.jpg',
+      "Muro di Cadaveri": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
+      "muro_di_cadaveri": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
+      "Occhio del Vortice": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "occhio_del_vortice": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "Singolarità Stabile": 'assets/cards/singolarita_stabile.jpg',
+      "singolarita_stabile": 'assets/cards/singolarita_stabile.jpg',
+      "Faro delle Maree": 'assets/cards/singolarita_stabile.jpg',
+      "faro_delle_maree": 'assets/cards/singolarita_stabile.jpg',
+      "Barriera di Rifrazione": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "barriera_di_rifrazione": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "Condotto di Kaelen": 'assets/cards/singolarita_stabile.jpg',
+      "condotto_di_kaelen": 'assets/cards/singolarita_stabile.jpg',
+      "Sonda Devettrice": 'assets/cards/vortex_weaver.jpg',
+      "sonda_devettrice": 'assets/cards/vortex_weaver.jpg',
+      "Pattugliatore Stellare": 'assets/cards/abyssal_siren.jpg',
+      "pattugliatore_stellare": 'assets/cards/abyssal_siren.jpg',
+      "Sonda Gravitazionale": 'assets/cards/crossbow_sniper.jpg',
+      "sonda_gravitazionale": 'assets/cards/crossbow_sniper.jpg',
+      "Scivolatore dei Vortici": 'assets/cards/abyssal_siren.jpg',
+      "scivolatore_dei_vortici": 'assets/cards/abyssal_siren.jpg',
+      "Sentinella Astrale": 'assets/cards/vortex_weaver.jpg',
+      "sentinella_astrale": 'assets/cards/vortex_weaver.jpg',
+      "Nave da Schermaglia": 'assets/cards/abyssal_siren.jpg',
+      "nave_da_schermaglia": 'assets/cards/abyssal_siren.jpg',
+      "Vorticista di Kaelen": 'assets/cards/vortex_weaver.jpg',
+      "vorticista_di_kaelen": 'assets/cards/vortex_weaver.jpg',
+      "Tessitore di Singolarità": 'assets/cards/balestriere_della_guardia.jpg',
+      "tessitore_di_singolarita": 'assets/cards/balestriere_della_guardia.jpg',
+      "Tiratore Stellare": 'assets/cards/balista_corazzata.jpg',
+      "tiratore_stellare": 'assets/cards/balista_corazzata.jpg',
+      "Cavalleria di Comete": 'assets/cards/campione_del_bastione.jpg',
+      "cavalleria_di_comete": 'assets/cards/campione_del_bastione.jpg',
+      "Mago Gravitazionale": 'assets/cards/crossbow_sniper.jpg',
+      "mago_gravitazionale": 'assets/cards/crossbow_sniper.jpg',
+      "Corsaro dei Flussi": 'assets/cards/abyssal_siren.jpg',
+      "corsaro_dei_flussi": 'assets/cards/abyssal_siren.jpg',
+      "Deviatore di Flussi": 'assets/cards/vortex_weaver.jpg',
+      "deviatore_di_flussi": 'assets/cards/vortex_weaver.jpg',
+      "Nocchiere del Vortice": 'assets/cards/vortex_weaver.jpg',
+      "nocchiere_del_vortice": 'assets/cards/vortex_weaver.jpg',
+      "Spadaccino Gravitazionale": 'assets/cards/vortex_weaver.jpg',
+      "spadaccino_gravitazionale": 'assets/cards/vortex_weaver.jpg',
+      "Sacerdote dell'Ossidiana Stellare": 'assets/cards/balestriere_della_guardia.jpg',
+      "sacerdote_dell_ossidiana_stellare": 'assets/cards/balestriere_della_guardia.jpg',
+      "Sentinella del Vortice": 'assets/cards/vortex_weaver.jpg',
+      "sentinella_del_vortice": 'assets/cards/vortex_weaver.jpg',
+      "Leviatano del Vortice": 'assets/cards/ballista_siege.jpg',
+      "leviatano_del_vortice": 'assets/cards/ballista_siege.jpg',
+      "Catapulta a Gravità Inversa": 'assets/cards/crossbow_sniper.jpg',
+      "catapulta_a_gravita_inversa": 'assets/cards/crossbow_sniper.jpg',
+      "Colosso Sfasatore": 'assets/cards/abyssal_kraken.jpg',
+      "colosso_sfasatore": 'assets/cards/abyssal_kraken.jpg',
+      "Golia di Singolarità": 'assets/cards/abyssal_kraken.jpg',
+      "golia_di_singolarita": 'assets/cards/abyssal_kraken.jpg',
+      "Titano delle Onde Nere": 'assets/cards/abyssal_kraken.jpg',
+      "titano_delle_onde_nere": 'assets/cards/abyssal_kraken.jpg',
+      "Faglia Gravitazionale Rapida": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "faglia_gravitazionale_rapida": 'assets/cards/altare_del_vuoto_astrale.jpg',
+      "Trazione Forzata": 'assets/cards/singolarita_stabile.jpg',
+      "trazione_forzata": 'assets/cards/singolarita_stabile.jpg',
+      "Onda d'Urto Astrale": 'assets/cards/abyssal_siren.jpg',
+      "onda_d_urto_astrale": 'assets/cards/abyssal_siren.jpg',
+      "Sfasamento di Kaelen": 'assets/cards/singolarita_stabile.jpg',
+      "sfasamento_di_kaelen": 'assets/cards/singolarita_stabile.jpg',
+      "Vortice Temporale": 'assets/cards/mistico_di_vespera.jpg',
+      "vortice_temporale": 'assets/cards/mistico_di_vespera.jpg',
+      "Prisma di Distorsione": 'assets/cards/singolarita_stabile.jpg',
+      "prisma_di_distorsione": 'assets/cards/singolarita_stabile.jpg',
+      "Bolla Sfasante": 'assets/cards/vortex_weaver.jpg',
+      "bolla_sfasante": 'assets/cards/vortex_weaver.jpg',
+      "Spinta nel Vuoto": 'assets/cards/singolarita_stabile.jpg',
+      "spinta_nel_vuoto": 'assets/cards/singolarita_stabile.jpg',
+      "Corrente di Marea": 'assets/cards/vortex_weaver.jpg',
+      "corrente_di_marea": 'assets/cards/vortex_weaver.jpg',
+      "Deviazione Istantanea": 'assets/cards/singolarita_stabile.jpg',
+      "deviazione_istantanea": 'assets/cards/singolarita_stabile.jpg',
+      "Riflesso del Vuoto": 'assets/cards/vortex_weaver.jpg',
+      "riflesso_del_vuoto": 'assets/cards/vortex_weaver.jpg',
+      "Sigillo della Legge": 'assets/cards/tithe_monolith.jpg',
+      "sigillo_della_legge": 'assets/cards/tithe_monolith.jpg',
+      "Cella di Giudizio": 'assets/cards/altare_della_decima.jpg',
+      "cella_di_giudizio": 'assets/cards/altare_della_decima.jpg',
+      "Tassa di Pietra": 'assets/cards/tithe_monolith.jpg',
+      "tassa_di_pietra": 'assets/cards/tithe_monolith.jpg',
+      "Colonna dell'Inquisizione": 'assets/cards/altare_della_decima.jpg',
+      "colonna_dell_inquisizione": 'assets/cards/altare_della_decima.jpg',
+      "Cattedrale Sbarrata": 'assets/cards/tithe_monolith.jpg',
+      "cattedrale_sbarrata": 'assets/cards/tithe_monolith.jpg',
+      "Censore della Legge": 'assets/cards/inquisitore_della_decima.jpg',
+      "censore_della_legge": 'assets/cards/inquisitore_della_decima.jpg',
+      "Chierico di Giustizia": 'assets/cards/golden_paladin.jpg',
+      "chierico_di_giustizia": 'assets/cards/golden_paladin.jpg',
+      "Guardia Inquisitoria": 'assets/cards/inquisitore_della_decima.jpg',
+      "guardia_inquisitoria": 'assets/cards/inquisitore_della_decima.jpg',
+      "Balestriere Inquisitore": 'assets/cards/balista_corazzata.jpg',
+      "balestriere_inquisitore": 'assets/cards/balista_corazzata.jpg',
+      "Novizio del Voto": 'assets/cards/silent_inquisitor.jpg',
+      "novizio_del_voto": 'assets/cards/silent_inquisitor.jpg',
+      "Sentinella Dogmatica": 'assets/cards/golden_paladin.jpg',
+      "sentinella_dogmatica": 'assets/cards/golden_paladin.jpg',
+      "Justiciar Minore": 'assets/cards/silent_inquisitor.jpg',
+      "justiciar_minore": 'assets/cards/silent_inquisitor.jpg',
+      "Arbitro di Legge": 'assets/cards/silent_inquisitor.jpg',
+      "arbitro_di_legge": 'assets/cards/silent_inquisitor.jpg',
+      "Inquisitore d'Ossidiana": 'assets/cards/campione_del_bastione.jpg',
+      "inquisitore_d_ossidiana": 'assets/cards/campione_del_bastione.jpg',
+      "Cavaliere del Dogma": 'assets/cards/cavaliere_corazzato.jpg',
+      "cavaliere_del_dogma": 'assets/cards/cavaliere_corazzato.jpg',
+      "Monaco Tassatore": 'assets/cards/silent_inquisitor.jpg',
+      "monaco_tassatore": 'assets/cards/silent_inquisitor.jpg',
+      "Balestriere Giudicante": 'assets/cards/balista_corazzata.jpg',
+      "balestriere_giudicante": 'assets/cards/balista_corazzata.jpg',
+      "Custode della Sentenza": 'assets/cards/silent_inquisitor.jpg',
+      "custode_della_sentenza": 'assets/cards/silent_inquisitor.jpg',
+      "Cerusico dell'Inquisizione": 'assets/cards/golden_paladin.jpg',
+      "cerusico_dell_inquisizione": 'assets/cards/golden_paladin.jpg',
+      "Paladino Giurato": 'assets/cards/silent_inquisitor.jpg',
+      "paladino_giurato": 'assets/cards/silent_inquisitor.jpg',
+      "Dogmatico d'Acciaio": 'assets/cards/golden_paladin.jpg',
+      "dogmatico_d_acciaio": 'assets/cards/golden_paladin.jpg',
+      "Esecutore Minore": 'assets/cards/silent_inquisitor.jpg',
+      "esecutore_minore": 'assets/cards/silent_inquisitor.jpg',
+      "Giudice Supremo": 'assets/cards/silent_inquisitor.jpg',
+      "giudice_supremo": 'assets/cards/silent_inquisitor.jpg',
+      "Colosso Dogmatico": 'assets/cards/golden_paladin.jpg',
+      "colosso_dogmatico": 'assets/cards/golden_paladin.jpg',
+      "Esecutore d'Ossidiana": 'assets/cards/cavalry_knight.jpg',
+      "esecutore_d_ossidiana": 'assets/cards/cavalry_knight.jpg',
+      "Cavaliere del Giudizio": 'assets/cards/campione_del_bastione.jpg',
+      "cavaliere_del_giudizio": 'assets/cards/campione_del_bastione.jpg',
+      "Avatar della Legge": 'assets/cards/golden_paladin.jpg',
+      "avatar_della_legge": 'assets/cards/golden_paladin.jpg',
+      "Sigillo di Kael": 'assets/cards/inquisitore_della_decima.jpg',
+      "sigillo_di_kael": 'assets/cards/inquisitore_della_decima.jpg',
+      "Confisca Totale": 'assets/cards/tithe_monolith.jpg',
+      "confisca_totale": 'assets/cards/tithe_monolith.jpg',
+      "Quarantena di Faglia": 'assets/cards/altare_della_decima.jpg',
+      "quarantena_di_faglia": 'assets/cards/altare_della_decima.jpg',
+      "Decreto d'Interdizione": 'assets/cards/tithe_monolith.jpg',
+      "decreto_d_interdizione": 'assets/cards/tithe_monolith.jpg',
+      "Tassa sulle Armi": 'assets/cards/inquisitore_della_decima.jpg',
+      "tassa_sulle_armi": 'assets/cards/inquisitore_della_decima.jpg',
+      "Verdetto Immediato": 'assets/cards/tithe_monolith.jpg',
+      "verdetto_immediato": 'assets/cards/tithe_monolith.jpg',
+      "Voto di Silenzio": 'assets/cards/inquisitore_della_decima.jpg',
+      "voto_di_silenzio": 'assets/cards/inquisitore_della_decima.jpg',
+      "Manto di Marmo": 'assets/cards/tithe_monolith.jpg',
+      "manto_di_marmo": 'assets/cards/tithe_monolith.jpg',
+      "Castigo della Legge": 'assets/cards/inquisitore_della_decima.jpg',
+      "castigo_della_legge": 'assets/cards/inquisitore_della_decima.jpg',
+      "Veto Inappellabile": 'assets/cards/tithe_monolith.jpg',
+      "veto_inappellabile": 'assets/cards/tithe_monolith.jpg',
+      "Giudizio Riflesso": 'assets/cards/inquisitore_della_decima.jpg',
+      "giudizio_riflesso": 'assets/cards/inquisitore_della_decima.jpg',
+      "Fornace di Magma Vivo": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "fornace_di_magma_vivo": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "Calderone di Scorie Fuso": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "calderone_di_scorie_fuso": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "Incudine di Faglia": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "incudine_di_faglia": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "Muro di Scorie Incandescenti": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "muro_di_scorie_incandescenti": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "Sfiato a Vapore": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "sfiato_a_vapore": 'assets/cards/altare_della_fornace_eterna.jpg',
+      "Rottame Esplosivo": 'assets/cards/furnace_automaton.jpg',
+      "rottame_esplosivo": 'assets/cards/furnace_automaton.jpg',
+      "Scoria Vivente": 'assets/cards/mechanical_hammerer.jpg',
+      "scoria_vivente": 'assets/cards/mechanical_hammerer.jpg',
+      "Ragno da Fucina": 'assets/cards/magma_golem.jpg',
+      "ragno_da_fucina": 'assets/cards/magma_golem.jpg',
+      "Puntone d'Ossidiana": 'assets/cards/furnace_automaton.jpg',
+      "puntone_d_ossidiana": 'assets/cards/furnace_automaton.jpg',
+      "Automa Minatore": 'assets/cards/furnace_automaton.jpg',
+      "automa_minatore": 'assets/cards/furnace_automaton.jpg',
+      "Costrutto Bruciante": 'assets/cards/mechanical_hammerer.jpg',
+      "costrutto_bruciante": 'assets/cards/mechanical_hammerer.jpg',
+      "Martellatore di Ignis": 'assets/cards/furnace_automaton.jpg',
+      "martellatore_di_ignis": 'assets/cards/furnace_automaton.jpg',
+      "Colatore di Magma": 'assets/cards/balista_corazzata.jpg',
+      "colatore_di_magma": 'assets/cards/balista_corazzata.jpg',
+      "Balestriere a Fornace": 'assets/cards/ballista_siege.jpg',
+      "balestriere_a_fornace": 'assets/cards/ballista_siege.jpg',
+      "Centauro di Ghisa": 'assets/cards/cavaliere_corazzato.jpg',
+      "centauro_di_ghisa": 'assets/cards/cavaliere_corazzato.jpg',
+      "Automa Demolitore": 'assets/cards/furnace_automaton.jpg',
+      "automa_demolitore": 'assets/cards/furnace_automaton.jpg',
+      "Fonditore d'Ossidiana": 'assets/cards/magma_golem.jpg',
+      "fonditore_d_ossidiana": 'assets/cards/magma_golem.jpg',
+      "Automa a Vapore Pesante": 'assets/cards/furnace_automaton.jpg',
+      "automa_a_vapore_pesante": 'assets/cards/furnace_automaton.jpg',
+      "Saldatore da Battaglia": 'assets/cards/mechanical_hammerer.jpg',
+      "saldatore_da_battaglia": 'assets/cards/mechanical_hammerer.jpg',
+      "Scavatore a Trivella": 'assets/cards/magma_golem.jpg',
+      "scavatore_a_trivella": 'assets/cards/magma_golem.jpg',
+      "Costrutto Corazzato di Ghisa": 'assets/cards/mechanical_hammerer.jpg',
+      "costrutto_corazzato_di_ghisa": 'assets/cards/mechanical_hammerer.jpg',
+      "Guardiano della Fucina": 'assets/cards/mechanical_hammerer.jpg',
+      "guardiano_della_fucina": 'assets/cards/mechanical_hammerer.jpg',
+      "Fornace Vivente di Ignis": 'assets/cards/magma_golem.jpg',
+      "fornace_vivente_di_ignis": 'assets/cards/magma_golem.jpg',
+      "Colosso d'Ossidiana Fusa": 'assets/cards/golia_della_fornace.jpg',
+      "colosso_d_ossidiana_fusa": 'assets/cards/golia_della_fornace.jpg',
+      "Cannone Cataclismatico": 'assets/cards/balista_corazzata.jpg',
+      "cannone_cataclismatico": 'assets/cards/balista_corazzata.jpg',
+      "Golia di Ghisa": 'assets/cards/golia_della_fornace.jpg',
+      "golia_di_ghisa": 'assets/cards/golia_della_fornace.jpg',
+      "Titano delle Fornaci": 'assets/cards/magma_golem.jpg',
+      "titano_delle_fornaci": 'assets/cards/magma_golem.jpg',
+      "Eruzione di Scorie Rapida": 'assets/cards/golia_della_fornace.jpg',
+      "eruzione_di_scorie_rapida": 'assets/cards/golia_della_fornace.jpg',
+      "Fusione di Emergenza": 'assets/cards/furnace_automaton.jpg',
+      "fusione_di_emergenza": 'assets/cards/furnace_automaton.jpg',
+      "Tempra d'Ossidiana": 'assets/cards/golia_della_fornace.jpg',
+      "tempra_d_ossidiana": 'assets/cards/golia_della_fornace.jpg',
+      "Sovraccarico di Vapore": 'assets/cards/furnace_automaton.jpg',
+      "sovraccarico_di_vapore": 'assets/cards/furnace_automaton.jpg',
+      "Riciclo Istantaneo": 'assets/cards/golia_della_fornace.jpg',
+      "riciclo_istantaneo": 'assets/cards/golia_della_fornace.jpg',
+      "Ignizione di Ignis": 'assets/cards/furnace_automaton.jpg',
+      "ignizione_di_ignis": 'assets/cards/furnace_automaton.jpg',
+      "Colata di Magma": 'assets/cards/golia_della_fornace.jpg',
+      "colata_di_magma": 'assets/cards/golia_della_fornace.jpg',
+      "Martellata Sismica": 'assets/cards/furnace_automaton.jpg',
+      "martellata_sismica": 'assets/cards/furnace_automaton.jpg',
+      "Fucina da Campo": 'assets/cards/golia_della_fornace.jpg',
+      "fucina_da_campo": 'assets/cards/golia_della_fornace.jpg',
+      "Raffreddamento d'Urgenza": 'assets/cards/furnace_automaton.jpg',
+      "raffreddamento_d_urgenza": 'assets/cards/furnace_automaton.jpg',
+      "Scoppio di Caldaia": 'assets/cards/golia_della_fornace.jpg',
+      "scoppio_di_caldaia": 'assets/cards/golia_della_fornace.jpg',
+      "Monolito della Frattura": 'assets/cards/altare.jpg',
+      "monolito_della_frattura": 'assets/cards/altare.jpg',
+      "Altare dell'Ossidiana Nera": 'assets/cards/altare_dell_assedio.jpg',
+      "altare_dell_ossidiana_nera": 'assets/cards/altare_dell_assedio.jpg',
+      "Faro di Guerra": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "faro_di_guerra": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "Trincea Scavata": 'assets/cards/blood_altar.jpg',
+      "trincea_scavata": 'assets/cards/blood_altar.jpg',
+      "Altare del Salasso": 'assets/cards/ancient_altar.jpg',
+      "altare_del_salasso": 'assets/cards/ancient_altar.jpg',
+      "Muro di Detriti Pesanti": 'assets/cards/altare.jpg',
+      "muro_di_detriti_pesanti": 'assets/cards/altare.jpg',
+      "Pulpito delle Braci": 'assets/cards/altare_dell_assedio.jpg',
+      "pulpito_delle_braci": 'assets/cards/altare_dell_assedio.jpg',
+      "Monolito dell'Avamposto": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "monolito_dell_avamposto": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "Altare dei Sacrifici": 'assets/cards/blood_altar.jpg',
+      "altare_dei_sacrifici": 'assets/cards/blood_altar.jpg',
+      "Santuario Sfondato": 'assets/cards/ancient_altar.jpg',
+      "santuario_sfondato": 'assets/cards/ancient_altar.jpg',
+      "Mercenario d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "mercenario_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "Sentinella della Frattura": 'assets/cards/shadow_assassin.jpg',
+      "sentinella_della_frattura": 'assets/cards/shadow_assassin.jpg',
+      "Segugio di Faglia": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "segugio_di_faglia": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "Arciere di Ventura": 'assets/cards/ballista_siege.jpg',
+      "arciere_di_ventura": 'assets/cards/ballista_siege.jpg',
+      "Recluta con Picca Corta": 'assets/cards/crossbow_sniper.jpg',
+      "recluta_con_picca_corta": 'assets/cards/crossbow_sniper.jpg',
+      "Scudiero della Barricata": 'assets/cards/shadow_assassin.jpg',
+      "scudiero_della_barricata": 'assets/cards/shadow_assassin.jpg',
+      "Geniere Minatore": 'assets/cards/cavalry_knight.jpg',
+      "geniere_minatore": 'assets/cards/cavalry_knight.jpg',
+      "Ladro della Voragine": 'assets/cards/iron_footman.jpg',
+      "ladro_della_voragine": 'assets/cards/iron_footman.jpg',
+      "Schermagliatore a Piedi": 'assets/cards/crossbow_sniper.jpg',
+      "schermagliatore_a_piedi": 'assets/cards/crossbow_sniper.jpg',
+      "Cacciatore di Teste": 'assets/cards/balestriere_della_guardia.jpg',
+      "cacciatore_di_teste": 'assets/cards/balestriere_della_guardia.jpg',
+      "Tagliaborse": 'assets/cards/cavalry_knight.jpg',
+      "tagliaborse": 'assets/cards/cavalry_knight.jpg',
+      "Fante Spadaccino": 'assets/cards/iron_footman.jpg',
+      "fante_spadaccino": 'assets/cards/iron_footman.jpg',
+      "Esploratore delle Rovine": 'assets/cards/crossbow_sniper.jpg',
+      "esploratore_delle_rovine": 'assets/cards/crossbow_sniper.jpg',
+      "Veterano delle Paludi": 'assets/cards/shadow_assassin.jpg',
+      "veterano_delle_paludi": 'assets/cards/shadow_assassin.jpg',
+      "Bravaccio da Taverna": 'assets/cards/cavalry_knight.jpg',
+      "bravaccio_da_taverna": 'assets/cards/cavalry_knight.jpg',
+      "Guerriero con Scudo Tondo": 'assets/cards/iron_footman.jpg',
+      "guerriero_con_scudo_tondo": 'assets/cards/iron_footman.jpg',
+      "Balestriere Cieco da Fossa": 'assets/cards/crossbow_sniper.jpg',
+      "balestriere_cieco_da_fossa": 'assets/cards/crossbow_sniper.jpg',
+      "Carrettiere Solitario": 'assets/cards/shadow_assassin.jpg',
+      "carrettiere_solitario": 'assets/cards/shadow_assassin.jpg',
+      "Monaco Errante": 'assets/cards/cavalry_knight.jpg',
+      "monaco_errante": 'assets/cards/cavalry_knight.jpg',
+      "Puntone di Faglia": 'assets/cards/ancient_altar.jpg',
+      "puntone_di_faglia": 'assets/cards/ancient_altar.jpg',
+      "Veterano d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "veterano_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "Balestriere d'Assedio": 'assets/cards/balestriere_della_guardia.jpg',
+      "balestriere_d_assedio": 'assets/cards/balestriere_della_guardia.jpg',
+      "Cavaliere d'Ossidiana": 'assets/cards/cavaliere_corazzato.jpg',
+      "cavaliere_d_ossidiana": 'assets/cards/cavaliere_corazzato.jpg',
+      "Picchiere Pesante": 'assets/cards/ballista_siege.jpg',
+      "picchiere_pesante": 'assets/cards/ballista_siege.jpg',
+      "Duellante d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "duellante_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
+      "Lottatore da Trincea": 'assets/cards/altare.jpg',
+      "lottatore_da_trincea": 'assets/cards/altare.jpg',
+      "Balestriere a Cavallo Scelto": 'assets/cards/cavalry_knight.jpg',
+      "balestriere_a_cavallo_scelto": 'assets/cards/cavalry_knight.jpg',
+      "Monaco Eremita": 'assets/cards/iron_footman.jpg',
+      "monaco_eremita": 'assets/cards/iron_footman.jpg',
+      "Custode della Voragine": 'assets/cards/crossbow_sniper.jpg',
+      "custode_della_voragine": 'assets/cards/crossbow_sniper.jpg',
+      "Arciere Composito": 'assets/cards/balestriere_della_guardia.jpg',
+      "arciere_composito": 'assets/cards/balestriere_della_guardia.jpg',
+      "Spadaccino con Scudo": 'assets/cards/cavalry_knight.jpg',
+      "spadaccino_con_scudo": 'assets/cards/cavalry_knight.jpg',
+      "Cacciatore di Mostri": 'assets/cards/iron_footman.jpg',
+      "cacciatore_di_mostri": 'assets/cards/iron_footman.jpg',
+      "Geniere da Demolizione": 'assets/cards/crossbow_sniper.jpg',
+      "geniere_da_demolizione": 'assets/cards/crossbow_sniper.jpg',
+      "Assassino d'Ombra": 'assets/cards/shadow_assassin.jpg',
+      "assassino_d_ombra": 'assets/cards/shadow_assassin.jpg',
+      "Medico da Campo Esperto": 'assets/cards/cavalry_knight.jpg',
+      "medico_da_campo_esperto": 'assets/cards/cavalry_knight.jpg',
+      "Ufficiale Veterano": 'assets/cards/iron_footman.jpg',
+      "ufficiale_veterano": 'assets/cards/iron_footman.jpg',
+      "Schermagliatore a Cavallo": 'assets/cards/campione_del_bastione.jpg',
+      "schermagliatore_a_cavallo": 'assets/cards/campione_del_bastione.jpg',
+      "Lanciere da Trincea": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "lanciere_da_trincea": 'assets/cards/altare_del_patto_di_sangue.jpg',
+      "Guerriero con Mazza Chiodata": 'assets/cards/cavalry_knight.jpg',
+      "guerriero_con_mazza_chiodata": 'assets/cards/cavalry_knight.jpg',
+      "Fanatico delle Rovine": 'assets/cards/iron_footman.jpg',
+      "fanatico_delle_rovine": 'assets/cards/iron_footman.jpg',
+      "Balestriere Pesante Scelto": 'assets/cards/crossbow_sniper.jpg',
+      "balestriere_pesante_scelto": 'assets/cards/crossbow_sniper.jpg',
+      "Guardia Giurata Reale": 'assets/cards/shadow_assassin.jpg',
+      "guardia_giurata_reale": 'assets/cards/shadow_assassin.jpg',
+      "Cavaliere del Falco": 'assets/cards/campione_del_bastione.jpg',
+      "cavaliere_del_falco": 'assets/cards/campione_del_bastione.jpg',
+      "Duellante con Daga": 'assets/cards/iron_footman.jpg',
+      "duellante_con_daga": 'assets/cards/iron_footman.jpg',
+      "Tiratore Scelto da Breccia": 'assets/cards/crossbow_sniper.jpg',
+      "tiratore_scelto_da_breccia": 'assets/cards/crossbow_sniper.jpg',
+      "Mercenario Senza Terra": 'assets/cards/shadow_assassin.jpg',
+      "mercenario_senza_terra": 'assets/cards/shadow_assassin.jpg',
+      "Scudiero delle Cripte": 'assets/cards/cavalry_knight.jpg',
+      "scudiero_delle_cripte": 'assets/cards/cavalry_knight.jpg',
+      "Pattinatore di Cenere": 'assets/cards/iron_footman.jpg',
+      "pattinatore_di_cenere": 'assets/cards/iron_footman.jpg',
+      "Guerriero con Spadone": 'assets/cards/crossbow_sniper.jpg',
+      "guerriero_con_spadone": 'assets/cards/crossbow_sniper.jpg',
+      "Balestriere a Rotella": 'assets/cards/balestriere_della_guardia.jpg',
+      "balestriere_a_rotella": 'assets/cards/balestriere_della_guardia.jpg',
+      "Picchiere a Cavallo": 'assets/cards/cavalry_knight.jpg',
+      "picchiere_a_cavallo": 'assets/cards/cavalry_knight.jpg',
+      "Veterano delle Tombe": 'assets/cards/iron_footman.jpg',
+      "veterano_delle_tombe": 'assets/cards/iron_footman.jpg',
+      "Cacciatore delle Fosse": 'assets/cards/crossbow_sniper.jpg',
+      "cacciatore_delle_fosse": 'assets/cards/crossbow_sniper.jpg',
+      "Duellante Sfregiato": 'assets/cards/shadow_assassin.jpg',
+      "duellante_sfregiato": 'assets/cards/shadow_assassin.jpg',
+      "Alchimista da Trincea": 'assets/cards/ancient_altar.jpg',
+      "alchimista_da_trincea": 'assets/cards/ancient_altar.jpg',
+      "Golia d'Ossidiana": 'assets/cards/gate_titan.jpg',
+      "golia_d_ossidiana": 'assets/cards/gate_titan.jpg',
+      "Titano di Faglia": 'assets/cards/altare_dell_assedio.jpg',
+      "titano_di_faglia": 'assets/cards/altare_dell_assedio.jpg',
+      "Cavaliere del Dragone": 'assets/cards/gate_titan.jpg',
+      "cavaliere_del_dragone": 'assets/cards/gate_titan.jpg',
+      "Balista da Assedio a Doppia Corsa": 'assets/cards/balista_corazzata.jpg',
+      "balista_da_assedio_a_doppia_corsa": 'assets/cards/balista_corazzata.jpg',
+      "Veterano Inviolabile": 'assets/cards/iron_footman.jpg',
+      "veterano_inviolabile": 'assets/cards/iron_footman.jpg',
+      "Juggernaut d'Assalto": 'assets/cards/crossbow_sniper.jpg',
+      "juggernaut_d_assalto": 'assets/cards/crossbow_sniper.jpg',
+      "Colosso Monolitico": 'assets/cards/altare_dell_assedio.jpg',
+      "colosso_monolitico": 'assets/cards/altare_dell_assedio.jpg',
+      "Behemoth di Roccia": 'assets/cards/gate_titan.jpg',
+      "behemoth_di_roccia": 'assets/cards/gate_titan.jpg',
+      "Catapulta da Faglia": 'assets/cards/blood_altar.jpg',
+      "catapulta_da_faglia": 'assets/cards/blood_altar.jpg',
+      "Ogre delle Caverne": 'assets/cards/crossbow_sniper.jpg',
+      "ogre_delle_caverne": 'assets/cards/crossbow_sniper.jpg',
+      "Rinoceronte Corazzato": 'assets/cards/shadow_assassin.jpg',
+      "rinoceronte_corazzato": 'assets/cards/shadow_assassin.jpg',
+      "Manticora d'Ossidiana": 'assets/cards/campione_del_bastione.jpg',
+      "manticora_d_ossidiana": 'assets/cards/campione_del_bastione.jpg',
+      "Condottiero Supremo": 'assets/cards/iron_footman.jpg',
+      "condottiero_supremo": 'assets/cards/iron_footman.jpg',
+      "Mastodonte delle Trincee": 'assets/cards/gate_titan.jpg',
+      "mastodonte_delle_trincee": 'assets/cards/gate_titan.jpg',
+      "Colosso delle Rovine": 'assets/cards/gate_titan.jpg',
+      "colosso_delle_rovine": 'assets/cards/gate_titan.jpg',
+      "Frantumare la Pietra": 'assets/cards/frantumare_la_pietra.jpg',
+      "frantumare_la_pietra": 'assets/cards/frantumare_la_pietra.jpg',
+      "Marcia Forzata": 'assets/cards/marcia_forzata.jpg',
+      "marcia_forzata": 'assets/cards/marcia_forzata.jpg',
+      "Carica Sfondante": 'assets/cards/carica_sfondante.jpg',
+      "carica_sfondante": 'assets/cards/carica_sfondante.jpg',
+      "Salasso Crudele": 'assets/cards/salasso_crudele.jpg',
+      "salasso_crudele": 'assets/cards/salasso_crudele.jpg',
+      "Barricata Improvvisata": 'assets/cards/barricata_improvvisata.jpg',
+      "barricata_improvvisata": 'assets/cards/barricata_improvvisata.jpg',
+      "Sguardo del Monolito": 'assets/cards/sguardo_del_monolito.jpg',
+      "sguardo_del_monolito": 'assets/cards/sguardo_del_monolito.jpg',
+      "Pozza di Sangue": 'assets/cards/pozza_di_sangue.jpg',
+      "pozza_di_sangue": 'assets/cards/pozza_di_sangue.jpg',
+      "Genio del Geniere": 'assets/cards/genio_del_geniere.jpg',
+      "genio_del_geniere": 'assets/cards/genio_del_geniere.jpg',
+      "Rito di Comunione": 'assets/cards/rito_di_comunione.jpg',
+      "rito_di_comunione": 'assets/cards/rito_di_comunione.jpg',
+      "Furia dei Relitti": 'assets/cards/furia_dei_relitti.jpg',
+      "furia_dei_relitti": 'assets/cards/furia_dei_relitti.jpg',
+      "Spaccatura Terrestre": 'assets/cards/spaccatura_terrestre.jpg',
+      "spaccatura_terrestre": 'assets/cards/spaccatura_terrestre.jpg',
+      "Fendenti Incrociati": 'assets/cards/fendenti_incrociati.jpg',
+      "fendenti_incrociati": 'assets/cards/fendenti_incrociati.jpg',
+      "Giuramento Ancestrale": 'assets/cards/giuramento_ancestrale.jpg',
+      "giuramento_ancestrale": 'assets/cards/giuramento_ancestrale.jpg',
+      "Contro-Urto": 'assets/cards/contro_urto.jpg',
+      "contro_urto": 'assets/cards/contro_urto.jpg',
+      "Tagliola da Campo": 'assets/cards/tagliola_da_campo.jpg',
+      "tagliola_da_campo": 'assets/cards/tagliola_da_campo.jpg',
+      "Passo Falso": 'assets/cards/passo_falso.jpg',
+      "passo_falso": 'assets/cards/passo_falso.jpg',
+      "Rinvigorire": 'assets/cards/rinvigorire.jpg',
+      "rinvigorire": 'assets/cards/rinvigorire.jpg',
+      "Saccheggio Rapido": 'assets/cards/saccheggio_rapido.jpg',
+      "saccheggio_rapido": 'assets/cards/saccheggio_rapido.jpg',
+      "Nebbia di Guerra": 'assets/cards/nebbia_di_guerra.jpg',
+      "nebbia_di_guerra": 'assets/cards/nebbia_di_guerra.jpg',
+      "Provocazione": 'assets/cards/provocazione.jpg',
+      "provocazione": 'assets/cards/provocazione.jpg',
+
       'Golia di Ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
       'golia_di_ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
       'Verme Behemoth': 'assets/cards/verme_behemoth.jpg',
@@ -19445,42 +20085,141 @@ ${diagSection}
       }
     }
 
-    // 4. DAILY TACTICAL PUZZLE ENGINE
+    // 4. DAILY TACTICAL PUZZLE ENGINE (ACCADEMIA TATTICA: 7 LEZIONI TUTORIAL DIDATTICHE)
     const TACTICAL_PUZZLES = [
       {
-        id: 'puzzle_valeria_flank',
-        title: "L'Imboscata del Bastione",
+        id: 'puzzle_lesson_flanking',
+        lessonNum: 1,
+        title: "Accademia: L'Accerchiamento (Flanking)",
+        doctrine: "Quando due unità alleate sono contemporaneamente adiacenti in mischia allo stesso nemico, si attiva la Tenaglia tattica (+2 Danni ad ogni fendente).",
         commander: 'valeria',
         enemyCommander: 'malakor',
         enemyHp: 6,
         mana: 4,
         blood: 6,
         actions: 2,
-        desc: "Il Comandante nemico Malakor ha 6 PV. Sfrutta il posizionamento e l'accerchiamento per trovare il letale in 1 turno!",
-        solutionTip: "Schiera l'alleato per attivare Flanking (+2 danni da accerchiamento), colpisci con la truppa adiacente e rifinisci con il sortilegio!",
+        desc: "Malakor è intrappolato tra le macerie con 6 PV. Manovra le tue forze per chiuderlo in una morsa prima che la sua aura di carne si risvegli.",
         hand: ['Carica Sfondante', 'Picchiere della Guardia'],
         pieces: [
           { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Valeria', hp: 20, att: 3, move: 'orth', range: 1, glyph: '🛡️', rarity: 'legendary' } },
-          { cell: 29, data: { owner: 'p2', type: 'commander', name: 'Malakor', hp: 6, att: 3, move: 'omni', range: 1, glyph: '💀', rarity: 'legendary' } },
-          { cell: 37, data: { owner: 'p1', type: 'unit', name: 'Guerriero del Bastione', hp: 4, att: 2, move: 'orth', range: 1, glyph: '⚔️', rarity: 'common', exhausted: false } }
+          { cell: 28, data: { owner: 'p2', type: 'commander', name: 'Malakor', hp: 6, att: 3, move: 'omni', range: 1, glyph: '💀', rarity: 'legendary' } },
+          { cell: 36, data: { owner: 'p1', type: 'unit', name: 'Guerriero del Bastione', hp: 4, att: 2, move: 'orth', range: 1, glyph: '⚔️', rarity: 'common', exhausted: false } }
         ]
       },
       {
-        id: 'puzzle_vespera_tide',
-        title: "Ritorno di Marea",
+        id: 'puzzle_lesson_collision',
+        lessonNum: 2,
+        title: "Accademia: Impatto Tellurico & Urto",
+        doctrine: "Respingere o proiettare una pedina nemica contro un ostacolo, un muro o un'altra miniatura provoca collisione violenta con danni diretti da urto.",
         commander: 'vespera',
         enemyCommander: 'garek',
         enemyHp: 4,
-        mana: 2,
-        blood: 6,
+        mana: 3,
+        blood: 7,
         actions: 2,
-        desc: "Garek ha 4 PV ed è protetto dal bastione. Attiva il Rito di Vespera per respingerlo di 1 casella sulla casella adiacente al tuo Golem pronto all'attacco!",
-        solutionTip: "Scatena Ritorno di Marea (2 danni + 1 respinta) verso il Golem alleato per il colpo di grazia!",
+        desc: "Il Cavaliere Garek resiste con 4 PV sfruttando la protezione del bastione. Usa le maree telluriche per scagliarlo contro l'ostacolo adiacente.",
         hand: ['Spaccatura Terrestre'],
         pieces: [
-          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Vespera', hp: 18, att: 3, move: 'diag', range: 1, glyph: '🌌', rarity: 'legendary' } },
+          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Vespera', hp: 18, att: 2, move: 'diag', range: 1, glyph: '🌌', rarity: 'legendary' } },
           { cell: 28, data: { owner: 'p2', type: 'commander', name: 'Garek', hp: 4, att: 3, move: 'knight', range: 1, glyph: '♞', rarity: 'legendary' } },
           { cell: 29, data: { owner: 'p1', type: 'unit', name: 'Golem di Forgia', hp: 6, att: 3, move: 'orth', range: 1, glyph: '🗿', rarity: 'rare', exhausted: false } }
+        ]
+      },
+      {
+        id: 'puzzle_lesson_knight_leap',
+        lessonNum: 3,
+        title: "Accademia: Il Balzo della Cavalleria",
+        doctrine: "Le unità a cavallo muovono con traiettoria a 'L' scavalcando qualsiasi pedina o muro intermedio, rendendo vane le fortificazioni lineari.",
+        commander: 'garek',
+        enemyCommander: 'ignis',
+        enemyHp: 5,
+        mana: 3,
+        blood: 7,
+        actions: 2,
+        desc: "Ignis si fa scudo con uno sbarramento insormontabile per la fanteria comune. Trova l'angolo a 'L' per scavalcare il fronte nemico.",
+        hand: ["Carica d'Acciaio"],
+        pieces: [
+          { cell: 34, data: { owner: 'p1', type: 'commander', name: 'Garek', hp: 20, att: 3, move: 'knight', range: 1, glyph: '♞', rarity: 'legendary' } },
+          { cell: 26, data: { owner: 'p2', type: 'wall', name: 'Barricata Nemica', hp: 6, att: 0, move: 'none', range: 0, glyph: '🧱', rarity: 'common' } },
+          { cell: 27, data: { owner: 'p2', type: 'commander', name: 'Ignis', hp: 5, att: 4, move: 'orth', range: 1, glyph: '🔥', rarity: 'legendary' } },
+          { cell: 18, data: { owner: 'p1', type: 'unit', name: 'Cavaliere Corazzato', hp: 5, att: 3, move: 'knight', range: 1, glyph: '🐎', rarity: 'rare', exhausted: false } }
+        ]
+      },
+      {
+        id: 'puzzle_lesson_long_reach',
+        lessonNum: 4,
+        title: "Accademia: Allungo & Difesa Sicura",
+        doctrine: "Le armi con Allungo colpiscono a 2 caselle in linea retta senza subire contrattacco da parte del difensore in mischia.",
+        commander: 'aurelius',
+        enemyCommander: 'morbida',
+        enemyHp: 4,
+        mana: 2,
+        blood: 8,
+        actions: 2,
+        desc: "Morbida infligge ritorsioni mortali a chi si avvicina corpo a corpo. Mantieni la distanza lineare per neutralizzarla senza esporti.",
+        hand: ['Decima di Ferro'],
+        pieces: [
+          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Aurelius', hp: 18, att: 3, move: 'orth', range: 1, glyph: '⚖️', rarity: 'legendary' } },
+          { cell: 29, data: { owner: 'p2', type: 'commander', name: 'Morbida', hp: 4, att: 3, move: 'diag', range: 1, glyph: '🪱', rarity: 'legendary' } },
+          { cell: 11, data: { owner: 'p1', type: 'unit', name: 'Picchiere di Presidio', hp: 4, att: 2, move: 'orth', range: 2, glyph: '🔱', rarity: 'uncommon', exhausted: false } }
+        ]
+      },
+      {
+        id: 'puzzle_lesson_blood_rite',
+        lessonNum: 5,
+        title: "Accademia: Il Tributo del Sangue",
+        doctrine: "La caduta delle truppe sul campo alimenta la riserva di Sangue (🩸), permettendo di scatenare i micidiali Riti d'Arma dei Comandanti.",
+        commander: 'malakor',
+        enemyCommander: 'aurelius',
+        enemyHp: 5,
+        mana: 3,
+        blood: 6,
+        actions: 2,
+        desc: "Aurelius incombe col suo scudo dorato. Ti manca il Sangue per risvegliare il Vincolo di Carne: accetta il tributo necessario per sbloccarlo.",
+        hand: ['Salasso Crudele'],
+        pieces: [
+          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Malakor', hp: 14, att: 2, move: 'omni', range: 1, glyph: '💀', rarity: 'legendary' } },
+          { cell: 35, data: { owner: 'p2', type: 'commander', name: 'Aurelius', hp: 5, att: 3, move: 'orth', range: 1, glyph: '⚖️', rarity: 'legendary' } },
+          { cell: 26, data: { owner: 'p1', type: 'unit', name: 'Kamikaze di Braci', hp: 1, att: 2, move: 'orth', range: 1, glyph: '💣', rarity: 'common', exhausted: false } }
+        ]
+      },
+      {
+        id: 'puzzle_lesson_altar_shatter',
+        lessonNum: 6,
+        title: "Accademia: Sfondamento degli Altari",
+        doctrine: "Gli Altari canalizzano il Mana dell'armata. Abbattere la struttura avversaria priva il nemico del flusso e provoca contraccolpo tellurico.",
+        commander: 'vulkan',
+        enemyCommander: 'valeria',
+        enemyHp: 4,
+        mana: 3,
+        blood: 7,
+        actions: 2,
+        desc: "Valeria attinge vigore dalla risonanza del proprio Altare tellurico. Colpisci il pilastro per mandare in frantumi la sua concentrazione.",
+        hand: ['Furia dei Relitti'],
+        pieces: [
+          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Vulkan', hp: 20, att: 4, move: 'orth', range: 1, glyph: '🌋', rarity: 'legendary' } },
+          { cell: 36, data: { owner: 'p2', type: 'commander', name: 'Valeria', hp: 4, att: 3, move: 'orth', range: 1, glyph: '🛡️', rarity: 'legendary' } },
+          { cell: 35, data: { owner: 'p2', type: 'altar', name: 'Altare della Fortezza', hp: 3, att: 0, move: 'none', range: 0, glyph: '🏛️', rarity: 'rare' } },
+          { cell: 34, data: { owner: 'p1', type: 'unit', name: 'Ariete da Breccia', hp: 6, att: 3, move: 'orth', range: 1, glyph: '💥', rarity: 'rare', exhausted: false } }
+        ]
+      },
+      {
+        id: 'puzzle_lesson_spatial_shift',
+        lessonNum: 7,
+        title: "Accademia: La Distorsione Spaziale",
+        doctrine: "I maestri dell'etere alterano la griglia scambiando o attirando posizioni dei pezzi per forzare il nemico nella zona di tiro alleata.",
+        commander: 'kaelen',
+        enemyCommander: 'vulkan',
+        enemyHp: 5,
+        mana: 3,
+        blood: 7,
+        actions: 2,
+        desc: "Vulkan è al riparo fuori dalla portata dei tuoi colpi. Piega lo spazio tellurico per avvicinarlo al fuoco incrociato dei tuoi automi.",
+        hand: ['Faglia Gravitazionale'],
+        pieces: [
+          { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Kaelen', hp: 16, att: 2, move: 'orth2', range: 1, glyph: '🌀', rarity: 'legendary' } },
+          { cell: 19, data: { owner: 'p2', type: 'commander', name: 'Vulkan', hp: 5, att: 4, move: 'orth', range: 1, glyph: '🌋', rarity: 'legendary' } },
+          { cell: 43, data: { owner: 'p1', type: 'unit', name: 'Golem di Faglia', hp: 5, att: 3, move: 'orth', range: 1, glyph: '🗿', rarity: 'uncommon', exhausted: false } }
         ]
       }
     ];
@@ -19498,8 +20237,12 @@ ${diagSection}
         contentEl.innerHTML = `
           <div style="background: rgba(20, 25, 38, 0.8); border: 1.5px solid var(--border-gold); border-radius: 12px; padding: 20px; text-align: center;">
             <div style="font-size: 2.2rem; margin-bottom: 8px;">🧩</div>
-            <h3 style="color: var(--gold-primary); font-size: 1.25rem; font-weight: 800; margin-bottom: 6px;">${pz.title}</h3>
-            <p style="color: #cad1e8; font-size: 0.90rem; line-height: 1.5; max-width: 500px; margin: 0 auto 16px;">${pz.desc}</p>
+            <div style="display:inline-block; font-size:0.75rem; font-weight:900; color:#ffd700; background:rgba(229,185,88,0.15); border:1px solid var(--border-gold); padding:2px 10px; border-radius:12px; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Lezione ${pz.lessonNum || 1} • Accademia Tattica</div>
+            <h3 style="color: var(--gold-primary); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">${pz.title}</h3>
+            <p style="color: #cad1e8; font-size: 0.92rem; line-height: 1.5; max-width: 540px; margin: 0 auto 12px;">${pz.desc}</p>
+            <div style="background: rgba(14, 18, 28, 0.9); border-left: 3px solid var(--gold-primary); padding: 10px 14px; border-radius: 4px; text-align: left; max-width: 540px; margin: 0 auto 16px; font-size: 0.82rem; color: #d0d7ee; line-height: 1.45;">
+              <strong style="color: var(--gold-primary);">📖 Dottrina dell'Accademia:</strong> ${pz.doctrine}
+            </div>
             <div style="display:flex; justify-content:center; gap: 12px; margin-bottom: 20px;">
               <span class="eng-badge eng-badge-gold">👑 Obiettivo: Elimina il Comandante nemico</span>
               <span class="eng-badge eng-badge-cyan">💧 Mana: ${pz.mana}</span>
@@ -24354,6 +25097,11 @@ ${diagSection}
       handlePlayerTurnEndTracking(role);
       addLog(`--- FINE TURNO ${role.toUpperCase()} ---`, role);
       handleTurnEndFor(role);
+
+      if (battleState && battleState.isPuzzle) {
+        handlePuzzleFailed();
+        return;
+      }
 
       const nextTurn = (role === 'p1') ? 'p2' : 'p1';
       if (isP2P) {
