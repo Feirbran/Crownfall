@@ -6,14 +6,17 @@
 const CARDS_I18N = {
   "Baluardo di Granito Vivente": {
     "name": "Living Granite Bulwark",
+    "flavor": "Extracted from the roots of the Monolith, it knows neither doubt nor the trembling of the earth.",
     "desc": "+1 Mana. 8 HP. Massive *(immune to pushes and collisions)*: immune to pushes. Cover: -2 adjacent physical damage taken."
   },
   "Altare della Fortezza": {
     "name": "Fortress Altar",
+    "flavor": "Oaths sworn before the stone cannot be undone, not even by death.",
     "desc": "+1 Mana. Adjacent allies deal +1 bonus damage during counterattack."
   },
   "Torretta di Ferro Fuso": {
     "name": "Molten Iron Turret",
+    "flavor": "Liquid metal boils within the soul of the turret, ready to punish any trespass.",
     "desc": "+1 Mana. Counterattacks at range 2 if an adjacent ally suffers orthogonal attacks."
   },
   "Fossa dei Picchieri": {
@@ -26,22 +29,27 @@ const CARDS_I18N = {
   },
   "Fante Corazzato": {
     "name": "Armored Footman",
+    "flavor": "They have no eyes to look backward. Only an oath branded across their knuckles and iron thick enough.",
     "desc": "Armor: reduces incoming physical damage by 1 (min 1)."
   },
   "Fante con Scudo a Torre": {
     "name": "Tower Shield Footman",
+    "flavor": "A moving wall of metal between enemy arrows and the breath of his brethren.",
     "desc": "Interposition *(enemy ranged attacks against adjacent allies redirect to this unit)*: enemy ranged attacks against adjacent allies redirect to this unit."
   },
   "Recluta con Brocchiero": {
     "name": "Buckler Recruit",
+    "flavor": "He raised his shield for the very first time today. Tomorrow may never come.",
     "desc": "Has 1 temporary armor only in the first round it suffers an attack."
   },
   "Sentinella del Bastione": {
     "name": "Bastion Sentinel",
+    "flavor": "Motionless as a tombstone until the enemy's blade grazes its plate.",
     "desc": "Garrison *(does not actively attack; only counterattacks if engaged in melee)*: does not actively attack; counterattacks at 2 ATK only if struck in melee."
   },
   "Picchiere di Presidio": {
     "name": "Garrison Pikeman",
+    "flavor": "A forest of sharpened points holding back even the wildest beasts of the rift.",
     "desc": "Reach *(can strike 2 tiles in a straight line without taking counterattack)*: attacks at 2 tiles without taking counterattack; moves only forward or backward."
   },
   "Guardia alla Porta": {
@@ -50,6 +58,7 @@ const CARDS_I18N = {
   },
   "Balestriere della Guardia": {
     "name": "Guard Crossbowman",
+    "flavor": "Aiming across the Soils is a geometric discipline: you calculate not the wind, but the curvature of the target's guilt.",
     "desc": "Cover Fire: Range 2 without counterattack; does not counterattack in melee."
   },
   "Picchiere della Guardia": {
@@ -94,6 +103,7 @@ const CARDS_I18N = {
   },
   "Ariete da Breccia": {
     "name": "Breaching Ram",
+    "flavor": "No gate withstands when the resolve of iron clashes against the fragility of wood.",
     "desc": "Sfondamento *(deals damage massicci ad Altars and walls enemies)*: 6 damage ad Altars and walls. Repushes the pieces (+2 damage if urtano)."
   },
   "Ariete Spaccagranito": {
@@ -110,6 +120,7 @@ const CARDS_I18N = {
   },
   "Titano della Porta": {
     "name": "Titan of the Gate",
+    "flavor": "He strides like a wandering fortress, unmoved by storm or spell.",
     "desc": "Impregnable: immune to pushes and direct spells. Blocks enemy movement around itself."
   },
   "Comando di Trincea": {
@@ -122,6 +133,7 @@ const CARDS_I18N = {
   },
   "Formazione a Testuggine": {
     "name": "Testudo Formation",
+    "flavor": "A thousand overlapping plates that forge a handful of soldiers into an unyielding shell.",
     "desc": "Allies adjacent to each other gain +1 armor; cannot move this turn."
   },
   "Carica d'Acciaio": {
@@ -166,6 +178,7 @@ const CARDS_I18N = {
   },
   "Pira dell'Anima": {
     "name": "Soul Pyre",
+    "flavor": "A bonfire kindled with the remnants of a past refusing to be forgotten.",
     "desc": "+1 Mana. Voluntarily sacrificing this structure grants 3 immediate Blood."
   },
   "Cripta dei Condannati": {
@@ -246,6 +259,7 @@ const CARDS_I18N = {
   },
   "Necro-Abominio": {
     "name": "Necro-Abomination",
+    "flavor": "Stitched together from the remnants of twenty footmen; every scar a wound never healed.",
     "desc": "Feast: recovers 2 HP whenever destroying an enemy piece in combat."
   },
   "Colosso di Cadaveri": {
@@ -406,10 +420,12 @@ const CARDS_I18N = {
   },
   "Golem di Bronzo Antico": {
     "name": "Ancient Bronze Golem",
+    "flavor": "Built before the Subtraction, still executing the orders of its forgotten architect.",
     "desc": "Unstoppable: reduces all incoming damage by 1. Immune to pushes and pulls."
   },
   "Cannone a Vapore": {
     "name": "Steam Cannon",
+    "flavor": "Telluric pressure concentrated within a ten-pace bronze barrel.",
     "desc": "Range 3: high-impact siege shot. Demolishes Altars upon direct hit."
   },
   "Golia Meccanico": {
@@ -418,6 +434,7 @@ const CARDS_I18N = {
   },
   "Fusione d'Emergenza": {
     "name": "Emergency Meltdown",
+    "flavor": "Better to melt one's own craft than leave it pristine in enemy grasp.",
     "desc": "Sacrifices an allied Altar or Block to draw 2 cards and deal 2 area damage."
   },
   "Fonderia da Campo": {
@@ -466,6 +483,7 @@ const CARDS_I18N = {
   },
   "Altare del Vuoto Astrale": {
     "name": "Astral Void Altar",
+    "flavor": "Gravity curves around the column of water, drawing the frail inward.",
     "desc": "+1 Mana. the enemies not possono entrare in the 4 tiles orthogonal adjacent movesndo in diagonal."
   },
   "Vortice Tellurico": {
@@ -482,6 +500,7 @@ const CARDS_I18N = {
   },
   "Sonda di Singolarità": {
     "name": "Singularity Probe",
+    "flavor": "A crystal eye hovering in midair, reflecting the future steps of the foe.",
     "desc": "Campo repulsivo: devia the enemies that entrano in the tiles orthogonally adjacent."
   },
   "Scivolatore Astrale": {
@@ -634,6 +653,7 @@ const CARDS_I18N = {
   },
   "Censore Minore": {
     "name": "Lesser Censor",
+    "flavor": "Blindfolded eyes seeing only statute; hands that never hesitate.",
     "desc": "Taxing Presence: enemy units adjacent to this piece cost +1 Mana to move."
   },
   "Monaco del Voto": {
@@ -766,6 +786,7 @@ const CARDS_I18N = {
   },
   "Altare": {
     "name": "Altar",
+    "flavor": "A lithic pillar driven into the heart of Veridia, where telluric sap surges through the soils.",
     "desc": "+1 Mana/turn. structure solida impassabile. Copertura: -1 physical damage adjacent."
   },
   "Vena Tettorica Instabile": {
@@ -818,6 +839,7 @@ const CARDS_I18N = {
   },
   "Segugio Randagio": {
     "name": "Stray Hound",
+    "flavor": "Fashioned from grit and hunger, knowing no terror of hoof or blade.",
     "desc": "Blood Scent: can move 2 tiles forward if moving toward a damaged enemy unit."
   },
   "Sentinella delle Mura": {
@@ -1086,10 +1108,12 @@ const CARDS_I18N = {
   },
   "Frantumare la Pietra": {
     "name": "Shatter Stone",
+    "flavor": "What geological epochs bound together, one true hammer strike returns to dust.",
     "desc": "destroys istantaneamente 1 Altar or wall enemy within 4 tiles from the Commander."
   },
   "Marcia Forzata": {
     "name": "Forced March",
+    "flavor": "Limbs may falter, but the decree of the Crown commands one final, decisive stride.",
     "desc": "Target allied miniature moves up to 2 extra tiles this turn."
   },
   "Carica Sfondante": {

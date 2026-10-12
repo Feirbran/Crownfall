@@ -8112,6 +8112,61 @@
       gap: 16px;
       margin: 20px 0;
     }
+    
+    /* STILI SELETTORE COMANDANTE STARTER KIT */
+    .starter-commanders-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+      gap: 8px;
+      max-height: 240px;
+      overflow-y: auto;
+      padding: 4px;
+    }
+    .starter-comm-card {
+      background: rgba(11, 14, 22, 0.85);
+      border: 1.5px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      user-select: none;
+    }
+    .starter-comm-card:hover {
+      border-color: rgba(229, 185, 88, 0.65);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.6);
+      background: rgba(20, 26, 40, 0.95);
+    }
+    .starter-comm-card.selected {
+      border-color: var(--gold-primary);
+      background: linear-gradient(180deg, rgba(229, 185, 88, 0.20) 0%, rgba(15, 20, 32, 0.95) 100%);
+      box-shadow: 0 0 14px rgba(229, 185, 88, 0.5), inset 0 0 8px rgba(229, 185, 88, 0.15);
+    }
+    .starter-comm-card .comm-check {
+      position: absolute;
+      top: 4px;
+      right: 4px;
+      font-size: 0.65rem;
+      background: var(--gold-primary);
+      color: #0b0d12;
+      border-radius: 50%;
+      width: 15px;
+      height: 15px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+    }
+    .starter-comm-card.selected .comm-check {
+      display: flex;
+    }
+
     .starter-gift-card {
       background: rgba(255, 255, 255, 0.03);
       border: 1px solid rgba(212, 175, 55, 0.3);
@@ -10516,9 +10571,9 @@
     </div>
   </div>
 
-  <!-- MODAL 1: PACCHETTO DI BENVENUTO (STARTER KIT) -->
+    <!-- MODAL 1: PACCHETTO DI BENVENUTO (STARTER KIT CON SCELTA 1 COMANDANTE) -->
   <div id="modal-starter-kit" class="battle-modal-backdrop" onclick="if(event.target===this) closeStarterKitModal()">
-    <div class="eng-modal-window">
+    <div class="eng-modal-window" style="width: min(94vw, 860px); max-height: 90vh;">
       <div class="eng-modal-header">
         <div class="bmh-title-wrap">
           <span class="bmh-icon">👑</span>
@@ -10530,11 +10585,11 @@
         <button class="btn-close-modal" onclick="closeStarterKitModal()">✕</button>
       </div>
       <div class="eng-modal-body" style="text-align: center;">
-        <p style="font-size: 0.95rem; color: #cad1e8; line-height: 1.6; max-width: 580px; margin: 0 auto;">
-          Per iniziare la tua ascesa sul campo di battaglia, la Corona ti dona un contingente iniziale completo per comporre i tuoi grimori e duellare nell'Arena!
+        <p style="font-size: 0.90rem; color: #cad1e8; line-height: 1.5; max-width: 650px; margin: 0 auto 12px auto;">
+          Per iniziare la tua ascesa sul campo di battaglia, la Corona ti dona un contingente iniziale completo e il comando supremo del tuo primo Condottiero Leggendario!
         </p>
 
-        <div class="starter-kit-grid">
+        <div class="starter-kit-grid" style="margin: 0 0 14px 0; gap: 12px;">
           <div class="starter-gift-card">
             <span class="starter-gift-icon">🪙</span>
             <span class="starter-gift-val">+500 ORO</span>
@@ -10545,15 +10600,36 @@
             <span class="starter-gift-val">3 BOX CARTE (SET α)</span>
             <span class="starter-gift-desc">15 Carte uniche garantite aggiunte al tuo Grimorio.</span>
           </div>
-          <div class="starter-gift-card">
-            <span class="starter-gift-icon">🛡️</span>
-            <span class="starter-gift-val">10 COMANDANTI</span>
-            <span class="starter-gift-desc">Tutti i 10 Condottieri sbloccati e pronti al comando.</span>
+          <div class="starter-gift-card" style="border-color: #ffd32a;">
+            <span class="starter-gift-icon">👑</span>
+            <span class="starter-gift-val">1° COMANDANTE A SCELTA</span>
+            <span class="starter-gift-desc">Scegli 1 dei 10 Comandanti: sarà il tuo leader iniziale sbloccato!</span>
           </div>
         </div>
 
-        <button class="btn btn-gold" style="padding: 14px 36px; font-size: 1.05rem; font-weight: 900; margin-top: 10px;" onclick="claimStarterKit()">
-          ✨ RISCATTA LO STARTER KIT GRATUITO
+        <!-- Selettore Interattivo dei 10 Comandanti -->
+        <div style="background: rgba(14, 18, 28, 0.85); border: 1.5px solid rgba(229, 185, 88, 0.4); border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; text-align: left;">
+          <div style="display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px; margin-bottom: 8px;">
+            <div>
+              <span style="font-family: 'Cinzel', serif; font-size: 0.98rem; font-weight: 900; color: var(--gold-primary); letter-spacing: 1px;">
+                👑 SCEGLI IL TUO CONDOTTIERO INIZIALE (1 DI 10)
+              </span>
+              <div style="font-size: 0.74rem; color: #a4b0be; margin-top: 2px;">
+                Seleziona il Comandante che guiderà il tuo Mazzo. Gli altri 9 resteranno <strong>sigillati</strong> (trovabili come ricompensa rara nei box).
+              </div>
+            </div>
+            <div id="starter-selected-badge" style="font-size: 0.78rem; font-weight: 800; color: #ffd32a; background: rgba(229,185,88,0.15); border: 1px solid var(--gold-primary); padding: 3px 10px; border-radius: 20px;">
+              👑 Selezionato: Valeria
+            </div>
+          </div>
+
+          <div id="starter-commanders-grid" class="starter-commanders-grid">
+            <!-- Popolato dinamicamente da renderStarterCommanderPicker() -->
+          </div>
+        </div>
+
+        <button id="btn-claim-starter-kit" class="btn btn-gold" style="padding: 13px 36px; font-size: 1.02rem; font-weight: 900; box-shadow: 0 4px 20px rgba(229, 185, 88, 0.4); letter-spacing: 1px;" onclick="claimStarterKit()">
+          ✨ RISCATTA STARTER KIT CON VALERIA
         </button>
       </div>
     </div>
@@ -13173,52 +13249,52 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
 
     const COMMANDERS_I18N = {
       en: {
-        "Valeria": {
+        "Valeria": { flavor: "«The earth does not belong to those who tread upon it, but to those who hold enough iron to keep it from sinking.»", 
           faction: "Iron",
           rite: "Seismic Slam",
           desc: "Aura: Adjacent allies and Altars take -1 damage; cannot be leaped over by L-shaped jumps. Rite (7🩸, 1⚡, max 1/turn): 2 area damage and 1-tile knockback (+1 collision damage)."
         },
-        "Garek": {
+        "Garek": { flavor: "«I do not command you to advance. I command you to become the wall upon which death will break its fingers.»", 
           faction: "Iron",
           rite: "Bastion Roar",
           desc: "Aura: Adjacent enemy troops cannot move. Rite (7🩸, 1⚡, max 1/turn): Restores 4 HP to a friendly Altar and grants it 2 ATK counterattack."
         },
-        "Malakor": {
+        "Malakor": { flavor: "«Shed no tears for the martyr. Drink his smoke before the wind scatters it into ash.»", 
           faction: "Ashes",
           rite: "Flesh Bond",
           desc: "Aura: Gains 2 Blood per casualty; summons troops adjacent to friendly Altars as well. Rite (8🩸, 1⚡, max 1/turn): Reflects 50% of damage taken back to the target for 1 round."
         },
-        "Morbida": {
+        "Morbida": { flavor: "«Death is not an end, it is alchemical soil. The more you fall, the deeper the bite of my roots.»", 
           faction: "Ashes",
           rite: "Mastication",
           desc: "Aura: Fallen allies spawn Graveyards (1 damage to enemies passing through). Rite (8🩸, 1⚡, max 1/turn): Consumes a Graveyard to deal 3 direct line-of-sight damage."
         },
-        "Vespera": {
+        "Vespera": { flavor: "«I cast my eyes into the Rift so the void would reveal to me the unseen curvature of fate.»", 
           faction: "Tide",
           rite: "Tidal Recoil",
           desc: "Aura: Pulls an enemy within 3 steps by 1 tile at turn start. Rite (7🩸, 1⚡, max 1/turn): Pushes a piece up to 3 tiles in a straight line (+2 damage on wall collision)."
         },
-        "Kaelen": {
+        "Kaelen": { flavor: "«What is an instant to you is already a completed spiral to the tide. You have already drowned; you just haven't realized it yet.»", 
           faction: "Tide",
           rite: "Gravitational Rift",
           desc: "Aura: Knocks back by 1 tile anyone entering adjacent spaces. Rite (7🩸, 1⚡, max 1/turn): Swaps the positions of any two units within 4 steps."
         },
-        "Aurelius": {
+        "Aurelius": { flavor: "«Flesh screams to beg for mercy. Lead and silence remit every sin without listening.»", 
           faction: "Silence",
           rite: "Iron Tithe",
           desc: "Aura: Anyone dying within 2 tiles from him generates no Blood for either player. Rite (8🩸, 1⚡, max 1/turn): If the enemy attacks, they must pay 1 Mana or suffer 2 damage."
         },
-        "Justiciar Kael": {
+        "Justiciar Kael": { flavor: "«There is no room for personal devotion: there is only the weight of the Seal and a sentence that allows no appeal.»", 
           faction: "Silence",
           rite: "Seal of Law",
           desc: "Aura: The opponent suffers 1 direct damage if they gain 3+ Blood in a turn. Rite (8🩸, 1⚡, max 1/turn): Locks down enemy [1⚡] abilities and Supreme Rites for 1 turn."
         },
-        "Vulkan": {
+        "Vulkan": { flavor: "«Flesh withers, stone crumbles, but what is cast in the crucible will be reborn as eternal steel.»", 
           faction: "Forge",
           rite: "Automated Altar",
           desc: "Aura: Can sacrifice an adjacent Altar to heal 4 HP or grant +2/+2 to an automaton. Rite (7🩸, 1⚡, max 1/turn): Animates an Altar into a 3/5 unit that attacks immediately."
         },
-        "Ignis": {
+        "Ignis": { flavor: "«Let every one of our altars fall. The fire of Veridia demands no monuments; it demands fuel.»", 
           faction: "Forge",
           rite: "Slag Eruption",
           desc: "Aura: Permanently gains +1 ATK whenever a friendly Altar falls. Rite (7🩸, 1⚡, max 1/turn): Sacrifices an Altar to deal 3 damage in an orthogonal cross area."
@@ -13240,6 +13316,21 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         }
       }
       return rawName;
+    }
+
+    function getCardDisplayFlavor(cardOrName) {
+      if (!cardOrName) return '';
+      const rawName = typeof cardOrName === 'string' ? cardOrName : (cardOrName.name || cardOrName.id || '');
+      const rawFlavor = typeof cardOrName === 'object' ? (cardOrName.flavor || cardOrName.flavour || '') : '';
+      if (typeof currentLanguage !== 'undefined' && currentLanguage === 'en') {
+        if (typeof COMMANDERS_I18N !== 'undefined' && COMMANDERS_I18N.en && COMMANDERS_I18N.en[rawName] && COMMANDERS_I18N.en[rawName].flavor) {
+          return COMMANDERS_I18N.en[rawName].flavor;
+        }
+        if (typeof CARDS_I18N !== 'undefined' && CARDS_I18N[rawName] && CARDS_I18N[rawName].flavor) {
+          return CARDS_I18N[rawName].flavor;
+        }
+      }
+      return rawFlavor;
     }
 
     function getCardDisplayDesc(cardOrName) {
@@ -14637,16 +14728,16 @@ ${diagSection}
     // --- 2. DATABASE DELLE CARTE & COMANDANTI ---
         // === REGISTRO COMPLETO DEI 10 COMANDANTI UFFICIALI ===
     const COMMANDERS_POOL = {
-      "Valeria": { faction: "Ferro", glyph: "🛡️", shortName: "VALERIA", hp: 37, att: 3, move: "ortho", rite: "Schianto Sismico", bloodCost: 6, desc: "Aura: Alleati e Altari adiacenti subiscono -1 danno; non scavalcabile da balzi a L. Rito (6🩸, 1⚡, max 1/turno): 2 danni ad area e respinta di 1 casella (+1 danno urto)." },
-      "Garek": { faction: "Ferro", glyph: "♞", shortName: "GAREK", hp: 42, att: 3, move: "knight", rite: "Ruggito del Bastione", bloodCost: 6, desc: "Aura: Le truppe nemiche adiacenti non possono muoversi. Rito (6🩸, 1⚡, max 1/turno): Fortifica sé stesso (+3 PV) e infonde un Altare (+2 PV, +1 ATT contrattacco)." },
-      "Malakor": { faction: "Ceneri", glyph: "💀", shortName: "MALAKOR", hp: 42, att: 3, move: "omni", rite: "Vincolo di Carne", bloodCost: 5, desc: "Aura: Ottiene 2 Sangue a perdita; evoca truppe adiacenti anche ai propri Altari. Rito (5🩸, 1⚡, max 1/turno): Riflette il 50% dei danni subiti sul bersaglio per 1 round." },
-      "Morbida": { faction: "Ceneri", glyph: "🪱", shortName: "MORBIDA", hp: 40, att: 3, move: "diag", rite: "Masticazione", bloodCost: 5, desc: "Aura: I caduti alleati creano Cimiteri (1 danno ai nemici che transitano). Rito (5🩸, 1⚡, max 1/turno): Consuma un Cimitero per infliggere 3 danni diretti e assorbire 2 PV." },
-      "Vespera": { faction: "Marea", glyph: "🌌", shortName: "VESPERA", hp: 37, att: 3, move: "diag", rite: "Ritorno di Marea", bloodCost: 6, desc: "Aura: Trascina di 1 casella un nemico entro 3 passi a inizio turno. Rito (6🩸, 1⚡, max 1/turno): Travolge il Comandante nemico (-2 PV) e lo respinge di 1 casella." },
-      "Kaelen": { faction: "Marea", glyph: "🌀", shortName: "KAELEN", hp: 38, att: 3, move: "ortho2", rite: "Faglia Gravitazionale", bloodCost: 6, desc: "Aura: Respinge di 1 chi entra adiacente. Rito (6🩸, 1⚡, max 1/turno): Scambia di posizione due unità qualsiasi entro 4 passi." },
-      "Aurelius": { faction: "Silenzio", glyph: "⚖️", shortName: "AURELIUS", hp: 41, att: 3, move: "ortho", rite: "Decima di Ferro", bloodCost: 5, desc: "Aura: Chi muore entro 2 caselle da lui non genera Sangue per nessuno. Rito (5🩸, 1⚡, max 1/turno): Prosciuga 2 Mana e infligge 2 danni al Comandante nemico." },
-      "Justiciar Kael": { faction: "Silenzio", glyph: "📜", shortName: "J. KAEL", hp: 41, att: 3, move: "ortho", rite: "Sigillo della Legge", bloodCost: 5, desc: "Aura: L'avversario subisce 1 danno diretto se accumula 3+ Sangue in un turno. Rito (5🩸, 1⚡, max 1/turno): Azzera il Sangue nemico, infligge 1 danno al Comandante nemico e purifica l'area circostante." },
-      "Vulkan": { faction: "Forgia", glyph: "🌋", shortName: "VULKAN", hp: 41, att: 3, move: "ortho", rite: "Altare Semovente", bloodCost: 5, desc: "Aura: Può sacrificare un Altare adiacente per curarsi 4 PV o dare +2/+2 a un automa. Rito (5🩸, 1⚡, max 1/turno): Anima un Altare in Golem 3/6 con Slancio." },
-      "Ignis": { faction: "Forgia", glyph: "🔥", shortName: "IGNIS", hp: 34, att: 3, move: "ortho", rite: "Eruzione di Scorie", bloodCost: 7, desc: "Aura: Guadagna permanentemente +1 ATT ogni volta che cade un Altare alleato. Rito (7🩸, 1⚡, max 1/turno): Forgia Vivente erompe dagli Altari infliggendo 2 danni ad area ortogonale." }
+      "Valeria": { flavor: "«La terra non appartiene a chi la calpesta, ma a chi possiede abbastanza ferro da impedirle di sprofondare.»", faction: "Ferro", glyph: "🛡️", shortName: "VALERIA", hp: 37, att: 3, move: "ortho", rite: "Schianto Sismico", bloodCost: 6, desc: "Aura: Alleati e Altari adiacenti subiscono -1 danno; non scavalcabile da balzi a L. Rito (6🩸, 1⚡, max 1/turno): 2 danni ad area e respinta di 1 casella (+1 danno urto)." },
+      "Garek": { flavor: "«Non vi ordino di avanzare. Vi ordino di diventare il muro contro cui la morte si spezzerà le dita.»", faction: "Ferro", glyph: "♞", shortName: "GAREK", hp: 42, att: 3, move: "knight", rite: "Ruggito del Bastione", bloodCost: 6, desc: "Aura: Le truppe nemiche adiacenti non possono muoversi. Rito (6🩸, 1⚡, max 1/turno): Fortifica sé stesso (+3 PV) e infonde un Altare (+2 PV, +1 ATT contrattacco)." },
+      "Malakor": { flavor: "«Non versare lacrime sul martire. Bevi il suo fumo prima che il vento lo disperda nella cenere.»", faction: "Ceneri", glyph: "💀", shortName: "MALAKOR", hp: 42, att: 3, move: "omni", rite: "Vincolo di Carne", bloodCost: 5, desc: "Aura: Ottiene 2 Sangue a perdita; evoca truppe adiacenti anche ai propri Altari. Rito (5🩸, 1⚡, max 1/turno): Riflette il 50% dei danni subiti sul bersaglio per 1 round." },
+      "Morbida": { flavor: "«La morte non è una fine, è concime alchemico. Più crollate, più profondo sarà il morso delle mie radici.»", faction: "Ceneri", glyph: "🪱", shortName: "MORBIDA", hp: 40, att: 3, move: "diag", rite: "Masticazione", bloodCost: 5, desc: "Aura: I caduti alleati creano Cimiteri (1 danno ai nemici che transitano). Rito (5🩸, 1⚡, max 1/turno): Consuma un Cimitero per infliggere 3 danni diretti e assorbire 2 PV." },
+      "Vespera": { flavor: "«Ho gettato i miei occhi nella Faglia affinché il vuoto mi rivelasse l'invisibile curvatura del destino.»", faction: "Marea", glyph: "🌌", shortName: "VESPERA", hp: 37, att: 3, move: "diag", rite: "Ritorno di Marea", bloodCost: 6, desc: "Aura: Trascina di 1 casella un nemico entro 3 passi a inizio turno. Rito (6🩸, 1⚡, max 1/turno): Travolge il Comandante nemico (-2 PV) e lo respinge di 1 casella." },
+      "Kaelen": { flavor: "«Ciò che per voi è un istante, per la marea è una spirale già conclusa. Siete già annegati, solo non ve ne siete accorti.»", faction: "Marea", glyph: "🌀", shortName: "KAELEN", hp: 38, att: 3, move: "ortho2", rite: "Faglia Gravitazionale", bloodCost: 6, desc: "Aura: Respinge di 1 chi entra adiacente. Rito (6🩸, 1⚡, max 1/turno): Scambia di posizione due unità qualsiasi entro 4 passi." },
+      "Aurelius": { flavor: "«La carne urla per implorare pietà. Il piombo e il silenzio rimettono ogni peccato senza ascoltarla.»", faction: "Silenzio", glyph: "⚖️", shortName: "AURELIUS", hp: 41, att: 3, move: "ortho", rite: "Decima di Ferro", bloodCost: 5, desc: "Aura: Chi muore entro 2 caselle da lui non genera Sangue per nessuno. Rito (5🩸, 1⚡, max 1/turno): Prosciuga 2 Mana e infligge 2 danni al Comandante nemico." },
+      "Justiciar Kael": { flavor: "«Non c'è spazio per la devozione personale: c'è solo il peso del Sigillo e la sentenza che non ammette appello.»", faction: "Silenzio", glyph: "📜", shortName: "J. KAEL", hp: 41, att: 3, move: "ortho", rite: "Sigillo della Legge", bloodCost: 5, desc: "Aura: L'avversario subisce 1 danno diretto se accumula 3+ Sangue in un turno. Rito (5🩸, 1⚡, max 1/turno): Azzera il Sangue nemico, infligge 1 danno al Comandante nemico e purifica l'area circostante." },
+      "Vulkan": { flavor: "«La carne si consuma, la pietra si sbriciola, ma ciò che viene fuso nel crogiolo rinascerà eterno come acciaio.»", faction: "Forgia", glyph: "🌋", shortName: "VULKAN", hp: 41, att: 3, move: "ortho", rite: "Altare Semovente", bloodCost: 5, desc: "Aura: Può sacrificare un Altare adiacente per curarsi 4 PV o dare +2/+2 a un automa. Rito (5🩸, 1⚡, max 1/turno): Anima un Altare in Golem 3/6 con Slancio." },
+      "Ignis": { flavor: "«Che ogni nostro altare crolli pure. Il fuoco di Veridia non chiede monumenti, chiede combustibile.»", faction: "Forgia", glyph: "🔥", shortName: "IGNIS", hp: 34, att: 3, move: "ortho", rite: "Eruzione di Scorie", bloodCost: 7, desc: "Aura: Guadagna permanentemente +1 ATT ogni volta che cade un Altare alleato. Rito (7🩸, 1⚡, max 1/turno): Forgia Vivente erompe dagli Altari infliggendo 2 danni ad area ortogonale." }
     };
 
     // === DATABASE COMPLETO CARTE: SET ALPHA & BETA (560 CARTE UNICHE) ===
@@ -14877,6 +14968,7 @@ ${diagSection}
         riteDesc: formatCardDesc(raw.desc),
         rawDesc: raw.desc,
         desc: formatCardDesc(raw.desc),
+        flavor: raw.flavor || '',
         set: setNum,
         rarity: 'legendary'
       };
@@ -14943,6 +15035,7 @@ ${diagSection}
         keywords: raw.slancio ? ['slancio'] : [],
         isCenterOnly: !!raw.isCenterOnly,
         desc: formatCardDesc(raw.desc),
+        flavor: raw.flavor || raw.flavour || '',
         set: setNum
       };
       CARDS_DB[key] = card;
@@ -15476,7 +15569,7 @@ ${diagSection}
     let currentUser = null;
     let userState = {
       gold: 50,
-      unlockedCommanders: ['valeria', 'garek', 'malakor', 'morbida', 'vespera', 'kaelen', 'aurelius', 'justiciar_kael', 'vulkan', 'ignis'],
+      unlockedCommanders: ['valeria'],
       collection: {},
       decks: { 'Mazzo Base': { commanderId: 'valeria', cards: [...defaultBaseDeck] } },
       activeDeckName: 'Mazzo Base',
@@ -16150,9 +16243,11 @@ ${diagSection}
       rb.textContent = rarityStr.toUpperCase();
       
       const displayDesc = getCardDisplayDesc(card);
+      const displayFlavor = getCardDisplayFlavor(card);
       const watermark = getCardWatermarkSvg(card.faction);
       const formattedDesc = isComm ? formatCommanderDesc(card) : formatCardDesc(displayDesc);
-      document.getElementById('hcp-desc').innerHTML = `${watermark}<div class="hcp-desc-inner">${formattedDesc}</div>`;
+      const flavorHtml = displayFlavor ? `<div class="lore-flavor-text" style="margin-top:6px; padding-top:4px; border-top:1px dashed rgba(229,185,88,0.22); border-left:2px solid var(--blood-crimson); padding-left:8px; font-family:'Crimson Pro', Georgia, serif; font-style:italic; font-size:0.86rem; color:#a4b0be; line-height:1.4;">${displayFlavor}</div>` : '';
+      document.getElementById('hcp-desc').innerHTML = `${watermark}<div class="hcp-desc-inner">${formattedDesc}${flavorHtml}</div>`;
 
       const setBadge = document.getElementById('hcp-set-badge');
       if (setBadge) {
@@ -17118,7 +17213,7 @@ ${diagSection}
         `;
 
         Object.values(COMMANDERS).forEach(comm => {
-          const isUnlocked = (comm.set === 0 || comm.set === 'α') || (userState.unlockedCommanders && userState.unlockedCommanders.includes(comm.id));
+          const isUnlocked = Boolean(userState.unlockedCommanders && userState.unlockedCommanders.includes(comm.id)) || (comm.id === (userState.decks[userState.activeDeckName]?.commanderId || 'valeria'));
           const cardEl = document.createElement('div');
           const r = comm.rarity || 'legendary';
           cardEl.className = `mtg-card rarity-${r} ${isUnlocked ? '' : 'locked'}`;
@@ -17295,6 +17390,7 @@ ${diagSection}
           const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
           const displayName = getCardDisplayName(card);
           const displayDesc = getCardDisplayDesc(card);
+          const displayFlavor = getCardDisplayFlavor(card);
           const typeLabel = isEn
             ? (card.type === 'unit' ? 'Miniature' : (card.type === 'altar' ? 'Altar' : (card.type === 'reaction' ? 'Reaction' : 'Spell')))
             : (card.type === 'unit' ? 'Miniatura' : (card.type === 'altar' ? 'Altare' : (card.type === 'reaction' ? 'Reazione' : 'Magia')));
@@ -17322,6 +17418,7 @@ ${diagSection}
             <div class="cf-relic-rules mtg-text-box">
               ${getCardWatermarkSvg(card.faction)}
               <div>${formatCardDesc(displayDesc)}</div>
+              ${displayFlavor ? `<div class="lore-flavor-text" style="font-size:0.72rem; margin-top:3px; padding-left:6px; border-left:1.5px solid var(--blood-crimson); font-style:italic; color:#95a5a6; line-height:1.35;">${displayFlavor}</div>` : ''}
             </div>
             <div class="cf-relic-set-seal mtg-set-badge">${card.set || 'α'}</div>
             ${showHolo ? '<div class="cf-relic-aura-seal mtg-holo-stamp" title="Crownfall Relic Seal"></div>' : ''}
@@ -17998,13 +18095,14 @@ ${diagSection}
         userState.collection[item.id] = (userState.collection[item.id] || 0) + 1;
       });
 
-      // Possibilità di sbloccare un Comandante del Set 1 (45% probabilità)
-      const set1Commanders = ['garek', 'morbida', 'kaelen', 'justiciar_kael', 'ignis'];
-      const lockedCommanders = set1Commanders.filter(c => !userState.unlockedCommanders.includes(c));
+      // Possibilità rara di sbloccare un Comandante Sigillato nei pacchetti (chance bassa: 5%)
+      const allCommandersKeys = Object.keys(COMMANDERS);
+      const lockedCommanders = allCommandersKeys.filter(c => !userState.unlockedCommanders || !userState.unlockedCommanders.includes(c));
       let wonComm = null;
 
-      if (lockedCommanders.length > 0 && Math.random() < 0.45) {
+      if (lockedCommanders.length > 0 && Math.random() < 0.05) {
         const commId = lockedCommanders[Math.floor(Math.random() * lockedCommanders.length)];
+        userState.unlockedCommanders = userState.unlockedCommanders || [];
         userState.unlockedCommanders.push(commId);
         wonComm = COMMANDERS[commId];
       }
@@ -18743,7 +18841,7 @@ ${diagSection}
       if (!sel) return;
       sel.innerHTML = '';
       Object.values(COMMANDERS).forEach(c => {
-        const isUnlocked = (c.set === 0 || c.set === 'α') || (userState.unlockedCommanders && userState.unlockedCommanders.includes(c.id));
+        const isUnlocked = Boolean(userState.unlockedCommanders && userState.unlockedCommanders.includes(c.id)) || (c.id === (userState.decks[userState.activeDeckName]?.commanderId || 'valeria'));
         const opt = document.createElement('option');
         opt.value = c.id;
         opt.textContent = `${c.name} [Set ${c.set}] ${isUnlocked ? '' : '🔒 (Bloccato)'}`;
@@ -18904,29 +19002,113 @@ ${diagSection}
     // CROWNFALL ENGAGEMENT & RETENTION SUITE LOGIC
     // =========================================================================
 
-    // 1. STARTER KIT
+        // 1. STARTER KIT CON SCELTA DEL PRIMO CONDOTTIERO
+    let selectedStarterCommanderId = 'valeria';
+
+    function getStarterFactionInfo(faction) {
+      const f = (faction || '').toLowerCase();
+      if (f.includes('ferro') || f.includes('bastione')) return { icon: '🛡️', color: '#e67e22', name: 'Bastione di Ferro' };
+      if (f.includes('ombra') || f.includes('cenere') || f.includes('necro')) return { icon: '💀', color: '#a55eea', name: 'Regno delle Ceneri' };
+      if (f.includes('marea') || f.includes('acqua') || f.includes('flutti')) return { icon: '🌊', color: '#00d2d3', name: 'Dominio delle Maree' };
+      if (f.includes('luce') || f.includes('aurora') || f.includes('giudizio')) return { icon: '⚖️', color: '#fed330', name: 'Enclave della Luce' };
+      if (f.includes('fiamma') || f.includes('forgia') || f.includes('fuoco')) return { icon: '🔥', color: '#eb3b5a', name: 'Forgia Vivente' };
+      return { icon: '👑', color: '#e5b958', name: faction || 'Neutrale' };
+    }
+
+    function renderStarterCommanderPicker() {
+      const container = document.getElementById('starter-commanders-grid');
+      if (!container) return;
+      container.innerHTML = '';
+
+      const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
+      const allComms = Object.values(COMMANDERS);
+
+      allComms.forEach(comm => {
+        const isSelected = (comm.id === selectedStarterCommanderId);
+        const card = document.createElement('div');
+        card.className = `starter-comm-card ${isSelected ? 'selected' : ''}`;
+        card.onclick = () => selectStarterCommander(comm.id);
+
+        const fInfo = getStarterFactionInfo(comm.faction);
+        const moveLabel = (typeof getLobbyMoveLabel === 'function') ? getLobbyMoveLabel(comm.move) : comm.move;
+
+        card.innerHTML = `
+          <div class="comm-check">✓</div>
+          <div style="font-size: 1.6rem; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.8)); margin-bottom: 1px;">
+            ${comm.glyph || '👑'}
+          </div>
+          <div style="font-family: 'Cinzel', serif; font-size: 0.80rem; font-weight: 900; color: #fff; text-shadow: 0 1px 3px #000; line-height: 1.1;">
+            ${comm.name}
+          </div>
+          <span style="font-size: 0.62rem; color: ${fInfo.color}; font-weight: 800; margin-top: 1px;">
+            ${fInfo.icon} ${fInfo.name}
+          </span>
+          <div style="font-size: 0.64rem; font-weight: 700; color: #cad1e8; margin-top: 3px; background: rgba(0,0,0,0.45); padding: 2px 5px; border-radius: 4px;">
+            🩸 <span style="color:#ff7675;">${comm.hp}</span> • ⚔️ <span style="color:#ffd32a;">${comm.att}</span>
+          </div>
+          <div style="font-size: 0.58rem; color: #8fa0b5; margin-top: 1px;">
+            👣 ${moveLabel}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      updateStarterClaimButton();
+    }
+
+    function selectStarterCommander(commId) {
+      if (!COMMANDERS[commId]) return;
+      selectedStarterCommanderId = commId;
+      if (typeof playSfx === 'function') playSfx('turn');
+
+      const container = document.getElementById('starter-commanders-grid');
+      if (container) {
+        const cards = container.querySelectorAll('.starter-comm-card');
+        const allComms = Object.values(COMMANDERS);
+        cards.forEach((c, idx) => {
+          if (allComms[idx] && allComms[idx].id === commId) {
+            c.classList.add('selected');
+          } else {
+            c.classList.remove('selected');
+          }
+        });
+      }
+
+      const badge = document.getElementById('starter-selected-badge');
+      if (badge) {
+        badge.textContent = `👑 Selezionato: ${COMMANDERS[commId].name}`;
+      }
+
+      updateStarterClaimButton();
+    }
+
+    function updateStarterClaimButton() {
+      const btn = document.getElementById('btn-claim-starter-kit');
+      if (!btn) return;
+      const comm = COMMANDERS[selectedStarterCommanderId] || COMMANDERS['valeria'];
+      btn.innerHTML = `✨ RISCATTA STARTER KIT CON <strong>${comm.name.toUpperCase()}</strong>`;
+    }
+
     function checkAndShowStarterKit() {
       if (!userState) return;
-      if (!userState.starterPackClaimed) {
+      // Se l'utente non ha riscattato il kit o ha il vecchio array con tutti e 10 sbloccati senza partite
+      if (!userState.starterPackClaimed || (userState.unlockedCommanders && userState.unlockedCommanders.length === 10 && (!userState.matchesPlayed || userState.matchesPlayed === 0))) {
+        userState.starterPackClaimed = false;
         setTimeout(() => {
-          const m = document.getElementById('modal-starter-kit');
-          if (m) {
-            m.classList.add('active');
-            m.style.display = 'flex';
-            m.style.opacity = '1';
-            m.style.pointerEvents = 'auto';
-          }
+          openStarterKitModal();
         }, 600);
       }
     }
 
     function openStarterKitModal() {
+      renderStarterCommanderPicker();
       const m = document.getElementById('modal-starter-kit');
       if (m) {
         m.classList.add('active');
         m.style.display = 'flex';
         m.style.opacity = '1';
         m.style.pointerEvents = 'auto';
+        if (typeof playSfx === 'function') playSfx('turn');
       }
     }
 
@@ -18941,8 +19123,18 @@ ${diagSection}
     }
 
     function claimStarterKit() {
+      const chosenId = selectedStarterCommanderId || 'valeria';
+      const chosenComm = COMMANDERS[chosenId] || COMMANDERS['valeria'];
+
       userState.starterPackClaimed = true;
+      userState.unlockedCommanders = [chosenId]; // SOLO IL COMANDANTE SCELTO!
       userState.gold = (userState.gold || 0) + 500;
+
+      // Imposta il comandante scelto come leader del Mazzo Base
+      if (userState.decks && userState.decks['Mazzo Base']) {
+        userState.decks['Mazzo Base'].commanderId = chosenId;
+      }
+      userState.activeDeckName = 'Mazzo Base';
 
       // 3 Buste gratuite Set Alpha
       for (let p = 0; p < 3; p++) {
@@ -18952,8 +19144,12 @@ ${diagSection}
       updateNavGold();
       saveCloudState();
       closeStarterKitModal();
-      playSfx('victory');
-      showToast("🎁 Starter Kit riscattato! +500 🪙 e 3 Box aperte!");
+      if (typeof playSfx === 'function') playSfx('victory');
+      showToast(`👑 ${chosenComm.name} è al tuo comando! Starter Kit riscattato (+500 🪙 e 3 Box aperte)!`);
+
+      if (typeof renderDeckBuilder === 'function') {
+        renderDeckBuilder();
+      }
 
       // Controlla subito se c'è anche il daily login
       setTimeout(checkAndShowDailyLogin, 800);
