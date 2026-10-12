@@ -20,3 +20,10 @@ Ad ogni nuova funzionalità sviluppata o bugfix completato:
 - Includere titolo chiaro ed esplicativo, descrizione tecnica dettagliata del problema e della soluzione, etichette pertinenti (`bug`, `enhancement`, `UX/UI`, `graphics`, ecc.) e riferimento al commit git effettuato.
 - Fornire all'utente il link diretto alla Issue appena creata per l'organizzazione nella dashboard o board di progetto.
 
+## 5. Pulizia Assoluta della Working Tree & GitHub Desktop Svuotato
+- Al termine di ogni azione, bugfix o implementazione:
+  - Verificare che nessun file untracked o non committato rimanga pendente.
+  - Tutti i file di progetto modificati o creati devono essere inclusi nel commit e pushati, o ignorati tramite `.gitignore` se strettamente temporanei.
+  - `git status` deve riportare tassativamente `nothing to commit, working tree clean`, garantendo che l'applicazione GitHub Desktop rimanga sempre pulita a zero modifiche pendenti.
+
+

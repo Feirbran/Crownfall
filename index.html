@@ -9520,7 +9520,6 @@
 
         <!-- HERO BANNER PRIMARIO CON AVVIO ISTANTANEO 1-CLICK -->
         <div class="home-hero-cta">
-          <div class="hh-tag">⚡ SKIRMISH TATTICO DARK FANTASY</div>
           <h2 class="hh-title">Entra sul Campo di Battaglia di Veridia</h2>
           <p class="hh-desc">
             Schiera Altari per canalizzare Mana, muovi le tue miniature con precisione scacchistica e scatena i devastanti Riti d'Arma del tuo Comandante per frantumare la corona avversaria.
@@ -13470,8 +13469,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
       // --- Home Pane ---
       const homeSub = document.querySelector('#pane-home .home-subtitle');
       if (homeSub) homeSub.textContent = isEn ? 'Dark Fantasy Chess-TCG Arena' : 'Arena TCG Dark Fantasy';
-      const heroTag = document.querySelector('#pane-home .hh-tag');
-      if (heroTag) heroTag.textContent = isEn ? 'VERSION 4.7 • STANDARD LEAGUE' : 'VERSIONE 4.7 • LEGA STANDARD';
+      
       const heroTitle = document.querySelector('#pane-home .hh-title');
       if (heroTitle) heroTitle.textContent = isEn ? 'THE DUEL FOR THE CROWN' : 'IL DUELLO DELLA CORONA';
       const heroDesc = document.querySelector('#pane-home .hh-desc');
@@ -15092,6 +15090,25 @@ ${diagSection}
       'vulkan': 'assets/cards/vulkan.jpg',
       'Vulkan': 'assets/cards/vulkan.jpg',
 
+      // 5 Set Beta Commanders
+      'garek': 'assets/cards/garek.jpg',
+      'Garek': 'assets/cards/garek.jpg',
+      'morbida': 'assets/cards/morbida.jpg',
+      'Morbida': 'assets/cards/morbida.jpg',
+      'kaelen': 'assets/cards/kaelen.jpg',
+      'Kaelen': 'assets/cards/kaelen.jpg',
+      'justiciar_kael': 'assets/cards/justiciar_kael.jpg',
+      'Justiciar Kael': 'assets/cards/justiciar_kael.jpg',
+      'justiciar kael': 'assets/cards/justiciar_kael.jpg',
+      'ignis': 'assets/cards/ignis.jpg',
+      'Ignis': 'assets/cards/ignis.jpg',
+
+      // Set Beta Iconic Mythics & Bosses
+      'Golia di Ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
+      'golia_di_ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
+      'Verme Behemoth': 'assets/cards/verme_behemoth.jpg',
+      'verme_behemoth': 'assets/cards/verme_behemoth.jpg',
+
       // Unique Generated Card Artworks from Local GPU Engine (Set Alpha)
       'Baluardo di Granito Vivente': 'assets/cards/baluardo_di_granito_vivente.jpg',
       'Altare della Fortezza': 'assets/cards/altare_della_fortezza.jpg',
@@ -15811,6 +15828,10 @@ ${diagSection}
       if (state.collection && (state.collection._isAdmin === true || state.collection.isAdmin === true)) {
         state.isAdmin = true;
       }
+      state.starterPackClaimed = Boolean(state.starterPackClaimed || (state.collection && state.collection._starterPackClaimed) || localStorage.getItem('crownfall_starter_claimed') === 'true');
+      state.dailyLogin = state.dailyLogin || (state.collection && state.collection._dailyLogin) || { streak: 1, lastClaimDate: null };
+      state.tacticalPuzzles = state.tacticalPuzzles || (state.collection && state.collection._tacticalPuzzles) || { lastSolvedDate: null };
+      state.elo = (typeof state.elo === 'number') ? state.elo : ((state.collection && typeof state.collection._elo === 'number') ? state.collection._elo : 1000);
       if (state.collection && state.collection._quests && !state.quests) {
         state.quests = state.collection._quests;
       }
@@ -15994,6 +16015,10 @@ ${diagSection}
         collection: userState.collection,
         activeDeckName: userState.activeDeckName,
         unlockedCommanders: userState.unlockedCommanders,
+        starterPackClaimed: Boolean(userState.starterPackClaimed || localStorage.getItem('crownfall_starter_claimed') === 'true'),
+        dailyLogin: userState.dailyLogin || { streak: 1, lastClaimDate: null },
+        tacticalPuzzles: userState.tacticalPuzzles || { lastSolvedDate: null },
+        elo: (typeof userState.elo === 'number') ? userState.elo : 1000,
         matchesPlayed: userState.matchesPlayed || 0,
         matchesWon: userState.matchesWon || 0,
         matchesLost: userState.matchesLost || 0,
@@ -19121,13 +19146,13 @@ ${diagSection}
 
     function checkAndShowStarterKit() {
       if (!userState) return;
-      // Se l'utente non ha riscattato il kit o ha il vecchio array con tutti e 10 sbloccati senza partite
-      if (!userState.starterPackClaimed || (userState.unlockedCommanders && userState.unlockedCommanders.length === 10 && (!userState.matchesPlayed || userState.matchesPlayed === 0))) {
-        userState.starterPackClaimed = false;
-        setTimeout(() => {
-          openStarterKitModal();
-        }, 600);
+      if (userState.starterPackClaimed || localStorage.getItem('crownfall_starter_claimed') === 'true') {
+        userState.starterPackClaimed = true;
+        return;
       }
+      setTimeout(() => {
+        openStarterKitModal();
+      }, 600);
     }
 
     function openStarterKitModal() {
@@ -19157,6 +19182,7 @@ ${diagSection}
       const chosenComm = COMMANDERS[chosenId] || COMMANDERS['valeria'];
 
       userState.starterPackClaimed = true;
+      try { localStorage.setItem('crownfall_starter_claimed', 'true'); } catch (e) {}
       userState.unlockedCommanders = [chosenId]; // SOLO IL COMANDANTE SCELTO!
       userState.gold = (userState.gold || 0) + 500;
 
@@ -19432,7 +19458,7 @@ ${diagSection}
         actions: 2,
         desc: "Il Comandante nemico Malakor ha 6 PV. Sfrutta il posizionamento e l'accerchiamento per trovare il letale in 1 turno!",
         solutionTip: "Schiera l'alleato per attivare Flanking (+2 danni da accerchiamento), colpisci con la truppa adiacente e rifinisci con il sortilegio!",
-        hand: ['Fendente d\'Urto', 'Picchiere di Guardia'],
+        hand: ['Carica Sfondante', 'Picchiere della Guardia'],
         pieces: [
           { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Valeria', hp: 20, att: 3, move: 'orth', range: 1, glyph: '🛡️', rarity: 'legendary' } },
           { cell: 29, data: { owner: 'p2', type: 'commander', name: 'Malakor', hp: 6, att: 3, move: 'omni', range: 1, glyph: '💀', rarity: 'legendary' } },
@@ -19450,7 +19476,7 @@ ${diagSection}
         actions: 2,
         desc: "Garek ha 4 PV ed è protetto dal bastione. Attiva il Rito di Vespera per respingerlo di 1 casella sulla casella adiacente al tuo Golem pronto all'attacco!",
         solutionTip: "Scatena Ritorno di Marea (2 danni + 1 respinta) verso il Golem alleato per il colpo di grazia!",
-        hand: ['Dardo d\'Acqua'],
+        hand: ['Spaccatura Terrestre'],
         pieces: [
           { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Vespera', hp: 18, att: 3, move: 'diag', range: 1, glyph: '🌌', rarity: 'legendary' } },
           { cell: 28, data: { owner: 'p2', type: 'commander', name: 'Garek', hp: 4, att: 3, move: 'knight', range: 1, glyph: '♞', rarity: 'legendary' } },
@@ -19515,9 +19541,11 @@ ${diagSection}
     function startDailyTacticalPuzzle(pIdx = 0) {
       closeTacticalPuzzleModal();
       const pz = TACTICAL_PUZZLES[pIdx];
+      if (!pz) return showToast("Enigma tattico non trovato!");
 
       showPaneDirect('battle');
       setupBattleArena('dusk');
+      createBoard(); // FONDAMENTALE: genera i 64 quadrati della scacchiera
 
       const p1Cmd = COMMANDERS[pz.commander] || COMMANDERS['valeria'];
       const p2Cmd = COMMANDERS[pz.enemyCommander] || COMMANDERS['malakor'];
@@ -19526,6 +19554,7 @@ ${diagSection}
         phase: 'active',
         isGameOver: false,
         isPuzzle: true,
+        myRole: 'p1',
         puzzleId: pz.id,
         firstPlayer: 'p1',
         turn: 'p1',

@@ -1,5 +1,6 @@
 const fs = require('fs');
 const html = fs.readFileSync('index.html', 'utf8');
-const pHome = html.indexOf('id="pane-home"');
-const endHome = html.indexOf('</section>', pHome);
-console.log(html.slice(pHome, endHome + 10));
+
+const homeStart = html.indexOf('id="pane-home"');
+const nextPane = html.indexOf('id="pane-deck"', homeStart);
+console.log(html.slice(homeStart + 3000, nextPane));

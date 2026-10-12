@@ -1,0 +1,13 @@
+<USER_REQUEST>
+dobbiamo anche giustificare a livello di lore alcuni personaggi che sembrano usciti dalla 2 guerra mondiale o degli abomini, possiamo giocarla sul fatto che tutto il mondo, da quando si è distrutto il monolito, è andato nel caos e tutte le linee temporali hanno cominciato a sovrapporsi? Passato, presente e futuro (tutti i futuri possibili) insomma un evento che ha alterato lo spazio tempo per come lo conosciamo lasciando spazio a tante soluzioni. Ha senso? Ha appeal? Inoltre vorrei, per lore, mettere dei flavour text sulle carte che parlino della storia di Veridia di prima della distruzione del monolito e di fatti inerenti alla lore dal punto di vista dei personaggi (miniature) o frammenti di storia negli oggetti, magie o altari. Come in MTG sostanzialmente così da dare ancora più rotondità alla storia e al world building (così da giustificare magari anche espansioni future se se ne parla nelle carte che ne so del popolo del mare che saccheggiava esempio o di un popolo tecnologico di cui si è sentito parlare dopo la distruzione del monolito ad esempio(
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-11T16:17:00+02:00.
+
+The user's current state is as follows:
+Active Document: c:\Users\feirb\Desktop\Desktop\Git\Crownfall\scratch\simulate_300_matches.js (LANGUAGE_JAVASCRIPT)
+Cursor is on line: 1
+Other open documents:
+- c:\Users\feirb\Desktop\Desktop\Git\Crownfall\scratch\simulate_300_matches.js (LANGUAGE_JAVASCRIPT)
+No browser pages are currently open.
+</ADDITIONAL_METADATA>
