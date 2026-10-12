@@ -1,13 +1,23 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-12 19:10 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-12 19:45 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
 
-### 🔥 Sessione Corrente (Header 'La caduta del monolite', Sfondo Worldbuilding Monolite Spezzato, Imprese 2 per riga, Simulazione Giornaliera)
+### 🔥 Sessione Corrente (Fix Persistenza Calendario Giornaliero, Header 'La caduta del monolite', Sfondo Monolite Spezzato, Imprese 2x2)
+- **⚡ Risoluzione Definitiva Persistenza Calendario Ricompense Giornaliere (7-Day Streak):**
+  - **Diagnosi Tecnica del Guasto:** Il riscatto giornaliero non persisteva al riavvio/hard refresh perché:
+    1. In `saveCloudState()`, il payload inviato a Supabase `profiles.collection` ometteva `_dailyLogin`, provocando la perdita dello stato sul Cloud.
+    2. Al riavvio della pagina in `sbClient.auth.getSession()` e `handleAuthSubmit()`, `stateData` non ripristinava `dailyLogin`, resettando `userState.dailyLogin` al default vuoto `{ streak: 1, lastClaimDate: null }`.
+    3. Mancava una persistenza su chiave dedicata `localStorage` atomica resistente a cancellazioni parziali o ritardi Cloud.
+  - **Architettura a Tripla Ridondanza Implementata:**
+    - Introdotta la suite unificata `getDailyLoginProgress()` che calcola matematicamente `isClaimedToday`, `claimedCount` e `nextDayToClaim` (1..7).
+    - In `saveCloudState()`: sincronizzato `_dailyLogin`, `_tacticalPuzzles` e `_starterPackClaimed` sia dentro `profiles.collection` (Supabase DB) sia su chiavi dedicate `crownfall_daily_login_<userId>` e `crownfall_daily_login_global`.
+    - In `normalizeUserState()`, `auth.getSession()` e `signInWithPassword`: ripristino robusto da Cloud DB con fallback di salvataggio locale e chiave dedicata, garantendo che lo stato odierno (`✓ Riscattato`) e l'avanzamento al giorno successivo siano memorizzati in modo permanente e inalterabile anche dopo bypass della cache o ricaricamenti.
+    - Aggiornata la UI del modal e della Home card: se già riscattato oggi mostra chiaramente `✓ GIÀ RISCATTATO PER OGGI (Torna Domani per Giorno X)` e badge `✓ RISCATTATO`.
 - **1. Header Home 'CROWNFALL — La caduta del monolite':**
   - Rimosso definitivamente l'orrendo box con testo troncato *"Entra sul campo di battaglia di Veridia"* e rimosso il sottotitolo *"Lo Skirmish Tattico di Miniature..."*.
   - Implementata la nuova testata monumentale con la corona gotica vuota dorata in filigrana semitrasparente posta maestosamente dietro al titolo `CROWNFALL`.

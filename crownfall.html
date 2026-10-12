@@ -6507,7 +6507,27 @@ ${diagSection}
         state.isAdmin = true;
       }
       state.starterPackClaimed = Boolean(state.starterPackClaimed || (state.collection && state.collection._starterPackClaimed) || localStorage.getItem('crownfall_starter_claimed') === 'true');
-      state.dailyLogin = state.dailyLogin || (state.collection && state.collection._dailyLogin) || { streak: 1, lastClaimDate: null };
+      // Recupero Daily Login a tripla ridondanza (Cloud DB, Local Storage dedicato, Local Storage Global)
+      const dedicatedDailyRaw = (typeof localStorage !== 'undefined' && (
+        (currentUser && localStorage.getItem('crownfall_daily_login_' + currentUser.id)) ||
+        localStorage.getItem('crownfall_daily_login_offline') ||
+        localStorage.getItem('crownfall_daily_login_global')
+      ));
+      let dedicatedDaily = null;
+      if (dedicatedDailyRaw) {
+        try { dedicatedDaily = JSON.parse(dedicatedDailyRaw); } catch (e) {}
+      }
+
+      state.dailyLogin = state.dailyLogin || 
+                         (state.collection && state.collection._dailyLogin) || 
+                         dedicatedDaily || 
+                         { streak: 0, lastClaimDate: null };
+
+      if (dedicatedDaily && dedicatedDaily.lastClaimDate) {
+        if (!state.dailyLogin.lastClaimDate || dedicatedDaily.lastClaimDate >= state.dailyLogin.lastClaimDate) {
+          state.dailyLogin = { ...dedicatedDaily };
+        }
+      };
       state.tacticalPuzzles = state.tacticalPuzzles || (state.collection && state.collection._tacticalPuzzles) || { lastSolvedDate: null };
       state.elo = (typeof state.elo === 'number') ? state.elo : ((state.collection && typeof state.collection._elo === 'number') ? state.collection._elo : 1000);
       if (state.collection && state.collection._quests && !state.quests) {
@@ -6657,7 +6677,12 @@ ${diagSection}
           gold: profile.gold,
           collection: profile.collection,
           decks: profile.decks,
-          activeDeckName: profile.active_deck_name
+          activeDeckName: profile.active_deck_name,
+          dailyLogin: (profile.collection && profile.collection._dailyLogin) || null,
+          tacticalPuzzles: (profile.collection && profile.collection._tacticalPuzzles) || null,
+          starterPackClaimed: (profile.collection && profile.collection._starterPackClaimed) || null,
+          unlockedCommanders: (profile.collection && profile.collection._unlockedCommanders) || null,
+          quests: (profile.collection && profile.collection._quests) || null
         };
 
         const localBackupRaw = localStorage.getItem('crownfall_user_state_' + currentUser.id);
@@ -6669,6 +6694,29 @@ ${diagSection}
             }
             if (lb && lb.decks && Object.keys(lb.decks).length > Object.keys(stateData.decks || {}).length) {
               stateData.decks = lb.decks;
+            }
+            if (lb && lb.unlockedCommanders) {
+              stateData.unlockedCommanders = lb.unlockedCommanders;
+            }
+            if (lb && lb.dailyLogin && lb.dailyLogin.lastClaimDate) {
+              if (!stateData.dailyLogin || !stateData.dailyLogin.lastClaimDate || lb.dailyLogin.lastClaimDate >= stateData.dailyLogin.lastClaimDate) {
+                stateData.dailyLogin = lb.dailyLogin;
+              }
+            }
+            if (lb && lb.tacticalPuzzles) stateData.tacticalPuzzles = lb.tacticalPuzzles;
+            if (lb && lb.starterPackClaimed) stateData.starterPackClaimed = lb.starterPackClaimed;
+            if (lb && lb.quests && !stateData.quests) stateData.quests = lb.quests;
+          } catch (e) {}
+        }
+
+        const dedicatedDailyRaw = localStorage.getItem('crownfall_daily_login_' + currentUser.id) || localStorage.getItem('crownfall_daily_login_global');
+        if (dedicatedDailyRaw) {
+          try {
+            const dd = JSON.parse(dedicatedDailyRaw);
+            if (dd && dd.lastClaimDate) {
+              if (!stateData.dailyLogin || !stateData.dailyLogin.lastClaimDate || dd.lastClaimDate >= stateData.dailyLogin.lastClaimDate) {
+                stateData.dailyLogin = dd;
+              }
             }
           } catch (e) {}
         }
@@ -6705,12 +6753,14 @@ ${diagSection}
         _savedAt: new Date().toISOString()
       };
 
-      // 1. Salva SEMPRE localmente
+      // 1. Salva SEMPRE localmente con chiavi dedicate ridondanti
       try {
         localStorage.setItem('crownfall_active_save', JSON.stringify(savePayload));
         if (currentUser) {
           localStorage.setItem('crownfall_user_state_' + currentUser.id, JSON.stringify(savePayload));
+          localStorage.setItem('crownfall_daily_login_' + currentUser.id, JSON.stringify(savePayload.dailyLogin));
         }
+        localStorage.setItem('crownfall_daily_login_global', JSON.stringify(savePayload.dailyLogin));
       } catch (e) {
         console.warn("Salvataggio locale fallito:", e);
       }
@@ -6730,6 +6780,9 @@ ${diagSection}
             decks: userState.decks,
             collection: {
               ...userState.collection,
+              _dailyLogin: userState.dailyLogin || { streak: 0, lastClaimDate: null },
+              _tacticalPuzzles: userState.tacticalPuzzles || { lastSolvedDate: null },
+              _starterPackClaimed: Boolean(userState.starterPackClaimed || localStorage.getItem('crownfall_starter_claimed') === 'true'),
               _unlockedCommanders: userState.unlockedCommanders,
               _isAdmin: (userState.isAdmin === true || (typeof isCurrentAccountAdmin === 'function' && isCurrentAccountAdmin())),
               _adminRolesMap: (typeof getAdminRolesMap === 'function' ? getAdminRolesMap() : {}),
@@ -7149,6 +7202,9 @@ ${diagSection}
         updateHomeStatsUI();
         updateEngagementWidgets();
         checkAndShowStarterKit();
+        if (userState && (userState.starterPackClaimed || localStorage.getItem('crownfall_starter_claimed') === 'true')) {
+          checkAndShowDailyLogin();
+        }
       }
       if (typeof CrownfallMusic !== 'undefined') CrownfallMusic.setMode(id === 'battle' ? 'battle' : 'ambient');
       if (typeof applyLanguage === 'function') applyLanguage();
@@ -9906,7 +9962,7 @@ ${diagSection}
       });
     }
 
-    // 2. DAILY LOGIN CALENDAR (7 GIORNI)
+    // 2. DAILY LOGIN CALENDAR (7 GIORNI) - LOGICA ROBUSTA A PERSISTENZA TOTALE
     const DAILY_LOGIN_REWARDS = [
       { day: 1, type: 'gold', val: 100, icon: '🪙', label: '+100 Oro' },
       { day: 2, type: 'pack', val: 'alpha', icon: '📦', label: '1 Box Set α' },
@@ -9917,26 +9973,60 @@ ${diagSection}
       { day: 7, type: 'mythic_gold', val: 500, icon: '👑', label: 'Mitica + 500 🪙' }
     ];
 
+    function getDailyLoginProgress() {
+      const todayStr = new Date().toISOString().split('T')[0];
+      
+      // Controllo su chiavi dedicate se lo state non è ancora allineato
+      if (!userState || !userState.dailyLogin || !userState.dailyLogin.lastClaimDate) {
+        try {
+          const dedicatedRaw = (currentUser && localStorage.getItem('crownfall_daily_login_' + currentUser.id)) ||
+                               localStorage.getItem('crownfall_daily_login_offline') ||
+                               localStorage.getItem('crownfall_daily_login_global');
+          if (dedicatedRaw) {
+            const parsed = JSON.parse(dedicatedRaw);
+            if (parsed && parsed.lastClaimDate) {
+              if (userState) userState.dailyLogin = parsed;
+            }
+          }
+        } catch (e) {}
+      }
+
+      if (userState) {
+        userState.dailyLogin = userState.dailyLogin || { streak: 0, lastClaimDate: null };
+        // Normalizzazione se streak è 1 ma lastClaimDate è null
+        if (userState.dailyLogin.streak === 1 && !userState.dailyLogin.lastClaimDate) {
+          userState.dailyLogin.streak = 0;
+        }
+      }
+
+      const dailyObj = (userState && userState.dailyLogin) ? userState.dailyLogin : { streak: 0, lastClaimDate: null };
+      const isClaimedToday = (dailyObj.lastClaimDate === todayStr);
+      let claimedCount = Number(dailyObj.streak || 0);
+      if (claimedCount > 7) claimedCount = 7;
+      
+      // Calcolo del prossimo giorno attivo da riscattare (1..7)
+      let nextDayToClaim = (claimedCount % 7) + 1;
+
+      return {
+        todayStr,
+        isClaimedToday,
+        claimedCount,
+        nextDayToClaim
+      };
+    }
+
     function checkAndShowDailyLogin() {
       if (!userState) return;
-      const todayStr = new Date().toISOString().split('T')[0];
-      userState.dailyLogin = userState.dailyLogin || { streak: 1, lastClaimDate: null };
-
-      if (userState.dailyLogin.lastClaimDate !== todayStr) {
-        setTimeout(openDailyLoginModal, 400);
+      const prog = getDailyLoginProgress();
+      if (!prog.isClaimedToday) {
+        setTimeout(openDailyLoginModal, 500);
       }
     }
 
     function openDailyLoginModal() {
-      const todayStr = new Date().toISOString().split('T')[0];
-      userState.dailyLogin = userState.dailyLogin || { streak: 1, lastClaimDate: null };
-
+      const prog = getDailyLoginProgress();
       const container = document.getElementById('daily-streak-container');
       if (!container) return;
-
-      const isClaimedToday = (userState.dailyLogin.lastClaimDate === todayStr);
-      let streak = userState.dailyLogin.streak || 1;
-      if (streak > 7) streak = 1;
 
       container.innerHTML = '';
       DAILY_LOGIN_REWARDS.forEach(r => {
@@ -9944,32 +10034,44 @@ ${diagSection}
         cell.className = 'daily-day-cell';
         if (r.day === 7) cell.classList.add('day-7');
 
-        if (r.day < streak || (r.day === streak && isClaimedToday)) {
+        const isClaimed = (prog.isClaimedToday && r.day <= prog.claimedCount) || (!prog.isClaimedToday && r.day < prog.nextDayToClaim);
+        const isCurrent = (!prog.isClaimedToday && r.day === prog.nextDayToClaim);
+        const isNextTomorrow = (prog.isClaimedToday && r.day === prog.nextDayToClaim);
+
+        if (isClaimed) {
           cell.classList.add('claimed');
-        } else if (r.day === streak && !isClaimedToday) {
+        } else if (isCurrent) {
           cell.classList.add('current');
+        }
+
+        let statusText = '';
+        if (isClaimed) {
+          statusText = '<span style="color:#2ecc71; font-size:0.75rem; font-weight:800;">✓ Riscattato</span>';
+        } else if (isCurrent) {
+          statusText = '<span style="color:var(--gold-primary); font-size:0.75rem; font-weight:800;">★ Oggi!</span>';
+        } else if (isNextTomorrow) {
+          statusText = '<span style="color:#3498db; font-size:0.75rem; font-weight:700;">⏳ Domani</span>';
         }
 
         cell.innerHTML = `
           <span class="daily-day-num">Giorno ${r.day}</span>
           <span class="daily-day-icon">${r.icon}</span>
           <span class="daily-day-reward">${r.label}</span>
-          ${(r.day < streak || (r.day === streak && isClaimedToday)) ? '<span style="color:#2ecc71; font-size:0.75rem; font-weight:800;">✓ Riscattato</span>' : ''}
-          ${(r.day === streak && !isClaimedToday) ? '<span style="color:var(--gold-primary); font-size:0.75rem; font-weight:800;">★ Oggi!</span>' : ''}
+          ${statusText}
         `;
         container.appendChild(cell);
       });
 
       const btn = document.getElementById('btn-claim-daily-login');
       if (btn) {
-        if (isClaimedToday) {
+        if (prog.isClaimedToday) {
           btn.disabled = true;
-          btn.textContent = "✓ GIÀ RISCATTATO PER OGGI";
+          btn.textContent = `✓ GIÀ RISCATTATO PER OGGI (Torna Domani per Giorno ${prog.nextDayToClaim})`;
           btn.style.opacity = '0.5';
           btn.style.cursor = 'default';
         } else {
           btn.disabled = false;
-          btn.textContent = `🎁 RISCATTA GIORNO ${streak} ORA!`;
+          btn.textContent = `🎁 RISCATTA GIORNO ${prog.nextDayToClaim} ORA!`;
           btn.style.opacity = '1';
           btn.style.cursor = 'pointer';
         }
@@ -9997,36 +10099,41 @@ ${diagSection}
     }
 
     function claimDailyLoginReward() {
-      const todayStr = new Date().toISOString().split('T')[0];
-      userState.dailyLogin = userState.dailyLogin || { streak: 1, lastClaimDate: null };
-
-      if (userState.dailyLogin.lastClaimDate === todayStr) {
-        return showToast("Hai già riscosso la ricompensa di oggi!");
+      const prog = getDailyLoginProgress();
+      if (prog.isClaimedToday) {
+        return showToast("Hai già riscosso la ricompensa di oggi! Torna domani per il prossimo giorno.");
       }
 
-      let streak = userState.dailyLogin.streak || 1;
-      if (streak > 7) streak = 1;
+      const dayIdx = prog.nextDayToClaim; // 1..7
+      const reward = DAILY_LOGIN_REWARDS[dayIdx - 1];
 
-      const reward = DAILY_LOGIN_REWARDS[streak - 1];
       if (reward.type === 'gold') {
         userState.gold = (userState.gold || 0) + reward.val;
       } else if (reward.type === 'pack') {
         grantFreePackReward(reward.val);
-        showToast("📦 Busta d'espansione aggiunta al Grimorio!");
+        showToast(`📦 Busta Set ${reward.val === 'beta' ? 'Beta' : 'Alpha'} aggiunta al Grimorio!`);
       } else if (reward.type === 'mythic_gold') {
         userState.gold = (userState.gold || 0) + reward.val;
         grantFreePackReward('beta');
-        showToast("👑 Busta Mitica d'Élite aggiunta!");
+        showToast("👑 Busta Mitica d'Élite + 500 Oro aggiunti!");
       }
 
-      userState.dailyLogin.lastClaimDate = todayStr;
-      userState.dailyLogin.streak = (streak % 7) + 1;
+      userState.dailyLogin.streak = dayIdx;
+      userState.dailyLogin.lastClaimDate = prog.todayStr;
 
-      playSfx('gold');
+      // Salvataggio immediato e atomico sia locale che cloud
+      try {
+        if (currentUser) {
+          localStorage.setItem('crownfall_daily_login_' + currentUser.id, JSON.stringify(userState.dailyLogin));
+        }
+        localStorage.setItem('crownfall_daily_login_global', JSON.stringify(userState.dailyLogin));
+      } catch (e) {}
+
+      if (typeof playSfx === 'function') playSfx('gold');
       updateNavGold();
       saveCloudState();
       openDailyLoginModal();
-      showToast(`✨ Ricompensa Giorno ${streak} riscattata con successo!`);
+      showToast(`✨ Ricompensa Giorno ${dayIdx} (${reward.label}) riscattata con successo!`);
     }
 
     // 3. RANKED LADDER & LEADERBOARD TOP 50
@@ -10490,13 +10597,12 @@ ${diagSection}
       const todayStr = new Date().toISOString().split('T')[0];
 
       // Daily streak
-      userState.dailyLogin = userState.dailyLogin || { streak: 1, lastClaimDate: null };
-      const isClaimedToday = (userState.dailyLogin.lastClaimDate === todayStr);
+      const prog = (typeof getDailyLoginProgress === 'function') ? getDailyLoginProgress() : { isClaimedToday: false, claimedCount: 0, nextDayToClaim: 1 };
       const streakBadge = document.getElementById('daily-login-badge-status');
       const streakText = document.getElementById('daily-streak-count-text');
 
       if (streakBadge) {
-        if (isClaimedToday) {
+        if (prog.isClaimedToday) {
           streakBadge.textContent = "✓ RISCATTATO";
           streakBadge.className = "eng-badge eng-badge-green";
         } else {
@@ -10505,7 +10611,11 @@ ${diagSection}
         }
       }
       if (streakText) {
-        streakText.textContent = `Giorno ${userState.dailyLogin.streak || 1} di 7 🔥`;
+        if (prog.isClaimedToday) {
+          streakText.textContent = `Giorno ${prog.claimedCount} di 7 completato 🔥`;
+        } else {
+          streakText.textContent = `Giorno ${prog.nextDayToClaim} di 7 🔥`;
+        }
       }
 
       // Ranked tier
@@ -16287,7 +16397,12 @@ ${diagSection}
               gold: profile.gold,
               collection: profile.collection,
               decks: profile.decks,
-              activeDeckName: profile.active_deck_name
+              activeDeckName: profile.active_deck_name,
+              dailyLogin: (profile.collection && profile.collection._dailyLogin) || null,
+              tacticalPuzzles: (profile.collection && profile.collection._tacticalPuzzles) || null,
+              starterPackClaimed: (profile.collection && profile.collection._starterPackClaimed) || null,
+              unlockedCommanders: (profile.collection && profile.collection._unlockedCommanders) || null,
+              quests: (profile.collection && profile.collection._quests) || null
             };
 
             // Controlla se il salvataggio locale recente ha più progressi
@@ -16303,6 +16418,26 @@ ${diagSection}
                 }
                 if (lb && lb.unlockedCommanders) {
                   stateData.unlockedCommanders = lb.unlockedCommanders;
+                }
+                if (lb && lb.dailyLogin && lb.dailyLogin.lastClaimDate) {
+                  if (!stateData.dailyLogin || !stateData.dailyLogin.lastClaimDate || lb.dailyLogin.lastClaimDate >= stateData.dailyLogin.lastClaimDate) {
+                    stateData.dailyLogin = lb.dailyLogin;
+                  }
+                }
+                if (lb && lb.tacticalPuzzles) stateData.tacticalPuzzles = lb.tacticalPuzzles;
+                if (lb && lb.starterPackClaimed) stateData.starterPackClaimed = lb.starterPackClaimed;
+                if (lb && lb.quests && !stateData.quests) stateData.quests = lb.quests;
+              } catch (e) {}
+            }
+
+            const dedicatedDailyRaw = localStorage.getItem('crownfall_daily_login_' + currentUser.id) || localStorage.getItem('crownfall_daily_login_global');
+            if (dedicatedDailyRaw) {
+              try {
+                const dd = JSON.parse(dedicatedDailyRaw);
+                if (dd && dd.lastClaimDate) {
+                  if (!stateData.dailyLogin || !stateData.dailyLogin.lastClaimDate || dd.lastClaimDate >= stateData.dailyLogin.lastClaimDate) {
+                    stateData.dailyLogin = dd;
+                  }
                 }
               } catch (e) {}
             }
