@@ -1,0 +1,1452 @@
+{
+  "beta_monolito_di_granito_nero.jpg": {
+    "card_name": "Monolito di Granito Nero",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:16:23"
+  },
+  "beta_faglia_dossidiana.jpg": {
+    "card_name": "Faglia d'Ossidiana",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:16:32"
+  },
+  "beta_torre_degli_arpioni.jpg": {
+    "card_name": "Torre degli Arpioni",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:20:49"
+  },
+  "beta_muro_di_piastre_fuso.jpg": {
+    "card_name": "Muro di Piastre Fuso",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:20:57"
+  },
+  "beta_redotta_del_cavaliere.jpg": {
+    "card_name": "Redotta del Cavaliere",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:04"
+  },
+  "beta_picconiere_di_faglia.jpg": {
+    "card_name": "Picconiere di Faglia",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:12"
+  },
+  "beta_guardia_di_magma.jpg": {
+    "card_name": "Guardia di Magma",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:20"
+  },
+  "beta_scudiero_pesante.jpg": {
+    "card_name": "Scudiero Pesante",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:27"
+  },
+  "beta_geniere_da_breccia.jpg": {
+    "card_name": "Geniere da Breccia",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:35"
+  },
+  "beta_balestriere_di_trincea.jpg": {
+    "card_name": "Balestriere di Trincea",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:42"
+  },
+  "beta_sentinella_rinforzata.jpg": {
+    "card_name": "Sentinella Rinforzata",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:50"
+  },
+  "beta_spezzatore_di_garek.jpg": {
+    "card_name": "Spezzatore di Garek",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:21:58"
+  },
+  "beta_picchiere_dossidiana.jpg": {
+    "card_name": "Picchiere d'Ossidiana",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:05"
+  },
+  "beta_cavaliere_corazzato_di_garek.jpg": {
+    "card_name": "Cavaliere Corazzato di Garek",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:13"
+  },
+  "beta_martellatore_pesante.jpg": {
+    "card_name": "Martellatore Pesante",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:21"
+  },
+  "beta_custode_della_frattura.jpg": {
+    "card_name": "Custode della Frattura",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:28"
+  },
+  "beta_balestriere_a_doppia_corda.jpg": {
+    "card_name": "Balestriere a Doppia Corda",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:36"
+  },
+  "beta_veterano_della_voragine.jpg": {
+    "card_name": "Veterano della Voragine",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:44"
+  },
+  "beta_alabardiere_pesante.jpg": {
+    "card_name": "Alabardiere Pesante",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:52"
+  },
+  "beta_geniere_da_fortezza.jpg": {
+    "card_name": "Geniere da Fortezza",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:22:59"
+  },
+  "beta_scudiero_della_faglia.jpg": {
+    "card_name": "Scudiero della Faglia",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:07"
+  },
+  "beta_campione_spezzatore.jpg": {
+    "card_name": "Campione Spezzatore",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:14"
+  },
+  "beta_golia_di_ossidiana.jpg": {
+    "card_name": "Golia di Ossidiana",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:22"
+  },
+  "beta_ariete_cataclismatico.jpg": {
+    "card_name": "Ariete Cataclismatico",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:29"
+  },
+  "beta_balista_pesante_da_fortezza.jpg": {
+    "card_name": "Balista Pesante da Fortezza",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:37"
+  },
+  "beta_carro_corazzato_da_breccia.jpg": {
+    "card_name": "Carro Corazzato da Breccia",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:44"
+  },
+  "beta_mastodonte_dacciaio.jpg": {
+    "card_name": "Mastodonte d'Acciaio",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:52"
+  },
+  "beta_faglia_improvvisa.jpg": {
+    "card_name": "Faglia Improvvisa",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:23:59"
+  },
+  "beta_impatto_tettonico.jpg": {
+    "card_name": "Impatto Tettonico",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:07"
+  },
+  "beta_salasso_di_piastre.jpg": {
+    "card_name": "Salasso di Piastre",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:14"
+  },
+  "beta_riparazione_di_garek.jpg": {
+    "card_name": "Riparazione di Garek",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:22"
+  },
+  "beta_muraglia_di_scudi.jpg": {
+    "card_name": "Muraglia di Scudi",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:29"
+  },
+  "beta_carica_inarrestabile.jpg": {
+    "card_name": "Carica Inarrestabile",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:37"
+  },
+  "beta_bastione_spezzato.jpg": {
+    "card_name": "Bastione Spezzato",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:44"
+  },
+  "beta_ruggito_dossidiana.jpg": {
+    "card_name": "Ruggito d'Ossidiana",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:52"
+  },
+  "beta_pietrificazione.jpg": {
+    "card_name": "Pietrificazione",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:24:59"
+  },
+  "beta_contro_sfondamento.jpg": {
+    "card_name": "Contro-Sfondamento",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:25:07"
+  },
+  "beta_scudo_fratturato.jpg": {
+    "card_name": "Scudo Fratturato",
+    "faction": "Ferro",
+    "timestamp": "2026-10-12 20:25:14"
+  },
+  "beta_cimitero_putrescente.jpg": {
+    "card_name": "Cimitero Putrescente",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:25:22"
+  },
+  "beta_nido_della_nutrice.jpg": {
+    "card_name": "Nido della Nutrice",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:25:30"
+  },
+  "beta_calderone_di_pece.jpg": {
+    "card_name": "Calderone di Pece",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:25:37"
+  },
+  "beta_altare_dei_vermi.jpg": {
+    "card_name": "Altare dei Vermi",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:25:45"
+  },
+  "beta_tumulo_dossa.jpg": {
+    "card_name": "Tumulo d'Ossa",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:25:52"
+  },
+  "beta_larvone_infetto.jpg": {
+    "card_name": "Larvone Infetto",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:00"
+  },
+  "beta_parassita_sepolcrale.jpg": {
+    "card_name": "Parassita Sepolcrale",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:07"
+  },
+  "beta_sciame_di_tarme.jpg": {
+    "card_name": "Sciame di Tarme",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:15"
+  },
+  "beta_scheletro_di_trincea.jpg": {
+    "card_name": "Scheletro di Trincea",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:22"
+  },
+  "beta_cane_infetto.jpg": {
+    "card_name": "Cane Infetto",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:30"
+  },
+  "beta_guscio_di_morbida.jpg": {
+    "card_name": "Guscio di Morbida",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:37"
+  },
+  "beta_nutrice_di_morbida.jpg": {
+    "card_name": "Nutrice di Morbida",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:45"
+  },
+  "beta_ghoul_vorace.jpg": {
+    "card_name": "Ghoul Vorace",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:26:52"
+  },
+  "beta_inquisitore_delle_ceneri.jpg": {
+    "card_name": "Inquisitore delle Ceneri",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:00"
+  },
+  "beta_mangiatore_di_carogne.jpg": {
+    "card_name": "Mangiatore di Carogne",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:07"
+  },
+  "beta_banshee_urlante.jpg": {
+    "card_name": "Banshee Urlante",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:15"
+  },
+  "beta_sacerdotessa_della_piaga.jpg": {
+    "card_name": "Sacerdotessa della Piaga",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:22"
+  },
+  "beta_spettro_putrido.jpg": {
+    "card_name": "Spettro Putrido",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:30"
+  },
+  "beta_necro_geniere.jpg": {
+    "card_name": "Necro-Geniere",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:37"
+  },
+  "beta_biacco_delle_fosse.jpg": {
+    "card_name": "Biacco delle Fosse",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:45"
+  },
+  "beta_cavaliere_putrefatto.jpg": {
+    "card_name": "Cavaliere Putrefatto",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:27:52"
+  },
+  "beta_guerriero_di_morbida.jpg": {
+    "card_name": "Guerriero di Morbida",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:00"
+  },
+  "beta_verme_behemoth.jpg": {
+    "card_name": "Verme Behemoth",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:07"
+  },
+  "beta_abominio_putrescente.jpg": {
+    "card_name": "Abominio Putrescente",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:15"
+  },
+  "beta_banshee_madre.jpg": {
+    "card_name": "Banshee Madre",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:23"
+  },
+  "beta_carro_funebre.jpg": {
+    "card_name": "Carro Funebre",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:30"
+  },
+  "beta_colosso_di_ceneri.jpg": {
+    "card_name": "Colosso di Ceneri",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:38"
+  },
+  "beta_infestazione_di_vermi.jpg": {
+    "card_name": "Infestazione di Vermi",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:45"
+  },
+  "beta_masticazione_rapida.jpg": {
+    "card_name": "Masticazione Rapida",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:28:53"
+  },
+  "beta_rianimazione_putrescente.jpg": {
+    "card_name": "Rianimazione Putrescente",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:00"
+  },
+  "beta_nube_di_larve.jpg": {
+    "card_name": "Nube di Larve",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:08"
+  },
+  "beta_contagio.jpg": {
+    "card_name": "Contagio",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:15"
+  },
+  "beta_patto_sepolcrale.jpg": {
+    "card_name": "Patto Sepolcrale",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:23"
+  },
+  "beta_scoppio_di_braciere.jpg": {
+    "card_name": "Scoppio di Braciere",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:30"
+  },
+  "beta_marea_di_larve.jpg": {
+    "card_name": "Marea di Larve",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:38"
+  },
+  "beta_carne_putrida.jpg": {
+    "card_name": "Carne Putrida",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:45"
+  },
+  "beta_ritorsione_putrescente.jpg": {
+    "card_name": "Ritorsione Putrescente",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:29:53"
+  },
+  "beta_muro_di_cadaveri.jpg": {
+    "card_name": "Muro di Cadaveri",
+    "faction": "Ceneri",
+    "timestamp": "2026-10-12 20:30:00"
+  },
+  "beta_occhio_del_vortice.jpg": {
+    "card_name": "Occhio del Vortice",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:08"
+  },
+  "beta_singolarita_stabile.jpg": {
+    "card_name": "Singolarità Stabile",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:15"
+  },
+  "beta_faro_delle_maree.jpg": {
+    "card_name": "Faro delle Maree",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:23"
+  },
+  "beta_barriera_di_rifrazione.jpg": {
+    "card_name": "Barriera di Rifrazione",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:30"
+  },
+  "beta_condotto_di_kaelen.jpg": {
+    "card_name": "Condotto di Kaelen",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:38"
+  },
+  "beta_sonda_devettrice.jpg": {
+    "card_name": "Sonda Devettrice",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:45"
+  },
+  "beta_pattugliatore_stellare.jpg": {
+    "card_name": "Pattugliatore Stellare",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:30:53"
+  },
+  "beta_sonda_gravitazionale.jpg": {
+    "card_name": "Sonda Gravitazionale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:00"
+  },
+  "beta_scivolatore_dei_vortici.jpg": {
+    "card_name": "Scivolatore dei Vortici",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:08"
+  },
+  "beta_sentinella_astrale.jpg": {
+    "card_name": "Sentinella Astrale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:15"
+  },
+  "beta_nave_da_schermaglia.jpg": {
+    "card_name": "Nave da Schermaglia",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:23"
+  },
+  "beta_vorticista_di_kaelen.jpg": {
+    "card_name": "Vorticista di Kaelen",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:30"
+  },
+  "beta_tessitore_di_singolarita.jpg": {
+    "card_name": "Tessitore di Singolarità",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:38"
+  },
+  "beta_tiratore_stellare.jpg": {
+    "card_name": "Tiratore Stellare",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:45"
+  },
+  "beta_cavalleria_di_comete.jpg": {
+    "card_name": "Cavalleria di Comete",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:31:53"
+  },
+  "beta_mago_gravitazionale.jpg": {
+    "card_name": "Mago Gravitazionale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:00"
+  },
+  "beta_corsaro_dei_flussi.jpg": {
+    "card_name": "Corsaro dei Flussi",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:08"
+  },
+  "beta_deviatore_di_flussi.jpg": {
+    "card_name": "Deviatore di Flussi",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:15"
+  },
+  "beta_nocchiere_del_vortice.jpg": {
+    "card_name": "Nocchiere del Vortice",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:23"
+  },
+  "beta_spadaccino_gravitazionale.jpg": {
+    "card_name": "Spadaccino Gravitazionale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:30"
+  },
+  "beta_sacerdote_dellossidiana_stellare.jpg": {
+    "card_name": "Sacerdote dell'Ossidiana Stellare",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:38"
+  },
+  "beta_sentinella_del_vortice.jpg": {
+    "card_name": "Sentinella del Vortice",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:45"
+  },
+  "beta_leviatano_del_vortice.jpg": {
+    "card_name": "Leviatano del Vortice",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:32:53"
+  },
+  "beta_catapulta_a_gravita_inversa.jpg": {
+    "card_name": "Catapulta a Gravità Inversa",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:00"
+  },
+  "beta_colosso_sfasatore.jpg": {
+    "card_name": "Colosso Sfasatore",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:08"
+  },
+  "beta_golia_di_singolarita.jpg": {
+    "card_name": "Golia di Singolarità",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:16"
+  },
+  "beta_titano_delle_onde_nere.jpg": {
+    "card_name": "Titano delle Onde Nere",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:23"
+  },
+  "beta_faglia_gravitazionale_rapida.jpg": {
+    "card_name": "Faglia Gravitazionale Rapida",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:31"
+  },
+  "beta_trazione_forzata.jpg": {
+    "card_name": "Trazione Forzata",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:38"
+  },
+  "beta_onda_durto_astrale.jpg": {
+    "card_name": "Onda d'Urto Astrale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:46"
+  },
+  "beta_sfasamento_di_kaelen.jpg": {
+    "card_name": "Sfasamento di Kaelen",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:33:53"
+  },
+  "beta_vortice_temporale.jpg": {
+    "card_name": "Vortice Temporale",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:01"
+  },
+  "beta_prisma_di_distorsione.jpg": {
+    "card_name": "Prisma di Distorsione",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:08"
+  },
+  "beta_bolla_sfasante.jpg": {
+    "card_name": "Bolla Sfasante",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:16"
+  },
+  "beta_spinta_nel_vuoto.jpg": {
+    "card_name": "Spinta nel Vuoto",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:23"
+  },
+  "beta_corrente_di_marea.jpg": {
+    "card_name": "Corrente di Marea",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:31"
+  },
+  "beta_deviazione_istantanea.jpg": {
+    "card_name": "Deviazione Istantanea",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:38"
+  },
+  "beta_riflesso_del_vuoto.jpg": {
+    "card_name": "Riflesso del Vuoto",
+    "faction": "Marea",
+    "timestamp": "2026-10-12 20:34:46"
+  },
+  "beta_sigillo_della_legge.jpg": {
+    "card_name": "Sigillo della Legge",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:34:53"
+  },
+  "beta_cella_di_giudizio.jpg": {
+    "card_name": "Cella di Giudizio",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:01"
+  },
+  "beta_tassa_di_pietra.jpg": {
+    "card_name": "Tassa di Pietra",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:08"
+  },
+  "beta_colonna_dellinquisizione.jpg": {
+    "card_name": "Colonna dell'Inquisizione",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:16"
+  },
+  "beta_cattedrale_sbarrata.jpg": {
+    "card_name": "Cattedrale Sbarrata",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:23"
+  },
+  "beta_censore_della_legge.jpg": {
+    "card_name": "Censore della Legge",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:31"
+  },
+  "beta_chierico_di_giustizia.jpg": {
+    "card_name": "Chierico di Giustizia",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:38"
+  },
+  "beta_guardia_inquisitoria.jpg": {
+    "card_name": "Guardia Inquisitoria",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:46"
+  },
+  "beta_balestriere_inquisitore.jpg": {
+    "card_name": "Balestriere Inquisitore",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:35:53"
+  },
+  "beta_novizio_del_voto.jpg": {
+    "card_name": "Novizio del Voto",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:01"
+  },
+  "beta_sentinella_dogmatica.jpg": {
+    "card_name": "Sentinella Dogmatica",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:08"
+  },
+  "beta_justiciar_minore.jpg": {
+    "card_name": "Justiciar Minore",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:16"
+  },
+  "beta_arbitro_di_legge.jpg": {
+    "card_name": "Arbitro di Legge",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:23"
+  },
+  "beta_inquisitore_dossidiana.jpg": {
+    "card_name": "Inquisitore d'Ossidiana",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:31"
+  },
+  "beta_cavaliere_del_dogma.jpg": {
+    "card_name": "Cavaliere del Dogma",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:38"
+  },
+  "beta_monaco_tassatore.jpg": {
+    "card_name": "Monaco Tassatore",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:46"
+  },
+  "beta_balestriere_giudicante.jpg": {
+    "card_name": "Balestriere Giudicante",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:36:53"
+  },
+  "beta_custode_della_sentenza.jpg": {
+    "card_name": "Custode della Sentenza",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:01"
+  },
+  "beta_cerusico_dellinquisizione.jpg": {
+    "card_name": "Cerusico dell'Inquisizione",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:08"
+  },
+  "beta_paladino_giurato.jpg": {
+    "card_name": "Paladino Giurato",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:16"
+  },
+  "beta_dogmatico_dacciaio.jpg": {
+    "card_name": "Dogmatico d'Acciaio",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:23"
+  },
+  "beta_esecutore_minore.jpg": {
+    "card_name": "Esecutore Minore",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:31"
+  },
+  "beta_giudice_supremo.jpg": {
+    "card_name": "Giudice Supremo",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:38"
+  },
+  "beta_colosso_dogmatico.jpg": {
+    "card_name": "Colosso Dogmatico",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:46"
+  },
+  "beta_esecutore_dossidiana.jpg": {
+    "card_name": "Esecutore d'Ossidiana",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:37:53"
+  },
+  "beta_cavaliere_del_giudizio.jpg": {
+    "card_name": "Cavaliere del Giudizio",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:01"
+  },
+  "beta_avatar_della_legge.jpg": {
+    "card_name": "Avatar della Legge",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:08"
+  },
+  "beta_sigillo_di_kael.jpg": {
+    "card_name": "Sigillo di Kael",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:16"
+  },
+  "beta_confisca_totale.jpg": {
+    "card_name": "Confisca Totale",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:23"
+  },
+  "beta_quarantena_di_faglia.jpg": {
+    "card_name": "Quarantena di Faglia",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:31"
+  },
+  "beta_decreto_dinterdizione.jpg": {
+    "card_name": "Decreto d'Interdizione",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:38"
+  },
+  "beta_tassa_sulle_armi.jpg": {
+    "card_name": "Tassa sulle Armi",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:46"
+  },
+  "beta_verdetto_immediato.jpg": {
+    "card_name": "Verdetto Immediato",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:38:53"
+  },
+  "beta_voto_di_silenzio.jpg": {
+    "card_name": "Voto di Silenzio",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:39:01"
+  },
+  "beta_manto_di_marmo.jpg": {
+    "card_name": "Manto di Marmo",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:39:08"
+  },
+  "beta_castigo_della_legge.jpg": {
+    "card_name": "Castigo della Legge",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:39:16"
+  },
+  "beta_veto_inappellabile.jpg": {
+    "card_name": "Veto Inappellabile",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:39:23"
+  },
+  "beta_giudizio_riflesso.jpg": {
+    "card_name": "Giudizio Riflesso",
+    "faction": "Silenzio",
+    "timestamp": "2026-10-12 20:39:31"
+  },
+  "beta_fornace_di_magma_vivo.jpg": {
+    "card_name": "Fornace di Magma Vivo",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:39:38"
+  },
+  "beta_calderone_di_scorie_fuso.jpg": {
+    "card_name": "Calderone di Scorie Fuso",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:39:46"
+  },
+  "beta_incudine_di_faglia.jpg": {
+    "card_name": "Incudine di Faglia",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:39:53"
+  },
+  "beta_muro_di_scorie_incandescenti.jpg": {
+    "card_name": "Muro di Scorie Incandescenti",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:01"
+  },
+  "beta_sfiato_a_vapore.jpg": {
+    "card_name": "Sfiato a Vapore",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:08"
+  },
+  "beta_rottame_esplosivo.jpg": {
+    "card_name": "Rottame Esplosivo",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:16"
+  },
+  "beta_scoria_vivente.jpg": {
+    "card_name": "Scoria Vivente",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:23"
+  },
+  "beta_ragno_da_fucina.jpg": {
+    "card_name": "Ragno da Fucina",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:31"
+  },
+  "beta_puntone_dossidiana.jpg": {
+    "card_name": "Puntone d'Ossidiana",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:38"
+  },
+  "beta_automa_minatore.jpg": {
+    "card_name": "Automa Minatore",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:46"
+  },
+  "beta_costrutto_bruciante.jpg": {
+    "card_name": "Costrutto Bruciante",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:40:53"
+  },
+  "beta_martellatore_di_ignis.jpg": {
+    "card_name": "Martellatore di Ignis",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:01"
+  },
+  "beta_colatore_di_magma.jpg": {
+    "card_name": "Colatore di Magma",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:08"
+  },
+  "beta_balestriere_a_fornace.jpg": {
+    "card_name": "Balestriere a Fornace",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:16"
+  },
+  "beta_centauro_di_ghisa.jpg": {
+    "card_name": "Centauro di Ghisa",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:23"
+  },
+  "beta_automa_demolitore.jpg": {
+    "card_name": "Automa Demolitore",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:31"
+  },
+  "beta_fonditore_dossidiana.jpg": {
+    "card_name": "Fonditore d'Ossidiana",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:38"
+  },
+  "beta_automa_a_vapore_pesante.jpg": {
+    "card_name": "Automa a Vapore Pesante",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:46"
+  },
+  "beta_saldatore_da_battaglia.jpg": {
+    "card_name": "Saldatore da Battaglia",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:41:53"
+  },
+  "beta_scavatore_a_trivella.jpg": {
+    "card_name": "Scavatore a Trivella",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:01"
+  },
+  "beta_costrutto_corazzato_di_ghisa.jpg": {
+    "card_name": "Costrutto Corazzato di Ghisa",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:08"
+  },
+  "beta_guardiano_della_fucina.jpg": {
+    "card_name": "Guardiano della Fucina",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:16"
+  },
+  "beta_fornace_vivente_di_ignis.jpg": {
+    "card_name": "Fornace Vivente di Ignis",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:23"
+  },
+  "beta_colosso_dossidiana_fusa.jpg": {
+    "card_name": "Colosso d'Ossidiana Fusa",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:31"
+  },
+  "beta_cannone_cataclismatico.jpg": {
+    "card_name": "Cannone Cataclismatico",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:38"
+  },
+  "beta_golia_di_ghisa.jpg": {
+    "card_name": "Golia di Ghisa",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:46"
+  },
+  "beta_titano_delle_fornaci.jpg": {
+    "card_name": "Titano delle Fornaci",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:42:53"
+  },
+  "beta_eruzione_di_scorie_rapida.jpg": {
+    "card_name": "Eruzione di Scorie Rapida",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:01"
+  },
+  "beta_fusione_di_emergenza.jpg": {
+    "card_name": "Fusione di Emergenza",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:08"
+  },
+  "beta_tempra_dossidiana.jpg": {
+    "card_name": "Tempra d'Ossidiana",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:16"
+  },
+  "beta_sovraccarico_di_vapore.jpg": {
+    "card_name": "Sovraccarico di Vapore",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:23"
+  },
+  "beta_riciclo_istantaneo.jpg": {
+    "card_name": "Riciclo Istantaneo",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:31"
+  },
+  "beta_ignizione_di_ignis.jpg": {
+    "card_name": "Ignizione di Ignis",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:38"
+  },
+  "beta_colata_di_magma.jpg": {
+    "card_name": "Colata di Magma",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:46"
+  },
+  "beta_martellata_sismica.jpg": {
+    "card_name": "Martellata Sismica",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:43:54"
+  },
+  "beta_fucina_da_campo.jpg": {
+    "card_name": "Fucina da Campo",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:44:01"
+  },
+  "beta_raffreddamento_durgenza.jpg": {
+    "card_name": "Raffreddamento d'Urgenza",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:44:09"
+  },
+  "beta_scoppio_di_caldaia.jpg": {
+    "card_name": "Scoppio di Caldaia",
+    "faction": "Forgia",
+    "timestamp": "2026-10-12 20:44:16"
+  },
+  "beta_monolito_della_frattura.jpg": {
+    "card_name": "Monolito della Frattura",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:44:24"
+  },
+  "beta_altare_dellossidiana_nera.jpg": {
+    "card_name": "Altare dell'Ossidiana Nera",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:44:31"
+  },
+  "beta_faro_di_guerra.jpg": {
+    "card_name": "Faro di Guerra",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:44:39"
+  },
+  "beta_trincea_scavata.jpg": {
+    "card_name": "Trincea Scavata",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:44:46"
+  },
+  "beta_altare_del_salasso.jpg": {
+    "card_name": "Altare del Salasso",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:44:54"
+  },
+  "beta_muro_di_detriti_pesanti.jpg": {
+    "card_name": "Muro di Detriti Pesanti",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:01"
+  },
+  "beta_pulpito_delle_braci.jpg": {
+    "card_name": "Pulpito delle Braci",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:09"
+  },
+  "beta_monolito_dellavamposto.jpg": {
+    "card_name": "Monolito dell'Avamposto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:16"
+  },
+  "beta_altare_dei_sacrifici.jpg": {
+    "card_name": "Altare dei Sacrifici",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:24"
+  },
+  "beta_santuario_sfondato.jpg": {
+    "card_name": "Santuario Sfondato",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:31"
+  },
+  "beta_mercenario_dossidiana.jpg": {
+    "card_name": "Mercenario d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:39"
+  },
+  "beta_sentinella_della_frattura.jpg": {
+    "card_name": "Sentinella della Frattura",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:46"
+  },
+  "beta_segugio_di_faglia.jpg": {
+    "card_name": "Segugio di Faglia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:45:54"
+  },
+  "beta_arciere_di_ventura.jpg": {
+    "card_name": "Arciere di Ventura",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:01"
+  },
+  "beta_recluta_con_picca_corta.jpg": {
+    "card_name": "Recluta con Picca Corta",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:09"
+  },
+  "beta_scudiero_della_barricata.jpg": {
+    "card_name": "Scudiero della Barricata",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:16"
+  },
+  "beta_geniere_minatore.jpg": {
+    "card_name": "Geniere Minatore",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:24"
+  },
+  "beta_ladro_della_voragine.jpg": {
+    "card_name": "Ladro della Voragine",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:31"
+  },
+  "beta_schermagliatore_a_piedi.jpg": {
+    "card_name": "Schermagliatore a Piedi",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:39"
+  },
+  "beta_cacciatore_di_teste.jpg": {
+    "card_name": "Cacciatore di Teste",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:46"
+  },
+  "beta_tagliaborse.jpg": {
+    "card_name": "Tagliaborse",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:46:54"
+  },
+  "beta_fante_spadaccino.jpg": {
+    "card_name": "Fante Spadaccino",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:01"
+  },
+  "beta_esploratore_delle_rovine.jpg": {
+    "card_name": "Esploratore delle Rovine",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:09"
+  },
+  "beta_veterano_delle_paludi.jpg": {
+    "card_name": "Veterano delle Paludi",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:16"
+  },
+  "beta_bravaccio_da_taverna.jpg": {
+    "card_name": "Bravaccio da Taverna",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:24"
+  },
+  "beta_guerriero_con_scudo_tondo.jpg": {
+    "card_name": "Guerriero con Scudo Tondo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:31"
+  },
+  "beta_balestriere_cieco_da_fossa.jpg": {
+    "card_name": "Balestriere Cieco da Fossa",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:39"
+  },
+  "beta_carrettiere_solitario.jpg": {
+    "card_name": "Carrettiere Solitario",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:46"
+  },
+  "beta_monaco_errante.jpg": {
+    "card_name": "Monaco Errante",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:47:54"
+  },
+  "beta_puntone_di_faglia.jpg": {
+    "card_name": "Puntone di Faglia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:01"
+  },
+  "beta_veterano_dossidiana.jpg": {
+    "card_name": "Veterano d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:09"
+  },
+  "beta_balestriere_dassedio.jpg": {
+    "card_name": "Balestriere d'Assedio",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:16"
+  },
+  "beta_cavaliere_dossidiana.jpg": {
+    "card_name": "Cavaliere d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:24"
+  },
+  "beta_picchiere_pesante.jpg": {
+    "card_name": "Picchiere Pesante",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:31"
+  },
+  "beta_duellante_dossidiana.jpg": {
+    "card_name": "Duellante d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:39"
+  },
+  "beta_lottatore_da_trincea.jpg": {
+    "card_name": "Lottatore da Trincea",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:46"
+  },
+  "beta_balestriere_a_cavallo_scelto.jpg": {
+    "card_name": "Balestriere a Cavallo Scelto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:48:54"
+  },
+  "beta_monaco_eremita.jpg": {
+    "card_name": "Monaco Eremita",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:02"
+  },
+  "beta_custode_della_voragine.jpg": {
+    "card_name": "Custode della Voragine",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:09"
+  },
+  "beta_arciere_composito.jpg": {
+    "card_name": "Arciere Composito",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:17"
+  },
+  "beta_spadaccino_con_scudo.jpg": {
+    "card_name": "Spadaccino con Scudo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:24"
+  },
+  "beta_cacciatore_di_mostri.jpg": {
+    "card_name": "Cacciatore di Mostri",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:32"
+  },
+  "beta_geniere_da_demolizione.jpg": {
+    "card_name": "Geniere da Demolizione",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:39"
+  },
+  "beta_assassino_dombra.jpg": {
+    "card_name": "Assassino d'Ombra",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:46"
+  },
+  "beta_medico_da_campo_esperto.jpg": {
+    "card_name": "Medico da Campo Esperto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:49:54"
+  },
+  "beta_ufficiale_veterano.jpg": {
+    "card_name": "Ufficiale Veterano",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:02"
+  },
+  "beta_schermagliatore_a_cavallo.jpg": {
+    "card_name": "Schermagliatore a Cavallo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:09"
+  },
+  "beta_lanciere_da_trincea.jpg": {
+    "card_name": "Lanciere da Trincea",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:16"
+  },
+  "beta_guerriero_con_mazza_chiodata.jpg": {
+    "card_name": "Guerriero con Mazza Chiodata",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:24"
+  },
+  "beta_fanatico_delle_rovine.jpg": {
+    "card_name": "Fanatico delle Rovine",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:31"
+  },
+  "beta_balestriere_pesante_scelto.jpg": {
+    "card_name": "Balestriere Pesante Scelto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:39"
+  },
+  "beta_guardia_giurata_reale.jpg": {
+    "card_name": "Guardia Giurata Reale",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:47"
+  },
+  "beta_cavaliere_del_falco.jpg": {
+    "card_name": "Cavaliere del Falco",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:50:54"
+  },
+  "beta_duellante_con_daga.jpg": {
+    "card_name": "Duellante con Daga",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:02"
+  },
+  "beta_tiratore_scelto_da_breccia.jpg": {
+    "card_name": "Tiratore Scelto da Breccia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:09"
+  },
+  "beta_mercenario_senza_terra.jpg": {
+    "card_name": "Mercenario Senza Terra",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:17"
+  },
+  "beta_scudiero_delle_cripte.jpg": {
+    "card_name": "Scudiero delle Cripte",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:24"
+  },
+  "beta_pattinatore_di_cenere.jpg": {
+    "card_name": "Pattinatore di Cenere",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:32"
+  },
+  "beta_guerriero_con_spadone.jpg": {
+    "card_name": "Guerriero con Spadone",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:39"
+  },
+  "beta_balestriere_a_rotella.jpg": {
+    "card_name": "Balestriere a Rotella",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:47"
+  },
+  "beta_picchiere_a_cavallo.jpg": {
+    "card_name": "Picchiere a Cavallo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:51:54"
+  },
+  "beta_veterano_delle_tombe.jpg": {
+    "card_name": "Veterano delle Tombe",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:02"
+  },
+  "beta_cacciatore_delle_fosse.jpg": {
+    "card_name": "Cacciatore delle Fosse",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:09"
+  },
+  "beta_duellante_sfregiato.jpg": {
+    "card_name": "Duellante Sfregiato",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:17"
+  },
+  "beta_alchimista_da_trincea.jpg": {
+    "card_name": "Alchimista da Trincea",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:24"
+  },
+  "beta_golia_dossidiana.jpg": {
+    "card_name": "Golia d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:32"
+  },
+  "beta_titano_di_faglia.jpg": {
+    "card_name": "Titano di Faglia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:39"
+  },
+  "beta_cavaliere_del_dragone.jpg": {
+    "card_name": "Cavaliere del Dragone",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:47"
+  },
+  "beta_balista_da_assedio_a_doppia_corsa.jpg": {
+    "card_name": "Balista da Assedio a Doppia Corsa",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:52:54"
+  },
+  "beta_veterano_inviolabile.jpg": {
+    "card_name": "Veterano Inviolabile",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:02"
+  },
+  "beta_juggernaut_dassalto.jpg": {
+    "card_name": "Juggernaut d'Assalto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:09"
+  },
+  "beta_colosso_monolitico.jpg": {
+    "card_name": "Colosso Monolitico",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:17"
+  },
+  "beta_behemoth_di_roccia.jpg": {
+    "card_name": "Behemoth di Roccia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:24"
+  },
+  "beta_catapulta_da_faglia.jpg": {
+    "card_name": "Catapulta da Faglia",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:32"
+  },
+  "beta_ogre_delle_caverne.jpg": {
+    "card_name": "Ogre delle Caverne",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:39"
+  },
+  "beta_rinoceronte_corazzato.jpg": {
+    "card_name": "Rinoceronte Corazzato",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:47"
+  },
+  "beta_manticora_dossidiana.jpg": {
+    "card_name": "Manticora d'Ossidiana",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:53:54"
+  },
+  "beta_condottiero_supremo.jpg": {
+    "card_name": "Condottiero Supremo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:02"
+  },
+  "beta_mastodonte_delle_trincee.jpg": {
+    "card_name": "Mastodonte delle Trincee",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:09"
+  },
+  "beta_colosso_delle_rovine.jpg": {
+    "card_name": "Colosso delle Rovine",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:17"
+  },
+  "beta_frantumare_la_pietra.jpg": {
+    "card_name": "Frantumare la Pietra",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:24"
+  },
+  "beta_marcia_forzata.jpg": {
+    "card_name": "Marcia Forzata",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:32"
+  },
+  "beta_carica_sfondante.jpg": {
+    "card_name": "Carica Sfondante",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:39"
+  },
+  "beta_salasso_crudele.jpg": {
+    "card_name": "Salasso Crudele",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:47"
+  },
+  "beta_barricata_improvvisata.jpg": {
+    "card_name": "Barricata Improvvisata",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:54:54"
+  },
+  "beta_sguardo_del_monolito.jpg": {
+    "card_name": "Sguardo del Monolito",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:02"
+  },
+  "beta_pozza_di_sangue.jpg": {
+    "card_name": "Pozza di Sangue",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:09"
+  },
+  "beta_genio_del_geniere.jpg": {
+    "card_name": "Genio del Geniere",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:17"
+  },
+  "beta_rito_di_comunione.jpg": {
+    "card_name": "Rito di Comunione",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:24"
+  },
+  "beta_furia_dei_relitti.jpg": {
+    "card_name": "Furia dei Relitti",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:32"
+  },
+  "beta_spaccatura_terrestre.jpg": {
+    "card_name": "Spaccatura Terrestre",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:39"
+  },
+  "beta_fendenti_incrociati.jpg": {
+    "card_name": "Fendenti Incrociati",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:47"
+  },
+  "beta_giuramento_ancestrale.jpg": {
+    "card_name": "Giuramento Ancestrale",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:55:54"
+  },
+  "beta_contro_urto.jpg": {
+    "card_name": "Contro-Urto",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:02"
+  },
+  "beta_tagliola_da_campo.jpg": {
+    "card_name": "Tagliola da Campo",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:09"
+  },
+  "beta_passo_falso.jpg": {
+    "card_name": "Passo Falso",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:17"
+  },
+  "beta_rinvigorire.jpg": {
+    "card_name": "Rinvigorire",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:24"
+  },
+  "beta_saccheggio_rapido.jpg": {
+    "card_name": "Saccheggio Rapido",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:32"
+  },
+  "beta_nebbia_di_guerra.jpg": {
+    "card_name": "Nebbia di Guerra",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:39"
+  },
+  "beta_provocazione.jpg": {
+    "card_name": "Provocazione",
+    "faction": "Neutral",
+    "timestamp": "2026-10-12 20:56:47"
+  }
+}
