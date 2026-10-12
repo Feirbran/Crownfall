@@ -1,13 +1,27 @@
 # CROWNFALL — STATO DI AVANZAMENTO & GUIDA RIPRESA (HANDOVER)
 
 > **File di memoria e tracciamento dello stato del progetto per Antigravity / AI Agent / Sviluppatore.**  
-> *Ultimo aggiornamento:* 2026-10-12 15:20 (ora locale)
+> *Ultimo aggiornamento:* 2026-10-12 19:10 (ora locale)
 
 ---
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
 
-### 🔥 Sessione Corrente (Fix Blocco InfinityFree, Modularizzazione Sotto 1MB, 580 Flavour Text Unici, Header Regale & Enigmi Didattici)
+### 🔥 Sessione Corrente (Header 'La caduta del monolite', Sfondo Worldbuilding Monolite Spezzato, Imprese 2 per riga, Simulazione Giornaliera)
+- **1. Header Home 'CROWNFALL — La caduta del monolite':**
+  - Rimosso definitivamente l'orrendo box con testo troncato *"Entra sul campo di battaglia di Veridia"* e rimosso il sottotitolo *"Lo Skirmish Tattico di Miniature..."*.
+  - Implementata la nuova testata monumentale con la corona gotica vuota dorata in filigrana semitrasparente posta maestosamente dietro al titolo `CROWNFALL`.
+  - Inserito il nuovo payoff ufficiale bilingue: `La caduta del monolite` (in EN: `The Fall of the Monolith`), con font Cinzel e rilievo dark fantasy.
+  - Riorganizzati i pulsanti di avvio rapido (`BATTAGLIA RAPIDA VS IA`, `LOBBY MULTIPLAYER`, `ACCADEMIA TATTICA`) in una fascia orizzontale trasparente con effetto glassmorphism pulita e priva di bordi tagliati.
+- **2. Opera d'Arte di Sfondo Dark Fantasy (Il Monolito Spezzato di Veridia):**
+  - Generata ed integrata l'illustrazione panoramica [assets/bg_monolith_fall.jpg](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/assets/bg_monolith_fall.jpg) raffigurante il Monolito primordiale di ossidiana spezzato al centro dell'orizzonte, circondato da crepe di luce cosmica dorata e violetta, nebbia tellurica e l'antica scacchiera a 64 zolle di pietra in rovina.
+  - Applicato a livello di `body` con velatura dark sfumata e trasparenza integrata su `pane-home`, conferendo all'intera schermata un'atmosfera epica e immersiva coerente con il worldbuilding.
+- **3. Imprese del Condottiero Ripartite su 2 Colonne (2 per Riga):**
+  - Riconfigurato `.hqw-grid` con `grid-template-columns: repeat(2, 1fr) !important`, eliminando il difetto della disposizione 3 e 1 a capo.
+  - Le 4 imprese giornaliere attive formano ora una matrice 2x2 perfettamente simmetrica, pulita e bilanciata su desktop e tablet (con fallback responsive a colonna singola su mobile).
+- **4. Simulazione Giornaliera & Fix Wrapping Font:**
+  - Rinominato *"Enigma Tattico"* in **"Simulazione Giornaliera"** su card di engagement della home, modal, pulsanti e log di combattimento.
+  - Risolti i problemi di wrapping e overflow del testo: applicato `white-space: nowrap` e `text-overflow: ellipsis` al titolo dello scenario e ai badge, garantendo che nessun testo strabordi o vada a capo deformando la card.
 - **0. Risoluzione Blocco Hosting InfinityFree (Superamento Limite File 1MB):**
   - **Diagnosi Tecnica del Guasto:** InfinityFree (piattaforma iFastNet) impone un limite hardware/filesystem invalicabile di **1 MB (1.048.576 byte)** per ciascun file HTML, PHP e JS. File eccedenti tale soglia vengono automaticamente rifiutati o rimossi dal filesystem, provocando un errore 404 e l'attivazione della pagina di benvenuto di default (`index2.html`). Avendo `index.html` e `crownfall.html` raggiunto la dimensione di **1.248.302 byte (~1.25 MB)**, il server cancellava il file all'upload FTP, impedendo l'avvio del gioco.
   - **Modularizzazione Architetturale Sotto 1MB:**

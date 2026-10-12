@@ -1266,20 +1266,15 @@
               <circle cx="50" cy="18" r="4.2" fill="none" stroke="currentColor" stroke-width="2.5"/>
               <circle cx="76" cy="28" r="3.5" fill="none" stroke="currentColor" stroke-width="2.5"/>
             </svg>
-            <div class="home-title-row">
+            <div class="home-title-box">
               <h1 class="home-title">CROWNFALL</h1>
-              <span class="home-duel-badge">IL DUELLO DELLA CORONA</span>
+              <div class="home-monolith-subtitle" id="home-monolith-sub">La caduta del monolite</div>
             </div>
           </div>
-          <p class="home-subtitle">Lo Skirmish Tattico di Miniature, Grimori e Altari di Veridia</p>
         </header>
 
-        <!-- HERO BANNER PRIMARIO CON AVVIO ISTANTANEO 1-CLICK -->
-        <div class="home-hero-cta">
-          <h2 class="hh-title">Entra sul Campo di Battaglia di Veridia</h2>
-          <p class="hh-desc">
-            Schiera Altari per canalizzare Mana, muovi le tue miniature con precisione scacchistica e scatena i devastanti Riti d'Arma del tuo Comandante per frantumare la corona avversaria.
-          </p>
+        <!-- PULSANTI AZIONE RAPIDA & STATISTICHE -->
+        <div class="home-quick-actions">
           <div class="hh-buttons-row">
             <button class="btn-hero-primary" onclick="quickBattleAI()">
               <span>⚔️</span>
@@ -1287,14 +1282,13 @@
             </button>
             <button class="btn-hero-secondary" onclick="showPane('battle-lobby')">
               <span>🌐</span>
-              <span>Lobby & Duello P2P (+200 🪙)</span>
+              <span>Lobby &amp; Duello P2P (+200 🪙)</span>
             </button>
             <button class="btn-hero-secondary" onclick="showPaneDirect('tutorial')">
               <span>🎓</span>
               <span>Accademia Tattica</span>
             </button>
           </div>
-          <!-- BANNER STATISTICHE RAPIDE & METADATI -->
           <div class="home-stats-banner" id="home-stats-banner">
             <div class="hsb-stats-row">
               <div class="hsb-item">
@@ -1374,18 +1368,18 @@
           <!-- 3. PUZZLE TATTICO DEL GIORNO -->
           <div class="eng-card" onclick="openTacticalPuzzleModal()">
             <div class="eng-card-header">
-              <span class="eng-card-tag">🧩 ENIGMA TATTICO</span>
+              <span class="eng-card-tag">⚡ SIMULAZIONE GIORNALIERA</span>
               <span class="eng-badge eng-badge-green" id="puzzle-badge-status" onclick="event.stopPropagation(); openTacticalPuzzleModal()" style="cursor: pointer;">+100 🪙 DISPONIBILE</span>
             </div>
             <div>
               <div class="eng-card-title">
-                <span>La Sfida del Giorno</span>
+                <span>Simulazione Giornaliera</span>
               </div>
-              <p class="eng-card-desc">Risolvi l'enigma su scacchiera in 1 singolo turno: trova il letale e vinci oro istantaneo!</p>
+              <p class="eng-card-desc">Affronta lo scenario tattico in 1 singolo turno: trova il letale e vinci oro istantaneo!</p>
             </div>
             <div class="eng-card-footer">
               <span class="eng-card-subval" id="puzzle-title-preview">L'Assedio di Ferro</span>
-              <button class="btn btn-crimson" style="padding: 4px 10px; font-size: 0.75rem;" onclick="event.stopPropagation(); openTacticalPuzzleModal()">Gioca Enigma ➔</button>
+              <button class="btn btn-crimson" style="padding: 4px 10px; font-size: 0.75rem;" onclick="event.stopPropagation(); openTacticalPuzzleModal()">Avvia Simulazione ➔</button>
             </div>
           </div>
 
@@ -2465,7 +2459,7 @@
         <div class="bmh-title-wrap">
           <span class="bmh-icon">🧩</span>
           <div>
-            <h3 class="bmh-title">ENIGMA TATTICO DEL GIORNO</h3>
+            <h3 class="bmh-title">SIMULAZIONE GIORNALIERA</h3>
             <span class="bmh-subtitle">Trova la sequenza vincente in 1 turno per vincere +100 🪙 Oro istantaneo</span>
           </div>
         </div>
@@ -3128,7 +3122,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         auth_tactical_academy: "⚔️ Accademia Tattica",
 
         // Home
-        home_subtitle: "Lo Skirmish Tattico di Miniature, Grimori e Altari di Veridia",
+        home_subtitle: "La caduta del monolite",
         home_hero_tag: "⚡ SKIRMISH TATTICO DARK FANTASY",
         home_hero_title: "Entra sul Campo di Battaglia di Veridia",
         home_hero_desc: "Schiera Altari per canalizzare Mana, muovi le tue miniature con precisione scacchistica e scatena i devastanti Riti d'Arma del tuo Comandante per frantumare la corona avversaria.",
@@ -3252,7 +3246,7 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
         auth_tactical_academy: "⚔️ Tactical Academy",
 
         // Home
-        home_subtitle: "The Tactical Skirmish of Miniatures, Spellbooks and Altars of Veridia",
+        home_subtitle: "The Fall of the Monolith",
         home_hero_tag: "⚡ DARK FANTASY TACTICAL SKIRMISH",
         home_hero_title: "Enter the Battlefields of Veridia",
         home_hero_desc: "Consecrate Altars to channel Mana, maneuver your miniatures with chess-like precision, and unleash devastating Supreme Rites to shatter the enemy crown.",
@@ -10281,7 +10275,7 @@ ${diagSection}
         contentEl.innerHTML = `
           <div style="background: rgba(20, 25, 38, 0.8); border: 1.5px solid var(--border-gold); border-radius: 12px; padding: 20px; text-align: center;">
             <div style="font-size: 2.2rem; margin-bottom: 8px;">🧩</div>
-            <div style="display:inline-block; font-size:0.75rem; font-weight:900; color:#ffd700; background:rgba(229,185,88,0.15); border:1px solid var(--border-gold); padding:2px 10px; border-radius:12px; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Lezione ${pz.lessonNum || 1} • Accademia Tattica</div>
+            <div style="display:inline-block; font-size:0.75rem; font-weight:900; color:#ffd700; background:rgba(229,185,88,0.15); border:1px solid var(--border-gold); padding:2px 10px; border-radius:12px; margin-bottom:8px; text-transform:uppercase; letter-spacing:1px;">Lezione ${pz.lessonNum || 1} • Simulazione Tattica</div>
             <h3 style="color: var(--gold-primary); font-size: 1.35rem; font-weight: 800; margin-bottom: 8px;">${pz.title}</h3>
             <p style="color: #cad1e8; font-size: 0.92rem; line-height: 1.5; max-width: 540px; margin: 0 auto 12px;">${pz.desc}</p>
             <div style="background: rgba(14, 18, 28, 0.9); border-left: 3px solid var(--gold-primary); padding: 10px 14px; border-radius: 4px; text-align: left; max-width: 540px; margin: 0 auto 16px; font-size: 0.82rem; color: #d0d7ee; line-height: 1.45;">
@@ -10294,11 +10288,11 @@ ${diagSection}
             </div>
             ${isSolvedToday ? `
               <div style="padding: 12px; background: rgba(39, 174, 96, 0.15); border: 1px solid #27ae60; border-radius: 8px; color: #2ecc71; font-weight: 800; font-size: 0.95rem;">
-                ✓ Enigma Risolto per Oggi! (+100 🪙 Riscattate). Torna domani per una nuova sfida.
+                ✓ Simulazione Completata per Oggi! (+100 🪙 Riscattate). Torna domani per una nuova sfida.
               </div>
             ` : `
               <button class="btn btn-gold" style="padding: 12px 32px; font-weight: 900; font-size: 1rem;" onclick="startDailyTacticalPuzzle(${pIdx})">
-                ⚔️ AVVIA ENIGMA SULLA SCACCHIERA (+100 🪙)
+                ⚔️ AVVIA SIMULAZIONE SULLA SCACCHIERA (+100 🪙)
               </button>
             `}
           </div>
@@ -10387,7 +10381,7 @@ ${diagSection}
       updateHUD();
       updatePhaseUI();
 
-      addLog(`🧩 [ENIGMA TATTICO] ${pz.title} avviato! Trova il letale in 1 turno.`, 'sys');
+      addLog(`⚡ [SIMULAZIONE GIORNALIERA] ${pz.title} avviata! Trova il letale in 1 turno.`, 'sys');
       showToast(`🧩 ${pz.title} — Trova il letale in 1 turno!`);
     }
 
@@ -10407,7 +10401,7 @@ ${diagSection}
         const titleEl = document.getElementById('bem-title');
         const descEl = document.getElementById('bem-desc');
         const rewardEl = document.getElementById('bem-reward');
-        if (titleEl) titleEl.textContent = "ENIGMA TATTICO RISOLTO!";
+        if (titleEl) titleEl.textContent = "SIMULAZIONE GIORNALIERA COMPLETATA!";
         if (descEl) descEl.textContent = "Brillante mossa strategica! Hai trovato la sequenza letale e annientato il nemico.";
         if (rewardEl) rewardEl.innerHTML = "🏆 +100 🪙 Monete d'Oro Guadagnate!";
         overlay.classList.add('active');
