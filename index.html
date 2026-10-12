@@ -9794,6 +9794,7 @@
 
         <div class="arena-filter-group">
           <div class="type-pill-btn set-pill-btn active" id="filter-set-all" onclick="setSetFilter('all')">Tutti i Set</div>
+          <div class="type-pill-btn set-pill-btn" id="filter-set-0" onclick="setSetFilter('0')">Set 0 (Monolito)</div>
           <div class="type-pill-btn set-pill-btn" id="filter-set-alpha" onclick="setSetFilter('α')">Set α</div>
           <div class="type-pill-btn set-pill-btn" id="filter-set-beta" onclick="setSetFilter('β')">Set β</div>
         </div>
@@ -14987,14 +14988,48 @@ ${diagSection}
     });
 
     // ADAPTER COMPATIBILE CARDS_DB (560 carte uniche Set α e Set β)
+    
+    // =============================================================================
+    // SET 0: IL MONOLITO DELL'ASSOLUTO (STARTER POOL DI VERIDIA)
+    // Il nucleo archetipico delle carte esistenti prima della Caduta del Monolito.
+    // Queste 20 carte fondamentali sono sbloccate in 4x per tutti i giocatori.
+    // =============================================================================
+    const STARTER_BASE_POOL = new Set([
+      'Altare', 'Recluta di Leva', 'Scudiero Rovinato', 'Segugio Randagio',
+      'Sentinella delle Mura', 'Mercenario Veterano', 'Giavellottiere Cieco',
+      'Esploratore delle Cripte', 'Frantumare la Pietra', 'Marcia Forzata',
+      'Carica Sfondante', 'Salasso Crudele', 'Barricata Improvvisata',
+      'Sguardo del Monolito', 'Pozza di Sangue', 'Genio del Geniere',
+      'Rito di Comunione', 'Furia dei Relitti', 'Spaccatura Terrestre', 'Contro-Urto'
+    ]);
+
+    function isCardUnlocked(cardOrId) {
+      if (!cardOrId) return false;
+      const id = typeof cardOrId === 'string' ? cardOrId : (cardOrId.id || cardOrId.name);
+      if (STARTER_BASE_POOL.has(id)) return true;
+      if (userState && userState.decks && userState.decks['Mazzo Base'] && userState.decks['Mazzo Base'].cards && userState.decks['Mazzo Base'].cards.includes(id)) {
+        return true;
+      }
+      return Boolean(userState && userState.collection && (userState.collection[id] || 0) > 0);
+    }
+
+    function getCardAvailableCopies(cardId) {
+      if (!cardId) return 0;
+      if (STARTER_BASE_POOL.has(cardId)) return 4;
+      if (userState && userState.decks && userState.decks['Mazzo Base'] && userState.decks['Mazzo Base'].cards && userState.decks['Mazzo Base'].cards.includes(cardId)) {
+        const countInDeck = userState.decks['Mazzo Base'].cards.filter(x => x === cardId).length;
+        const fromCol = (userState.collection && userState.collection[cardId]) || 0;
+        return Math.min(4, Math.max(countInDeck, fromCol));
+      }
+      return Math.min(4, (userState && userState.collection && userState.collection[cardId]) || 0);
+    }
+
     const CARDS_DB = {};
     Object.entries(FULL_CARD_CATALOG).forEach(([key, raw]) => {
-      // Attribuzione corretta del Set:
-      // CARDS_ALPHA (290 carte) appartiene al Set α
-      // Le carte uniche di CARDS_BETA (270 carte) appartengono al Set β
-      // Le 20 carte base neutrali appartengono al Set α
+      // Attribuzione corretta del Set (Set 0: Monolito, Set α: Alpha, Set β: Beta):
       const isBetaOnly = (typeof CARDS_BETA !== 'undefined') && (key in CARDS_BETA) && (typeof CARDS_ALPHA === 'undefined' || !(key in CARDS_ALPHA));
-      const setNum = raw.set || (isBetaOnly ? 'β' : 'α');
+      const isSet0 = typeof STARTER_BASE_POOL !== 'undefined' && STARTER_BASE_POOL.has(key);
+      const setNum = isSet0 ? '0' : (raw.set || (isBetaOnly ? 'β' : 'α'));
       const r = RARITY_MAP[raw.rarity] || 'common';
       const moveNorm = (raw.move === 'ortho' ? 'orth' : (raw.move === 'ortho2' ? 'orth2' : (raw.move === 'none' ? 'orth' : raw.move)));
 
@@ -15484,6 +15519,7 @@ ${diagSection}
       }
     });
 
+    
     const defaultBaseDeck = [
       'Altare', 'Altare', 'Altare', 'Altare',
       'Recluta di Leva', 'Recluta di Leva', 'Recluta di Leva', 'Recluta di Leva',
@@ -16361,7 +16397,7 @@ ${diagSection}
     function setSetFilter(val) {
       deckFilters.set = val;
       document.querySelectorAll('.set-pill-btn').forEach(el => el.classList.remove('active'));
-      const targetId = 'filter-set-' + (val === 'α' ? 'alpha' : (val === 'β' ? 'beta' : 'all'));
+      const targetId = 'filter-set-' + (val === '0' ? '0' : (val === 'α' ? 'alpha' : (val === 'β' ? 'beta' : 'all')));
       const target = document.getElementById(targetId);
       if (target) target.classList.add('active');
       renderDeckBuilder();
@@ -17359,7 +17395,7 @@ ${diagSection}
           if (deckFilters.search && !card.name.toLowerCase().includes(deckFilters.search)) return;
           if (deckFilters.set && deckFilters.set !== 'all' && card.set !== deckFilters.set) return;
 
-          const isUnlocked = (card.set === 0 || card.set === 'α') || (userState.collection[card.id] || 0) > 0;
+          const isUnlocked = isCardUnlocked(card);
           const currentCountInDeck = deck.cards.filter(id => id === card.id).length;
           const isMaxedOut = currentCountInDeck >= 4;
 
@@ -17725,13 +17761,7 @@ ${diagSection}
         });
       }
 
-      const getAvailableCopies = (cardId) => {
-        const c = CARDS_DB[cardId];
-        if (!c) return 0;
-        const isAlpha = (c.set === 0 || c.set === 'α');
-        if (isAlpha) return 4;
-        return Math.min(4, (userState.collection && userState.collection[cardId]) || 0);
-      };
+      const getAvailableCopies = (cardId) => getCardAvailableCopies(cardId);
 
       // Punteggio tattico per carta in base a comandante, fazione, rarità, statistiche ed archetipi
       const scoreCard = (card) => {
