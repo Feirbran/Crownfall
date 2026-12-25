@@ -145,10 +145,14 @@ Crownfall/
 │   ├── 04_aree_sensibili_e_base_per_i_test.md
 │   ├── 05_scelte_tecniche_framework_e_game_engine.md
 │   └── 06_scelte_architetturali_e_infrastrutturali.md
-├── index.html                 # Complete single-page application (UI, tactical engine, audio synthesizer)
+├── index.html                 # Complete single-page application (UI, tactical engine)
 ├── crownfall.html             # Verified identical mirror file (100% byte-parity)
-├── cards_alpha.js             # Set α database (290 unique cards & commanders)
-├── cards_beta.js              # Set β database (270 unique cards & commanders)
+├── crownfall.css              # Modular stylesheet (<1MB hosting architecture)
+├── crownfall_audio.js         # Procedural Web Audio synthesizer & Quests engine
+├── cards_alpha.js             # Set α database (290 cards; includes 20 Set 0 Monolith starter cards)
+├── cards_beta.js              # Set β database (290 cards; 270 Beta-unique + 20 shared neutral)
+├── cards_i18n.js              # Bilingual card translations & unique flavor texts (IT/EN)
+├── lore_tutorial_i18n.js      # Bilingual lore & tactical academy texts (IT/EN)
 ├── build_cards.cjs            # Card compilation and validation script
 ├── scratch/                   # Automated regression and mechanics test suites
 │   ├── verify_all_card_rules.js  # Master mechanics verification suite (100% pass)
@@ -157,7 +161,7 @@ Crownfall/
 └── README.md                  # Project documentation & tabletop design overview
 ```
 
-> 📖 Per un'analisi tecnica approfondita, guida ai workflow, matrice del rischio e percorsi di migrazione a game engine/framework, consulta la cartella [**docs/**](file:///c:/Users/feirb/Desktop/Desktop/Git/Crownfall/docs/README.md).
+> 📖 Per un'analisi tecnica approfondita, guida ai workflow, matrice del rischio e percorsi di migrazione a game engine/framework, consulta la cartella [**docs/**](docs/README.md).
 
 ---
 

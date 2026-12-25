@@ -2038,6 +2038,13 @@
       </div>
 
       <div class="battle-arena-wrap">
+        <div id="card-played-banner" class="card-played-banner" aria-live="polite">
+          <span class="cpb-glyph" id="cpb-glyph"></span>
+          <div class="cpb-info">
+            <div class="cpb-title" id="cpb-title"></div>
+            <div class="cpb-type" id="cpb-type"></div>
+          </div>
+        </div>
         <div id="chessboard" class="chessboard-container"></div>
         <div id="battle-log-drawer">
           <div class="log-header">
@@ -3066,7 +3073,9 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     }
 
     function showArenaInfoToast() {
-      const arenaId = (typeof battleState !== 'undefined' && battleState && battleState.arenaId) ? battleState.arenaId : (CrownfallMusic.getArena ? CrownfallMusic.getArena() : 'dusk');
+      const arenaId = (typeof battleState !== 'undefined' && battleState && battleState.arenaId)
+        ? battleState.arenaId
+        : ((typeof CrownfallMusic !== 'undefined' && CrownfallMusic.getArena) ? CrownfallMusic.getArena() : 'dusk');
       const arena = BATTLE_ARENAS[arenaId] || BATTLE_ARENAS.dusk;
       const isEn = (typeof currentLanguage !== 'undefined' && currentLanguage === 'en');
       const name = isEn ? (arena.nameEn || arena.name) : arena.name;
@@ -3075,15 +3084,25 @@ GRANT ALL ON TABLE public.feedbacks TO anon, authenticated;</pre>
     }
 
     function playSfx(name) {
-      SoundEngine.play(name);
+      if (typeof SoundEngine !== 'undefined' && SoundEngine && typeof SoundEngine.play === 'function') {
+        SoundEngine.play(name);
+      }
     }
 
     function toggleAudioMute() {
-      SoundEngine.toggleMute();
+      if (typeof SoundEngine !== 'undefined' && SoundEngine && typeof SoundEngine.toggleMute === 'function') {
+        SoundEngine.toggleMute();
+      }
     }
 
     function toggleMusic() {
-      CrownfallMusic.toggle();
+      if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic && typeof CrownfallMusic.toggle === 'function') {
+        CrownfallMusic.toggle();
+      }
+    }
+
+    if (typeof trackQuestProgress === 'undefined') {
+      globalThis.trackQuestProgress = function() {};
     }
 
 
@@ -4422,22 +4441,24 @@ ${diagSection}
         card.style.gap = '10px';
 
         const fbStatus = fb.status || 'nuovo';
+        const safeFbId = escapeLobbyHtml(fb.id || '');
         const contactText = fb.contact ? `<span style="color:#74b9ff; font-weight:700;">👤 ${escapeLobbyHtml(fb.contact)}</span>` : '<span style="color:var(--text-muted);">Anonimo</span>';
+        const safeGhUrl = (typeof fb.github_issue_url === 'string' && /^https?:\/\//i.test(fb.github_issue_url.trim())) ? fb.github_issue_url.trim() : '';
         
         // GitHub Action Button / Link
-        const ghIssueBtn = fb.github_issue_url ? `
+        const ghIssueBtn = safeGhUrl ? `
           <div style="display:flex; align-items:center; gap:4px;">
-            <a href="${escapeLobbyHtml(fb.github_issue_url)}" target="_blank" class="btn" style="background:rgba(56,139,253,0.18); border:1px solid #388bfd; color:#79c0ff; font-size:0.72rem; padding:3px 9px; display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-weight:700;" title="Apri Issue su GitHub in nuova scheda">
+            <a href="${escapeLobbyHtml(safeGhUrl)}" target="_blank" rel="noopener noreferrer" class="btn" style="background:rgba(56,139,253,0.18); border:1px solid #388bfd; color:#79c0ff; font-size:0.72rem; padding:3px 9px; display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-weight:700;" title="Apri Issue su GitHub in nuova scheda">
               <span>🐙 Issue #${escapeLobbyHtml(fb.github_issue_number || 'Git')}</span> ↗
             </a>
-            <button class="btn" onclick="promptLinkGitHubIssue('${fb.id}')" style="background:#141724; border:1px solid var(--border-frame); color:var(--text-muted); font-size:0.70rem; padding:3px 6px;" title="Modifica o scollega Issue GitHub">✏️</button>
+            <button class="btn" data-fb-id="${safeFbId}" onclick="promptLinkGitHubIssue(this.getAttribute('data-fb-id'))" style="background:#141724; border:1px solid var(--border-frame); color:var(--text-muted); font-size:0.70rem; padding:3px 6px;" title="Modifica o scollega Issue GitHub">✏️</button>
           </div>
         ` : `
           <div style="display:flex; align-items:center; gap:4px;">
-            <button class="btn" onclick="openGitHubIssueForFeedback('${fb.id}')" style="background:rgba(56,139,253,0.12); border:1px solid #388bfd; color:#79c0ff; font-size:0.72rem; padding:3px 9px; font-weight:700; display:inline-flex; align-items:center; gap:4px;" title="Apri GitHub con titolo, etichette e diagnostica precompilati">
+            <button class="btn" data-fb-id="${safeFbId}" onclick="openGitHubIssueForFeedback(this.getAttribute('data-fb-id'))" style="background:rgba(56,139,253,0.12); border:1px solid #388bfd; color:#79c0ff; font-size:0.72rem; padding:3px 9px; font-weight:700; display:inline-flex; align-items:center; gap:4px;" title="Apri GitHub con titolo, etichette e diagnostica precompilati">
               <span>🐙 Crea Issue GitHub</span> ↗
             </button>
-            <button class="btn" onclick="promptLinkGitHubIssue('${fb.id}')" style="background:#141724; border:1px solid var(--border-frame); color:var(--text-muted); font-size:0.70rem; padding:3px 6px;" title="Collega un'issue GitHub già esistente">
+            <button class="btn" data-fb-id="${safeFbId}" onclick="promptLinkGitHubIssue(this.getAttribute('data-fb-id'))" style="background:#141724; border:1px solid var(--border-frame); color:var(--text-muted); font-size:0.70rem; padding:3px 6px;" title="Collega un'issue GitHub già esistente">
               🔗 Collega #
             </button>
           </div>
@@ -4450,7 +4471,7 @@ ${diagSection}
             <div style="margin-top:6px; font-family:monospace; line-height:1.4;">
               <div>• <strong>Browser:</strong> ${escapeLobbyHtml(fb.diagnostics.userAgent || 'N/D')}</div>
               <div>• <strong>Lingua / Schermo:</strong> ${escapeLobbyHtml(fb.diagnostics.language || 'en')} | ${escapeLobbyHtml(fb.diagnostics.screen || 'N/D')}</div>
-              <div>• <strong>In Match:</strong> ${fb.diagnostics.inMatch ? `Sì (Turno ${fb.diagnostics.turn}, Fase ${fb.diagnostics.turnPhase}, ${fb.diagnostics.player1} vs ${fb.diagnostics.player2}, P2P: ${fb.diagnostics.isP2P ? 'Sì' : 'No'})` : 'No (Lobby/Menu)'}</div>
+              <div>• <strong>In Match:</strong> ${fb.diagnostics.inMatch ? `Sì (Turno ${escapeLobbyHtml(String(fb.diagnostics.turn ?? ''))}, Fase ${escapeLobbyHtml(String(fb.diagnostics.turnPhase ?? ''))}, ${escapeLobbyHtml(fb.diagnostics.player1 || '')} vs ${escapeLobbyHtml(fb.diagnostics.player2 || '')}, P2P: ${fb.diagnostics.isP2P ? 'Sì' : 'No'})` : 'No (Lobby/Menu)'}</div>
               ${Array.isArray(fb.diagnostics.recentLogs) && fb.diagnostics.recentLogs.length > 0 ? `
                 <div style="margin-top:4px;">• <strong>Ultimi Log:</strong></div>
                 <div style="background:#050608; padding:4px 8px; border-radius:3px; margin-top:2px;">
@@ -4472,7 +4493,7 @@ ${diagSection}
             </div>
             <div style="display:flex; align-items:center; gap:8px; font-size:0.72rem; color:var(--text-muted);">
               <span>${escapeLobbyHtml(fb.formattedDate || fb.timestamp || '')}</span>
-              <button class="btn" onclick="deleteFeedbackItem('${fb.id}')" style="background:rgba(231,76,60,0.12); border:1px solid rgba(231,76,60,0.35); color:#ff7675; font-size:0.70rem; padding:2px 6px;" title="Elimina feedback definitivamente">🗑️</button>
+              <button class="btn" data-fb-id="${safeFbId}" onclick="deleteFeedbackItem(this.getAttribute('data-fb-id'))" style="background:rgba(231,76,60,0.12); border:1px solid rgba(231,76,60,0.35); color:#ff7675; font-size:0.70rem; padding:2px 6px;" title="Elimina feedback definitivamente">🗑️</button>
             </div>
           </div>
 
@@ -4486,7 +4507,7 @@ ${diagSection}
             <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
               <div style="display:flex; align-items:center; gap:6px;">
                 <span style="font-size:0.73rem; color:var(--gold-primary); font-weight:700;">Imposta Stato:</span>
-                <select onchange="updateFeedbackStatus('${fb.id}', this.value)" style="background:#0e111a; border:1px solid var(--border-frame); color:#fff; font-size:0.74rem; padding:3px 8px; border-radius:4px; font-weight:700;">
+                <select data-fb-id="${safeFbId}" onchange="updateFeedbackStatus(this.getAttribute('data-fb-id'), this.value)" style="background:#0e111a; border:1px solid var(--border-frame); color:#fff; font-size:0.74rem; padding:3px 8px; border-radius:4px; font-weight:700;">
                   <option value="nuovo" ${fbStatus==='nuovo'?'selected':''}>🟡 Nuovo</option>
                   <option value="in_progress" ${fbStatus==='in_progress'?'selected':''}>🔵 In Progress</option>
                   <option value="completed" ${fbStatus==='completed'?'selected':''}>🟢 Completato / Fix</option>
@@ -4506,8 +4527,8 @@ ${diagSection}
           <!-- RIGA 4: NOTE SVILUPPATORE (ADMIN NOTES) -->
           <div style="display:flex; gap:6px; align-items:center;">
             <span style="font-size:0.72rem; color:var(--text-muted); font-weight:700; white-space:nowrap;">📝 Note Dev:</span>
-            <input type="text" id="admin-fb-note-${fb.id}" value="${escapeLobbyHtml(fb.admin_notes || '')}" placeholder="Note di fix (es: 'Risolto in commit 117838f', 'Non riprodotto su Firefox')..." style="flex:1; padding:4px 8px; background:#06080e; border:1px solid var(--border-frame); color:#fff; border-radius:4px; font-size:0.74rem;" onkeydown="if(event.key==='Enter') saveFeedbackNoteFromInput('${fb.id}')">
-            <button class="btn btn-gold" onclick="saveFeedbackNoteFromInput('${fb.id}')" style="padding:3px 9px; font-size:0.70rem; font-weight:700;" title="Salva nota di sviluppo">💾 Salva</button>
+            <input type="text" id="admin-fb-note-${safeFbId}" data-fb-id="${safeFbId}" value="${escapeLobbyHtml(fb.admin_notes || '')}" placeholder="Note di fix (es: 'Risolto in commit 117838f', 'Non riprodotto su Firefox')..." style="flex:1; padding:4px 8px; background:#06080e; border:1px solid var(--border-frame); color:#fff; border-radius:4px; font-size:0.74rem;" onkeydown="if(event.key==='Enter') saveFeedbackNoteFromInput(this.getAttribute('data-fb-id'))">
+            <button class="btn btn-gold" data-fb-id="${safeFbId}" onclick="saveFeedbackNoteFromInput(this.getAttribute('data-fb-id'))" style="padding:3px 9px; font-size:0.70rem; font-weight:700;" title="Salva nota di sviluppo">💾 Salva</button>
           </div>
 
           ${diagInfo}
@@ -5165,6 +5186,7 @@ ${diagSection}
         isCenterOnly: !!raw.isCenterOnly,
         desc: formatCardDesc(raw.desc),
         flavor: raw.flavor || raw.flavour || '',
+        art: isBetaOnly ? (raw.art || null) : null,
         set: setNum
       };
       CARDS_DB[key] = card;
@@ -5715,45 +5737,25 @@ ${diagSection}
       "beta_mastodonte_delle_trincee": "assets/cards/beta_mastodonte_delle_trincee.jpg",
       "Colosso delle Rovine": "assets/cards/beta_colosso_delle_rovine.jpg",
       "beta_colosso_delle_rovine": "assets/cards/beta_colosso_delle_rovine.jpg",
-      "Frantumare la Pietra": "assets/cards/beta_frantumare_la_pietra.jpg",
       "beta_frantumare_la_pietra": "assets/cards/beta_frantumare_la_pietra.jpg",
-      "Marcia Forzata": "assets/cards/beta_marcia_forzata.jpg",
       "beta_marcia_forzata": "assets/cards/beta_marcia_forzata.jpg",
-      "Carica Sfondante": "assets/cards/beta_carica_sfondante.jpg",
       "beta_carica_sfondante": "assets/cards/beta_carica_sfondante.jpg",
-      "Salasso Crudele": "assets/cards/beta_salasso_crudele.jpg",
       "beta_salasso_crudele": "assets/cards/beta_salasso_crudele.jpg",
-      "Barricata Improvvisata": "assets/cards/beta_barricata_improvvisata.jpg",
       "beta_barricata_improvvisata": "assets/cards/beta_barricata_improvvisata.jpg",
-      "Sguardo del Monolito": "assets/cards/beta_sguardo_del_monolito.jpg",
       "beta_sguardo_del_monolito": "assets/cards/beta_sguardo_del_monolito.jpg",
-      "Pozza di Sangue": "assets/cards/beta_pozza_di_sangue.jpg",
       "beta_pozza_di_sangue": "assets/cards/beta_pozza_di_sangue.jpg",
-      "Genio del Geniere": "assets/cards/beta_genio_del_geniere.jpg",
       "beta_genio_del_geniere": "assets/cards/beta_genio_del_geniere.jpg",
-      "Rito di Comunione": "assets/cards/beta_rito_di_comunione.jpg",
       "beta_rito_di_comunione": "assets/cards/beta_rito_di_comunione.jpg",
-      "Furia dei Relitti": "assets/cards/beta_furia_dei_relitti.jpg",
       "beta_furia_dei_relitti": "assets/cards/beta_furia_dei_relitti.jpg",
-      "Spaccatura Terrestre": "assets/cards/beta_spaccatura_terrestre.jpg",
       "beta_spaccatura_terrestre": "assets/cards/beta_spaccatura_terrestre.jpg",
-      "Fendenti Incrociati": "assets/cards/beta_fendenti_incrociati.jpg",
       "beta_fendenti_incrociati": "assets/cards/beta_fendenti_incrociati.jpg",
-      "Giuramento Ancestrale": "assets/cards/beta_giuramento_ancestrale.jpg",
       "beta_giuramento_ancestrale": "assets/cards/beta_giuramento_ancestrale.jpg",
-      "Contro-Urto": "assets/cards/beta_contro_urto.jpg",
       "beta_contro_urto": "assets/cards/beta_contro_urto.jpg",
-      "Tagliola da Campo": "assets/cards/beta_tagliola_da_campo.jpg",
       "beta_tagliola_da_campo": "assets/cards/beta_tagliola_da_campo.jpg",
-      "Passo Falso": "assets/cards/beta_passo_falso.jpg",
       "beta_passo_falso": "assets/cards/beta_passo_falso.jpg",
-      "Rinvigorire": "assets/cards/beta_rinvigorire.jpg",
       "beta_rinvigorire": "assets/cards/beta_rinvigorire.jpg",
-      "Saccheggio Rapido": "assets/cards/beta_saccheggio_rapido.jpg",
       "beta_saccheggio_rapido": "assets/cards/beta_saccheggio_rapido.jpg",
-      "Nebbia di Guerra": "assets/cards/beta_nebbia_di_guerra.jpg",
       "beta_nebbia_di_guerra": "assets/cards/beta_nebbia_di_guerra.jpg",
-      "Provocazione": "assets/cards/beta_provocazione.jpg",
       "beta_provocazione": "assets/cards/beta_provocazione.jpg",
 
       // 5 Founding Set Alpha Commanders
@@ -5780,594 +5782,6 @@ ${diagSection}
       'justiciar kael': 'assets/cards/justiciar_kael.jpg',
       'ignis': 'assets/cards/ignis.jpg',
       'Ignis': 'assets/cards/ignis.jpg',
-
-      // Set Beta Iconic Mythics & Bosses
-      // SET BETA COMPREHENSIVE DIVERSIFIED ART MAPPING (290 Carte)
-      "Monolito di Granito Nero": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "monolito_di_granito_nero": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "Faglia d'Ossidiana": 'assets/cards/fossa_dei_picchieri.jpg',
-      "faglia_d_ossidiana": 'assets/cards/fossa_dei_picchieri.jpg',
-      "Torre degli Arpioni": 'assets/cards/torretta_di_ferro_fuso.jpg',
-      "torre_degli_arpioni": 'assets/cards/torretta_di_ferro_fuso.jpg',
-      "Muro di Piastre Fuso": 'assets/cards/contrafforte_di_trincea.jpg',
-      "muro_di_piastre_fuso": 'assets/cards/contrafforte_di_trincea.jpg',
-      "Redotta del Cavaliere": 'assets/cards/altare_della_fortezza.jpg',
-      "redotta_del_cavaliere": 'assets/cards/altare_della_fortezza.jpg',
-      "Picconiere di Faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "picconiere_di_faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "Guardia di Magma": 'assets/cards/recluta_con_brocchiero.jpg',
-      "guardia_di_magma": 'assets/cards/recluta_con_brocchiero.jpg',
-      "Scudiero Pesante": 'assets/cards/sentinella_del_bastione.jpg',
-      "scudiero_pesante": 'assets/cards/sentinella_del_bastione.jpg',
-      "Geniere da Breccia": 'assets/cards/iron_footman.jpg',
-      "geniere_da_breccia": 'assets/cards/iron_footman.jpg',
-      "Balestriere di Trincea": 'assets/cards/altare_della_fortezza.jpg',
-      "balestriere_di_trincea": 'assets/cards/altare_della_fortezza.jpg',
-      "Sentinella Rinforzata": 'assets/cards/fante_con_scudo_a_torre.jpg',
-      "sentinella_rinforzata": 'assets/cards/fante_con_scudo_a_torre.jpg',
-      "Spezzatore di Garek": 'assets/cards/cavaliere_corazzato.jpg',
-      "spezzatore_di_garek": 'assets/cards/cavaliere_corazzato.jpg',
-      "Picchiere d'Ossidiana": 'assets/cards/balista_corazzata.jpg',
-      "picchiere_d_ossidiana": 'assets/cards/balista_corazzata.jpg',
-      "Cavaliere Corazzato di Garek": 'assets/cards/campione_del_bastione.jpg',
-      "cavaliere_corazzato_di_garek": 'assets/cards/campione_del_bastione.jpg',
-      "Martellatore Pesante": 'assets/cards/picchiere_della_guardia.jpg',
-      "martellatore_pesante": 'assets/cards/picchiere_della_guardia.jpg',
-      "Custode della Frattura": 'assets/cards/guardia_alla_porta.jpg',
-      "custode_della_frattura": 'assets/cards/guardia_alla_porta.jpg',
-      "Balestriere a Doppia Corda": 'assets/cards/balista_corazzata.jpg',
-      "balestriere_a_doppia_corda": 'assets/cards/balista_corazzata.jpg',
-      "Veterano della Voragine": 'assets/cards/sentinella_del_bastione.jpg',
-      "veterano_della_voragine": 'assets/cards/sentinella_del_bastione.jpg',
-      "Alabardiere Pesante": 'assets/cards/crossbow_sniper.jpg',
-      "alabardiere_pesante": 'assets/cards/crossbow_sniper.jpg',
-      "Geniere da Fortezza": 'assets/cards/fante_corazzato.jpg',
-      "geniere_da_fortezza": 'assets/cards/fante_corazzato.jpg',
-      "Scudiero della Faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "scudiero_della_faglia": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "Campione Spezzatore": 'assets/cards/fante_corazzato_veterano.jpg',
-      "campione_spezzatore": 'assets/cards/fante_corazzato_veterano.jpg',
-      "Golia di Ossidiana": 'assets/cards/golia_di_ossidiana.jpg',
-      "golia_di_ossidiana": 'assets/cards/golia_di_ossidiana.jpg',
-      "Ariete Cataclismatico": 'assets/cards/guardia_giurata_di_ferro.jpg',
-      "ariete_cataclismatico": 'assets/cards/guardia_giurata_di_ferro.jpg',
-      "Balista Pesante da Fortezza": 'assets/cards/balestriere_della_guardia.jpg',
-      "balista_pesante_da_fortezza": 'assets/cards/balestriere_della_guardia.jpg',
-      "Carro Corazzato da Breccia": 'assets/cards/picchiere_della_guardia.jpg',
-      "carro_corazzato_da_breccia": 'assets/cards/picchiere_della_guardia.jpg',
-      "Mastodonte d'Acciaio": 'assets/cards/mastodonte_d_acciaio.jpg',
-      "mastodonte_d_acciaio": 'assets/cards/mastodonte_d_acciaio.jpg',
-      "Faglia Improvvisa": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "faglia_improvvisa": 'assets/cards/baluardo_di_granito_vivente.jpg',
-      "Impatto Tettonico": 'assets/cards/comando_di_trincea.jpg',
-      "impatto_tettonico": 'assets/cards/comando_di_trincea.jpg',
-      "Salasso di Piastre": 'assets/cards/sfondamento_di_linea.jpg',
-      "salasso_di_piastre": 'assets/cards/sfondamento_di_linea.jpg',
-      "Riparazione di Garek": 'assets/cards/frantumare_la_corazza.jpg',
-      "riparazione_di_garek": 'assets/cards/frantumare_la_corazza.jpg',
-      "Muraglia di Scudi": 'assets/cards/muro_d_acciaio.jpg',
-      "muraglia_di_scudi": 'assets/cards/muro_d_acciaio.jpg',
-      "Carica Inarrestabile": 'assets/cards/ritorsione_dello_scudo.jpg',
-      "carica_inarrestabile": 'assets/cards/ritorsione_dello_scudo.jpg',
-      "Bastione Spezzato": 'assets/cards/carica_d_acciaio.jpg',
-      "bastione_spezzato": 'assets/cards/carica_d_acciaio.jpg',
-      "Ruggito d'Ossidiana": 'assets/cards/manto_d_ossidiana.jpg',
-      "ruggito_d_ossidiana": 'assets/cards/manto_d_ossidiana.jpg',
-      "Pietrificazione": 'assets/cards/formazione_a_testuggine.jpg',
-      "pietrificazione": 'assets/cards/formazione_a_testuggine.jpg',
-      "Contro-Sfondamento": 'assets/cards/comando_di_trincea.jpg',
-      "contro_sfondamento": 'assets/cards/comando_di_trincea.jpg',
-      "Scudo Fratturato": 'assets/cards/sfondamento_di_linea.jpg',
-      "scudo_fratturato": 'assets/cards/sfondamento_di_linea.jpg',
-      "Cimitero Putrescente": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
-      "cimitero_putrescente": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
-      "Nido della Nutrice": 'assets/cards/pira_dell_anima.jpg',
-      "nido_della_nutrice": 'assets/cards/pira_dell_anima.jpg',
-      "Calderone di Pece": 'assets/cards/cripta_dei_condannati.jpg',
-      "calderone_di_pece": 'assets/cards/cripta_dei_condannati.jpg',
-      "Altare dei Vermi": 'assets/cards/focolare_delle_braci_spente.jpg',
-      "altare_dei_vermi": 'assets/cards/focolare_delle_braci_spente.jpg',
-      "Tumulo d'Ossa": 'assets/cards/altare_del_sepolcro.jpg',
-      "tumulo_d_ossa": 'assets/cards/altare_del_sepolcro.jpg',
-      "Larvone Infetto": 'assets/cards/masticatore_di_ossa.jpg',
-      "larvone_infetto": 'assets/cards/masticatore_di_ossa.jpg',
-      "Parassita Sepolcrale": 'assets/cards/guerriero_eterno.jpg',
-      "parassita_sepolcrale": 'assets/cards/guerriero_eterno.jpg',
-      "Sciame di Tarme": 'assets/cards/flagellatore_di_braci.jpg',
-      "sciame_di_tarme": 'assets/cards/flagellatore_di_braci.jpg',
-      "Scheletro di Trincea": 'assets/cards/focolare_delle_braci_spente.jpg',
-      "scheletro_di_trincea": 'assets/cards/focolare_delle_braci_spente.jpg',
-      "Cane Infetto": 'assets/cards/guscio_esplosivo.jpg',
-      "cane_infetto": 'assets/cards/guscio_esplosivo.jpg',
-      "Guscio di Morbida": 'assets/cards/ghoul_dissotterrato.jpg',
-      "guscio_di_morbida": 'assets/cards/ghoul_dissotterrato.jpg',
-      "Nutrice di Morbida": 'assets/cards/ghoul_crypt.jpg',
-      "nutrice_di_morbida": 'assets/cards/ghoul_crypt.jpg',
-      "Ghoul Vorace": 'assets/cards/cavalry_knight.jpg',
-      "ghoul_vorace": 'assets/cards/cavalry_knight.jpg',
-      "Inquisitore delle Ceneri": 'assets/cards/ballista_siege.jpg',
-      "inquisitore_delle_ceneri": 'assets/cards/ballista_siege.jpg',
-      "Mangiatore di Carogne": 'assets/cards/cane_delle_fosse.jpg',
-      "mangiatore_di_carogne": 'assets/cards/cane_delle_fosse.jpg',
-      "Banshee Urlante": 'assets/cards/balestriere_della_guardia.jpg',
-      "banshee_urlante": 'assets/cards/balestriere_della_guardia.jpg',
-      "Sacerdotessa della Piaga": 'assets/cards/balista_corazzata.jpg',
-      "sacerdotessa_della_piaga": 'assets/cards/balista_corazzata.jpg',
-      "Spettro Putrido": 'assets/cards/cavaliere_corazzato.jpg',
-      "spettro_putrido": 'assets/cards/cavaliere_corazzato.jpg',
-      "Necro-Geniere": 'assets/cards/flagellatore_di_braci.jpg',
-      "necro_geniere": 'assets/cards/flagellatore_di_braci.jpg',
-      "Biacco delle Fosse": 'assets/cards/kamikaze_di_braci.jpg',
-      "biacco_delle_fosse": 'assets/cards/kamikaze_di_braci.jpg',
-      "Cavaliere Putrefatto": 'assets/cards/cavaliere_corazzato.jpg',
-      "cavaliere_putrefatto": 'assets/cards/cavaliere_corazzato.jpg',
-      "Guerriero di Morbida": 'assets/cards/ghoul_dissotterrato.jpg',
-      "guerriero_di_morbida": 'assets/cards/ghoul_dissotterrato.jpg',
-      "Verme Behemoth": 'assets/cards/verme_behemoth.jpg',
-      "verme_behemoth": 'assets/cards/verme_behemoth.jpg',
-      "Abominio Putrescente": 'assets/cards/abominio_putrescente.jpg',
-      "abominio_putrescente": 'assets/cards/abominio_putrescente.jpg',
-      "Banshee Madre": 'assets/cards/crossbow_sniper.jpg',
-      "banshee_madre": 'assets/cards/crossbow_sniper.jpg',
-      "Carro Funebre": 'assets/cards/carogna_rianimata.jpg',
-      "carro_funebre": 'assets/cards/carogna_rianimata.jpg',
-      "Colosso di Ceneri": 'assets/cards/verme_behemoth.jpg',
-      "colosso_di_ceneri": 'assets/cards/verme_behemoth.jpg',
-      "Infestazione di Vermi": 'assets/cards/salasso_di_massa.jpg',
-      "infestazione_di_vermi": 'assets/cards/salasso_di_massa.jpg',
-      "Masticazione Rapida": 'assets/cards/patto_della_pira.jpg',
-      "masticazione_rapida": 'assets/cards/patto_della_pira.jpg',
-      "Rianimazione Putrescente": 'assets/cards/catene_di_braci.jpg',
-      "rianimazione_putrescente": 'assets/cards/catene_di_braci.jpg',
-      "Nube di Larve": 'assets/cards/rianimazione_veloce.jpg',
-      "nube_di_larve": 'assets/cards/rianimazione_veloce.jpg',
-      "Contagio": 'assets/cards/festino_macabro.jpg',
-      "contagio": 'assets/cards/festino_macabro.jpg',
-      "Patto Sepolcrale": 'assets/cards/scudo_di_brace.jpg',
-      "patto_sepolcrale": 'assets/cards/scudo_di_brace.jpg',
-      "Scoppio di Braciere": 'assets/cards/cinder_strike.jpg',
-      "scoppio_di_braciere": 'assets/cards/cinder_strike.jpg',
-      "Marea di Larve": 'assets/cards/offerta_funebre.jpg',
-      "marea_di_larve": 'assets/cards/offerta_funebre.jpg',
-      "Carne Putrida": 'assets/cards/offerta_d_ossa.jpg',
-      "carne_putrida": 'assets/cards/offerta_d_ossa.jpg',
-      "Ritorsione Putrescente": 'assets/cards/marea_sepolcrale.jpg',
-      "ritorsione_putrescente": 'assets/cards/marea_sepolcrale.jpg',
-      "Muro di Cadaveri": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
-      "muro_di_cadaveri": 'assets/cards/sepolcro_delle_ceneri_calde.jpg',
-      "Occhio del Vortice": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "occhio_del_vortice": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "Singolarità Stabile": 'assets/cards/singolarita_stabile.jpg',
-      "singolarita_stabile": 'assets/cards/singolarita_stabile.jpg',
-      "Faro delle Maree": 'assets/cards/singolarita_stabile.jpg',
-      "faro_delle_maree": 'assets/cards/singolarita_stabile.jpg',
-      "Barriera di Rifrazione": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "barriera_di_rifrazione": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "Condotto di Kaelen": 'assets/cards/singolarita_stabile.jpg',
-      "condotto_di_kaelen": 'assets/cards/singolarita_stabile.jpg',
-      "Sonda Devettrice": 'assets/cards/vortex_weaver.jpg',
-      "sonda_devettrice": 'assets/cards/vortex_weaver.jpg',
-      "Pattugliatore Stellare": 'assets/cards/abyssal_siren.jpg',
-      "pattugliatore_stellare": 'assets/cards/abyssal_siren.jpg',
-      "Sonda Gravitazionale": 'assets/cards/crossbow_sniper.jpg',
-      "sonda_gravitazionale": 'assets/cards/crossbow_sniper.jpg',
-      "Scivolatore dei Vortici": 'assets/cards/abyssal_siren.jpg',
-      "scivolatore_dei_vortici": 'assets/cards/abyssal_siren.jpg',
-      "Sentinella Astrale": 'assets/cards/vortex_weaver.jpg',
-      "sentinella_astrale": 'assets/cards/vortex_weaver.jpg',
-      "Nave da Schermaglia": 'assets/cards/abyssal_siren.jpg',
-      "nave_da_schermaglia": 'assets/cards/abyssal_siren.jpg',
-      "Vorticista di Kaelen": 'assets/cards/vortex_weaver.jpg',
-      "vorticista_di_kaelen": 'assets/cards/vortex_weaver.jpg',
-      "Tessitore di Singolarità": 'assets/cards/balestriere_della_guardia.jpg',
-      "tessitore_di_singolarita": 'assets/cards/balestriere_della_guardia.jpg',
-      "Tiratore Stellare": 'assets/cards/balista_corazzata.jpg',
-      "tiratore_stellare": 'assets/cards/balista_corazzata.jpg',
-      "Cavalleria di Comete": 'assets/cards/campione_del_bastione.jpg',
-      "cavalleria_di_comete": 'assets/cards/campione_del_bastione.jpg',
-      "Mago Gravitazionale": 'assets/cards/crossbow_sniper.jpg',
-      "mago_gravitazionale": 'assets/cards/crossbow_sniper.jpg',
-      "Corsaro dei Flussi": 'assets/cards/abyssal_siren.jpg',
-      "corsaro_dei_flussi": 'assets/cards/abyssal_siren.jpg',
-      "Deviatore di Flussi": 'assets/cards/vortex_weaver.jpg',
-      "deviatore_di_flussi": 'assets/cards/vortex_weaver.jpg',
-      "Nocchiere del Vortice": 'assets/cards/vortex_weaver.jpg',
-      "nocchiere_del_vortice": 'assets/cards/vortex_weaver.jpg',
-      "Spadaccino Gravitazionale": 'assets/cards/vortex_weaver.jpg',
-      "spadaccino_gravitazionale": 'assets/cards/vortex_weaver.jpg',
-      "Sacerdote dell'Ossidiana Stellare": 'assets/cards/balestriere_della_guardia.jpg',
-      "sacerdote_dell_ossidiana_stellare": 'assets/cards/balestriere_della_guardia.jpg',
-      "Sentinella del Vortice": 'assets/cards/vortex_weaver.jpg',
-      "sentinella_del_vortice": 'assets/cards/vortex_weaver.jpg',
-      "Leviatano del Vortice": 'assets/cards/ballista_siege.jpg',
-      "leviatano_del_vortice": 'assets/cards/ballista_siege.jpg',
-      "Catapulta a Gravità Inversa": 'assets/cards/crossbow_sniper.jpg',
-      "catapulta_a_gravita_inversa": 'assets/cards/crossbow_sniper.jpg',
-      "Colosso Sfasatore": 'assets/cards/abyssal_kraken.jpg',
-      "colosso_sfasatore": 'assets/cards/abyssal_kraken.jpg',
-      "Golia di Singolarità": 'assets/cards/abyssal_kraken.jpg',
-      "golia_di_singolarita": 'assets/cards/abyssal_kraken.jpg',
-      "Titano delle Onde Nere": 'assets/cards/abyssal_kraken.jpg',
-      "titano_delle_onde_nere": 'assets/cards/abyssal_kraken.jpg',
-      "Faglia Gravitazionale Rapida": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "faglia_gravitazionale_rapida": 'assets/cards/altare_del_vuoto_astrale.jpg',
-      "Trazione Forzata": 'assets/cards/singolarita_stabile.jpg',
-      "trazione_forzata": 'assets/cards/singolarita_stabile.jpg',
-      "Onda d'Urto Astrale": 'assets/cards/abyssal_siren.jpg',
-      "onda_d_urto_astrale": 'assets/cards/abyssal_siren.jpg',
-      "Sfasamento di Kaelen": 'assets/cards/singolarita_stabile.jpg',
-      "sfasamento_di_kaelen": 'assets/cards/singolarita_stabile.jpg',
-      "Vortice Temporale": 'assets/cards/mistico_di_vespera.jpg',
-      "vortice_temporale": 'assets/cards/mistico_di_vespera.jpg',
-      "Prisma di Distorsione": 'assets/cards/singolarita_stabile.jpg',
-      "prisma_di_distorsione": 'assets/cards/singolarita_stabile.jpg',
-      "Bolla Sfasante": 'assets/cards/vortex_weaver.jpg',
-      "bolla_sfasante": 'assets/cards/vortex_weaver.jpg',
-      "Spinta nel Vuoto": 'assets/cards/singolarita_stabile.jpg',
-      "spinta_nel_vuoto": 'assets/cards/singolarita_stabile.jpg',
-      "Corrente di Marea": 'assets/cards/vortex_weaver.jpg',
-      "corrente_di_marea": 'assets/cards/vortex_weaver.jpg',
-      "Deviazione Istantanea": 'assets/cards/singolarita_stabile.jpg',
-      "deviazione_istantanea": 'assets/cards/singolarita_stabile.jpg',
-      "Riflesso del Vuoto": 'assets/cards/vortex_weaver.jpg',
-      "riflesso_del_vuoto": 'assets/cards/vortex_weaver.jpg',
-      "Sigillo della Legge": 'assets/cards/tithe_monolith.jpg',
-      "sigillo_della_legge": 'assets/cards/tithe_monolith.jpg',
-      "Cella di Giudizio": 'assets/cards/altare_della_decima.jpg',
-      "cella_di_giudizio": 'assets/cards/altare_della_decima.jpg',
-      "Tassa di Pietra": 'assets/cards/tithe_monolith.jpg',
-      "tassa_di_pietra": 'assets/cards/tithe_monolith.jpg',
-      "Colonna dell'Inquisizione": 'assets/cards/altare_della_decima.jpg',
-      "colonna_dell_inquisizione": 'assets/cards/altare_della_decima.jpg',
-      "Cattedrale Sbarrata": 'assets/cards/tithe_monolith.jpg',
-      "cattedrale_sbarrata": 'assets/cards/tithe_monolith.jpg',
-      "Censore della Legge": 'assets/cards/inquisitore_della_decima.jpg',
-      "censore_della_legge": 'assets/cards/inquisitore_della_decima.jpg',
-      "Chierico di Giustizia": 'assets/cards/golden_paladin.jpg',
-      "chierico_di_giustizia": 'assets/cards/golden_paladin.jpg',
-      "Guardia Inquisitoria": 'assets/cards/inquisitore_della_decima.jpg',
-      "guardia_inquisitoria": 'assets/cards/inquisitore_della_decima.jpg',
-      "Balestriere Inquisitore": 'assets/cards/balista_corazzata.jpg',
-      "balestriere_inquisitore": 'assets/cards/balista_corazzata.jpg',
-      "Novizio del Voto": 'assets/cards/silent_inquisitor.jpg',
-      "novizio_del_voto": 'assets/cards/silent_inquisitor.jpg',
-      "Sentinella Dogmatica": 'assets/cards/golden_paladin.jpg',
-      "sentinella_dogmatica": 'assets/cards/golden_paladin.jpg',
-      "Justiciar Minore": 'assets/cards/silent_inquisitor.jpg',
-      "justiciar_minore": 'assets/cards/silent_inquisitor.jpg',
-      "Arbitro di Legge": 'assets/cards/silent_inquisitor.jpg',
-      "arbitro_di_legge": 'assets/cards/silent_inquisitor.jpg',
-      "Inquisitore d'Ossidiana": 'assets/cards/campione_del_bastione.jpg',
-      "inquisitore_d_ossidiana": 'assets/cards/campione_del_bastione.jpg',
-      "Cavaliere del Dogma": 'assets/cards/cavaliere_corazzato.jpg',
-      "cavaliere_del_dogma": 'assets/cards/cavaliere_corazzato.jpg',
-      "Monaco Tassatore": 'assets/cards/silent_inquisitor.jpg',
-      "monaco_tassatore": 'assets/cards/silent_inquisitor.jpg',
-      "Balestriere Giudicante": 'assets/cards/balista_corazzata.jpg',
-      "balestriere_giudicante": 'assets/cards/balista_corazzata.jpg',
-      "Custode della Sentenza": 'assets/cards/silent_inquisitor.jpg',
-      "custode_della_sentenza": 'assets/cards/silent_inquisitor.jpg',
-      "Cerusico dell'Inquisizione": 'assets/cards/golden_paladin.jpg',
-      "cerusico_dell_inquisizione": 'assets/cards/golden_paladin.jpg',
-      "Paladino Giurato": 'assets/cards/silent_inquisitor.jpg',
-      "paladino_giurato": 'assets/cards/silent_inquisitor.jpg',
-      "Dogmatico d'Acciaio": 'assets/cards/golden_paladin.jpg',
-      "dogmatico_d_acciaio": 'assets/cards/golden_paladin.jpg',
-      "Esecutore Minore": 'assets/cards/silent_inquisitor.jpg',
-      "esecutore_minore": 'assets/cards/silent_inquisitor.jpg',
-      "Giudice Supremo": 'assets/cards/silent_inquisitor.jpg',
-      "giudice_supremo": 'assets/cards/silent_inquisitor.jpg',
-      "Colosso Dogmatico": 'assets/cards/golden_paladin.jpg',
-      "colosso_dogmatico": 'assets/cards/golden_paladin.jpg',
-      "Esecutore d'Ossidiana": 'assets/cards/cavalry_knight.jpg',
-      "esecutore_d_ossidiana": 'assets/cards/cavalry_knight.jpg',
-      "Cavaliere del Giudizio": 'assets/cards/campione_del_bastione.jpg',
-      "cavaliere_del_giudizio": 'assets/cards/campione_del_bastione.jpg',
-      "Avatar della Legge": 'assets/cards/golden_paladin.jpg',
-      "avatar_della_legge": 'assets/cards/golden_paladin.jpg',
-      "Sigillo di Kael": 'assets/cards/inquisitore_della_decima.jpg',
-      "sigillo_di_kael": 'assets/cards/inquisitore_della_decima.jpg',
-      "Confisca Totale": 'assets/cards/tithe_monolith.jpg',
-      "confisca_totale": 'assets/cards/tithe_monolith.jpg',
-      "Quarantena di Faglia": 'assets/cards/altare_della_decima.jpg',
-      "quarantena_di_faglia": 'assets/cards/altare_della_decima.jpg',
-      "Decreto d'Interdizione": 'assets/cards/tithe_monolith.jpg',
-      "decreto_d_interdizione": 'assets/cards/tithe_monolith.jpg',
-      "Tassa sulle Armi": 'assets/cards/inquisitore_della_decima.jpg',
-      "tassa_sulle_armi": 'assets/cards/inquisitore_della_decima.jpg',
-      "Verdetto Immediato": 'assets/cards/tithe_monolith.jpg',
-      "verdetto_immediato": 'assets/cards/tithe_monolith.jpg',
-      "Voto di Silenzio": 'assets/cards/inquisitore_della_decima.jpg',
-      "voto_di_silenzio": 'assets/cards/inquisitore_della_decima.jpg',
-      "Manto di Marmo": 'assets/cards/tithe_monolith.jpg',
-      "manto_di_marmo": 'assets/cards/tithe_monolith.jpg',
-      "Castigo della Legge": 'assets/cards/inquisitore_della_decima.jpg',
-      "castigo_della_legge": 'assets/cards/inquisitore_della_decima.jpg',
-      "Veto Inappellabile": 'assets/cards/tithe_monolith.jpg',
-      "veto_inappellabile": 'assets/cards/tithe_monolith.jpg',
-      "Giudizio Riflesso": 'assets/cards/inquisitore_della_decima.jpg',
-      "giudizio_riflesso": 'assets/cards/inquisitore_della_decima.jpg',
-      "Fornace di Magma Vivo": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "fornace_di_magma_vivo": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "Calderone di Scorie Fuso": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "calderone_di_scorie_fuso": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "Incudine di Faglia": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "incudine_di_faglia": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "Muro di Scorie Incandescenti": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "muro_di_scorie_incandescenti": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "Sfiato a Vapore": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "sfiato_a_vapore": 'assets/cards/altare_della_fornace_eterna.jpg',
-      "Rottame Esplosivo": 'assets/cards/furnace_automaton.jpg',
-      "rottame_esplosivo": 'assets/cards/furnace_automaton.jpg',
-      "Scoria Vivente": 'assets/cards/mechanical_hammerer.jpg',
-      "scoria_vivente": 'assets/cards/mechanical_hammerer.jpg',
-      "Ragno da Fucina": 'assets/cards/magma_golem.jpg',
-      "ragno_da_fucina": 'assets/cards/magma_golem.jpg',
-      "Puntone d'Ossidiana": 'assets/cards/furnace_automaton.jpg',
-      "puntone_d_ossidiana": 'assets/cards/furnace_automaton.jpg',
-      "Automa Minatore": 'assets/cards/furnace_automaton.jpg',
-      "automa_minatore": 'assets/cards/furnace_automaton.jpg',
-      "Costrutto Bruciante": 'assets/cards/mechanical_hammerer.jpg',
-      "costrutto_bruciante": 'assets/cards/mechanical_hammerer.jpg',
-      "Martellatore di Ignis": 'assets/cards/furnace_automaton.jpg',
-      "martellatore_di_ignis": 'assets/cards/furnace_automaton.jpg',
-      "Colatore di Magma": 'assets/cards/balista_corazzata.jpg',
-      "colatore_di_magma": 'assets/cards/balista_corazzata.jpg',
-      "Balestriere a Fornace": 'assets/cards/ballista_siege.jpg',
-      "balestriere_a_fornace": 'assets/cards/ballista_siege.jpg',
-      "Centauro di Ghisa": 'assets/cards/cavaliere_corazzato.jpg',
-      "centauro_di_ghisa": 'assets/cards/cavaliere_corazzato.jpg',
-      "Automa Demolitore": 'assets/cards/furnace_automaton.jpg',
-      "automa_demolitore": 'assets/cards/furnace_automaton.jpg',
-      "Fonditore d'Ossidiana": 'assets/cards/magma_golem.jpg',
-      "fonditore_d_ossidiana": 'assets/cards/magma_golem.jpg',
-      "Automa a Vapore Pesante": 'assets/cards/furnace_automaton.jpg',
-      "automa_a_vapore_pesante": 'assets/cards/furnace_automaton.jpg',
-      "Saldatore da Battaglia": 'assets/cards/mechanical_hammerer.jpg',
-      "saldatore_da_battaglia": 'assets/cards/mechanical_hammerer.jpg',
-      "Scavatore a Trivella": 'assets/cards/magma_golem.jpg',
-      "scavatore_a_trivella": 'assets/cards/magma_golem.jpg',
-      "Costrutto Corazzato di Ghisa": 'assets/cards/mechanical_hammerer.jpg',
-      "costrutto_corazzato_di_ghisa": 'assets/cards/mechanical_hammerer.jpg',
-      "Guardiano della Fucina": 'assets/cards/mechanical_hammerer.jpg',
-      "guardiano_della_fucina": 'assets/cards/mechanical_hammerer.jpg',
-      "Fornace Vivente di Ignis": 'assets/cards/magma_golem.jpg',
-      "fornace_vivente_di_ignis": 'assets/cards/magma_golem.jpg',
-      "Colosso d'Ossidiana Fusa": 'assets/cards/golia_della_fornace.jpg',
-      "colosso_d_ossidiana_fusa": 'assets/cards/golia_della_fornace.jpg',
-      "Cannone Cataclismatico": 'assets/cards/balista_corazzata.jpg',
-      "cannone_cataclismatico": 'assets/cards/balista_corazzata.jpg',
-      "Golia di Ghisa": 'assets/cards/golia_della_fornace.jpg',
-      "golia_di_ghisa": 'assets/cards/golia_della_fornace.jpg',
-      "Titano delle Fornaci": 'assets/cards/magma_golem.jpg',
-      "titano_delle_fornaci": 'assets/cards/magma_golem.jpg',
-      "Eruzione di Scorie Rapida": 'assets/cards/golia_della_fornace.jpg',
-      "eruzione_di_scorie_rapida": 'assets/cards/golia_della_fornace.jpg',
-      "Fusione di Emergenza": 'assets/cards/furnace_automaton.jpg',
-      "fusione_di_emergenza": 'assets/cards/furnace_automaton.jpg',
-      "Tempra d'Ossidiana": 'assets/cards/golia_della_fornace.jpg',
-      "tempra_d_ossidiana": 'assets/cards/golia_della_fornace.jpg',
-      "Sovraccarico di Vapore": 'assets/cards/furnace_automaton.jpg',
-      "sovraccarico_di_vapore": 'assets/cards/furnace_automaton.jpg',
-      "Riciclo Istantaneo": 'assets/cards/golia_della_fornace.jpg',
-      "riciclo_istantaneo": 'assets/cards/golia_della_fornace.jpg',
-      "Ignizione di Ignis": 'assets/cards/furnace_automaton.jpg',
-      "ignizione_di_ignis": 'assets/cards/furnace_automaton.jpg',
-      "Colata di Magma": 'assets/cards/golia_della_fornace.jpg',
-      "colata_di_magma": 'assets/cards/golia_della_fornace.jpg',
-      "Martellata Sismica": 'assets/cards/furnace_automaton.jpg',
-      "martellata_sismica": 'assets/cards/furnace_automaton.jpg',
-      "Fucina da Campo": 'assets/cards/golia_della_fornace.jpg',
-      "fucina_da_campo": 'assets/cards/golia_della_fornace.jpg',
-      "Raffreddamento d'Urgenza": 'assets/cards/furnace_automaton.jpg',
-      "raffreddamento_d_urgenza": 'assets/cards/furnace_automaton.jpg',
-      "Scoppio di Caldaia": 'assets/cards/golia_della_fornace.jpg',
-      "scoppio_di_caldaia": 'assets/cards/golia_della_fornace.jpg',
-      "Monolito della Frattura": 'assets/cards/altare.jpg',
-      "monolito_della_frattura": 'assets/cards/altare.jpg',
-      "Altare dell'Ossidiana Nera": 'assets/cards/altare_dell_assedio.jpg',
-      "altare_dell_ossidiana_nera": 'assets/cards/altare_dell_assedio.jpg',
-      "Faro di Guerra": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "faro_di_guerra": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "Trincea Scavata": 'assets/cards/blood_altar.jpg',
-      "trincea_scavata": 'assets/cards/blood_altar.jpg',
-      "Altare del Salasso": 'assets/cards/ancient_altar.jpg',
-      "altare_del_salasso": 'assets/cards/ancient_altar.jpg',
-      "Muro di Detriti Pesanti": 'assets/cards/altare.jpg',
-      "muro_di_detriti_pesanti": 'assets/cards/altare.jpg',
-      "Pulpito delle Braci": 'assets/cards/altare_dell_assedio.jpg',
-      "pulpito_delle_braci": 'assets/cards/altare_dell_assedio.jpg',
-      "Monolito dell'Avamposto": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "monolito_dell_avamposto": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "Altare dei Sacrifici": 'assets/cards/blood_altar.jpg',
-      "altare_dei_sacrifici": 'assets/cards/blood_altar.jpg',
-      "Santuario Sfondato": 'assets/cards/ancient_altar.jpg',
-      "santuario_sfondato": 'assets/cards/ancient_altar.jpg',
-      "Mercenario d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "mercenario_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "Sentinella della Frattura": 'assets/cards/shadow_assassin.jpg',
-      "sentinella_della_frattura": 'assets/cards/shadow_assassin.jpg',
-      "Segugio di Faglia": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "segugio_di_faglia": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "Arciere di Ventura": 'assets/cards/ballista_siege.jpg',
-      "arciere_di_ventura": 'assets/cards/ballista_siege.jpg',
-      "Recluta con Picca Corta": 'assets/cards/crossbow_sniper.jpg',
-      "recluta_con_picca_corta": 'assets/cards/crossbow_sniper.jpg',
-      "Scudiero della Barricata": 'assets/cards/shadow_assassin.jpg',
-      "scudiero_della_barricata": 'assets/cards/shadow_assassin.jpg',
-      "Geniere Minatore": 'assets/cards/cavalry_knight.jpg',
-      "geniere_minatore": 'assets/cards/cavalry_knight.jpg',
-      "Ladro della Voragine": 'assets/cards/iron_footman.jpg',
-      "ladro_della_voragine": 'assets/cards/iron_footman.jpg',
-      "Schermagliatore a Piedi": 'assets/cards/crossbow_sniper.jpg',
-      "schermagliatore_a_piedi": 'assets/cards/crossbow_sniper.jpg',
-      "Cacciatore di Teste": 'assets/cards/balestriere_della_guardia.jpg',
-      "cacciatore_di_teste": 'assets/cards/balestriere_della_guardia.jpg',
-      "Tagliaborse": 'assets/cards/cavalry_knight.jpg',
-      "tagliaborse": 'assets/cards/cavalry_knight.jpg',
-      "Fante Spadaccino": 'assets/cards/iron_footman.jpg',
-      "fante_spadaccino": 'assets/cards/iron_footman.jpg',
-      "Esploratore delle Rovine": 'assets/cards/crossbow_sniper.jpg',
-      "esploratore_delle_rovine": 'assets/cards/crossbow_sniper.jpg',
-      "Veterano delle Paludi": 'assets/cards/shadow_assassin.jpg',
-      "veterano_delle_paludi": 'assets/cards/shadow_assassin.jpg',
-      "Bravaccio da Taverna": 'assets/cards/cavalry_knight.jpg',
-      "bravaccio_da_taverna": 'assets/cards/cavalry_knight.jpg',
-      "Guerriero con Scudo Tondo": 'assets/cards/iron_footman.jpg',
-      "guerriero_con_scudo_tondo": 'assets/cards/iron_footman.jpg',
-      "Balestriere Cieco da Fossa": 'assets/cards/crossbow_sniper.jpg',
-      "balestriere_cieco_da_fossa": 'assets/cards/crossbow_sniper.jpg',
-      "Carrettiere Solitario": 'assets/cards/shadow_assassin.jpg',
-      "carrettiere_solitario": 'assets/cards/shadow_assassin.jpg',
-      "Monaco Errante": 'assets/cards/cavalry_knight.jpg',
-      "monaco_errante": 'assets/cards/cavalry_knight.jpg',
-      "Puntone di Faglia": 'assets/cards/ancient_altar.jpg',
-      "puntone_di_faglia": 'assets/cards/ancient_altar.jpg',
-      "Veterano d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "veterano_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "Balestriere d'Assedio": 'assets/cards/balestriere_della_guardia.jpg',
-      "balestriere_d_assedio": 'assets/cards/balestriere_della_guardia.jpg',
-      "Cavaliere d'Ossidiana": 'assets/cards/cavaliere_corazzato.jpg',
-      "cavaliere_d_ossidiana": 'assets/cards/cavaliere_corazzato.jpg',
-      "Picchiere Pesante": 'assets/cards/ballista_siege.jpg',
-      "picchiere_pesante": 'assets/cards/ballista_siege.jpg',
-      "Duellante d'Ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "duellante_d_ossidiana": 'assets/cards/crossbow_sniper.jpg',
-      "Lottatore da Trincea": 'assets/cards/altare.jpg',
-      "lottatore_da_trincea": 'assets/cards/altare.jpg',
-      "Balestriere a Cavallo Scelto": 'assets/cards/cavalry_knight.jpg',
-      "balestriere_a_cavallo_scelto": 'assets/cards/cavalry_knight.jpg',
-      "Monaco Eremita": 'assets/cards/iron_footman.jpg',
-      "monaco_eremita": 'assets/cards/iron_footman.jpg',
-      "Custode della Voragine": 'assets/cards/crossbow_sniper.jpg',
-      "custode_della_voragine": 'assets/cards/crossbow_sniper.jpg',
-      "Arciere Composito": 'assets/cards/balestriere_della_guardia.jpg',
-      "arciere_composito": 'assets/cards/balestriere_della_guardia.jpg',
-      "Spadaccino con Scudo": 'assets/cards/cavalry_knight.jpg',
-      "spadaccino_con_scudo": 'assets/cards/cavalry_knight.jpg',
-      "Cacciatore di Mostri": 'assets/cards/iron_footman.jpg',
-      "cacciatore_di_mostri": 'assets/cards/iron_footman.jpg',
-      "Geniere da Demolizione": 'assets/cards/crossbow_sniper.jpg',
-      "geniere_da_demolizione": 'assets/cards/crossbow_sniper.jpg',
-      "Assassino d'Ombra": 'assets/cards/shadow_assassin.jpg',
-      "assassino_d_ombra": 'assets/cards/shadow_assassin.jpg',
-      "Medico da Campo Esperto": 'assets/cards/cavalry_knight.jpg',
-      "medico_da_campo_esperto": 'assets/cards/cavalry_knight.jpg',
-      "Ufficiale Veterano": 'assets/cards/iron_footman.jpg',
-      "ufficiale_veterano": 'assets/cards/iron_footman.jpg',
-      "Schermagliatore a Cavallo": 'assets/cards/campione_del_bastione.jpg',
-      "schermagliatore_a_cavallo": 'assets/cards/campione_del_bastione.jpg',
-      "Lanciere da Trincea": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "lanciere_da_trincea": 'assets/cards/altare_del_patto_di_sangue.jpg',
-      "Guerriero con Mazza Chiodata": 'assets/cards/cavalry_knight.jpg',
-      "guerriero_con_mazza_chiodata": 'assets/cards/cavalry_knight.jpg',
-      "Fanatico delle Rovine": 'assets/cards/iron_footman.jpg',
-      "fanatico_delle_rovine": 'assets/cards/iron_footman.jpg',
-      "Balestriere Pesante Scelto": 'assets/cards/crossbow_sniper.jpg',
-      "balestriere_pesante_scelto": 'assets/cards/crossbow_sniper.jpg',
-      "Guardia Giurata Reale": 'assets/cards/shadow_assassin.jpg',
-      "guardia_giurata_reale": 'assets/cards/shadow_assassin.jpg',
-      "Cavaliere del Falco": 'assets/cards/campione_del_bastione.jpg',
-      "cavaliere_del_falco": 'assets/cards/campione_del_bastione.jpg',
-      "Duellante con Daga": 'assets/cards/iron_footman.jpg',
-      "duellante_con_daga": 'assets/cards/iron_footman.jpg',
-      "Tiratore Scelto da Breccia": 'assets/cards/crossbow_sniper.jpg',
-      "tiratore_scelto_da_breccia": 'assets/cards/crossbow_sniper.jpg',
-      "Mercenario Senza Terra": 'assets/cards/shadow_assassin.jpg',
-      "mercenario_senza_terra": 'assets/cards/shadow_assassin.jpg',
-      "Scudiero delle Cripte": 'assets/cards/cavalry_knight.jpg',
-      "scudiero_delle_cripte": 'assets/cards/cavalry_knight.jpg',
-      "Pattinatore di Cenere": 'assets/cards/iron_footman.jpg',
-      "pattinatore_di_cenere": 'assets/cards/iron_footman.jpg',
-      "Guerriero con Spadone": 'assets/cards/crossbow_sniper.jpg',
-      "guerriero_con_spadone": 'assets/cards/crossbow_sniper.jpg',
-      "Balestriere a Rotella": 'assets/cards/balestriere_della_guardia.jpg',
-      "balestriere_a_rotella": 'assets/cards/balestriere_della_guardia.jpg',
-      "Picchiere a Cavallo": 'assets/cards/cavalry_knight.jpg',
-      "picchiere_a_cavallo": 'assets/cards/cavalry_knight.jpg',
-      "Veterano delle Tombe": 'assets/cards/iron_footman.jpg',
-      "veterano_delle_tombe": 'assets/cards/iron_footman.jpg',
-      "Cacciatore delle Fosse": 'assets/cards/crossbow_sniper.jpg',
-      "cacciatore_delle_fosse": 'assets/cards/crossbow_sniper.jpg',
-      "Duellante Sfregiato": 'assets/cards/shadow_assassin.jpg',
-      "duellante_sfregiato": 'assets/cards/shadow_assassin.jpg',
-      "Alchimista da Trincea": 'assets/cards/ancient_altar.jpg',
-      "alchimista_da_trincea": 'assets/cards/ancient_altar.jpg',
-      "Golia d'Ossidiana": 'assets/cards/gate_titan.jpg',
-      "golia_d_ossidiana": 'assets/cards/gate_titan.jpg',
-      "Titano di Faglia": 'assets/cards/altare_dell_assedio.jpg',
-      "titano_di_faglia": 'assets/cards/altare_dell_assedio.jpg',
-      "Cavaliere del Dragone": 'assets/cards/gate_titan.jpg',
-      "cavaliere_del_dragone": 'assets/cards/gate_titan.jpg',
-      "Balista da Assedio a Doppia Corsa": 'assets/cards/balista_corazzata.jpg',
-      "balista_da_assedio_a_doppia_corsa": 'assets/cards/balista_corazzata.jpg',
-      "Veterano Inviolabile": 'assets/cards/iron_footman.jpg',
-      "veterano_inviolabile": 'assets/cards/iron_footman.jpg',
-      "Juggernaut d'Assalto": 'assets/cards/crossbow_sniper.jpg',
-      "juggernaut_d_assalto": 'assets/cards/crossbow_sniper.jpg',
-      "Colosso Monolitico": 'assets/cards/altare_dell_assedio.jpg',
-      "colosso_monolitico": 'assets/cards/altare_dell_assedio.jpg',
-      "Behemoth di Roccia": 'assets/cards/gate_titan.jpg',
-      "behemoth_di_roccia": 'assets/cards/gate_titan.jpg',
-      "Catapulta da Faglia": 'assets/cards/blood_altar.jpg',
-      "catapulta_da_faglia": 'assets/cards/blood_altar.jpg',
-      "Ogre delle Caverne": 'assets/cards/crossbow_sniper.jpg',
-      "ogre_delle_caverne": 'assets/cards/crossbow_sniper.jpg',
-      "Rinoceronte Corazzato": 'assets/cards/shadow_assassin.jpg',
-      "rinoceronte_corazzato": 'assets/cards/shadow_assassin.jpg',
-      "Manticora d'Ossidiana": 'assets/cards/campione_del_bastione.jpg',
-      "manticora_d_ossidiana": 'assets/cards/campione_del_bastione.jpg',
-      "Condottiero Supremo": 'assets/cards/iron_footman.jpg',
-      "condottiero_supremo": 'assets/cards/iron_footman.jpg',
-      "Mastodonte delle Trincee": 'assets/cards/gate_titan.jpg',
-      "mastodonte_delle_trincee": 'assets/cards/gate_titan.jpg',
-      "Colosso delle Rovine": 'assets/cards/gate_titan.jpg',
-      "colosso_delle_rovine": 'assets/cards/gate_titan.jpg',
-      "Frantumare la Pietra": 'assets/cards/frantumare_la_pietra.jpg',
-      "frantumare_la_pietra": 'assets/cards/frantumare_la_pietra.jpg',
-      "Marcia Forzata": 'assets/cards/marcia_forzata.jpg',
-      "marcia_forzata": 'assets/cards/marcia_forzata.jpg',
-      "Carica Sfondante": 'assets/cards/carica_sfondante.jpg',
-      "carica_sfondante": 'assets/cards/carica_sfondante.jpg',
-      "Salasso Crudele": 'assets/cards/salasso_crudele.jpg',
-      "salasso_crudele": 'assets/cards/salasso_crudele.jpg',
-      "Barricata Improvvisata": 'assets/cards/barricata_improvvisata.jpg',
-      "barricata_improvvisata": 'assets/cards/barricata_improvvisata.jpg',
-      "Sguardo del Monolito": 'assets/cards/sguardo_del_monolito.jpg',
-      "sguardo_del_monolito": 'assets/cards/sguardo_del_monolito.jpg',
-      "Pozza di Sangue": 'assets/cards/pozza_di_sangue.jpg',
-      "pozza_di_sangue": 'assets/cards/pozza_di_sangue.jpg',
-      "Genio del Geniere": 'assets/cards/genio_del_geniere.jpg',
-      "genio_del_geniere": 'assets/cards/genio_del_geniere.jpg',
-      "Rito di Comunione": 'assets/cards/rito_di_comunione.jpg',
-      "rito_di_comunione": 'assets/cards/rito_di_comunione.jpg',
-      "Furia dei Relitti": 'assets/cards/furia_dei_relitti.jpg',
-      "furia_dei_relitti": 'assets/cards/furia_dei_relitti.jpg',
-      "Spaccatura Terrestre": 'assets/cards/spaccatura_terrestre.jpg',
-      "spaccatura_terrestre": 'assets/cards/spaccatura_terrestre.jpg',
-      "Fendenti Incrociati": 'assets/cards/fendenti_incrociati.jpg',
-      "fendenti_incrociati": 'assets/cards/fendenti_incrociati.jpg',
-      "Giuramento Ancestrale": 'assets/cards/giuramento_ancestrale.jpg',
-      "giuramento_ancestrale": 'assets/cards/giuramento_ancestrale.jpg',
-      "Contro-Urto": 'assets/cards/contro_urto.jpg',
-      "contro_urto": 'assets/cards/contro_urto.jpg',
-      "Tagliola da Campo": 'assets/cards/tagliola_da_campo.jpg',
-      "tagliola_da_campo": 'assets/cards/tagliola_da_campo.jpg',
-      "Passo Falso": 'assets/cards/passo_falso.jpg',
-      "passo_falso": 'assets/cards/passo_falso.jpg',
-      "Rinvigorire": 'assets/cards/rinvigorire.jpg',
-      "rinvigorire": 'assets/cards/rinvigorire.jpg',
-      "Saccheggio Rapido": 'assets/cards/saccheggio_rapido.jpg',
-      "saccheggio_rapido": 'assets/cards/saccheggio_rapido.jpg',
-      "Nebbia di Guerra": 'assets/cards/nebbia_di_guerra.jpg',
-      "nebbia_di_guerra": 'assets/cards/nebbia_di_guerra.jpg',
-      "Provocazione": 'assets/cards/provocazione.jpg',
-      "provocazione": 'assets/cards/provocazione.jpg',
-
-      'Golia di Ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
-      'golia_di_ossidiana': 'assets/cards/golia_di_ossidiana.jpg',
-      'Verme Behemoth': 'assets/cards/verme_behemoth.jpg',
-      'verme_behemoth': 'assets/cards/verme_behemoth.jpg',
 
       // Unique Generated Card Artworks from Local GPU Engine (Set Alpha)
       'Baluardo di Granito Vivente': 'assets/cards/baluardo_di_granito_vivente.jpg',
@@ -7126,8 +6540,8 @@ ${diagSection}
         state.decks['Mazzo Base'] = { commanderId: 'valeria', cards: [...defaultBaseDeck] };
       }
       Object.keys(CARDS_DB).forEach(id => {
-        if (CARDS_DB[id].set === 0 || CARDS_DB[id].set === 'α') {
-          if (typeof state.collection[id] !== 'number') state.collection[id] = 4;
+        if (CARDS_DB[id].set === '0' || CARDS_DB[id].set === 0 || STARTER_BASE_POOL.has(id)) {
+          if (typeof state.collection[id] !== 'number' || state.collection[id] < 4) state.collection[id] = 4;
         }
       });
       return state;
@@ -8068,14 +7482,14 @@ ${diagSection}
               <span class="open-room-code-badge">${escapeLobbyHtml(r.roomCode)}</span>
             </div>
             <div class="open-room-mid">
-              <span class="open-room-comm-pill">${r.commanderGlyph || '🛡️'} ${escapeLobbyHtml(r.commanderName || 'Comandante')}</span>
+              <span class="open-room-comm-pill">${escapeLobbyHtml(r.commanderGlyph || '🛡️')} ${escapeLobbyHtml(r.commanderName || 'Comandante')}</span>
               <span class="open-room-faction-tag">${escapeLobbyHtml(r.commanderFaction || 'Regno')}</span>
             </div>
             <div class="open-room-bottom">
               <span class="open-room-time">⏱️ ${timeText}</span>
               ${isMyRoom 
                 ? `<button class="btn btn-crimson" onclick="cancelHostMultiplayer()" style="padding: 4px 10px; font-size: 0.74rem;">🛑 Annulla</button>`
-                : `<button class="btn-quick-join" onclick="quickJoinRoom('${r.roomCode}')">⚔️ SFIDA ORA</button>`
+                : `<button class="btn-quick-join" data-room-code="${escapeLobbyHtml(r.roomCode)}" onclick="quickJoinRoom(this.getAttribute('data-room-code'))">⚔️ SFIDA ORA</button>`
               }
             </div>
           </div>
@@ -8084,9 +7498,10 @@ ${diagSection}
     }
 
     function quickJoinRoom(roomCode) {
-      const input = document.getElementById('join-room-input');
+      if (!roomCode) return;
+      const input = document.getElementById('join-room-input') || document.getElementById('join-friend-room-input');
       if (input) input.value = roomCode;
-      joinMultiplayer();
+      joinMultiplayer(roomCode);
     }
 
     function refreshOpenRooms() {
@@ -8101,12 +7516,14 @@ ${diagSection}
 
     function cancelHostMultiplayer() {
       untrackLobbyRoom();
-      trackQuestProgress('p2p_match', 1);
       cleanupNetwork();
       const hostDisplay = document.getElementById('host-id-display');
       if (hostDisplay) hostDisplay.innerHTML = '';
+      const publicDisplay = document.getElementById('public-host-id-display');
+      if (publicDisplay) publicDisplay.innerHTML = '';
       currentRoomCode = null;
       isP2P = false;
+      renderOpenRoomsList();
       showToast("Stanza annullata.");
     }
 
@@ -8133,7 +7550,7 @@ ${diagSection}
 
     function hostMultiplayer() {
       cleanupNetwork();
-      const deckSelect = document.getElementById('lobby-deck-select-p2p');
+      const deckSelect = document.getElementById('lobby-deck-select-p2p') || document.getElementById('lobby-deck-select-friend');
       const deckName = deckSelect ? deckSelect.value : userState.activeDeckName;
       let deck = userState.decks[deckName] || userState.decks['Mazzo Base'] || Object.values(userState.decks)[0];
       deck.cards = ensureDeck30Cards(deck);
@@ -8182,9 +7599,9 @@ ${diagSection}
     }
     const hostP2PMatch = hostMultiplayer;
 
-    function joinMultiplayer() {
-      const inputEl = document.getElementById('join-room-input');
-      const rawVal = (inputEl ? inputEl.value : '').trim();
+    function joinMultiplayer(explicitRoomCode = null) {
+      const inputEl = document.getElementById('join-room-input') || document.getElementById('join-friend-room-input');
+      const rawVal = String(explicitRoomCode || (inputEl ? inputEl.value : '') || '').trim();
       if (!rawVal) return showToast("Inserisci il codice della stanza fornito dall'Host!");
 
       const peerCode = normalizePeerCode(rawVal);
@@ -8337,7 +7754,7 @@ ${diagSection}
     }
 
     function sendGuestHello() {
-      const deckSelect = document.getElementById('lobby-deck-select-p2p');
+      const deckSelect = document.getElementById('lobby-deck-select-p2p') || document.getElementById('lobby-deck-select-friend');
       const deckName = deckSelect ? deckSelect.value : userState.activeDeckName;
       let deck = userState.decks[deckName] || userState.decks['Mazzo Base'] || Object.values(userState.decks)[0];
       const validCards = ensureDeck30Cards(deck);
@@ -8402,7 +7819,7 @@ ${diagSection}
 
       if (data.type === 'HELLO_JOIN') {
         if (myP2PRole === 'p1') {
-          const deckSelect = document.getElementById('lobby-deck-select-p2p');
+          const deckSelect = document.getElementById('lobby-deck-select-p2p') || document.getElementById('lobby-deck-select-friend');
           const deckName = deckSelect ? deckSelect.value : userState.activeDeckName;
           let hostDeck = userState.decks[deckName] || userState.decks['Mazzo Base'] || Object.values(userState.decks)[0];
           hostDeck.cards = ensureDeck30Cards(hostDeck);
@@ -8453,7 +7870,7 @@ ${diagSection}
 
           if (battleState && battleState.phase) return;
 
-          const deckSelect = document.getElementById('lobby-deck-select-p2p');
+          const deckSelect = document.getElementById('lobby-deck-select-p2p') || document.getElementById('lobby-deck-select-friend');
           const deckName = deckSelect ? deckSelect.value : userState.activeDeckName;
           let guestDeck = userState.decks[deckName] || userState.decks['Mazzo Base'] || Object.values(userState.decks)[0];
           guestDeck.cards = ensureDeck30Cards(guestDeck);
@@ -9027,15 +8444,23 @@ ${diagSection}
               ? `${card.cost ? card.cost + ' ' : ''}<span style="color:#ff7675; font-size:0.65rem;">${card.bloodCost}🩸</span>`
               : `<span style="color:var(--mana-cyan); font-weight:800; font-size:0.7rem;">${card.cost !== undefined ? card.cost : 0}💧</span>`;
 
+            const safeCardTitle = escapeLobbyHtml(getCardDisplayName(card));
             row.innerHTML = `
               <div class="tray-row-left">
                 <span style="min-width: 24px;">${costDisplay}</span>
                 <span class="tray-qty-pill">${count}x</span>
-                <span class="tray-card-name" title="${getCardDisplayName(card)}">${getCardDisplayName(card)}</span>
+                <span class="tray-card-name" title="${safeCardTitle}">${safeCardTitle}</span>
                 ${isCardIllegal ? `<span style="color:#ff7675; font-size:0.6rem; font-weight:800; margin-left:4px;">[NON CONFORME]</span>` : ''}
               </div>
-              <button class="btn-tray-minus" onclick="event.stopPropagation(); removeCard('${id}')" title="Rimuovi 1 copia">−</button>
+              <button type="button" class="btn-tray-minus" title="Rimuovi 1 copia">−</button>
             `;
+            const minusBtn = (row && typeof row.querySelector === 'function') ? row.querySelector('.btn-tray-minus') : null;
+            if (minusBtn) {
+              minusBtn.onclick = (e) => {
+                e.stopPropagation();
+                removeCard(id);
+              };
+            }
             secEl.appendChild(row);
           });
         }
@@ -9797,13 +9222,7 @@ ${diagSection}
       const deckSelect = document.getElementById('lobby-deck-select-friend');
       if (deckSelect) userState.activeDeckName = deckSelect.value;
 
-      const norm = normalizePeerCode(rawVal);
-      cleanupNetwork();
-      currentRoomCode = ('CF-' + norm.replace(/^cf/i, '')).toUpperCase();
-      isP2P = true;
-      myP2PRole = 'p2';
-      initNetwork(norm, false);
-      showToast(`Connessione alla stanza privata ${currentRoomCode}...`);
+      joinMultiplayer(rawVal);
     }
 
     // --- STANZE APERTE PUBBLICHE (AMICHEVOLI) ---
@@ -9811,7 +9230,7 @@ ${diagSection}
       const pDisplay = document.getElementById('public-host-id-display');
       hostMultiplayer();
       if (pDisplay && currentRoomCode) {
-        pDisplay.innerHTML = `<span style="color:#2ed573; font-weight:700;">🟢 La tua stanza pubblica ${currentRoomCode} è aperta a tutti!</span>`;
+        pDisplay.innerHTML = `<span style="color:#2ed573; font-weight:700;">🟢 La tua stanza pubblica ${escapeLobbyHtml(currentRoomCode)} è aperta a tutti!</span>`;
       }
     }
 
@@ -10068,7 +9487,7 @@ ${diagSection}
     // --- SFIDA CAMPIONE OMBRA (IA RANKED CON ASSEGNAZIONE ELO) ---
     function startRankedShadowChampion() {
       cancelRankedMatchmaking();
-      unlockCrownfallAudio();
+      if (typeof unlockCrownfallAudio === 'function') unlockCrownfallAudio();
       if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled()) {
         CrownfallMusic.start();
       }
@@ -10196,13 +9615,16 @@ ${diagSection}
     }
 
     function onLobbyCommanderChanged(mode, commId) {
-      const deckSelectId = (mode === 'ai') ? 'lobby-deck-select-ai' : 'lobby-deck-select-p2p';
-      const deckName = document.getElementById(deckSelectId).value;
-      if (userState.decks[deckName]) {
+      const deckSelectEl = (mode === 'ai')
+        ? document.getElementById('lobby-deck-select-ai')
+        : (document.getElementById('lobby-deck-select-p2p') || document.getElementById('lobby-deck-select-friend'));
+      if (!deckSelectEl) return;
+      const deckName = deckSelectEl.value;
+      if (userState.decks[deckName] && COMMANDERS[commId]) {
         userState.decks[deckName].commanderId = commId;
         saveCloudState();
         if (mode === 'ai') updateLobbyP1Preview();
-        else updateLobbyP2PPreview();
+        else { updateLobbyFriendPreview(); updateLobbyP2PPreview(); }
         showToast(`👑 Leader impostato: ${COMMANDERS[commId].name}`);
       }
     }
@@ -10783,8 +10205,8 @@ ${diagSection}
 
           tr.innerHTML = `
             <td style="font-weight: 800;">${rankNum <= 3 ? (rankNum === 1 ? '🥇 1' : rankNum === 2 ? '🥈 2' : '🥉 3') : '#' + rankNum}</td>
-            <td><strong>${item.name}</strong> ${item.isSelf ? '👑 (TU)' : ''}</td>
-            <td>${item.cmd}</td>
+            <td><strong>${escapeLobbyHtml(item.name)}</strong> ${item.isSelf ? '👑 (TU)' : ''}</td>
+            <td>${escapeLobbyHtml(item.cmd)}</td>
             <td><span class="eng-badge ${tier.badgeClass}">${tier.icon} ${tier.title}</span></td>
             <td style="text-align: right; font-weight: 800;">${item.elo}</td>
           `;
@@ -10884,11 +10306,11 @@ ${diagSection}
         blood: 8,
         actions: 2,
         desc: "Morbida infligge ritorsioni mortali a chi si avvicina corpo a corpo. Mantieni la distanza lineare per neutralizzarla senza esporti.",
-        hand: ['Decima di Ferro'],
+        hand: ['Sigillo di Kael'],
         pieces: [
           { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Aurelius', hp: 18, att: 3, move: 'orth', range: 1, glyph: '⚖️', rarity: 'legendary' } },
           { cell: 29, data: { owner: 'p2', type: 'commander', name: 'Morbida', hp: 4, att: 3, move: 'diag', range: 1, glyph: '🪱', rarity: 'legendary' } },
-          { cell: 11, data: { owner: 'p1', type: 'unit', name: 'Picchiere di Presidio', hp: 4, att: 2, move: 'orth', range: 2, glyph: '🔱', rarity: 'uncommon', exhausted: false } }
+          { cell: 13, data: { owner: 'p1', type: 'unit', name: 'Picchiere di Presidio', hp: 4, att: 2, move: 'orth', range: 2, glyph: '🔱', rarity: 'uncommon', exhausted: false } }
         ]
       },
       {
@@ -10942,7 +10364,7 @@ ${diagSection}
         blood: 7,
         actions: 2,
         desc: "Vulkan è al riparo fuori dalla portata dei tuoi colpi. Piega lo spazio tellurico per avvicinarlo al fuoco incrociato dei tuoi automi.",
-        hand: ['Faglia Gravitazionale'],
+        hand: ['Singolarità Tascabile'],
         pieces: [
           { cell: 27, data: { owner: 'p1', type: 'commander', name: 'Kaelen', hp: 16, att: 2, move: 'orth2', range: 1, glyph: '🌀', rarity: 'legendary' } },
           { cell: 19, data: { owner: 'p2', type: 'commander', name: 'Vulkan', hp: 5, att: 4, move: 'orth', range: 1, glyph: '🌋', rarity: 'legendary' } },
@@ -11155,9 +10577,16 @@ ${diagSection}
       if (parts.length < 3) return showToast("Formato codice mazzo non valido.");
 
       const cmdId = parts[1].toLowerCase().trim();
-      const rawCards = parts[2].split(',').map(s => s.trim()).filter(Boolean);
-
-      const validCards = rawCards.filter(name => CARDS_DB[name]);
+      const rawCards = parts.slice(2).join(':').split(',').map(s => s.trim()).filter(Boolean);
+      const copyCounts = {};
+      const validCards = [];
+      for (const name of rawCards) {
+        if (!CARDS_DB[name]) continue;
+        if (validCards.length >= 40) break;
+        if ((copyCounts[name] || 0) >= 4) continue;
+        copyCounts[name] = (copyCounts[name] || 0) + 1;
+        validCards.push(name);
+      }
       if (validCards.length === 0) return showToast("Nessuna carta valida trovata nel codice.");
 
       const newDeckName = "Grimorio Importato " + (Object.keys(userState.decks).length + 1);
@@ -12285,8 +11714,9 @@ ${diagSection}
       const activeBtn = document.getElementById(`tab-mh-${filter}`);
       if (activeBtn) activeBtn.classList.add('active');
 
-      const u = adminUsersMap.get(currentInspectedUserId);
+      const u = (typeof adminUsersMap !== 'undefined' && currentInspectedUserId) ? adminUsersMap.get(currentInspectedUserId) : null;
       if (u) renderMatchHistoryListForUser(u);
+      else renderMatchHistoryList();
     }
 
     function renderMatchHistoryListForUser(userData) {
@@ -12750,6 +12180,7 @@ ${diagSection}
     function openMatchHistoryModal() {
       const modal = document.getElementById('modal-match-history');
       if (!modal) return;
+      currentInspectedUserId = null;
 
       const played = userState.matchesPlayed || 0;
       const won = userState.matchesWon || 0;
@@ -12768,20 +12199,6 @@ ${diagSection}
 
       filterMatchHistory(currentMatchHistoryFilter || 'all');
       modal.classList.add('active');
-    }
-
-    function closeMatchHistoryModal() {
-      const modal = document.getElementById('modal-match-history');
-      if (modal) modal.classList.remove('active');
-    }
-
-    function filterMatchHistory(filter) {
-      currentMatchHistoryFilter = filter;
-      document.querySelectorAll('.bpm-tabs-bar .bpm-tab-btn').forEach(b => b.classList.remove('active'));
-      const activeBtn = document.getElementById(`tab-mh-${filter}`);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      renderMatchHistoryList();
     }
 
     function renderMatchHistoryList() {
@@ -12918,7 +12335,7 @@ ${diagSection}
     }
 
     function startBattle(mode) {
-      unlockCrownfallAudio();
+      if (typeof unlockCrownfallAudio === 'function') unlockCrownfallAudio();
       if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled()) {
         CrownfallMusic.start();
       }
@@ -13009,7 +12426,7 @@ ${diagSection}
     }
 
     function startBattleP2P(hostData, guestData, role) {
-      unlockCrownfallAudio();
+      if (typeof unlockCrownfallAudio === 'function') unlockCrownfallAudio();
       if (typeof CrownfallMusic !== 'undefined' && CrownfallMusic.isEnabled()) {
         CrownfallMusic.start();
       }
@@ -14085,7 +13502,10 @@ ${diagSection}
           battleState[player].blood += 3;
           battleState[player].actions += 1;
           const commIdx = battleState.grid.findIndex(p => p && p.owner === player && p.type === 'commander');
-          if (commIdx !== -1) battleState.grid[commIdx].hp -= 2;
+          if (commIdx !== -1) {
+            battleState.grid[commIdx].hp -= 2;
+            if (battleState.grid[commIdx].hp <= 0) handlePieceDefeated(commIdx, opp);
+          }
           addLog(`Patto della Pira: -2 PV Comandante, +3 Sangue e +1 Azione Tattica!`, player);
         } else if (name === 'Vortice Temporale') {
           battleState[player].actions += 1;
@@ -14170,6 +13590,11 @@ ${diagSection}
           if (stolen < 2) {
             const dmg = (2 - stolen) * 2;
             battleState[opp].hp -= dmg;
+            const oppCommIdx = battleState.grid.findIndex(p => p && p.owner === opp && p.type === 'commander');
+            if (oppCommIdx !== -1) {
+              battleState.grid[oppCommIdx].hp -= dmg;
+              if (battleState.grid[oppCommIdx].hp <= 0) handlePieceDefeated(oppCommIdx, player);
+            }
             addLog(`Sigillo di Confisca ruba ${stolen} Sangue e infligge ${dmg} danni al Comandante avversario!`, player);
           } else {
             addLog(`Sigillo di Confisca ruba 2 Sangue all'avversario!`, player);
@@ -14991,7 +14416,10 @@ ${diagSection}
       let killerBlood = isHeavy ? 2 : 1;
       let ownerBlood = 1 + extraBlood;
 
-      if (piece.noBloodReward) killerBlood = 0;
+      if (piece.noBloodReward) {
+        killerBlood = 0;
+        ownerBlood = 0;
+      }
 
       if (piece.owner && piece.type !== 'commander' && piece.type !== 'wall') {
         if (!battleState[pOwner].graveyard) battleState[pOwner].graveyard = [];
@@ -17172,7 +16600,7 @@ ${diagSection}
       const fUnit = document.getElementById('bpm-f-unit'); if (fUnit) fUnit.textContent = isEn ? 'Miniatures' : 'Truppe';
       const fAltar = document.getElementById('bpm-f-altar'); if (fAltar) fAltar.textContent = isEn ? '🏛️ Altars' : '🏛️ Altari';
       const fSpell = document.getElementById('bpm-f-spell'); if (fSpell) fSpell.textContent = isEn ? 'Spells' : 'Sortilegi';
-      const pSearch = document.getElementById('bpm-search-filter');
+      const pSearch = document.getElementById('bpm-search');
       if (pSearch) pSearch.placeholder = isEn ? '🔍 Search in pile...' : '🔍 Cerca nel mazzo / cimitero...';
 
       if (currentPileModalView === 'my-deck') {
@@ -17604,25 +17032,29 @@ ${diagSection}
         const batchRate = keys.length > 0 ? Math.round((claimedInBatch / keys.length) * 100) : 0;
         const createdDate = new Date(b.created_at).toLocaleDateString();
 
+        const safeBatchId = escapeLobbyHtml(b.id || '');
+        const safeBatchName = escapeLobbyHtml(b.name || '');
+        const safeBatchPrefix = escapeLobbyHtml(b.prefix || 'ALPHA');
+
         html += '<div style="background:#0f121d; border:1px solid var(--border-frame); border-radius:8px; padding:14px; box-shadow:0 2px 10px rgba(0,0,0,0.3);">';
         
         // Intestazione Batch
         html += '<div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:8px; margin-bottom:10px;">';
         html += '  <div>';
         html += '    <div style="display:flex; align-items:center; gap:8px;">';
-        html += '      <span style="font-family:Cinzel,serif; font-size:0.95rem; font-weight:800; color:var(--gold-primary);">' + b.name + '</span>';
-        html += '      <span style="font-size:0.62rem; padding:1px 6px; border-radius:3px; background:#1b2234; color:#74b9ff; font-weight:700;">' + (b.prefix || 'ALPHA') + '</span>';
+        html += '      <span style="font-family:Cinzel,serif; font-size:0.95rem; font-weight:800; color:var(--gold-primary);">' + safeBatchName + '</span>';
+        html += '      <span style="font-size:0.62rem; padding:1px 6px; border-radius:3px; background:#1b2234; color:#74b9ff; font-weight:700;">' + safeBatchPrefix + '</span>';
         html += '      <span style="font-size:0.62rem; padding:1px 6px; border-radius:3px; background:#291e0a; color:#ffd32a; font-weight:700;">' + (b.bonus_gold || 500) + ' 🪙</span>';
         html += '    </div>';
-        html += '    <div style="font-size:0.68rem; color:#8b93b0; margin-top:2px;">Creato il ' + createdDate + ' • ' + keys.length + ' chiavi totali (' + (b.max_uses_per_key === 1 ? 'Monouso' : b.max_uses_per_key + ' usi') + ')</div>';
+        html += '    <div style="font-size:0.68rem; color:#8b93b0; margin-top:2px;">Creato il ' + escapeLobbyHtml(createdDate) + ' • ' + keys.length + ' chiavi totali (' + (b.max_uses_per_key === 1 ? 'Monouso' : escapeLobbyHtml(String(b.max_uses_per_key)) + ' usi') + ')</div>';
         html += '  </div>';
 
         // Bottoni azione batch
         html += '  <div style="display:flex; gap:6px; flex-wrap:wrap;">';
-        html += '    <button class="btn btn-gold" style="padding:4px 10px; font-size:0.7rem; font-weight:800;" onclick="copyUnclaimedBatchKeys(\'' + b.id + '\')">📋 Copia Solo Libere (' + freeInBatch + ')</button>';
-        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem;" onclick="downloadUnclaimedBatchKeys(\'' + b.id + '\')">💾 Scarica TXT</button>';
-        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem;" onclick="toggleBatchDetails(\'' + b.id + '\')">👁️ Codici</button>';
-        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem; color:#e74c3c; border-color:rgba(231,76,60,0.4);" onclick="deleteAlphaBatch(\'' + b.id + '\')">🗑️</button>';
+        html += '    <button class="btn btn-gold" style="padding:4px 10px; font-size:0.7rem; font-weight:800;" data-batch-id="' + safeBatchId + '" onclick="copyUnclaimedBatchKeys(this.getAttribute(\'data-batch-id\'))">📋 Copia Solo Libere (' + freeInBatch + ')</button>';
+        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem;" data-batch-id="' + safeBatchId + '" onclick="downloadUnclaimedBatchKeys(this.getAttribute(\'data-batch-id\'))">💾 Scarica TXT</button>';
+        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem;" data-batch-id="' + safeBatchId + '" onclick="toggleBatchDetails(this.getAttribute(\'data-batch-id\'))">👁️ Codici</button>';
+        html += '    <button class="btn" style="padding:4px 8px; font-size:0.7rem; color:#e74c3c; border-color:rgba(231,76,60,0.4);" data-batch-id="' + safeBatchId + '" onclick="deleteAlphaBatch(this.getAttribute(\'data-batch-id\'))">🗑️</button>';
         html += '  </div>';
         html += '</div>';
 
@@ -17638,7 +17070,7 @@ ${diagSection}
         html += '</div>';
 
         // Tabella dettagli codici (nascosta di default)
-        html += '<div id="batch-details-' + b.id + '" style="display:none; margin-top:10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">';
+        html += '<div id="batch-details-' + safeBatchId + '" style="display:none; margin-top:10px; border-top:1px solid rgba(255,255,255,0.06); padding-top:10px;">';
         html += '  <table style="width:100%; border-collapse:collapse; font-size:0.7rem;">';
         html += '    <tr style="color:#8b93b0; text-align:left; border-bottom:1px solid rgba(255,255,255,0.05);">';
         html += '      <th style="padding:4px 6px;">Codice</th>';
@@ -17653,15 +17085,16 @@ ${diagSection}
           const badge = isExhausted 
             ? '<span style="color:#e74c3c; font-weight:800;">🔒 RISCATTATA</span>' 
             : '<span style="color:#2ecc71; font-weight:800;">🟢 LIBERA</span>';
-          const claimers = k.claimed_by && k.claimed_by.length > 0 ? k.claimed_by.join(', ') : '<span style="color:#57606f;">-</span>';
+          const safeKey = escapeLobbyHtml(k.key || '');
+          const claimers = k.claimed_by && k.claimed_by.length > 0 ? k.claimed_by.map(c => escapeLobbyHtml(c)).join(', ') : '<span style="color:#57606f;">-</span>';
 
           html += '    <tr style="border-bottom:1px solid rgba(255,255,255,0.03);">';
-          html += '      <td style="padding:5px 6px; font-family:Cinzel,monospace; font-weight:700; color:' + (isExhausted ? '#8b93b0' : 'var(--gold-primary)') + ';">' + k.key + '</td>';
+          html += '      <td style="padding:5px 6px; font-family:Cinzel,monospace; font-weight:700; color:' + (isExhausted ? '#8b93b0' : 'var(--gold-primary)') + ';">' + safeKey + '</td>';
           html += '      <td style="padding:5px 6px;">' + badge + '</td>';
           html += '      <td style="padding:5px 6px;">' + k.uses_count + '/' + (k.max_uses === -1 ? '∞' : k.max_uses) + '</td>';
           html += '      <td style="padding:5px 6px; max-width:140px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">' + claimers + '</td>';
           html += '      <td style="padding:5px 6px; text-align:right;">';
-          html += '        <button class="btn" style="padding:1px 6px; font-size:0.62rem;" onclick="copyAlphaKeyToClipboard(\'' + k.key + '\')">Copia</button>';
+          html += '        <button class="btn" style="padding:1px 6px; font-size:0.62rem;" data-alpha-key="' + safeKey + '" onclick="copyAlphaKeyToClipboard(this.getAttribute(\'data-alpha-key\'))">Copia</button>';
           html += '      </td>';
           html += '    </tr>';
         });

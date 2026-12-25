@@ -7,6 +7,30 @@
 
 ## 1. OBIETTIVI E RICHIESTE UTENTE COMPLETATI
 
+### 🛡️ Audit Completo & Bugfix di Stabilità, Artworks Beta, P2P, Puzzle & Sicurezza
+- **🎨 Sbloccati 270/270 Artworks Unici Set Beta (`CARD_ART_MAP` + `CARDS_DB`):**
+  - Rimosso il blocco obsoleto di 588 righe di placeholder pre-generazione in `CARD_ART_MAP` che sovrascriveva per shadowing tutte le 270 carte uniche del Set Beta con immagini Alpha riciclate.
+  - Propagato `art` sulle carte Beta in `CARDS_DB` ed eliminate tutte le 292 chiavi duplicate in `CARD_ART_MAP`. Risultato: **560/560 carte uniche con 560 artwork unici verificati su disco**, più riduzione di ~38 KB su `index.html`/`crownfall.html` (933 KB, margine di sicurezza **115 KB** sotto il limite di 1 MB di InfinityFree).
+- **🎨 Fix CSS `crownfall.css` & Mobile Home Layout:**
+  - Ripristinato selettore `.lobby-comm-glyph {` alla riga 4586 (corrotto da espressione JS inserita per errore con chiusura graffa sbilanciata `-1`).
+  - Aggiunte regole responsive mobile (`@media (max-width: 860px)`) per `.home-title`, `.home-monolith-subtitle`, `.hh-buttons-row` e `.home-engagement-strip`.
+- **🌐 Fix P2P Stanze Pubbliche Aperte & Sfida tra Amici:**
+  - Risolto blocco totale di `quickJoinRoom()` / `joinMultiplayer()` dovuto al riferimento all'ID rimosso `#join-room-input`; esteso `joinFriendMatch()` con protezione anti-self-join e retry loop `HELLO_JOIN`.
+  - Corretto `cancelHostMultiplayer()` per pulire `#public-host-id-display`, aggiornare la lista stanze e rimuovere il falso avanzamento quest `p2p_match` alla cancellazione.
+  - Guardati tutti i fallback su `#lobby-deck-select-friend` / `onLobbyCommanderChanged()`.
+- **🃏 Fix Deckbuilder, Set 0 Progression & Puzzle Tattici:**
+  - Risolto crash sul pulsante `−` nel tray del Deckbuilder per tutte le carte con apostrofo (`'`) sostituendo l'`onclick` inline con listener DOM sicuro.
+  - Corretto `normalizeUserState()` per sbloccare solo il Set 0 (`STARTER_BASE_POOL`, 20 carte in 4x) preservando la progressione reale delle bustine Alpha e Beta.
+  - Risolti gli Enigmi Tattici Lezione 4 (`Sigillo di Kael` + `Picchiere di Presidio` in cella `13` per Allungo reale su Morbida) e Lezione 7 (`Singolarità Tascabile` al posto del Rito non-carta).
+  - Applicati limiti di conformità (max 4 copie/carta, max 40 carte) in `confirmImportDeckCode()`.
+- **⚔️ Fix Motore Combattimento, UI & Modali:**
+  - `Sigillo di Confisca`: sincronizzati danni sul Comandante avversario in `battleState.grid` con check sconfitta; aggiunto check auto-sconfitta su `Patto della Pira`; corretto `Castigo della Legge` (`noBloodReward` azzera anche `ownerBlood`).
+  - Unificate le funzioni duplicate `closeMatchHistoryModal` / `filterMatchHistory` ripristinando il filtro Admin sugli utenti ispezionati.
+  - Ripristinato `#card-played-banner` in `#pane-battle`, corretto ID `#bpm-search` per traduzione placeholder, e guardate le chiamate a `SoundEngine` / `CrownfallMusic` / `unlockCrownfallAudio` / `trackQuestProgress`.
+- **🔒 Hardening Sicurezza XSS & Pulizia Repo:**
+  - Escapati campi non fidati (P2P `roomCode` / `commanderGlyph`, Admin Feedback `diagnostics` / `github_issue_url` con validazione `https?://` e `rel="noopener noreferrer"`, Admin Alpha Keys e Classifica Ranked).
+  - Sincronizzati i 10 Comandanti in `build_cards.cjs` e rigenerato `src/data/cardsData.js`; corretto link locale in `README.md`; rimossi script temporanei `fix.js` e `test_singolarita.html`.
+
 ### 🔥 Sessione Corrente (Generazione Locale AI 290/290 Artworks Set Beta COMPLETATA, Fix Calendario, Header 'La caduta del monolite')
 - **🎨 Generazione Locale AI di 290 Immagini Uniche per il Set Beta (NVIDIA RTX 4060 & SDXL-Turbo) — 100% COMPLETATA:**
   - **Esecuzione Batch Conclusa con Successo:** Generati e salvati con successo su GPU NVIDIA GeForce RTX 4060 locale **290 file univoci su 290** in `assets/cards/beta_<slug>.jpg` (tempo medio ~7.5s a carta, risoluzione 512x512, qualità 90).

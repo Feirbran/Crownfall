@@ -4583,7 +4583,7 @@
       gap: 10px;
     }
 
-          (getCardArtUrl(c) ? '<div class="lobby-comm-art-frame"><img src="' + getCardArtUrl(c) + '" alt="' + (c.name || '') + '" class="lobby-comm-art-img" /></div>' : '<span class="lobby-comm-glyph">' + (c.glyph || '🛡️') + '</span>') +
+    .lobby-comm-glyph {
       font-size: 1.8rem;
       line-height: 1;
       filter: drop-shadow(0 0 8px rgba(229, 185, 88, 0.4));
@@ -7289,7 +7289,29 @@
         padding: 8px;
       }
 
-      /* 9. LOBBY & SHOP */
+      /* 9. HOME, LOBBY & SHOP */
+      .home-container {
+        padding: 12px 10px 44px;
+      }
+      .home-brand-wrapper {
+        padding: 10px 12px 6px;
+        max-width: 100%;
+      }
+      .home-title {
+        font-size: clamp(1.85rem, 9vw, 2.6rem);
+        letter-spacing: 3px;
+      }
+      .home-monolith-subtitle {
+        font-size: 0.85rem;
+        letter-spacing: 2px;
+      }
+      .hh-buttons-row button {
+        width: 100%;
+        justify-content: center;
+      }
+      .home-engagement-strip {
+        grid-template-columns: 1fr;
+      }
       .lobby-layout-wrap {
         grid-template-columns: 1fr;
         gap: 14px;
